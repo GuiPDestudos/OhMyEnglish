@@ -59,7 +59,7 @@ describe("GET /tracks/:trackId", () => {
   });
   it("progresso de outro usuário não vaza", async () => {
     app.db
-      .prepare("INSERT INTO lesson_progress VALUES (?, 'tech-01', 3, 5, 1, 'now')")
+      .prepare("INSERT INTO lesson_progress (user_id, lesson_id, best_stars, best_correct, attempts, last_attempt_at) VALUES (?, 'tech-01', 3, 5, 1, 'now')")
       .run(userId);
     const other = (
       await app.inject({ method: "POST", url: "/auth/register", payload: { name: "B", email: "b@x.com", password: "12345678" } })
@@ -90,11 +90,11 @@ describe("GET /lessons/:lessonId", () => {
     expect(lesson.dialogue.startNodeId).toBe("n1");
   });
   it("com 1 estrela na anterior, a seguinte abre", async () => {
-    app.db.prepare("INSERT INTO lesson_progress VALUES (?, 'tech-01', 1, 3, 1, 'now')").run(userId);
+    app.db.prepare("INSERT INTO lesson_progress (user_id, lesson_id, best_stars, best_correct, attempts, last_attempt_at) VALUES (?, 'tech-01', 1, 3, 1, 'now')").run(userId);
     expect((await get("/lessons/tech-02")).statusCode).toBe(200);
   });
   it("0 estrelas na anterior não abre", async () => {
-    app.db.prepare("INSERT INTO lesson_progress VALUES (?, 'tech-01', 0, 1, 1, 'now')").run(userId);
+    app.db.prepare("INSERT INTO lesson_progress (user_id, lesson_id, best_stars, best_correct, attempts, last_attempt_at) VALUES (?, 'tech-01', 0, 1, 1, 'now')").run(userId);
     expect((await get("/lessons/tech-02")).statusCode).toBe(403);
   });
 });

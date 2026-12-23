@@ -1,4 +1,8 @@
 import { createHmac } from "node:crypto";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import Database from "better-sqlite3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { buildApp } from "../src/app.js";
@@ -176,10 +180,32 @@ describe("banco", () => {
   it("openDb é idempotente (migrações não rodam duas vezes) e liga foreign_keys", () => {
     const db = openDb(":memory:");
     expect(db.pragma("foreign_keys", { simple: true })).toBe(1);
-    expect(db.prepare("SELECT COUNT(*) c FROM schema_version").get()).toEqual({ c: 1 });
-    expect(() => db.prepare("INSERT INTO lesson_progress VALUES (1,'x',1,1,1,'now')").run()).toThrow(/FOREIGN KEY/);
+    expect(db.prepare("SELECT COUNT(*) c FROM schema_version").get()).toEqual({ c: 2 });
+    expect(() => db.prepare("INSERT INTO lesson_progress (user_id, lesson_id, best_stars, best_correct, attempts, last_attempt_at) VALUES (1,'x',1,1,1,'now')").run()).toThrow(/FOREIGN KEY/);
     expect(() => db.prepare("INSERT INTO users (name,email,password_hash,xp) VALUES ('a','a','h',-1)").run()).toThrow(/CHECK/);
     db.close();
+  });
+
+  it("migração v2 adiciona last_xp_at e funciona em banco v1 já existente (e é idempotente)", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "ome-db-"));
+    const file = path.join(dir, "old.db");
+    // banco "antigo": só a v1, com dados
+    const old = new Database(file);
+    old.exec(
+      "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE COLLATE NOCASE, password_hash TEXT NOT NULL, xp INTEGER NOT NULL DEFAULT 0, streak INTEGER NOT NULL DEFAULT 0, last_active_date TEXT, selected_track_id TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));" +
+        "CREATE TABLE lesson_progress (user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, lesson_id TEXT NOT NULL, best_stars INTEGER NOT NULL, best_correct INTEGER NOT NULL, attempts INTEGER NOT NULL, last_attempt_at TEXT NOT NULL, PRIMARY KEY(user_id, lesson_id));" +
+        "CREATE TABLE schema_version (version INTEGER NOT NULL); INSERT INTO schema_version VALUES (1);" +
+        "INSERT INTO users (name,email,password_hash) VALUES ('a','a@x','h'); INSERT INTO lesson_progress VALUES (1,'basics-01',3,5,1,'now');",
+    );
+    old.close();
+    for (let i = 0; i < 2; i++) {
+      const db = openDb(file);
+      const cols = (db.prepare("PRAGMA table_info(lesson_progress)").all() as { name: string }[]).map((c) => c.name);
+      expect(cols).toContain("last_xp_at");
+      expect(db.prepare("SELECT MAX(version) v FROM schema_version").get()).toEqual({ v: 2 });
+      expect(db.prepare("SELECT best_stars, last_xp_at FROM lesson_progress").get()).toEqual({ best_stars: 3, last_xp_at: null });
+      db.close();
+    }
   });
 });
 

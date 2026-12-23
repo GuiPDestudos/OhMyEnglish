@@ -65,7 +65,7 @@ WebImage     {url, thumbUrl, title, author, license}
 ```
 Regras de quiz: `image_to_word` → options são `term`s, answer é o `term` de `vocabId`. `audio_to_image` → options são `vocabId`s, answer = `vocabId`. `fill_blank` → `prompt` contém exatamente um `___`, options são `term`s, answer = term de `vocabId`.
 Desbloqueio: lição `order==1` sempre livre; lição N livre se lição N-1 da mesma trilha tem `bestStars >= 1`.
-XP: primeira conclusão com estrelas ≥1 → `correct*10 + stars*5`; demais tentativas → `floor((correct*10 + stars*5)/5)`; 0 estrelas → 0 XP.
+XP: primeira conclusão com estrelas ≥1 → `correct*10 + stars*5`; repetição → `floor((correct*10 + stars*5)/5)` **somente se a última concessão de XP dessa lição para o usuário foi há mais de 20 horas** (`lesson_progress.last_xp_at`), senão 0; 0 estrelas → 0 XP.
 Streak (dia local = `UTC now + tzOffsetMinutes`, formato `YYYY-MM-DD`): mesmo dia de `last_active_date` → igual; dia seguinte → +1; outro → 1. Só conta tentativa com ≥1 estrela.
 
 ---

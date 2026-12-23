@@ -45,10 +45,30 @@ describe("POST /lessons/:id/complete", () => {
     });
   });
 
-  it("repetir: 13 XP, não libera de novo, XP acumula", async () => {
+  it("repetir logo em seguida: 0 XP, não libera de novo, XP não muda", async () => {
     await complete("basics-01", answersFor("basics-01"));
     const res = await complete("basics-01", answersFor("basics-01"));
-    expect(res.json().result).toMatchObject({ xpEarned: 13, totalXp: 78, unlockedLessonId: null, streak: 1 });
+    expect(res.json().result).toMatchObject({ xpEarned: 0, totalXp: 65, unlockedLessonId: null, streak: 1 });
+  });
+
+  it("repetir com a última concessão de XP há 21h: 13 XP; há 19h: 0", async () => {
+    await complete("basics-01", answersFor("basics-01"));
+    const ago = (h: number) => new Date(Date.now() - h * 3600_000).toISOString();
+    const setXpAt = (iso: string) =>
+      app.db.prepare("UPDATE lesson_progress SET last_xp_at = ? WHERE lesson_id = 'basics-01'").run(iso);
+    setXpAt(ago(19));
+    expect((await complete("basics-01", answersFor("basics-01"))).json().result.xpEarned).toBe(0);
+    setXpAt(ago(21));
+    const res = await complete("basics-01", answersFor("basics-01"));
+    expect(res.json().result).toMatchObject({ xpEarned: 13, totalXp: 78 });
+    // a concessão renovou o relógio: repetir de novo rende 0
+    expect((await complete("basics-01", answersFor("basics-01"))).json().result.xpEarned).toBe(0);
+  });
+
+  it("linha antiga sem last_xp_at (NULL) é elegível à repetição", async () => {
+    await complete("basics-01", answersFor("basics-01"));
+    app.db.prepare("UPDATE lesson_progress SET last_xp_at = NULL").run();
+    expect((await complete("basics-01", answersFor("basics-01"))).json().result.xpEarned).toBe(13);
   });
 
   it("tentativa pior não reduz bestStars", async () => {

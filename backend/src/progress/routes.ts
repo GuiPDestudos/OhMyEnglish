@@ -8,6 +8,8 @@ import { starsFor, xpFor } from "./scoring.js";
 import { TzQuerySchema } from "../auth/routes.js";
 import { effectiveStreak, localDate, nextStreak } from "./streak.js";
 
+const REPEAT_XP_COOLDOWN_MS = 20 * 3600 * 1000;
+
 const CompleteSchema = z.object({
   answers: z
     .record(z.string().max(60), z.string().max(200))
@@ -58,19 +60,29 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
         const stars = starsFor(correct, total);
 
         const prevStars = progress.get(lesson.id) ?? 0;
+        const now = new Date();
+        const nowIso = now.toISOString();
         const firstCompletion = prevStars === 0 && stars >= 1;
-        const xpEarned = xpFor(correct, stars, firstCompletion);
-        const nowIso = new Date().toISOString();
+        // Repetição só rende XP se a última concessão nesta lição foi há mais de 20h (anti-farm).
+        const lastXpAt = (
+          db
+            .prepare("SELECT last_xp_at FROM lesson_progress WHERE user_id = ? AND lesson_id = ?")
+            .get(userId, lesson.id) as { last_xp_at: string | null } | undefined
+        )?.last_xp_at;
+        const repeatEligible =
+          !lastXpAt || now.getTime() - new Date(lastXpAt).getTime() > REPEAT_XP_COOLDOWN_MS;
+        const xpEarned = firstCompletion || repeatEligible ? xpFor(correct, stars, firstCompletion) : 0;
 
         db.prepare(
-          `INSERT INTO lesson_progress (user_id, lesson_id, best_stars, best_correct, attempts, last_attempt_at)
-           VALUES (?, ?, ?, ?, 1, ?)
+          `INSERT INTO lesson_progress (user_id, lesson_id, best_stars, best_correct, attempts, last_attempt_at, last_xp_at)
+           VALUES (?, ?, ?, ?, 1, ?, ?)
            ON CONFLICT(user_id, lesson_id) DO UPDATE SET
              best_stars = MAX(best_stars, excluded.best_stars),
              best_correct = MAX(best_correct, excluded.best_correct),
              attempts = attempts + 1,
-             last_attempt_at = excluded.last_attempt_at`,
-        ).run(userId, lesson.id, stars, correct, nowIso);
+             last_attempt_at = excluded.last_attempt_at,
+             last_xp_at = COALESCE(excluded.last_xp_at, last_xp_at)`,
+        ).run(userId, lesson.id, stars, correct, nowIso, xpEarned > 0 ? nowIso : null);
 
         const user = db
           .prepare("SELECT xp, streak, last_active_date FROM users WHERE id = ?")

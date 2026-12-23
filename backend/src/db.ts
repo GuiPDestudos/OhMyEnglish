@@ -5,7 +5,9 @@ import path from "node:path";
 export type Db = Database.Database;
 
 // Cada item é uma migração; o índice + 1 é a versão. Nunca edite uma já publicada: adicione outra.
-const MIGRATIONS: string[] = [
+type Migration = string | ((db: Db) => void);
+
+const MIGRATIONS: Migration[] = [
   `
   CREATE TABLE users (
     id INTEGER PRIMARY KEY,
@@ -28,6 +30,13 @@ const MIGRATIONS: string[] = [
     PRIMARY KEY(user_id, lesson_id)
   );
   `,
+  // v2: quando o usuário ganhou XP nesta lição pela última vez (limita XP de repetição).
+  (db) => {
+    const cols = db.prepare("PRAGMA table_info(lesson_progress)").all() as { name: string }[];
+    if (!cols.some((c) => c.name === "last_xp_at")) {
+      db.exec("ALTER TABLE lesson_progress ADD COLUMN last_xp_at TEXT");
+    }
+  },
 ];
 
 export function openDb(dbPath: string): Db {
@@ -45,7 +54,9 @@ function migrate(db: Db): void {
   const current = row.v ?? 0;
   for (let v = current; v < MIGRATIONS.length; v++) {
     const apply = db.transaction(() => {
-      db.exec(MIGRATIONS[v]!);
+      const m = MIGRATIONS[v]!;
+      if (typeof m === "string") db.exec(m);
+      else m(db);
       db.prepare("INSERT INTO schema_version (version) VALUES (?)").run(v + 1);
     });
     apply();
