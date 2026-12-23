@@ -1,4 +1,4 @@
-import type { FastifyInstance } from "fastify";
+import type { FastifyInstance, preHandlerHookHandler } from "fastify";
 import { z } from "zod";
 import type { Content } from "../content/loader.js";
 import type { Db } from "../db.js";
@@ -31,7 +31,12 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
 
   app.post<{ Params: { lessonId: string } }>(
     "/lessons/:lessonId/complete",
-    { preHandler: app.authenticate },
+    {
+      preHandler: [
+        app.authenticate,
+        app.rateLimit({ max: 20, timeWindow: "1 minute", keyGenerator: (req) => String(req.user.sub) }) as unknown as preHandlerHookHandler,
+      ],
+    },
     async (req) => {
       const body = CompleteSchema.parse(req.body);
       const lesson = content.lessons.get(req.params.lessonId);

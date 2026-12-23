@@ -232,3 +232,16 @@ describe("sequência efetiva na leitura", () => {
     expect((await app.inject({ method: "GET", url: "/me?tzOffsetMinutes=-180", headers: auth() })).statusCode).toBe(200);
   });
 });
+
+describe("limite de taxa em /complete", () => {
+  it("21ª conclusão no minuto -> 429; outro usuário segue livre", async () => {
+    for (let i = 0; i < 20; i++) expect((await complete("basics-01", {})).statusCode).toBe(200);
+    const over = await complete("basics-01", {});
+    expect(over.statusCode).toBe(429);
+    expect(over.json().error.code).toBe("RATE_LIMITED");
+    const other = (
+      await app.inject({ method: "POST", url: "/auth/register", payload: { name: "B", email: "b@x.com", password: "12345678" } })
+    ).json().token;
+    expect((await complete("basics-01", {}, 0, other)).statusCode).toBe(200);
+  });
+});

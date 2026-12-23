@@ -206,3 +206,42 @@ describe("GET /images", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
+
+describe("limites por usuário e junção de requisições", () => {
+  let app: FastifyInstance;
+  afterEach(async () => {
+    await app.close();
+  });
+  const register = async (email: string) =>
+    (await app.inject({ method: "POST", url: "/auth/register", payload: { name: "U", email, password: "senha-forte-1" } })).json().token as string;
+  const get = (q: string, t: string) =>
+    app.inject({ method: "GET", url: `/images?q=${q}`, headers: { authorization: `Bearer ${t}` } });
+
+  it("31ª busca no mesmo minuto -> 429 RATE_LIMITED; outro usuário não é afetado", async () => {
+    app = await buildApp({ dbPath: ":memory:", jwtSecret: "t", fetchImpl: (async () => okResponse()) as unknown as typeof fetch });
+    const a = await register("a@x.com");
+    const b = await register("b@x.com");
+    for (let i = 0; i < 30; i++) expect((await get("coffee", a)).statusCode).toBe(200);
+    const over = await get("coffee", a);
+    expect(over.statusCode).toBe(429);
+    expect(over.json().error.code).toBe("RATE_LIMITED");
+    expect((await get("coffee", b)).statusCode).toBe(200);
+  });
+
+  it("requisições simultâneas ao mesmo q chamam o Wikimedia uma vez só", async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const f = vi.fn(async () => {
+      await gate;
+      return okResponse();
+    });
+    app = await buildApp({ dbPath: ":memory:", jwtSecret: "t", fetchImpl: f as unknown as typeof fetch });
+    const t = await register("a@x.com");
+    const calls = [get("Coffee", t), get("coffee", t), get("coffee", t)];
+    await new Promise((r) => setTimeout(r, 50));
+    release();
+    const res = await Promise.all(calls);
+    expect(res.map((r) => r.statusCode)).toEqual([200, 200, 200]);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+});
