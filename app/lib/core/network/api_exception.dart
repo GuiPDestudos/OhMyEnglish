@@ -46,3 +46,7 @@ class ServerException extends ApiException {
 String messageFor(Object error) => error is ApiException
     ? error.userMessage
     : 'Algo deu errado. Tente de novo.';
+
+/// Desliga o retry automático do Riverpod 3: erros de rede são mostrados com
+/// "Tentar de novo" (ação do usuário), sem repetir sozinhos em segundo plano.
+Duration? noAutoRetry(int retryCount, Object error) => null;
