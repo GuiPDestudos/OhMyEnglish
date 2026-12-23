@@ -7,6 +7,7 @@ import { loadContent, type Content } from "./content/loader.js";
 import { openDb, type Db } from "./db.js";
 import { lessonsRoutes } from "./lessons/routes.js";
 import { progressRoutes } from "./progress/routes.js";
+import { imagesRoutes } from "./images/routes.js";
 import { errorHandler, notFoundHandler } from "./errors.js";
 import { UsersRepo } from "./users/repo.js";
 
@@ -50,6 +51,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   await app.register(authRoutes, { users, content });
   await app.register(lessonsRoutes, { db, content });
   await app.register(progressRoutes, { db, content });
+  await app.register(imagesRoutes, { fetchImpl: opts.fetchImpl });
 
   return app;
 }
