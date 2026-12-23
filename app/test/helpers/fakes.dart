@@ -54,7 +54,12 @@ class FakeAuthRepository implements AuthRepository {
       user;
 
   @override
-  Future<User> me() => onMe != null ? onMe!() : Future.value(user);
+  Future<User> me() {
+    meCalls++;
+    return onMe != null ? onMe!() : Future.value(user);
+  }
+
+  int meCalls = 0;
 
   @override
   Future<User> selectTrack(String trackId) async {
@@ -145,5 +150,10 @@ class FakeTracksRepository implements TracksRepository {
       );
 
   @override
-  Future<Progress> progress() async => _progress;
+  Future<Progress> progress() async {
+    progressCalls++;
+    return _progress;
+  }
+
+  int progressCalls = 0;
 }

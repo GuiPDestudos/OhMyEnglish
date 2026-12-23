@@ -30,7 +30,10 @@ class AuthRepository {
   }
 
   Future<User> me() async {
-    final res = await _api.get('/me');
+    final res = await _api.get(
+      '/me',
+      query: {'tzOffsetMinutes': DateTime.now().timeZoneOffset.inMinutes},
+    );
     return User.fromJson(res['user'] as Map<String, dynamic>);
   }
 

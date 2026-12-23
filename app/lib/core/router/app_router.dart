@@ -7,6 +7,7 @@ import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/lesson/presentation/lesson_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/tracks/presentation/home_screen.dart';
 import '../../features/tracks/presentation/track_screen.dart';
@@ -77,8 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/lessons/:lessonId',
-        builder: (_, s) =>
-            _Placeholder('lesson ${s.pathParameters['lessonId']}'),
+        builder: (_, s) => LessonScreen(lessonId: s.pathParameters['lessonId']!),
       ),
       GoRoute(
         path: Routes.profile,

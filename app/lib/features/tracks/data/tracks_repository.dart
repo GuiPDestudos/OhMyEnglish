@@ -24,8 +24,14 @@ class TracksRepository {
     );
   }
 
-  Future<Progress> progress() async =>
-      Progress.fromJson(await _api.get('/me/progress'));
+  /// Manda o fuso do aparelho para o servidor devolver a sequência efetiva
+  /// (0 se o aluno pulou um dia).
+  Future<Progress> progress() async => Progress.fromJson(
+        await _api.get(
+          '/me/progress',
+          query: {'tzOffsetMinutes': DateTime.now().timeZoneOffset.inMinutes},
+        ),
+      );
 }
 
 final tracksRepositoryProvider = Provider<TracksRepository>(
