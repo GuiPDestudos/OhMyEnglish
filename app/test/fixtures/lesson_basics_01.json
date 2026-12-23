@@ -1,0 +1,206 @@
+{
+  "id": "basics-01",
+  "trackId": "basics",
+  "order": 1,
+  "title": "Saying hi like a local",
+  "level": 1,
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "hey",
+      "meaningPt": "oi / e aí",
+      "emoji": "👋",
+      "imageQuery": "two friends waving hello",
+      "example": "Hey! Long time no see."
+    },
+    {
+      "id": "v2",
+      "term": "what's up",
+      "meaningPt": "e aí? / qual é a boa?",
+      "emoji": "🙋",
+      "imageQuery": "friends greeting each other outdoors",
+      "example": "What's up? You look happy today."
+    },
+    {
+      "id": "v3",
+      "term": "how's it going",
+      "meaningPt": "como vão as coisas?",
+      "emoji": "🙂",
+      "imageQuery": "two people chatting in a cafe",
+      "example": "Hey, how's it going with the new job?"
+    },
+    {
+      "id": "v4",
+      "term": "not much",
+      "meaningPt": "nada demais",
+      "emoji": "🤷",
+      "imageQuery": "person shrugging shoulders",
+      "example": "Not much, just chilling at home."
+    },
+    {
+      "id": "v5",
+      "term": "see ya",
+      "meaningPt": "até mais",
+      "emoji": "🚶",
+      "imageQuery": "friend waving goodbye",
+      "example": "Gotta run. See ya tomorrow!"
+    },
+    {
+      "id": "v6",
+      "term": "take care",
+      "meaningPt": "se cuida",
+      "emoji": "🤗",
+      "imageQuery": "two friends hugging goodbye",
+      "example": "Take care, text me when you get home."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Alex",
+    "characterEmoji": "🧑",
+    "settingPt": "Você encontra um amigo na rua.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! What's up?",
+        "translationPt": "Oi! E aí, qual é a boa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hey! Not much, you?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Not much\" é a resposta casual padrão para \"what's up\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Good day to you. I am fine, thank you.",
+            "correct": false,
+            "feedbackPt": "Está certo, mas soa como frase de livro. Entre amigos ninguém responde assim a um \"what's up\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I am twenty years old.",
+            "correct": false,
+            "feedbackPt": "\"What's up\" não pergunta idade: é só um \"e aí?\". A resposta não combina.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Same old here. So, how's it going at work?",
+        "translationPt": "Tudo igual por aqui. E aí, como vão as coisas no trabalho?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "My work is satisfactory, thank you for asking.",
+            "correct": false,
+            "feedbackPt": "Gramaticalmente certo, mas muito formal para uma conversa de rua.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Pretty good, just busy.",
+            "correct": true,
+            "feedbackPt": "Natural! Respostas curtas como \"pretty good\" são o jeito normal de falar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I like blue.",
+            "correct": false,
+            "feedbackPt": "Não responde à pergunta. \"How's it going\" quer saber como vão as coisas.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Cool. I gotta run, my bus is here. Take care!",
+        "translationPt": "Legal. Preciso correr, meu ônibus chegou. Se cuida!",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Farewell, my friend. Until we meet again.",
+            "correct": false,
+            "feedbackPt": "Soa dramático, de filme antigo. No dia a dia a gente só diz \"see ya\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "You too! See ya!",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"You too\" + \"see ya\" é a despedida mais comum.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hey",
+        "take care",
+        "see ya"
+      ],
+      "answer": "hey"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v5",
+        "v4",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "___, just chilling at home.",
+      "options": [
+        "take care",
+        "hey",
+        "not much"
+      ],
+      "answer": "not much"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "take care",
+        "not much",
+        "what's up"
+      ],
+      "answer": "take care"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Hey, ___ with the new job?",
+      "options": [
+        "what's up",
+        "how's it going",
+        "see ya"
+      ],
+      "answer": "how's it going"
+    }
+  ]
+}
