@@ -19,3 +19,9 @@ export function nextStreak(lastActive: string | null, today: string, current: nu
   if (diff === 1) return current + 1;
   return 1;
 }
+
+/** Sequência a exibir: a guardada se a última atividade foi hoje, ontem (ou futuro por fuso); senão 0. */
+export function effectiveStreak(lastActive: string | null, today: string, stored: number): number {
+  if (lastActive === null) return 0;
+  return dayNumber(today) - dayNumber(lastActive) <= 1 ? stored : 0;
+}

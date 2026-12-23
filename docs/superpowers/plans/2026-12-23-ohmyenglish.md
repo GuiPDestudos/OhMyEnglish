@@ -40,13 +40,13 @@ Base: `http://localhost:3000` (emulador Android: `http://10.0.2.2:3000`). Todas 
 | GET | `/health` | – | `{status:"ok"}` |
 | POST | `/auth/register` | `{name(1..60), email, password(8..128)}` | 201 `{token, user}` · 409 `EMAIL_TAKEN` · 400 `VALIDATION_ERROR` |
 | POST | `/auth/login` | `{email, password}` | 200 `{token, user}` · 401 `INVALID_CREDENTIALS` |
-| GET | `/me` | – | `{user}` |
+| GET | `/me?tzOffsetMinutes=` (opcional, -720..840, default 0; `streak` efetiva: 0 se pulou um dia) | – | `{user}` |
 | PATCH | `/me` | `{selectedTrackId}` | `{user}` · 400 `UNKNOWN_TRACK` |
 | GET | `/tracks` | – | `{tracks: TrackSummary[]}` |
 | GET | `/tracks/:trackId` | – | `{track: TrackSummary, lessons: LessonCard[]}` · 404 `NOT_FOUND` |
 | GET | `/lessons/:lessonId` | – | `{lesson: Lesson}` · 404 · 403 `LESSON_LOCKED` |
 | POST | `/lessons/:lessonId/complete` | `{answers: {[questionId]: string}, tzOffsetMinutes: int(-720..840)}` | `{result: LessonResult}` · 403 `LESSON_LOCKED` |
-| GET | `/me/progress` | – | `{xp, streak, lessonsCompleted, tracks:[{trackId, completed, total}]}` |
+| GET | `/me/progress?tzOffsetMinutes=` (opcional, idem) | – | `{xp, streak, lessonsCompleted, tracks:[{trackId, completed, total}]}` |
 | GET | `/images?q=` | q 1..80 chars | `{images: WebImage[]}` (pode ser vazio) |
 
 Tipos:

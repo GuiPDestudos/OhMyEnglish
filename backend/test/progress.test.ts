@@ -201,3 +201,34 @@ describe("GET /me/progress", () => {
     expect(b).toMatchObject({ xp: 0, lessonsCompleted: 0 });
   });
 });
+
+describe("sequência efetiva na leitura", () => {
+  const setLast = (d: string) =>
+    app.db.prepare("UPDATE users SET streak = 4, last_active_date = ? WHERE id = 1").run(d);
+  const iso = (offsetDays: number) => new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10);
+
+  it("/me/progress e /me zeram quando a última atividade foi há 2+ dias, sem escrever no banco", async () => {
+    setLast(iso(-3));
+    const p = await app.inject({ method: "GET", url: "/me/progress", headers: auth() });
+    expect(p.json().streak).toBe(0);
+    const m = await app.inject({ method: "GET", url: "/me", headers: auth() });
+    expect(m.json().user.streak).toBe(0);
+    expect(app.db.prepare("SELECT streak FROM users WHERE id = 1").get()).toEqual({ streak: 4 });
+  });
+
+  it("mantém quando foi ontem ou hoje", async () => {
+    setLast(iso(-1));
+    expect((await app.inject({ method: "GET", url: "/me/progress", headers: auth() })).json().streak).toBe(4);
+    setLast(iso(0));
+    expect((await app.inject({ method: "GET", url: "/me", headers: auth() })).json().user.streak).toBe(4);
+  });
+
+  it("valida a faixa de tzOffsetMinutes", async () => {
+    for (const url of ["/me?tzOffsetMinutes=9999", "/me/progress?tzOffsetMinutes=9999", "/me?tzOffsetMinutes=abc", "/me/progress?tzOffsetMinutes=-721"]) {
+      const r = await app.inject({ method: "GET", url, headers: auth() });
+      expect(r.statusCode, url).toBe(400);
+      expect(r.json().error.code).toBe("VALIDATION_ERROR");
+    }
+    expect((await app.inject({ method: "GET", url: "/me?tzOffsetMinutes=-180", headers: auth() })).statusCode).toBe(200);
+  });
+});

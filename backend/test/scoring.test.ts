@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { starsFor, xpFor } from "../src/progress/scoring.js";
-import { localDate, nextStreak } from "../src/progress/streak.js";
+import { effectiveStreak, localDate, nextStreak } from "../src/progress/streak.js";
 
 describe("starsFor", () => {
   it("limiares", () => {
@@ -67,5 +67,15 @@ describe("nextStreak", () => {
   });
   it("última atividade no futuro (mudou de fuso) não zera a sequência", () => {
     expect(nextStreak("2026-12-24", "2026-12-23", 4)).toBe(4);
+  });
+});
+
+describe("effectiveStreak", () => {
+  it("hoje e ontem mantêm; 2 dias atrás e null zeram; futuro mantém", () => {
+    expect(effectiveStreak("2026-12-23", "2026-12-23", 4)).toBe(4);
+    expect(effectiveStreak("2026-12-22", "2026-12-23", 4)).toBe(4);
+    expect(effectiveStreak("2026-12-21", "2026-12-23", 4)).toBe(0);
+    expect(effectiveStreak(null, "2026-12-23", 4)).toBe(0);
+    expect(effectiveStreak("2026-12-24", "2026-12-23", 4)).toBe(4);
   });
 });

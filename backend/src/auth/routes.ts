@@ -3,6 +3,7 @@ import type { FastifyInstance, onRequestHookHandler } from "fastify";
 import { z } from "zod";
 import type { Content } from "../content/loader.js";
 import { ApiError } from "../errors.js";
+import { effectiveStreak, localDate } from "../progress/streak.js";
 import type { UsersRepo, UserRow } from "../users/repo.js";
 
 const BCRYPT_COST = 10;
@@ -20,6 +21,10 @@ const RegisterSchema = z.object({
 const LoginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1).max(128),
+});
+
+export const TzQuerySchema = z.object({
+  tzOffsetMinutes: z.coerce.number().int().min(-720).max(840).default(0),
 });
 
 const PatchMeSchema = z.object({ selectedTrackId: z.string().min(1).max(60) });
@@ -72,7 +77,10 @@ export async function authRoutes(app: FastifyInstance, deps: AuthRoutesDeps): Pr
   });
 
   app.get("/me", { preHandler: app.authenticate }, async (req) => {
-    return { user: users.toPublic(users.findById(req.user.sub)!) };
+    const { tzOffsetMinutes } = TzQuerySchema.parse(req.query);
+    const row = users.findById(req.user.sub)!;
+    const today = localDate(new Date(), tzOffsetMinutes);
+    return { user: { ...users.toPublic(row), streak: effectiveStreak(row.last_active_date, today, row.streak) } };
   });
 
   app.patch("/me", { preHandler: app.authenticate }, async (req) => {

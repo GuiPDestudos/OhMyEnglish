@@ -5,7 +5,8 @@ import type { Db } from "../db.js";
 import { ApiError } from "../errors.js";
 import { isUnlocked, loadProgress } from "../lessons/unlock.js";
 import { starsFor, xpFor } from "./scoring.js";
-import { localDate, nextStreak } from "./streak.js";
+import { TzQuerySchema } from "../auth/routes.js";
+import { effectiveStreak, localDate, nextStreak } from "./streak.js";
 
 const CompleteSchema = z.object({
   answers: z
@@ -95,10 +96,8 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
   );
 
   app.get("/me/progress", { preHandler: app.authenticate }, async (req) => {
-    const user = db.prepare("SELECT xp, streak FROM users WHERE id = ?").get(req.user.sub) as {
-      xp: number;
-      streak: number;
-    };
+    const { tzOffsetMinutes } = TzQuerySchema.parse(req.query);
+    const user = db.prepare("SELECT xp, streak, last_active_date FROM users WHERE id = ?").get(req.user.sub) as UserState;
     const progress = loadProgress(db, req.user.sub);
     const tracks = content.tracks.map((t) => {
       const lessons = content.lessonsByTrack.get(t.id) ?? [];
@@ -109,6 +108,7 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
       };
     });
     const lessonsCompleted = tracks.reduce((n, t) => n + t.completed, 0);
-    return { xp: user.xp, streak: user.streak, lessonsCompleted, tracks };
+    const streak = effectiveStreak(user.last_active_date, localDate(new Date(), tzOffsetMinutes), user.streak);
+    return { xp: user.xp, streak, lessonsCompleted, tracks };
   });
 }
