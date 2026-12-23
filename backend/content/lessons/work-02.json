@@ -1,0 +1,201 @@
+{
+  "id": "work-02",
+  "trackId": "work",
+  "order": 2,
+  "title": "Meetings without stress",
+  "level": 2,
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "circle back",
+      "meaningPt": "voltar a esse assunto depois",
+      "emoji": "🪃",
+      "imageQuery": "boomerang flying in the air",
+      "example": "Let's circle back to that next week."
+    },
+    {
+      "id": "v2",
+      "term": "on the same page",
+      "meaningPt": "alinhados / entendendo a mesma coisa",
+      "emoji": "📖",
+      "imageQuery": "two people reading the same open book",
+      "example": "I just want to make sure we're on the same page."
+    },
+    {
+      "id": "v3",
+      "term": "quick question",
+      "meaningPt": "uma perguntinha rápida",
+      "emoji": "✋",
+      "imageQuery": "person raising a hand in a meeting",
+      "example": "Quick question: is Friday still the deadline?"
+    },
+    {
+      "id": "v4",
+      "term": "wrap up",
+      "meaningPt": "encerrar",
+      "emoji": "🏁",
+      "imageQuery": "person closing a laptop at the end of the day",
+      "example": "Okay, let's wrap up. Thanks, everyone!"
+    },
+    {
+      "id": "v5",
+      "term": "follow up",
+      "meaningPt": "dar seguimento (por e-mail ou mensagem)",
+      "emoji": "📧",
+      "imageQuery": "person sending an email on a laptop",
+      "example": "I'll follow up with an email after this."
+    },
+    {
+      "id": "v6",
+      "term": "running late",
+      "meaningPt": "chegando atrasado",
+      "emoji": "⏰",
+      "imageQuery": "person rushing while looking at a wristwatch",
+      "example": "Sorry, I'm running late. Start without me!"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Morgan",
+    "characterEmoji": "🧑‍💼",
+    "settingPt": "Uma reunião de equipe está começando.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! Sorry, I'm running late. Did you guys start?",
+        "translationPt": "Oi! Desculpa, estou atrasado. Vocês já começaram?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Your tardiness is unacceptable.",
+            "correct": false,
+            "feedbackPt": "Duro e formal demais. Entre colegas, a gente alivia o clima.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "No worries, we just started. Quick question: can you share the slides?",
+            "correct": true,
+            "feedbackPt": "Isso! \"No worries\" tranquiliza e \"quick question\" abre uma pergunta curta.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I love slides.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido nesse contexto.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure, sharing now. Are we on the same page about the deadline?",
+        "translationPt": "Claro, estou compartilhando. A gente está alinhado sobre o prazo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I concur completely with your assessment.",
+            "correct": false,
+            "feedbackPt": "Correto, mas formal. Falado, é mais leve.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I think so, but let's circle back to it at the end.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Circle back\" é voltar ao assunto depois.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Good idea. Anything else before we wrap up?",
+        "translationPt": "Boa ideia. Mais alguma coisa antes de a gente encerrar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I have no further matters to discuss at present.",
+            "correct": false,
+            "feedbackPt": "Formal e longo. No dia a dia basta \"nope, that's it\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Nope, I'll follow up by email with the notes.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Follow up\" é dar seguimento depois da reunião.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "running late",
+        "circle back",
+        "wrap up"
+      ],
+      "answer": "running late"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v3",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "___: is Friday still the deadline?",
+      "options": [
+        "on the same page",
+        "wrap up",
+        "quick question",
+        "follow up"
+      ],
+      "answer": "quick question"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "quick question",
+        "wrap up",
+        "follow up",
+        "on the same page"
+      ],
+      "answer": "on the same page"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'll ___ with an email after this.",
+      "options": [
+        "circle back",
+        "follow up",
+        "wrap up"
+      ],
+      "answer": "follow up"
+    }
+  ]
+}

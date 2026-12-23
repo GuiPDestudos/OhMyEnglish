@@ -1,0 +1,222 @@
+{
+  "id": "study-02",
+  "trackId": "study",
+  "order": 2,
+  "title": "Talking to your professor",
+  "level": 2,
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "office hours",
+      "meaningPt": "horário de atendimento do professor",
+      "emoji": "🕒",
+      "imageQuery": "professor office door with a sign for hours",
+      "example": "I'll stop by your office hours tomorrow."
+    },
+    {
+      "id": "v2",
+      "term": "extension",
+      "meaningPt": "prorrogação de prazo",
+      "emoji": "⏳",
+      "imageQuery": "hourglass with sand falling",
+      "example": "Can I get an extension on the paper?"
+    },
+    {
+      "id": "v3",
+      "term": "stuck on",
+      "meaningPt": "travado em",
+      "emoji": "🧩",
+      "imageQuery": "student confused while looking at math homework",
+      "example": "I'm stuck on question three."
+    },
+    {
+      "id": "v4",
+      "term": "assignment",
+      "meaningPt": "trabalho / tarefa",
+      "emoji": "📝",
+      "imageQuery": "student writing homework at a desk",
+      "example": "The assignment is due Friday."
+    },
+    {
+      "id": "v5",
+      "term": "feedback",
+      "meaningPt": "retorno / comentários sobre o trabalho",
+      "emoji": "💬",
+      "imageQuery": "teacher marking a paper with a red pen",
+      "example": "Thanks for the feedback on my essay."
+    },
+    {
+      "id": "v6",
+      "term": "grade",
+      "meaningPt": "nota",
+      "emoji": "🅰️",
+      "imageQuery": "exam paper with an A grade written in red",
+      "example": "I got a good grade on the quiz."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Prof. Lee",
+    "characterEmoji": "👩‍🏫",
+    "settingPt": "Você vai até a sala da professora.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! Come on in. Are you here for office hours?",
+        "translationPt": "Oi! Pode entrar. Você veio para o atendimento?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Greetings, Professor. I wish to discuss pedagogical concerns.",
+            "correct": false,
+            "feedbackPt": "Formal demais. No campus, basta \"yeah, I have a quick question\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah! I have a question about the assignment.",
+            "correct": true,
+            "feedbackPt": "Isso! Direto e natural. \"Assignment\" é a tarefa do curso.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "No, I'm here to buy pizza.",
+            "correct": false,
+            "feedbackPt": "Fora de contexto: o assunto é atendimento.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. Which part are you stuck on?",
+        "translationPt": "Claro. Em qual parte você está travado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Everything is perfect, thank you.",
+            "correct": false,
+            "feedbackPt": "Se estivesse tudo certo você não estaria ali. A resposta não combina.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Question three. I don't get how to start.",
+            "correct": true,
+            "feedbackPt": "Natural! Diga onde você travou e o que não entendeu.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay, let me explain. And I read your draft, so here's some feedback.",
+        "translationPt": "Certo, deixa eu explicar. E li o seu rascunho, então vão aqui alguns comentários.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I request an extension forthwith.",
+            "correct": false,
+            "feedbackPt": "Soa como uma exigência. Peça com leveza: \"could I get an extension?\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Thanks for the feedback! Could I get an extension until Monday?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Could I get...?\" é educado sem ficar formal.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Sure, Monday works. Just don't miss it, it counts for a big part of your grade.",
+        "translationPt": "Claro, segunda funciona. Só não perca, vale boa parte da sua nota.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I shall endeavor not to disappoint.",
+            "correct": false,
+            "feedbackPt": "Formal e teatral. Falado, basta \"got it, thanks!\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Got it, thanks! I won't.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Curto e sincero.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "office hours",
+        "stuck on",
+        "feedback"
+      ],
+      "answer": "office hours"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v4",
+        "v6"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I'm ___ question three.",
+      "options": [
+        "extension",
+        "assignment",
+        "stuck on",
+        "feedback"
+      ],
+      "answer": "stuck on"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "office hours",
+        "feedback",
+        "grade",
+        "assignment"
+      ],
+      "answer": "assignment"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Thanks for the ___ on my essay.",
+      "options": [
+        "extension",
+        "feedback",
+        "grade"
+      ],
+      "answer": "feedback"
+    }
+  ]
+}

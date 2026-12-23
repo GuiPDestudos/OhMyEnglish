@@ -1,0 +1,201 @@
+{
+  "id": "study-01",
+  "trackId": "study",
+  "order": 1,
+  "title": "Campus life",
+  "level": 1,
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "dorm",
+      "meaningPt": "alojamento estudantil",
+      "emoji": "🏠",
+      "imageQuery": "university dormitory room with two beds",
+      "example": "I live in a dorm near campus."
+    },
+    {
+      "id": "v2",
+      "term": "roommate",
+      "meaningPt": "colega de quarto",
+      "emoji": "🛏️",
+      "imageQuery": "two students sharing a bedroom",
+      "example": "My roommate snores like crazy."
+    },
+    {
+      "id": "v3",
+      "term": "cram",
+      "meaningPt": "estudar tudo em cima da hora",
+      "emoji": "📚",
+      "imageQuery": "student studying with piles of books at night",
+      "example": "I have to cram for the exam tonight."
+    },
+    {
+      "id": "v4",
+      "term": "due date",
+      "meaningPt": "data de entrega",
+      "emoji": "📅",
+      "imageQuery": "calendar with a date circled in red",
+      "example": "The due date is next Monday."
+    },
+    {
+      "id": "v5",
+      "term": "all-nighter",
+      "meaningPt": "virar a noite estudando",
+      "emoji": "🌙",
+      "imageQuery": "student asleep on a desk next to a laptop",
+      "example": "I pulled an all-nighter to finish it."
+    },
+    {
+      "id": "v6",
+      "term": "study group",
+      "meaningPt": "grupo de estudo",
+      "emoji": "👥",
+      "imageQuery": "students studying together at a library table",
+      "example": "Want to join our study group?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Chris",
+    "characterEmoji": "🧑‍🎓",
+    "settingPt": "No corredor do alojamento da universidade.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! You're in my dorm, right? I'm Chris.",
+        "translationPt": "Oi! Você mora no meu alojamento, né? Eu sou o Chris.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yep! I'm in room 204. What about you?",
+            "correct": true,
+            "feedbackPt": "Isso! Resposta curta e puxando conversa.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Affirmative. I reside in room 204.",
+            "correct": false,
+            "feedbackPt": "Correto, mas parece relatório militar. Fale \"yep\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "No, I live in a castle.",
+            "correct": false,
+            "feedbackPt": "Fora de contexto: Chris perguntou sobre o alojamento.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Cool, my roommate's away. So, did you start the project? The due date is Friday.",
+        "translationPt": "Legal, meu colega de quarto está fora. E aí, começou o projeto? A entrega é sexta.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I intend to commence the project forthwith.",
+            "correct": false,
+            "feedbackPt": "Formal e antiquado. Fale \"not yet\" e diga o seu plano.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Not yet. I'll probably cram on Thursday.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Cram\" é estudar ou fazer tudo na última hora.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Same! Last time I pulled an all-nighter. Want to join our study group?",
+        "translationPt": "Eu também! Da última vez virei a noite. Quer entrar no nosso grupo de estudo?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I decline your invitation.",
+            "correct": false,
+            "feedbackPt": "Rígido e seco. Se não quiser, diga \"maybe next time\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, please! Count me in.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Count me in\" quer dizer \"pode contar comigo\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "dorm",
+        "roommate",
+        "study group"
+      ],
+      "answer": "dorm"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v3",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I have to ___ for the exam tonight.",
+      "options": [
+        "due date",
+        "all-nighter",
+        "cram",
+        "study group"
+      ],
+      "answer": "cram"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cram",
+        "due date",
+        "study group",
+        "all-nighter"
+      ],
+      "answer": "all-nighter"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The ___ is next Monday.",
+      "options": [
+        "dorm",
+        "due date",
+        "cram"
+      ],
+      "answer": "due date"
+    }
+  ]
+}

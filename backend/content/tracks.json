@@ -1,0 +1,37 @@
+[
+  {
+    "id": "basics",
+    "title": "Básico do dia a dia",
+    "emoji": "💬",
+    "description": "Cumprimentos, reações e frases que você ouve todo dia.",
+    "color": "#5B4BDB"
+  },
+  {
+    "id": "tech",
+    "title": "Engenharia da Computação",
+    "emoji": "💻",
+    "description": "O inglês do time de tecnologia: standup, PR, deploy e debug.",
+    "color": "#0EA5E9"
+  },
+  {
+    "id": "work",
+    "title": "Trabalho",
+    "emoji": "💼",
+    "description": "Escritório, reuniões e conversas com colegas sem estresse.",
+    "color": "#F59E0B"
+  },
+  {
+    "id": "study",
+    "title": "Estudos",
+    "emoji": "🎓",
+    "description": "Vida de campus, provas e conversa com professores.",
+    "color": "#10B981"
+  },
+  {
+    "id": "travel",
+    "title": "Viagens",
+    "emoji": "✈️",
+    "description": "Aeroporto, restaurante e o que você precisa para se virar fora.",
+    "color": "#FF7A59"
+  }
+]

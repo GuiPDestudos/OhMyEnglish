@@ -1,0 +1,229 @@
+{
+  "id": "travel-01",
+  "trackId": "travel",
+  "order": 1,
+  "title": "At the airport",
+  "level": 1,
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "check in",
+      "meaningPt": "fazer o check-in",
+      "emoji": "✅",
+      "imageQuery": "airport check-in counter with a queue",
+      "example": "Where can I check in?"
+    },
+    {
+      "id": "v2",
+      "term": "carry-on",
+      "meaningPt": "bagagem de mão",
+      "emoji": "🧳",
+      "imageQuery": "small cabin suitcase next to a backpack",
+      "example": "Is this bag okay as a carry-on?"
+    },
+    {
+      "id": "v3",
+      "term": "boarding pass",
+      "meaningPt": "cartão de embarque",
+      "emoji": "🎫",
+      "imageQuery": "boarding pass held in a hand at an airport",
+      "example": "Here's my boarding pass."
+    },
+    {
+      "id": "v4",
+      "term": "gate",
+      "meaningPt": "portão de embarque",
+      "emoji": "🚪",
+      "imageQuery": "airport boarding gate with seats and a screen",
+      "example": "Which gate is it?"
+    },
+    {
+      "id": "v5",
+      "term": "layover",
+      "meaningPt": "escala / conexão",
+      "emoji": "⏳",
+      "imageQuery": "travelers waiting in an airport terminal",
+      "example": "I have a three-hour layover in Dallas."
+    },
+    {
+      "id": "v6",
+      "term": "aisle seat",
+      "meaningPt": "assento no corredor",
+      "emoji": "💺",
+      "imageQuery": "airplane cabin aisle with seats",
+      "example": "Can I get an aisle seat, please?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Agent",
+    "characterEmoji": "🧑‍✈️",
+    "settingPt": "No balcão da companhia aérea.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there! Ready to check in?",
+        "translationPt": "Oi! Pronto para fazer o check-in?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I am desirous of boarding the aircraft.",
+            "correct": false,
+            "feedbackPt": "Soa antiquado. Fale \"yep, here's my passport\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yep! Here's my passport.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Resposta curta e já entrega o documento.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "No, I'm just visiting the airport shop.",
+            "correct": false,
+            "feedbackPt": "Dá a entender que você não está no balcão certo. Não combina com a cena.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Do you have any bags to check, or just a carry-on?",
+        "translationPt": "Você tem malas para despachar ou só bagagem de mão?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Just a carry-on.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Just a...\" é o jeito curto de responder.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I possess one item of hand luggage.",
+            "correct": false,
+            "feedbackPt": "Correto, mas formal. \"Carry-on\" é a palavra de todo dia.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Got it. Would you like a window or an aisle?",
+        "translationPt": "Certo. Prefere janela ou corredor?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes.",
+            "correct": false,
+            "feedbackPt": "A pergunta é \"ou\": você precisa escolher uma das opções.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "An aisle seat, please.",
+            "correct": true,
+            "feedbackPt": "Isso! Escolha clara e educada com \"please\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I want to sit on the wing.",
+            "correct": false,
+            "feedbackPt": "Ninguém senta na asa! Não faz sentido.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Here's your boarding pass. Your gate is B12, and enjoy your layover in Dallas!",
+        "translationPt": "Aqui está o seu cartão de embarque. Seu portão é o B12, e aproveite a escala em Dallas!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I express my gratitude.",
+            "correct": false,
+            "feedbackPt": "Formal e estranho. Basta \"thanks a lot!\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks a lot! You too!",
+            "correct": true,
+            "feedbackPt": "Natural! \"You too\" devolve o desejo de forma simpática.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "carry-on",
+        "check in",
+        "boarding pass"
+      ],
+      "answer": "carry-on"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Where can I ___?",
+      "options": [
+        "carry-on",
+        "boarding pass",
+        "check in",
+        "gate"
+      ],
+      "answer": "check in"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "carry-on",
+        "layover",
+        "aisle seat",
+        "boarding pass"
+      ],
+      "answer": "boarding pass"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Can I get an ___, please?",
+      "options": [
+        "check in",
+        "aisle seat",
+        "gate"
+      ],
+      "answer": "aisle seat"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "id": "tech-02",
+  "trackId": "tech",
+  "order": 2,
+  "title": "Debugging with a teammate",
+  "level": 2,
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "repro",
+      "meaningPt": "passos para reproduzir o erro",
+      "emoji": "🔁",
+      "imageQuery": "person repeating a test on a laptop",
+      "example": "Do you have a repro for this crash?"
+    },
+    {
+      "id": "v2",
+      "term": "works on my machine",
+      "meaningPt": "funciona na minha máquina (piada clássica)",
+      "emoji": "💻",
+      "imageQuery": "laptop on a desk showing code",
+      "example": "Well, it works on my machine."
+    },
+    {
+      "id": "v3",
+      "term": "stack trace",
+      "meaningPt": "rastro de erro com as linhas do código",
+      "emoji": "📜",
+      "imageQuery": "error message on a computer screen",
+      "example": "The stack trace points to line 42."
+    },
+    {
+      "id": "v4",
+      "term": "pair up",
+      "meaningPt": "trabalhar em dupla",
+      "emoji": "🤝",
+      "imageQuery": "two programmers sharing one laptop",
+      "example": "Want to pair up and fix this together?"
+    },
+    {
+      "id": "v5",
+      "term": "quick fix",
+      "meaningPt": "correção rápida",
+      "emoji": "🩹",
+      "imageQuery": "adhesive bandage on a cracked phone screen",
+      "example": "I have a quick fix, but it's ugly."
+    },
+    {
+      "id": "v6",
+      "term": "root cause",
+      "meaningPt": "causa raiz",
+      "emoji": "🌱",
+      "imageQuery": "tree roots exposed in the soil",
+      "example": "We need to find the root cause, not just patch it."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sam",
+    "characterEmoji": "🧑‍💻",
+    "settingPt": "Um colega pede ajuda com um erro no app.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The app crashes when I tap login. Any idea?",
+        "translationPt": "O app fecha quando eu toco em login. Alguma ideia?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Kindly provide me with a comprehensive reproduction methodology.",
+            "correct": false,
+            "feedbackPt": "Está certo, mas ninguém fala assim. Diga só: \"do you have a repro?\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Hmm, do you have a repro? Like, exact steps?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Repro\" é a abreviação de \"reproduction steps\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Nice, I love apps.",
+            "correct": false,
+            "feedbackPt": "Não ajuda com o problema do colega.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure: open the app, tap login, boom. Here's the stack trace.",
+        "translationPt": "Claro: abre o app, toca em login, pronto, fecha. Aqui está o stack trace.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Thanks! I see the stack trace, looks like a null value.",
+            "correct": true,
+            "feedbackPt": "Natural! Você citou o \"stack trace\" e já levantou uma hipótese.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I commend your thorough documentation.",
+            "correct": false,
+            "feedbackPt": "Formal e elogioso demais. Entre devs, um \"thanks!\" resolve.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Weird, it works on my machine. Should we pair up?",
+        "translationPt": "Estranho, funciona na minha máquina. Vamos fazer em dupla?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I would prefer to proceed independently, thank you.",
+            "correct": false,
+            "feedbackPt": "Educado, mas duro e formal. Entre colegas, aceite ou recuse de forma leve.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, let's pair up and find the root cause.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Pair up\" é trabalhar junto, e \"root cause\" é a causa de verdade do erro.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "It works on my machine, so no.",
+            "correct": false,
+            "feedbackPt": "Dá a entender que você não quer ajudar. Soa seco e meio grosseiro.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Found it! Quick fix: add a null check.",
+        "translationPt": "Achei! Correção rápida: colocar uma checagem de nulo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Excellent. I commend your diligence.",
+            "correct": false,
+            "feedbackPt": "Formal e antiquado. Num time de tecnologia, o normal é algo curto e animado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Nice quick fix! Ship it after the tests pass.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Aprovar e lembrar dos testes é bem típico do dia a dia.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "repro",
+        "stack trace",
+        "pair up"
+      ],
+      "answer": "repro"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v4",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I have a ___, but it's ugly.",
+      "options": [
+        "repro",
+        "pair up",
+        "quick fix",
+        "root cause"
+      ],
+      "answer": "quick fix"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "works on my machine",
+        "quick fix",
+        "pair up",
+        "root cause"
+      ],
+      "answer": "root cause"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Want to ___ and fix this together?",
+      "options": [
+        "stack trace",
+        "pair up",
+        "quick fix"
+      ],
+      "answer": "pair up"
+    }
+  ]
+}

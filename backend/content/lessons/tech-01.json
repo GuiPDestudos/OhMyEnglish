@@ -1,0 +1,208 @@
+{
+  "id": "tech-01",
+  "trackId": "tech",
+  "order": 1,
+  "title": "Daily standup",
+  "level": 1,
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "blocker",
+      "meaningPt": "impedimento, algo que trava seu trabalho",
+      "emoji": "🚧",
+      "imageQuery": "construction barrier blocking a road",
+      "example": "I have one blocker: the API is down."
+    },
+    {
+      "id": "v2",
+      "term": "PR",
+      "meaningPt": "pull request, pedido de revisão de código",
+      "emoji": "🔀",
+      "imageQuery": "developer reviewing code on a laptop",
+      "example": "Can you review my PR? It's small."
+    },
+    {
+      "id": "v3",
+      "term": "ship it",
+      "meaningPt": "pode lançar / manda ver",
+      "emoji": "🚀",
+      "imageQuery": "rocket launching into the sky",
+      "example": "Looks good to me. Ship it!"
+    },
+    {
+      "id": "v4",
+      "term": "deploy",
+      "meaningPt": "publicar uma versão no servidor",
+      "emoji": "☁️",
+      "imageQuery": "server room in a data center",
+      "example": "We deploy to staging every morning."
+    },
+    {
+      "id": "v5",
+      "term": "bug",
+      "meaningPt": "erro no código",
+      "emoji": "🐛",
+      "imageQuery": "small bug insect on a green leaf",
+      "example": "I found a bug in the login page."
+    },
+    {
+      "id": "v6",
+      "term": "heads up",
+      "meaningPt": "aviso rápido, fica a dica",
+      "emoji": "⚠️",
+      "imageQuery": "yellow caution sign on the street",
+      "example": "Quick heads up, the server restarts at noon."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Priya",
+    "characterEmoji": "👩‍💻",
+    "settingPt": "Standup da manhã com o seu time.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Morning! What are you working on today?",
+        "translationPt": "Bom dia! No que você vai trabalhar hoje?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Good morning. I am engaged in the development of an authentication module.",
+            "correct": false,
+            "feedbackPt": "Entendível, mas soa como relatório. No standup todo mundo fala curto e solto.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Morning! I'm finishing my PR for the login page.",
+            "correct": true,
+            "feedbackPt": "Isso! \"My PR\" é como o time fala de pull request.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I like coffee.",
+            "correct": false,
+            "feedbackPt": "Não responde à pergunta sobre o seu trabalho.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Nice. Any blockers?",
+        "translationPt": "Legal. Algum impedimento?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Just one blocker: the test server is down.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Blocker\" é qualquer coisa que impede você de avançar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I possess no impediments whatsoever.",
+            "correct": false,
+            "feedbackPt": "Formal demais. Num standup basta dizer \"nope, all good\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Got it. Heads up, we deploy at 4. Is the bug fix ready?",
+        "translationPt": "Entendi. Aviso: fazemos o deploy às 4. A correção do bug está pronta?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I will inform you at my earliest convenience.",
+            "correct": false,
+            "feedbackPt": "Evasiva e formal. A pergunta pede um sim ou não direto.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Bugs are insects, not code.",
+            "correct": false,
+            "feedbackPt": "Piada fora de contexto: aqui \"bug\" é erro no software.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yep, the bug is fixed. We can ship it!",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Ship it\" é o jeito de dizer \"pode lançar\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "bug",
+        "blocker",
+        "deploy"
+      ],
+      "answer": "bug"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v2",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I have one ___: the API is down.",
+      "options": [
+        "PR",
+        "deploy",
+        "blocker",
+        "bug"
+      ],
+      "answer": "blocker"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "PR",
+        "ship it",
+        "heads up",
+        "deploy"
+      ],
+      "answer": "deploy"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Can you review my ___? It's small.",
+      "options": [
+        "ship it",
+        "PR",
+        "bug"
+      ],
+      "answer": "PR"
+    }
+  ]
+}

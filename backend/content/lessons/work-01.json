@@ -1,0 +1,222 @@
+{
+  "id": "work-01",
+  "trackId": "work",
+  "order": 1,
+  "title": "First day at work",
+  "level": 1,
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "onboarding",
+      "meaningPt": "integração de quem acabou de entrar",
+      "emoji": "🧭",
+      "imageQuery": "new employee orientation meeting",
+      "example": "Onboarding starts at 9 in the main room."
+    },
+    {
+      "id": "v2",
+      "term": "coworker",
+      "meaningPt": "colega de trabalho",
+      "emoji": "🧑‍💼",
+      "imageQuery": "coworkers talking in an office",
+      "example": "My coworker showed me around."
+    },
+    {
+      "id": "v3",
+      "term": "ASAP",
+      "meaningPt": "o quanto antes",
+      "emoji": "⏱️",
+      "imageQuery": "alarm clock ringing on a desk",
+      "example": "Can you send it ASAP?"
+    },
+    {
+      "id": "v4",
+      "term": "catch up",
+      "meaningPt": "pôr a conversa em dia",
+      "emoji": "🔄",
+      "imageQuery": "two people talking over coffee",
+      "example": "Let's grab coffee and catch up."
+    },
+    {
+      "id": "v5",
+      "term": "touch base",
+      "meaningPt": "dar uma alinhada rápida",
+      "emoji": "🤝",
+      "imageQuery": "two colleagues in a short standing meeting",
+      "example": "Let's touch base on Friday."
+    },
+    {
+      "id": "v6",
+      "term": "swamped",
+      "meaningPt": "atolado de trabalho",
+      "emoji": "🌊",
+      "imageQuery": "desk covered with piles of paperwork",
+      "example": "Sorry, I'm swamped today."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Taylor",
+    "characterEmoji": "🧑‍💼",
+    "settingPt": "Seu primeiro dia no escritório novo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, you must be the new hire! I'm Taylor, your coworker.",
+        "translationPt": "Oi, você deve ser o novo contratado! Eu sou o Taylor, seu colega.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Greetings. I am the new employee, pleased to make your acquaintance.",
+            "correct": false,
+            "feedbackPt": "Correto, mas rígido demais. Fale \"Hey, nice to meet you!\" e pronto.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm swamped. Talk later.",
+            "correct": false,
+            "feedbackPt": "\"Swamped\" é estar atolado de trabalho. No primeiro dia isso não combina e soa grosseiro.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Hey Taylor! Yep, it's my first day. Nice to meet you!",
+            "correct": true,
+            "feedbackPt": "Isso! Simples, simpático e natural.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Welcome! Onboarding starts at 10. Want to grab coffee first?",
+        "translationPt": "Boas-vindas! A integração começa às 10. Quer tomar um café antes?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure, sounds great! Lead the way.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Lead the way\" é um jeito simpático de aceitar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I require caffeine prior to the commencement.",
+            "correct": false,
+            "feedbackPt": "Formal e estranho. Fale como se estivesse com um amigo.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "So, I need that form ASAP. Can you finish it today?",
+        "translationPt": "Então, preciso desse formulário o quanto antes. Consegue terminar hoje?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I will return it at my earliest convenience, sir.",
+            "correct": false,
+            "feedbackPt": "Muito formal e pouco comprometido. Prefira algo direto, com horário.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yep, I'll send it right after lunch.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Resposta direta e com prazo claro.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Awesome. Let's touch base at 3 and catch up on how it's going.",
+        "translationPt": "Ótimo. Vamos alinhar às 3 e pôr em dia como as coisas estão indo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I do not anticipate being available.",
+            "correct": false,
+            "feedbackPt": "Formal e evasivo. Se você pode, aceite de forma simples.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Perfect, see you at 3!",
+            "correct": true,
+            "feedbackPt": "Isso! Confirmar o horário é tudo que precisa.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "onboarding",
+        "coworker",
+        "touch base"
+      ],
+      "answer": "onboarding"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v3",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Can you send it ___?",
+      "options": [
+        "catch up",
+        "touch base",
+        "ASAP",
+        "swamped"
+      ],
+      "answer": "ASAP"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "onboarding",
+        "touch base",
+        "swamped",
+        "catch up"
+      ],
+      "answer": "catch up"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "My ___ showed me around.",
+      "options": [
+        "onboarding",
+        "coworker",
+        "swamped"
+      ],
+      "answer": "coworker"
+    }
+  ]
+}

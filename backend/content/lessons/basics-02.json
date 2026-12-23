@@ -1,0 +1,230 @@
+{
+  "id": "basics-02",
+  "trackId": "basics",
+  "order": 2,
+  "title": "Small talk & reactions",
+  "level": 2,
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "no way",
+      "meaningPt": "não acredito! / sem chance",
+      "emoji": "😮",
+      "imageQuery": "person looking surprised with open mouth",
+      "example": "No way! You met him in person?"
+    },
+    {
+      "id": "v2",
+      "term": "for real",
+      "meaningPt": "sério? / de verdade",
+      "emoji": "🧐",
+      "imageQuery": "person raising an eyebrow skeptically",
+      "example": "For real? I thought it was closed."
+    },
+    {
+      "id": "v3",
+      "term": "makes sense",
+      "meaningPt": "faz sentido",
+      "emoji": "💡",
+      "imageQuery": "person nodding in understanding",
+      "example": "Oh, that makes sense now."
+    },
+    {
+      "id": "v4",
+      "term": "my bad",
+      "meaningPt": "foi mal",
+      "emoji": "🙈",
+      "imageQuery": "person apologizing after spilling coffee",
+      "example": "My bad, I forgot to text you."
+    },
+    {
+      "id": "v5",
+      "term": "no worries",
+      "meaningPt": "sem problemas / de boa",
+      "emoji": "😌",
+      "imageQuery": "relaxed friend smiling and shrugging",
+      "example": "No worries, it happens."
+    },
+    {
+      "id": "v6",
+      "term": "sounds good",
+      "meaningPt": "combinado / pra mim está ótimo",
+      "emoji": "👍",
+      "imageQuery": "two people giving thumbs up",
+      "example": "Sounds good, see you at 7."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jamie",
+    "characterEmoji": "🧑",
+    "settingPt": "Seu amigo chega com uma novidade.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Dude, I just got tickets to the concert!",
+        "translationPt": "Cara, acabei de comprar ingressos pro show!",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "That is statistically improbable.",
+            "correct": false,
+            "feedbackPt": "Parece uma resposta de robô. Para uma boa notícia, reaja com emoção.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "No way! That's awesome!",
+            "correct": true,
+            "feedbackPt": "Isso! \"No way!\" é a reação clássica de surpresa e alegria.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I am sorry for your loss.",
+            "correct": false,
+            "feedbackPt": "Essa frase é para dar pêsames, não para uma boa notícia.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I know! And I'm taking you with me. Friday at 8?",
+        "translationPt": "Pois é! E vou te levar junto. Sexta às 8?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No worries, take your time.",
+            "correct": false,
+            "feedbackPt": "\"No worries\" responde a um pedido de desculpa, não a um convite.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Friday at 8 PM is acceptable to me.",
+            "correct": false,
+            "feedbackPt": "Entende-se, mas é formal demais para amigos. Soa como e-mail de trabalho.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "For real? Sounds good, I'm in!",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"For real?\" mostra surpresa e \"sounds good\" aceita o plano.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Oh wait, I can't pick you up. My bad!",
+        "translationPt": "Ah, esqueci: não consigo te buscar. Foi mal!",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I do not accept your apology.",
+            "correct": false,
+            "feedbackPt": "Seria muito frio e formal. Entre amigos a gente alivia o clima.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No worries, I'll take the bus.",
+            "correct": true,
+            "feedbackPt": "Isso! \"No worries\" é a resposta natural para \"my bad\".",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Cool. We'll meet at the gate at 7:30 to get good spots.",
+        "translationPt": "Beleza. A gente se encontra no portão às 7h30 para pegar bons lugares.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "That is a sensible decision, indeed.",
+            "correct": false,
+            "feedbackPt": "Correto, mas formal e duro. Falado, é bem mais curto.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Makes sense. See you there!",
+            "correct": true,
+            "feedbackPt": "Isso! \"Makes sense\" mostra que você entendeu o motivo.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "no way",
+        "makes sense",
+        "sounds good",
+        "no worries"
+      ],
+      "answer": "no way"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v2",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "___, see you at 7.",
+      "options": [
+        "for real",
+        "makes sense",
+        "sounds good",
+        "my bad"
+      ],
+      "answer": "sounds good"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "no worries",
+        "my bad",
+        "for real"
+      ],
+      "answer": "no worries"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "___? I thought it was closed.",
+      "options": [
+        "for real",
+        "no way",
+        "makes sense",
+        "sounds good"
+      ],
+      "answer": "for real"
+    }
+  ]
+}

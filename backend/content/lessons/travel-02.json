@@ -1,0 +1,243 @@
+{
+  "id": "travel-02",
+  "trackId": "travel",
+  "order": 2,
+  "title": "Ordering food",
+  "level": 2,
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "to go",
+      "meaningPt": "para viagem",
+      "emoji": "🥡",
+      "imageQuery": "takeout food containers in a paper bag",
+      "example": "Can I get this to go?"
+    },
+    {
+      "id": "v2",
+      "term": "the check",
+      "meaningPt": "a conta (nos EUA)",
+      "emoji": "🧾",
+      "imageQuery": "restaurant bill on a small tray",
+      "example": "Can we get the check, please?"
+    },
+    {
+      "id": "v3",
+      "term": "I'll have",
+      "meaningPt": "eu vou querer",
+      "emoji": "🍝",
+      "imageQuery": "waiter taking an order at a restaurant table",
+      "example": "I'll have the burger, please."
+    },
+    {
+      "id": "v4",
+      "term": "refill",
+      "meaningPt": "recarga da bebida",
+      "emoji": "🥤",
+      "imageQuery": "waiter pouring soda into a glass",
+      "example": "Could I get a refill?"
+    },
+    {
+      "id": "v5",
+      "term": "tip",
+      "meaningPt": "gorjeta",
+      "emoji": "💵",
+      "imageQuery": "cash tip left on a restaurant table",
+      "example": "Do I leave a tip here?"
+    },
+    {
+      "id": "v6",
+      "term": "what do you recommend",
+      "meaningPt": "o que você recomenda?",
+      "emoji": "🍽️",
+      "imageQuery": "waiter recommending a dish from the menu",
+      "example": "What do you recommend for dessert?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Server",
+    "characterEmoji": "🙋",
+    "settingPt": "Você está sentado em um restaurante.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! Welcome in. Ready to order or still looking?",
+        "translationPt": "Oi! Bem-vindo. Pronto para pedir ou ainda está olhando o cardápio?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I would like to inquire about the most esteemed item on your menu.",
+            "correct": false,
+            "feedbackPt": "Formal demais para um restaurante. Basta \"what do you recommend?\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Almost! What do you recommend?",
+            "correct": true,
+            "feedbackPt": "Isso! \"What do you recommend?\" é a pergunta ideal quando você está em dúvida.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I am a table.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido. Responda se está pronto ou não.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "The pasta's really good. It's our best seller.",
+        "translationPt": "A massa é muito boa. É a mais vendida da casa.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Bring me the pasta at once.",
+            "correct": false,
+            "feedbackPt": "Soa grosseiro, como uma ordem. Use \"I'll have...\" com \"please\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Cool, I'll have the pasta, please.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"I'll have\" é o jeito natural de pedir.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Here's your pasta! Need anything else?",
+        "translationPt": "Aqui está a sua massa! Precisa de mais alguma coisa?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "My glass is empty. Fill it.",
+            "correct": false,
+            "feedbackPt": "Seco e rude. Peça com \"could I get...?\" e \"please\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Could I get a refill, please?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Refill\" é pedir mais da mesma bebida.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Of course! Eating here, or do you want the rest to go?",
+        "translationPt": "Claro! Vai comer aqui ou quer levar o resto?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I shall depart with the remaining food.",
+            "correct": false,
+            "feedbackPt": "Formal e teatral. Basta \"to go, please\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "To go, please. And can I get the check?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"To go\" e \"the check\" são as duas frases-chave.",
+            "next": "n5"
+          }
+        ]
+      },
+      {
+        "id": "n5",
+        "text": "Here you go. The tip is up to you, but it's appreciated!",
+        "translationPt": "Aqui está. A gorjeta fica a seu critério, mas é bem-vinda!",
+        "choices": [
+          {
+            "id": "n5c1",
+            "text": "I refuse to pay for the service.",
+            "correct": false,
+            "feedbackPt": "Agressivo e fora de lugar. Agradeça e feche a conta.",
+            "next": "n5"
+          },
+          {
+            "id": "n5c2",
+            "text": "Sure thing. Thanks for everything!",
+            "correct": true,
+            "feedbackPt": "Natural! \"Sure thing\" é como se responde com simpatia.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "to go",
+        "the check",
+        "refill"
+      ],
+      "answer": "to go"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v3",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "___ the burger, please.",
+      "options": [
+        "to go",
+        "the check",
+        "I'll have",
+        "refill"
+      ],
+      "answer": "I'll have"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "the check",
+        "tip",
+        "what do you recommend",
+        "refill"
+      ],
+      "answer": "refill"
+    },
+    {
+      "id": "q5",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Can we get ___, please?",
+      "options": [
+        "to go",
+        "the check",
+        "refill"
+      ],
+      "answer": "the check"
+    }
+  ]
+}
