@@ -2,10 +2,15 @@ import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
 
 const config = loadConfig();
-const app = await buildApp({ dbPath: config.dbPath, jwtSecret: config.jwtSecret, logger: true });
+const app = await buildApp({
+  dbPath: config.dbPath,
+  jwtSecret: config.jwtSecret,
+  corsOrigins: config.corsOrigins,
+  logger: true,
+});
 
 try {
-  await app.listen({ port: config.port, host: "0.0.0.0" });
+  await app.listen({ port: config.port, host: config.host });
 } catch (err) {
   app.log.error(err);
   process.exit(1);

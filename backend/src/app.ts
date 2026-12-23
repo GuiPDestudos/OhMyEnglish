@@ -16,6 +16,8 @@ export interface BuildAppOptions {
   jwtSecret: string;
   fetchImpl?: typeof fetch;
   logger?: boolean;
+  /** Origens CORS permitidas. Vazio/ausente = CORS desligado (app só mobile). */
+  corsOrigins?: string[];
   /** Pasta de conteúdo (padrão: backend/content). */
   contentDir?: string;
 }
@@ -33,7 +35,9 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   app.setErrorHandler(errorHandler);
   app.setNotFoundHandler(notFoundHandler);
 
-  await app.register(cors, { origin: true });
+  if (opts.corsOrigins && opts.corsOrigins.length > 0) {
+    await app.register(cors, { origin: opts.corsOrigins });
+  }
   await app.register(rateLimit, { global: false });
 
   const db = openDb(opts.dbPath);

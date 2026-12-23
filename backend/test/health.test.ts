@@ -26,13 +26,12 @@ describe("skeleton", () => {
   });
 
   it("loadConfig exige JWT_SECRET em produção", () => {
-    expect(() => loadConfig({ NODE_ENV: "production" })).toThrow();
+    expect(() => loadConfig({ NODE_ENV: "production", DB_PATH: ":memory:" })).toThrow();
   });
 
   it("loadConfig aplica defaults", () => {
-    const c = loadConfig({});
+    const c = loadConfig({ DB_PATH: ":memory:" });
     expect(c.port).toBe(3000);
-    expect(c.dbPath).toBe("./data/ohmyenglish.db");
-    expect(c.jwtSecret).toBe("dev-secret-change-me");
+    expect(c.jwtSecret.length).toBeGreaterThanOrEqual(32);
   });
 });
