@@ -96,7 +96,7 @@ describe("searchWikimedia", () => {
 
   it("máximo de 5 imagens", async () => {
     const pages = Object.fromEntries(
-      Array.from({ length: 8 }, (_, i) => [String(i), { title: `File:P${i}.jpg`, index: i, imageinfo: [{ url: `https://x.org/${i}.jpg`, thumburl: `https://x.org/t${i}.jpg` }] }]),
+      Array.from({ length: 8 }, (_, i) => [String(i), { title: `File:P${i}.jpg`, index: i, imageinfo: [{ url: `https://upload.wikimedia.org/x/${i}.jpg`, thumburl: `https://upload.wikimedia.org/x/t${i}.jpg` }] }]),
     );
     const out = await searchWikimedia("x", (async () => okResponse({ query: { pages } })) as unknown as typeof fetch);
     expect(out).toHaveLength(5);
@@ -106,11 +106,45 @@ describe("searchWikimedia", () => {
     const pages = {
       a: { title: "File:A.jpg", index: 1 },
       b: { title: "File:B.jpg", index: 2, imageinfo: [{ url: "javascript:alert(1).jpg" }] },
-      c: { title: "File:C.jpg", index: 3, imageinfo: [{ url: "https://x.org/c.jpg" }] },
+      c: { title: "File:C.jpg", index: 3, imageinfo: [{ url: "https://upload.wikimedia.org/x/c.jpg" }] },
     };
     const out = await searchWikimedia("x", (async () => okResponse({ query: { pages } })) as unknown as typeof fetch);
     expect(out.map((i) => i.title)).toEqual(["C"]);
-    expect(out[0]!.thumbUrl).toBe("https://x.org/c.jpg"); // sem thumb, usa a original
+    expect(out[0]!.thumbUrl).toBe("https://upload.wikimedia.org/x/c.jpg"); // sem thumb, usa a original
+  });
+
+  it("resposta com `error` lança; sem `query` é lista vazia legítima", async () => {
+    const withError = (async () => okResponse({ error: { code: "internal_api_error", info: "x" } })) as unknown as typeof fetch;
+    await expect(searchWikimedia("x", withError)).rejects.toThrow(/wikimedia API error/);
+    const noQuery = (async () => okResponse({ batchcomplete: "" })) as unknown as typeof fetch;
+    expect(await searchWikimedia("x", noQuery)).toEqual([]);
+  });
+
+  it("aceita só https do host upload.wikimedia.org (e thumb.wikimedia.org nas miniaturas)", async () => {
+    const mk = (i: number, url: string, thumburl?: string) => [String(i), { title: `File:F${i}.jpg`, index: i, imageinfo: [{ url, thumburl }] }];
+    const pages = Object.fromEntries([
+      mk(1, "http://upload.wikimedia.org/a.jpg"), // http
+      mk(2, "https://evil.example.com/a.jpg"), // outro host
+      mk(3, "https://upload.wikimedia.org.evil.com/a.jpg"), // host parecido
+      mk(4, "https://upload.wikimedia.org/ok.jpg", "https://evil.example.com/t.jpg"), // thumb ruim -> usa original
+      mk(5, "https://upload.wikimedia.org/ok2.jpg", "https://thumb.wikimedia.org/t/ok2.jpg?utm_source=commons"),
+    ]);
+    const out = await searchWikimedia("x", (async () => okResponse({ query: { pages } })) as unknown as typeof fetch);
+    expect(out.map((i) => i.title)).toEqual(["F4", "F5"]);
+    expect(out[0]!.thumbUrl).toBe("https://upload.wikimedia.org/ok.jpg");
+    expect(out[1]!.thumbUrl).toBe("https://thumb.wikimedia.org/t/ok2.jpg?utm_source=commons");
+  });
+
+  it("autor: entidades decodificadas antes de remover tags (&lt;script&gt; não deixa '<')", async () => {
+    const pages = {
+      a: { title: "File:A.jpg", index: 1, imageinfo: [{ url: "https://upload.wikimedia.org/a.jpg",
+        extmetadata: { Artist: { value: "Ann &lt;script&gt;alert(1)&lt;/script&gt; &amp;lt; <b>Bob</b> &lt;img" }, LicenseShortName: { value: "CC &lt;0" } } }] },
+    };
+    const [img] = await searchWikimedia("x", (async () => okResponse({ query: { pages } })) as unknown as typeof fetch);
+    expect(img!.author).not.toMatch(/[<>]/);
+    expect(img!.author).toContain("Ann");
+    expect(img!.author).toContain("Bob");
+    expect(img!.license).not.toMatch(/[<>]/);
   });
 
   it("HTTP de erro lança", async () => {
@@ -147,7 +181,7 @@ describe("GET /images", () => {
     const a = await get("Coffee");
     expect(a.statusCode).toBe(200);
     expect(a.json().images).toHaveLength(2);
-    expect(a.headers["cache-control"]).toBe("public, max-age=86400");
+    expect(a.headers["cache-control"]).toBe("private, max-age=86400");
     const b = await get("  coffee ");
     expect(b.json().images).toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -181,10 +215,38 @@ describe("GET /images", () => {
     expect(r.json()).toEqual({ images: [] });
   });
 
-  it("resultado vazio com sucesso é cacheado", async () => {
-    await setup(async () => okResponse({ batchcomplete: "" }));
-    await get("zzzz");
-    await get("zzzz");
+  it("resultado vazio com sucesso: Cache-Control no-store e cache de só 5 minutos", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      await setup(async () => okResponse({ batchcomplete: "" }));
+      const a = await get("zzzz");
+      expect(a.headers["cache-control"]).toBe("no-store");
+      const b = await get("zzzz");
+      expect(b.headers["cache-control"]).toBe("no-store");
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      vi.setSystemTime(Date.now() + 5 * 60 * 1000 + 1000);
+      await get("zzzz");
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("resposta da API com `error` vira {images:[]} sem cachear", async () => {
+    await setup(async () => okResponse({ error: { code: "x" } }));
+    expect((await get("coffee")).json()).toEqual({ images: [] });
+    await get("coffee");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("higieniza q: símbolos viram espaço; só símbolos -> 400; acentos e hífen/apóstrofo preservados", async () => {
+    await setup(async () => okResponse());
+    for (const q of ["!!!", "***", "<>"]) expect((await get(q)).statusCode, q).toBe(400);
+    await get("café  \"au-lait\" don't; drop|table");
+    const url = new URL(String(fetchMock.mock.calls[0]![0]));
+    expect(url.searchParams.get("gsrsearch")).toBe("filetype:bitmap café au-lait don't drop table");
+    // mesma busca higienizada compartilha cache
+    await get("CAFÉ au-lait don't drop table");
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 

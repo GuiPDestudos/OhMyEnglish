@@ -17,9 +17,9 @@ export class TtlCache<V> {
     return hit.value;
   }
 
-  set(key: string, value: V): void {
+  set(key: string, value: V, ttlMs: number = this.ttlMs): void {
     this.map.delete(key); // regravar renova a posição (mais novo)
-    this.map.set(key, { value, expiresAt: this.now() + this.ttlMs });
+    this.map.set(key, { value, expiresAt: this.now() + ttlMs });
     while (this.map.size > this.maxEntries) {
       const oldest = this.map.keys().next().value;
       if (oldest === undefined) break;

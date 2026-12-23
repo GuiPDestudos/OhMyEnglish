@@ -3,7 +3,19 @@ import { z } from "zod";
 import { TtlCache } from "./cache.js";
 import { searchWikimedia, type WebImage } from "./wikimedia.js";
 
-const QuerySchema = z.object({ q: z.string().trim().min(1).max(80) });
+const CACHE_OK = "private, max-age=86400";
+const EMPTY_TTL_MS = 5 * 60 * 1000;
+
+// Só letras, números, espaço, apóstrofo e hífen; o resto vira espaço. Se não sobrar nada, 400.
+const QuerySchema = z.object({
+  q: z
+    .string()
+    .trim()
+    .min(1)
+    .max(80)
+    .transform((q) => q.replace(/[^\p{L}\p{N} '\-]/gu, " ").replace(/\s+/g, " ").trim())
+    .refine((q) => q.length > 0),
+});
 
 export interface ImagesRoutesDeps {
   fetchImpl?: typeof fetch;
@@ -25,7 +37,7 @@ export async function imagesRoutes(app: FastifyInstance, deps: ImagesRoutesDeps)
 
     const hit = cache.get(key);
     if (hit) {
-      return reply.header("Cache-Control", "public, max-age=86400").send({ images: hit });
+      return reply.header("Cache-Control", hit.length > 0 ? CACHE_OK : "no-store").send({ images: hit });
     }
     try {
       let pending = inFlight.get(key);
@@ -34,8 +46,8 @@ export async function imagesRoutes(app: FastifyInstance, deps: ImagesRoutesDeps)
         inFlight.set(key, pending);
       }
       const images = await pending;
-      cache.set(key, images);
-      return reply.header("Cache-Control", "public, max-age=86400").send({ images });
+      cache.set(key, images, images.length === 0 ? EMPTY_TTL_MS : undefined);
+      return reply.header("Cache-Control", images.length > 0 ? CACHE_OK : "no-store").send({ images });
     } catch (err) {
       // Falha do Wikimedia não pode travar a aula: o app mostra emoji + texto. Não cacheia o erro.
       req.log.warn({ err: (err as Error).message, q }, "wikimedia search failed");

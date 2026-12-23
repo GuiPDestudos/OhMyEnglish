@@ -27,10 +27,12 @@ interface Page {
 
 const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
 
+/** Decodifica entidades (uma passada só), depois remove tags e qualquer `<`/`>` que sobrar. */
 function stripHtml(html: string): string {
   return html
-    .replace(/<[^>]*>/g, "")
     .replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (m) => ENTITIES[m] ?? m)
+    .replace(/<[^>]*>/g, "")
+    .replace(/[<>]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -44,8 +46,17 @@ function extOf(url: string): string {
   }
 }
 
-function isHttp(u: unknown): u is string {
-  return typeof u === "string" && /^https?:\/\//i.test(u);
+// upload.wikimedia.org serve os originais; thumb.wikimedia.org serve as miniaturas devolvidas pela API.
+const ALLOWED_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org"]);
+
+function isWikimediaUrl(u: unknown): u is string {
+  if (typeof u !== "string") return false;
+  try {
+    const url = new URL(u);
+    return url.protocol === "https:" && ALLOWED_HOSTS.has(url.hostname);
+  } catch {
+    return false;
+  }
 }
 
 export async function searchWikimedia(q: string, fetchImpl: typeof fetch): Promise<WebImage[]> {
@@ -65,15 +76,17 @@ export async function searchWikimedia(q: string, fetchImpl: typeof fetch): Promi
     signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`wikimedia HTTP ${res.status}`);
-  const data = (await res.json()) as { query?: { pages?: Record<string, Page> } };
+  const data = (await res.json()) as { error?: unknown; query?: { pages?: Record<string, Page> } };
+  if (data.error) throw new Error(`wikimedia API error: ${JSON.stringify(data.error).slice(0, 200)}`);
+  // Sem `query` = busca sem resultados (resposta legítima): lista vazia.
   const pages = Object.values(data.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
 
   const out: WebImage[] = [];
   for (const page of pages) {
     const info = page.imageinfo?.[0];
-    if (!info || !isHttp(info.url)) continue;
+    if (!info || !isWikimediaUrl(info.url)) continue;
     if (!ALLOWED_EXT.has(extOf(info.url))) continue; // descarta svg/tif/pdf etc.
-    const thumb = isHttp(info.thumburl) ? info.thumburl : info.url;
+    const thumb = isWikimediaUrl(info.thumburl) ? info.thumburl : info.url;
     const artist = info.extmetadata?.Artist?.value;
     const license = info.extmetadata?.LicenseShortName?.value;
     out.push({
