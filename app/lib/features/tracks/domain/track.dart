@@ -104,3 +104,16 @@ class Progress {
         tracks: objectList(json, 'tracks').map(TrackProgress.fromJson).toList(),
       );
 }
+
+/// Próxima lição a continuar: a primeira liberada e ainda não concluída.
+/// Se todas estiverem concluídas, devolve a primeira (para revisar).
+LessonCard? nextLesson(List<LessonCard> lessons) {
+  final sorted = [...lessons]..sort((a, b) => a.order.compareTo(b.order));
+  for (final l in sorted) {
+    if (!l.locked && !l.completed) return l;
+  }
+  for (final l in sorted) {
+    if (!l.locked) return l;
+  }
+  return null;
+}

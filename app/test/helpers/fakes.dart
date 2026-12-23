@@ -1,6 +1,8 @@
 import 'package:ohmyenglish/core/storage/token_storage.dart';
 import 'package:ohmyenglish/features/auth/data/auth_repository.dart';
 import 'package:ohmyenglish/features/auth/domain/user.dart';
+import 'package:ohmyenglish/features/tracks/data/tracks_repository.dart';
+import 'package:ohmyenglish/features/tracks/domain/track.dart';
 
 class MemoryTokenStorage implements TokenStorage {
   MemoryTokenStorage([this.token]);
@@ -69,4 +71,79 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> logout() async => logoutCalls++;
+}
+
+// ---- Trilhas ----------------------------------------------------------
+
+const _trackData = [
+  ('basics', 'Básico do dia a dia', '💬', '#5B4BDB'),
+  ('tech', 'Engenharia da Computação', '💻', '#0EA5E9'),
+  ('work', 'Trabalho', '💼', '#F59E0B'),
+  ('study', 'Estudos', '🎓', '#10B981'),
+  ('travel', 'Viagens', '✈️', '#FF7A59'),
+];
+
+List<TrackSummary> fakeTracks() => [
+      for (final t in _trackData)
+        TrackSummary.fromJson({
+          'id': t.$1,
+          'title': t.$2,
+          'emoji': t.$3,
+          'description': 'desc ${t.$1}',
+          'color': t.$4,
+          'lessonCount': 2,
+        }),
+    ];
+
+List<LessonCard> fakeLessons(String trackId, {int firstStars = 0}) => [
+      LessonCard(
+        id: '$trackId-01',
+        title: 'Primeira aula',
+        order: 1,
+        level: 1,
+        locked: false,
+        bestStars: firstStars,
+      ),
+      LessonCard(
+        id: '$trackId-02',
+        title: 'Segunda aula',
+        order: 2,
+        level: 2,
+        locked: firstStars < 1,
+        bestStars: 0,
+      ),
+    ];
+
+class FakeTracksRepository implements TracksRepository {
+  FakeTracksRepository({this.firstStars = 0, Progress? progress})
+      : _progress = progress ??
+            const Progress(
+              xp: 120,
+              streak: 3,
+              lessonsCompleted: 1,
+              tracks: [
+                TrackProgress(trackId: 'basics', completed: 1, total: 2),
+              ],
+            );
+
+  int firstStars;
+  final Progress _progress;
+  int tracksCalls = 0;
+  Object? tracksError;
+
+  @override
+  Future<List<TrackSummary>> tracks() async {
+    tracksCalls++;
+    if (tracksError != null) throw tracksError!;
+    return fakeTracks();
+  }
+
+  @override
+  Future<TrackDetail> track(String id) async => (
+        track: fakeTracks().firstWhere((t) => t.id == id),
+        lessons: fakeLessons(id, firstStars: firstStars),
+      );
+
+  @override
+  Future<Progress> progress() async => _progress;
 }

@@ -8,6 +8,8 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/tracks/presentation/home_screen.dart';
+import '../../features/tracks/presentation/track_screen.dart';
 
 abstract final class Routes {
   static const splash = '/splash';
@@ -68,10 +70,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.onboarding,
         builder: (_, _) => const OnboardingScreen(),
       ),
-      GoRoute(path: Routes.home, builder: (_, _) => const _Placeholder('home')),
+      GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
       GoRoute(
         path: '/tracks/:trackId',
-        builder: (_, s) => _Placeholder('track ${s.pathParameters['trackId']}'),
+        builder: (_, s) => TrackScreen(trackId: s.pathParameters['trackId']!),
       ),
       GoRoute(
         path: '/lessons/:lessonId',
