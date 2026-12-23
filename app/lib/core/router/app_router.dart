@@ -9,6 +9,7 @@ import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/lesson/presentation/lesson_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/tracks/presentation/home_screen.dart';
 import '../../features/tracks/presentation/track_screen.dart';
 
@@ -44,15 +45,6 @@ String? authRedirect(AsyncValue<User?> auth, String location) {
   return guestOnly.contains(location) ? Routes.home : null;
 }
 
-class _Placeholder extends StatelessWidget {
-  const _Placeholder(this.name);
-  final String name;
-
-  @override
-  Widget build(BuildContext context) =>
-      Scaffold(body: Center(child: Text(name)));
-}
-
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(authControllerProvider, (_, _) => refresh.value++);
@@ -82,7 +74,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.profile,
-        builder: (_, _) => const _Placeholder('profile'),
+        builder: (_, _) => const ProfileScreen(),
       ),
     ],
   );
