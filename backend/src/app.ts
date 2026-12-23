@@ -5,6 +5,7 @@ import { authPlugin } from "./auth/plugin.js";
 import { authRoutes } from "./auth/routes.js";
 import { loadContent, type Content } from "./content/loader.js";
 import { openDb, type Db } from "./db.js";
+import { lessonsRoutes } from "./lessons/routes.js";
 import { errorHandler, notFoundHandler } from "./errors.js";
 import { UsersRepo } from "./users/repo.js";
 
@@ -46,6 +47,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
 
   app.get("/health", async () => ({ status: "ok" }));
   await app.register(authRoutes, { users, content });
+  await app.register(lessonsRoutes, { db, content });
 
   return app;
 }
