@@ -15,7 +15,8 @@ const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(254));
 const RegisterSchema = z.object({
   name: z.string().trim().min(1).max(60),
   email: emailSchema,
-  password: z.string().min(8).max(128),
+  // bcrypt só usa os 72 primeiros bytes: recusamos acima disso em vez de truncar em silêncio.
+  password: z.string().min(8).max(128).refine((p) => Buffer.byteLength(p, "utf8") <= 72),
 });
 
 const LoginSchema = z.object({

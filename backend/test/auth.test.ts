@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { buildApp } from "../src/app.js";
@@ -179,5 +180,57 @@ describe("banco", () => {
     expect(() => db.prepare("INSERT INTO lesson_progress VALUES (1,'x',1,1,1,'now')").run()).toThrow(/FOREIGN KEY/);
     expect(() => db.prepare("INSERT INTO users (name,email,password_hash,xp) VALUES ('a','a','h',-1)").run()).toThrow(/CHECK/);
     db.close();
+  });
+});
+
+describe("JWT endurecido", () => {
+  const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  function forge(header: object, payload: object, alg: "sha256" | "sha512" | null, secret = "test-secret"): string {
+    const head = `${b64(header)}.${b64(payload)}`;
+    if (!alg) return `${head}.`;
+    return `${head}.${createHmac(alg, secret).update(head).digest("base64url")}`;
+  }
+  const claims = (over: object = {}) => ({
+    sub: 1, iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 600,
+    iss: "ohmyenglish", aud: "ohmyenglish-app", ...over,
+  });
+  const me = (token: string) => app.inject({ method: "GET", url: "/me", headers: auth(token) });
+
+  it("o token emitido traz iss e aud", async () => {
+    const { token } = (await reg()).json();
+    expect(app.jwt.decode(token)).toMatchObject({ iss: "ohmyenglish", aud: "ohmyenglish-app", sub: 1 });
+  });
+
+  it("token forjado com as claims certas e HS256 passa (controle do teste)", async () => {
+    await reg();
+    expect((await me(forge({ alg: "HS256", typ: "JWT" }, claims(), "sha256"))).statusCode).toBe(200);
+  });
+
+  it("iss errado, aud errado ou ausentes -> 401", async () => {
+    await reg();
+    const h = { alg: "HS256", typ: "JWT" };
+    expect((await me(forge(h, claims({ iss: "outro" }), "sha256"))).statusCode).toBe(401);
+    expect((await me(forge(h, claims({ aud: "outro" }), "sha256"))).statusCode).toBe(401);
+    expect((await me(forge(h, claims({ iss: undefined, aud: undefined }), "sha256"))).statusCode).toBe(401);
+  });
+
+  it("token sem exp (eterno) -> 401", async () => {
+    await reg();
+    expect((await me(forge({ alg: "HS256", typ: "JWT" }, claims({ exp: undefined }), "sha256"))).statusCode).toBe(401);
+  });
+
+  it("algoritmo diferente de HS256 (HS512, none) -> 401", async () => {
+    await reg();
+    expect((await me(forge({ alg: "HS512", typ: "JWT" }, claims(), "sha512"))).statusCode).toBe(401);
+    expect((await me(forge({ alg: "none", typ: "JWT" }, claims(), null))).statusCode).toBe(401);
+  });
+
+  it("senha com mais de 72 bytes UTF-8 -> 400; exatamente 72 bytes ok", async () => {
+    const tooLong = "ç".repeat(37); // 74 bytes, 37 caracteres
+    const r = await reg({ password: tooLong });
+    expect(r.statusCode).toBe(400);
+    expect(r.json().error.code).toBe("VALIDATION_ERROR");
+    expect((await reg({ password: "a".repeat(73) })).statusCode).toBe(400);
+    expect((await reg({ password: "a".repeat(72) })).statusCode).toBe(201);
   });
 });
