@@ -1,13 +1,27 @@
 import Fastify, { type FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
+import { authPlugin } from "./auth/plugin.js";
+import { authRoutes } from "./auth/routes.js";
+import { loadContent, type Content } from "./content/loader.js";
+import { openDb, type Db } from "./db.js";
 import { errorHandler, notFoundHandler } from "./errors.js";
+import { UsersRepo } from "./users/repo.js";
 
 export interface BuildAppOptions {
   dbPath: string;
   jwtSecret: string;
   fetchImpl?: typeof fetch;
   logger?: boolean;
+  /** Pasta de conteúdo (padrão: backend/content). */
+  contentDir?: string;
+}
+
+declare module "fastify" {
+  interface FastifyInstance {
+    db: Db;
+    content: Content;
+  }
 }
 
 export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> {
@@ -19,7 +33,19 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   await app.register(cors, { origin: true });
   await app.register(rateLimit, { global: false });
 
+  const db = openDb(opts.dbPath);
+  const content = loadContent(opts.contentDir);
+  app.decorate("db", db);
+  app.decorate("content", content);
+  app.addHook("onClose", async () => {
+    db.close();
+  });
+
+  const users = new UsersRepo(db);
+  await app.register(authPlugin, { jwtSecret: opts.jwtSecret, users });
+
   app.get("/health", async () => ({ status: "ok" }));
+  await app.register(authRoutes, { users, content });
 
   return app;
 }

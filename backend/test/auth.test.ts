@@ -1,0 +1,183 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { FastifyInstance } from "fastify";
+import { buildApp } from "../src/app.js";
+import { openDb } from "../src/db.js";
+
+let app: FastifyInstance;
+
+beforeEach(async () => {
+  app = await buildApp({ dbPath: ":memory:", jwtSecret: "test-secret" });
+});
+afterEach(async () => {
+  await app.close();
+});
+
+const reg = (over: Record<string, unknown> = {}) =>
+  app.inject({
+    method: "POST",
+    url: "/auth/register",
+    payload: { name: "Ana", email: "ana@x.com", password: "senha-forte-1", ...over },
+  });
+const login = (email: string, password: string) =>
+  app.inject({ method: "POST", url: "/auth/login", payload: { email, password } });
+const auth = (token: string) => ({ authorization: `Bearer ${token}` });
+
+describe("registro", () => {
+  it("201 com token e user sem password_hash", async () => {
+    const res = await reg();
+    expect(res.statusCode).toBe(201);
+    const b = res.json();
+    expect(typeof b.token).toBe("string");
+    expect(b.user).toEqual({ id: expect.any(Number), name: "Ana", email: "ana@x.com", xp: 0, streak: 0, selectedTrackId: null });
+    expect(JSON.stringify(b)).not.toMatch(/password|hash/i);
+  });
+
+  it("e-mail duplicado com caixa diferente -> 409 EMAIL_TAKEN", async () => {
+    expect((await reg({ email: "A@x.com" })).statusCode).toBe(201);
+    const res = await reg({ email: "a@X.com" });
+    expect(res.statusCode).toBe(409);
+    expect(res.json().error.code).toBe("EMAIL_TAKEN");
+  });
+
+  it("senha de 7 caracteres -> 400 VALIDATION_ERROR", async () => {
+    const res = await reg({ password: "1234567" });
+    expect(res.statusCode).toBe(400);
+    expect(res.json().error.code).toBe("VALIDATION_ERROR");
+  });
+
+  it("nome vazio, nome com 61 chars, e-mail inválido e senha com 129 -> 400", async () => {
+    for (const over of [{ name: "  " }, { name: "a".repeat(61) }, { email: "a@b" }, { password: "x".repeat(129) }]) {
+      const res = await reg(over);
+      expect(res.statusCode, JSON.stringify(over)).toBe(400);
+    }
+  });
+
+  it("corpo ausente ou JSON quebrado -> 400 no formato de erro", async () => {
+    const res = await app.inject({ method: "POST", url: "/auth/register", headers: { "content-type": "application/json" }, payload: "{oops" });
+    expect(res.statusCode).toBe(400);
+    expect(res.json().error.code).toBe("VALIDATION_ERROR");
+    const res2 = await app.inject({ method: "POST", url: "/auth/register" });
+    expect(res2.statusCode).toBe(400);
+  });
+
+  it("nome com espaços nas pontas é aparado e e-mail é normalizado", async () => {
+    const res = await reg({ name: "  Ana  ", email: "  ANA@X.com " });
+    expect(res.json().user.name).toBe("Ana");
+    expect(res.json().user.email).toBe("ana@x.com");
+  });
+});
+
+describe("login", () => {
+  it("ok com e-mail em outra caixa", async () => {
+    await reg();
+    const res = await login("ANA@x.com", "senha-forte-1");
+    expect(res.statusCode).toBe(200);
+    expect(typeof res.json().token).toBe("string");
+  });
+
+  it("senha errada e e-mail inexistente -> 401 com a MESMA mensagem", async () => {
+    await reg();
+    const a = await login("ana@x.com", "errada-errada");
+    const b = await login("naoexiste@x.com", "senha-forte-1");
+    expect(a.statusCode).toBe(401);
+    expect(b.statusCode).toBe(401);
+    expect(a.json().error.code).toBe("INVALID_CREDENTIALS");
+    expect(a.json()).toEqual(b.json());
+    expect(a.json().error.message).toBe("E-mail ou senha incorretos.");
+  });
+
+  it("11º login em 1 minuto -> 429 no formato de erro", async () => {
+    await reg();
+    for (let i = 0; i < 9; i++) {
+      expect((await login("ana@x.com", "errada-errada")).statusCode).toBe(401);
+    }
+    // 1 registro + 9 logins = 10 requisições; a 11ª estoura (limite compartilhado em /auth/*)
+    const res = await login("ana@x.com", "errada-errada");
+    expect(res.statusCode).toBe(429);
+    expect(res.json().error.code).toBe("RATE_LIMITED");
+  });
+});
+
+describe("/me", () => {
+  it("sem token -> 401 UNAUTHORIZED", async () => {
+    const res = await app.inject({ method: "GET", url: "/me" });
+    expect(res.statusCode).toBe(401);
+    expect(res.json().error.code).toBe("UNAUTHORIZED");
+  });
+
+  it("com token -> user", async () => {
+    const { token } = (await reg()).json();
+    const res = await app.inject({ method: "GET", url: "/me", headers: auth(token) });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().user.email).toBe("ana@x.com");
+  });
+
+  it("token assinado com outro segredo -> 401", async () => {
+    const other = await buildApp({ dbPath: ":memory:", jwtSecret: "outro-segredo" });
+    const { token } = (
+      await other.inject({ method: "POST", url: "/auth/register", payload: { name: "B", email: "b@x.com", password: "12345678" } })
+    ).json();
+    await other.close();
+    await reg();
+    const res = await app.inject({ method: "GET", url: "/me", headers: auth(token) });
+    expect(res.statusCode).toBe(401);
+  });
+
+  it("token expirado (8 dias depois) -> 401", async () => {
+    const { token } = (await reg()).json();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(Date.now() + 8 * 24 * 3600 * 1000);
+      const res = await app.inject({ method: "GET", url: "/me", headers: auth(token) });
+      expect(res.statusCode).toBe(401);
+      expect(res.json().error.code).toBe("UNAUTHORIZED");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("token de usuário que não existe mais -> 401", async () => {
+    const token = app.jwt.sign({ sub: 9999 });
+    const res = await app.inject({ method: "GET", url: "/me", headers: auth(token) });
+    expect(res.statusCode).toBe(401);
+  });
+
+  it("lixo no Authorization -> 401", async () => {
+    for (const h of ["Bearer", "Bearer abc.def.ghi", "Basic xxx", "xxx"]) {
+      const res = await app.inject({ method: "GET", url: "/me", headers: { authorization: h } });
+      expect(res.statusCode, h).toBe(401);
+    }
+  });
+
+  it("o token vence em 7 dias", async () => {
+    const { token } = (await reg()).json();
+    const p = app.jwt.decode(token) as { iat: number; exp: number };
+    expect(p.exp - p.iat).toBe(7 * 24 * 3600);
+  });
+
+  it("PATCH /me com trilha válida ok e inválida -> 400 UNKNOWN_TRACK", async () => {
+    const { token } = (await reg()).json();
+    const ok = await app.inject({ method: "PATCH", url: "/me", headers: auth(token), payload: { selectedTrackId: "tech" } });
+    expect(ok.statusCode).toBe(200);
+    expect(ok.json().user.selectedTrackId).toBe("tech");
+    const bad = await app.inject({ method: "PATCH", url: "/me", headers: auth(token), payload: { selectedTrackId: "xyz" } });
+    expect(bad.statusCode).toBe(400);
+    expect(bad.json().error.code).toBe("UNKNOWN_TRACK");
+    const me = await app.inject({ method: "GET", url: "/me", headers: auth(token) });
+    expect(me.json().user.selectedTrackId).toBe("tech");
+    const missing = await app.inject({ method: "PATCH", url: "/me", headers: auth(token), payload: {} });
+    expect(missing.statusCode).toBe(400);
+    expect(missing.json().error.code).toBe("VALIDATION_ERROR");
+  });
+});
+
+describe("banco", () => {
+  it("openDb é idempotente (migrações não rodam duas vezes) e liga foreign_keys", () => {
+    const db = openDb(":memory:");
+    expect(db.pragma("foreign_keys", { simple: true })).toBe(1);
+    expect(db.prepare("SELECT COUNT(*) c FROM schema_version").get()).toEqual({ c: 1 });
+    expect(() => db.prepare("INSERT INTO lesson_progress VALUES (1,'x',1,1,1,'now')").run()).toThrow(/FOREIGN KEY/);
+    expect(() => db.prepare("INSERT INTO users (name,email,password_hash,xp) VALUES ('a','a','h',-1)").run()).toThrow(/CHECK/);
+    db.close();
+  });
+});
