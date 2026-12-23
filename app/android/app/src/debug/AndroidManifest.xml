@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- INTERNET é necessário em desenvolvimento (hot reload, depuração). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Tráfego HTTP simples só em debug, para falar com o back end local. -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>
