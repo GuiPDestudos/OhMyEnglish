@@ -98,7 +98,8 @@ final apiClientProvider = Provider<ApiClient>((ref) {
     BaseOptions(
       baseUrl: Env.apiBaseUrl,
       connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
+      // No plano grátis do Render o servidor dorme e leva cerca de 1 min para acordar.
+      receiveTimeout: const Duration(seconds: 90),
       sendTimeout: const Duration(seconds: 10),
       headers: {'Accept': 'application/json'},
     ),

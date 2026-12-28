@@ -41,6 +41,26 @@ HOST=0.0.0.0 npm run dev
 > Use `HOST=0.0.0.0` **somente em rede confiável** (sua casa, não Wi-Fi público): a API fica acessível a qualquer
 > dispositivo da rede e não usa HTTPS.
 
+## Deploy no Render (teste)
+
+O `render.yaml` da raiz descreve o serviço. No painel do Render: **New > Blueprint**, conecte o repositório e confirme.
+
+Depois gere o app apontando para a URL do serviço (em `app/`):
+
+```bash
+flutter build apk --release --dart-define=API_BASE_URL=https://<serviço>.onrender.com
+```
+
+Limites do plano grátis:
+
+- **Contas e progresso são apagados** a cada deploy, reinício ou 15 min sem uso, e todos precisam se cadastrar de novo.
+  O `JWT_SECRET` muda a cada início para que um login antigo não valha no banco novo.
+- A primeira requisição depois de dormir leva cerca de 1 minuto.
+- O limite de tentativas de login usa o IP visto pelo servidor. Atrás do proxy do Render, vários usuários podem dividir
+  o mesmo limite de 10 por minuto.
+
+Para usuários reais, use um serviço pago com disco, `DB_PATH` apontando para o disco e `JWT_SECRET` fixo.
+
 ## Decisões de segurança aceitas
 
 - **Enumeração de e-mail no cadastro:** `POST /auth/register` responde 409 `EMAIL_TAKEN`, revelando que o e-mail existe.

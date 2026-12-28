@@ -1,0 +1,22 @@
+# Deploy de TESTE no Render (plano grátis). O disco é apagado a cada deploy, reinício ou 15 min sem uso:
+# contas e progresso se perdem. Para usuários reais, veja "Deploy no Render" em backend/README.md.
+services:
+  - type: web
+    name: ohmyenglish-api
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: backend
+    # O servidor roda com tsx, que é devDependency; com NODE_ENV=production o npm a deixaria de fora.
+    buildCommand: npm ci --include=dev
+    # Segredo novo a cada início, de propósito: o banco renasce vazio e os ids de usuário se repetem. Com um segredo
+    # fixo, um login antigo abriria a conta de outra pessoa.
+    startCommand: JWT_SECRET=$(node -p "require('crypto').randomBytes(48).toString('hex')") npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.23.2
+      - key: HOST
+        value: 0.0.0.0
