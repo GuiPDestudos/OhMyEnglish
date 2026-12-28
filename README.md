@@ -28,5 +28,15 @@ cd backend && npm test && npm run typecheck
 cd app && flutter analyze && flutter test
 ```
 
-## Adicionar uma aula
-Crie `backend/content/lessons/<id>.json` e registre em `tracks.json`; `npm test` valida o conteúdo.
+## O que tem no app
+- **250 aulas**: 50 por grupo, em 5 unidades de 10. A primeira aula de cada unidade está sempre aberta; as outras
+  abrem com 1 estrela na anterior.
+- **Aulas de conversação** (as 2 últimas de cada unidade): o personagem pergunta e o aluno responde falando ou digitando,
+  sem opções na tela. A correção é palavra por palavra contra uma lista de respostas aceitas; não é conversa livre nem
+  avalia a pronúncia em si.
+- **Revisão** das palavras erradas nos quizzes, **meta diária** de XP, sequência de dias e estrelas.
+
+## Adicionar ou editar aulas
+Edite `backend/content-src/<trilha>/unit-<n>.json` ([formato](backend/content-src/README.md)) e rode, em `backend/`,
+`npm run content:build` e `npm test`. Não edite à mão os arquivos gerados em `backend/content/lessons/`
+(só `*-01` e `*-02` não são gerados).
