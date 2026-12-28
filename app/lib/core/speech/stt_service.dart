@@ -10,6 +10,9 @@ abstract interface class SttService {
 
   /// Escuta uma frase e devolve o texto final, ou `null` se não ouviu nada.
   Future<String?> listenOnce({Duration timeout});
+
+  /// Desiste da escuta em andamento: [listenOnce] devolve `null`.
+  Future<void> cancel();
 }
 
 class SpeechToTextService implements SttService {
@@ -17,6 +20,7 @@ class SpeechToTextService implements SttService {
 
   final SpeechToText _stt;
   Future<bool>? _init;
+  Completer<String?>? _pending;
 
   Future<bool> _ensureInit() => _init ??= () async {
         try {
@@ -35,7 +39,7 @@ class SpeechToTextService implements SttService {
     Duration timeout = const Duration(seconds: 8),
   }) async {
     if (!await _ensureInit()) return null;
-    final done = Completer<String?>();
+    final done = _pending = Completer<String?>();
     var last = '';
     try {
       await _stt.listen(
@@ -58,9 +62,22 @@ class SpeechToTextService implements SttService {
       debugPrint('Falha ao ouvir: $e');
       return last.isEmpty ? null : last;
     } finally {
+      if (identical(_pending, done)) _pending = null;
       try {
         await _stt.stop();
       } catch (_) {}
+    }
+  }
+
+  @override
+  Future<void> cancel() async {
+    final pending = _pending;
+    if (pending == null) return;
+    if (!pending.isCompleted) pending.complete(null);
+    try {
+      await _stt.cancel();
+    } catch (e) {
+      debugPrint('Falha ao cancelar a escuta: $e');
     }
   }
 }

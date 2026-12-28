@@ -8,6 +8,7 @@ class User {
     required this.xp,
     required this.streak,
     required this.selectedTrackId,
+    this.dailyGoal = 100,
   });
 
   final int id;
@@ -17,6 +18,9 @@ class User {
   final int streak;
   final String? selectedTrackId;
 
+  /// Meta diária de XP (50, 100 ou 200).
+  final int dailyGoal;
+
   factory User.fromJson(Map<String, dynamic> json) => User(
         id: field<num>(json, 'id').toInt(),
         name: field<String>(json, 'name'),
@@ -24,6 +28,7 @@ class User {
         xp: field<num>(json, 'xp').toInt(),
         streak: field<num>(json, 'streak').toInt(),
         selectedTrackId: optionalField<String>(json, 'selectedTrackId'),
+        dailyGoal: field<num>(json, 'dailyGoal').toInt(),
       );
 
   /// Primeiro nome, para saudações.

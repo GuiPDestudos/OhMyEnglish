@@ -4,7 +4,11 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/json_utils.dart';
 import '../domain/track.dart';
 
-typedef TrackDetail = ({TrackSummary track, List<LessonCard> lessons});
+typedef TrackDetail = ({
+  TrackSummary track,
+  List<TrackUnit> units,
+  List<LessonCard> lessons,
+});
 
 class TracksRepository {
   TracksRepository(this._api);
@@ -20,6 +24,7 @@ class TracksRepository {
     final res = await _api.get('/tracks/${Uri.encodeComponent(id)}');
     return (
       track: TrackSummary.fromJson(field<Map<String, dynamic>>(res, 'track')),
+      units: objectList(res, 'units').map(TrackUnit.fromJson).toList(),
       lessons: objectList(res, 'lessons').map(LessonCard.fromJson).toList(),
     );
   }

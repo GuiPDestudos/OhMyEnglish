@@ -167,6 +167,14 @@ class _ResultContent extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium,
             ),
+            const SizedBox(height: Gaps.s),
+            Text(
+              result.dailyXp >= result.dailyGoal
+                  ? 'Meta do dia batida! 🎯 ${result.dailyXp}/${result.dailyGoal} XP'
+                  : 'Meta do dia: ${result.dailyXp}/${result.dailyGoal} XP',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: Gaps.l),
             if (onNext != null) ...[
               FilledButton(onPressed: onNext, child: const Text('Próxima lição')),

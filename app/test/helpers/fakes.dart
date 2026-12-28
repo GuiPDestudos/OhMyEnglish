@@ -71,6 +71,25 @@ class FakeAuthRepository implements AuthRepository {
       xp: user.xp,
       streak: user.streak,
       selectedTrackId: trackId,
+      dailyGoal: user.dailyGoal,
+    );
+  }
+
+  final dailyGoals = <int>[];
+  Object? dailyGoalError;
+
+  @override
+  Future<User> setDailyGoal(int dailyGoal) async {
+    if (dailyGoalError != null) throw dailyGoalError!;
+    dailyGoals.add(dailyGoal);
+    return user = User(
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      xp: user.xp,
+      streak: user.streak,
+      selectedTrackId: user.selectedTrackId,
+      dailyGoal: dailyGoal,
     );
   }
 
@@ -120,8 +139,12 @@ List<LessonCard> fakeLessons(String trackId, {int firstStars = 0}) => [
     ];
 
 class FakeTracksRepository implements TracksRepository {
-  FakeTracksRepository({this.firstStars = 0, Progress? progress})
-      : _progress = progress ??
+  FakeTracksRepository({
+    this.firstStars = 0,
+    Progress? progress,
+    this.units = const [TrackUnit(number: 1, title: 'Começando')],
+    this.lessons,
+  }) : _progress = progress ??
             const Progress(
               xp: 120,
               streak: 3,
@@ -132,6 +155,10 @@ class FakeTracksRepository implements TracksRepository {
             );
 
   int firstStars;
+  final List<TrackUnit> units;
+
+  /// Substitui as duas lições padrão.
+  final List<LessonCard>? lessons;
   final Progress _progress;
   int tracksCalls = 0;
   Object? tracksError;
@@ -146,7 +173,8 @@ class FakeTracksRepository implements TracksRepository {
   @override
   Future<TrackDetail> track(String id) async => (
         track: fakeTracks().firstWhere((t) => t.id == id),
-        lessons: fakeLessons(id, firstStars: firstStars),
+        units: units,
+        lessons: lessons ?? fakeLessons(id, firstStars: firstStars),
       );
 
   @override

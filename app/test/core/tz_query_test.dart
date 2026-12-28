@@ -16,11 +16,15 @@ class _RecordingApi implements ApiClient {
       return {
         'user': {
           'id': 1, 'name': 'A', 'email': 'a@b.co', 'xp': 0, 'streak': 0,
+          'dailyGoal': 100,
           'selectedTrackId': null,
         },
       };
     }
-    return {'xp': 0, 'streak': 0, 'lessonsCompleted': 0, 'tracks': <Object>[]};
+    return {
+      'xp': 0, 'streak': 0, 'lessonsCompleted': 0, 'tracks': <Object>[],
+      'dailyXp': 0, 'dailyGoal': 100, 'reviewCount': 0,
+    };
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ohmyenglish/core/widgets/brand_logo.dart';
 import 'package:ohmyenglish/core/network/api_exception.dart';
 import 'package:ohmyenglish/core/storage/token_storage.dart';
 import 'package:ohmyenglish/core/theme/app_theme.dart';
@@ -54,7 +55,7 @@ void main() {
 
   testWidgets('mostra logo e slogan', (tester) async {
     await pumpLogin(tester, FakeAuthRepository());
-    expect(find.text('OhMyEnglish'), findsOneWidget);
+    expect(find.byType(BrandLogo), findsOneWidget);
     expect(find.text('Inglês de verdade, do jeito que se fala.'), findsOneWidget);
   });
 

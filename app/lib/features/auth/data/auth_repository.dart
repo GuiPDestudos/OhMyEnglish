@@ -42,6 +42,11 @@ class AuthRepository {
     return User.fromJson(res['user'] as Map<String, dynamic>);
   }
 
+  Future<User> setDailyGoal(int dailyGoal) async {
+    final res = await _api.patch('/me', {'dailyGoal': dailyGoal});
+    return User.fromJson(res['user'] as Map<String, dynamic>);
+  }
+
   Future<void> logout() => _storage.clear();
 
   Future<User> _saveSession(Map<String, dynamic> res) async {

@@ -40,6 +40,8 @@ class FakeStt implements SttService {
   @override
   Future<String?> listenOnce({Duration timeout = const Duration(seconds: 8)}) async =>
       heard;
+  @override
+  Future<void> cancel() async {}
 }
 
 class FakeLessonRepository implements LessonRepository {
@@ -154,10 +156,10 @@ Future<void> playLearn(WidgetTester tester) async {
 }
 
 Future<void> playDialogue(WidgetTester tester, Lesson lesson) async {
-  var nodeId = lesson.dialogue.startNodeId;
+  var nodeId = lesson.dialogue!.startNodeId;
   while (nodeId != Choice.end) {
     final choice =
-        lesson.dialogue.node(nodeId).choices.firstWhere((c) => c.correct);
+        lesson.dialogue!.node(nodeId).choices.firstWhere((c) => c.correct);
     await tapText(tester, choice.text);
     await tapText(tester, 'Continuar');
     nodeId = choice.next;
@@ -276,6 +278,16 @@ void main() {
       await tapText(tester, 'Falar');
       expect(find.textContaining('resposta casual padrão'), findsOneWidget);
       expect(find.text('Continuar'), findsOneWidget);
+    });
+
+    testWidgets('fala com gramática errada pede a frase inteira',
+        (tester) async {
+      final h = Harness(raw: speaking(), heard: 'I is good');
+      await h.pump(tester);
+      await playLearn(tester);
+      await tapText(tester, 'Falar');
+      expect(find.text('Quase! Tente falar a frase inteira.'), findsOneWidget);
+      expect(find.text('Continuar'), findsNothing);
     });
 
     testWidgets('fala irreconhecível mostra aviso e nada é marcado',

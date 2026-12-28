@@ -32,6 +32,22 @@ class LessonController extends AsyncNotifier<LessonSession> {
     state = AsyncData(s.chooseOption(choiceId));
   }
 
+  void attemptTurn(String heard) {
+    final s = _session;
+    if (s == null || s.phase != LessonPhase.conversation) return;
+    state = AsyncData(s.attemptTurn(heard));
+  }
+
+  void nextTurn() {
+    final s = _session;
+    if (s == null ||
+        s.phase != LessonPhase.conversation ||
+        !s.turnResolved) {
+      return;
+    }
+    state = AsyncData(s.nextTurn());
+  }
+
   /// Registra a resposta. Ao terminar, a `ResultView` dispara o envio (o
   /// provider autoDispose do envio só vive enquanto alguém o observa).
   void answerQuiz(String value) {

@@ -60,6 +60,26 @@ class ProfileScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _changeGoal(
+    BuildContext context,
+    WidgetRef ref,
+    int goal,
+  ) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(authControllerProvider.notifier).setDailyGoal(goal);
+      if (!context.mounted) return;
+      ref.invalidate(progressProvider);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Meta diária alterada.')));
+    } catch (e) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(authErrorMessage(e))));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authControllerProvider).value;
@@ -108,6 +128,35 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                if (user != null) ...[
+                  const SizedBox(height: Gaps.l),
+                  Text(
+                    'Meta diária',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                  const SizedBox(height: Gaps.s),
+                  Wrap(
+                    spacing: Gaps.s,
+                    runSpacing: Gaps.s,
+                    children: [
+                      for (final (goal, name) in const [
+                        (50, 'Leve'),
+                        (100, 'Normal'),
+                        (200, 'Intenso'),
+                      ])
+                        ChoiceChip(
+                          label: Text('$name · $goal XP'),
+                          selected: user.dailyGoal == goal,
+                          materialTapTargetSize: MaterialTapTargetSize.padded,
+                          onSelected: (_) => user.dailyGoal == goal
+                              ? null
+                              : _changeGoal(context, ref, goal),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: Gaps.l),
                 Text(
                   'Progresso por trilha',
@@ -133,6 +182,15 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   icon: const Icon(Icons.swap_horiz_rounded),
                   label: const Text('Trocar trilha principal'),
+                ),
+                const SizedBox(height: Gaps.s),
+                TextButton.icon(
+                  onPressed: () => showLicensePage(
+                    context: context,
+                    applicationName: 'OhMyEnglish',
+                  ),
+                  icon: const Icon(Icons.description_outlined),
+                  label: const Text('Licenças'),
                 ),
                 const SizedBox(height: Gaps.s),
                 TextButton.icon(

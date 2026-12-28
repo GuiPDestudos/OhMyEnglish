@@ -37,6 +37,10 @@ class AuthController extends AsyncNotifier<User?> {
     state = AsyncData(await _repo.selectTrack(trackId));
   }
 
+  Future<void> setDailyGoal(int dailyGoal) async {
+    state = AsyncData(await _repo.setDailyGoal(dailyGoal));
+  }
+
   /// Recarrega o usuário (ex.: XP e sequência após uma aula).
   Future<void> refreshUser() async {
     try {

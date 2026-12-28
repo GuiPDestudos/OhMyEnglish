@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/async_view.dart';
 import '../domain/lesson_session.dart';
 import 'lesson_controller.dart';
+import 'steps/conversation_step.dart';
 import 'steps/dialogue_step.dart';
 import 'steps/learn_step.dart';
 import 'steps/quiz_step.dart';
@@ -97,6 +98,15 @@ class LessonScreen extends ConsumerWidget {
                     onChoose: ref
                         .read(lessonControllerProvider(lessonId).notifier)
                         .chooseOption,
+                  ),
+                LessonPhase.conversation => ConversationStep(
+                    session: s,
+                    onAttempt: ref
+                        .read(lessonControllerProvider(lessonId).notifier)
+                        .attemptTurn,
+                    onNext: ref
+                        .read(lessonControllerProvider(lessonId).notifier)
+                        .nextTurn,
                   ),
                 LessonPhase.quiz => QuizStep(
                     key: ValueKey('quiz-${s.currentQuestion.id}'),

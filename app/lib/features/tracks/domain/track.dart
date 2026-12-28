@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/network/json_utils.dart';
+import '../../lesson/domain/lesson.dart' show LessonKind;
 
 Color parseHexColor(String hex) {
   final m = RegExp(r'^#([0-9a-fA-F]{6})$').firstMatch(hex);
@@ -35,6 +36,18 @@ class TrackSummary {
       );
 }
 
+class TrackUnit {
+  const TrackUnit({required this.number, required this.title});
+
+  final int number;
+  final String title;
+
+  factory TrackUnit.fromJson(Map<String, dynamic> json) => TrackUnit(
+        number: field<num>(json, 'number').toInt(),
+        title: field<String>(json, 'title'),
+      );
+}
+
 class LessonCard {
   const LessonCard({
     required this.id,
@@ -43,6 +56,8 @@ class LessonCard {
     required this.level,
     required this.locked,
     required this.bestStars,
+    this.unit = 1,
+    this.kind = LessonKind.standard,
   });
 
   final String id;
@@ -51,6 +66,8 @@ class LessonCard {
   final int level;
   final bool locked;
   final int bestStars;
+  final int unit;
+  final LessonKind kind;
 
   bool get completed => bestStars >= 1;
 
@@ -61,6 +78,8 @@ class LessonCard {
         level: field<num>(json, 'level').toInt(),
         locked: field<bool>(json, 'locked'),
         bestStars: field<num>(json, 'bestStars').toInt(),
+        unit: field<num>(json, 'unit').toInt(),
+        kind: LessonKind.parse(optionalField<String>(json, 'kind')),
       );
 }
 
@@ -90,18 +109,29 @@ class Progress {
     required this.streak,
     required this.lessonsCompleted,
     required this.tracks,
+    this.dailyXp = 0,
+    this.dailyGoal = 100,
+    this.reviewCount = 0,
   });
 
   final int xp;
   final int streak;
   final int lessonsCompleted;
   final List<TrackProgress> tracks;
+  final int dailyXp;
+  final int dailyGoal;
+
+  /// Palavras vencidas para revisar.
+  final int reviewCount;
 
   factory Progress.fromJson(Map<String, dynamic> json) => Progress(
         xp: field<num>(json, 'xp').toInt(),
         streak: field<num>(json, 'streak').toInt(),
         lessonsCompleted: field<num>(json, 'lessonsCompleted').toInt(),
         tracks: objectList(json, 'tracks').map(TrackProgress.fromJson).toList(),
+        dailyXp: field<num>(json, 'dailyXp').toInt(),
+        dailyGoal: field<num>(json, 'dailyGoal').toInt(),
+        reviewCount: field<num>(json, 'reviewCount').toInt(),
       );
 }
 

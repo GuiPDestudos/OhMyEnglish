@@ -1,6 +1,10 @@
 import 'lesson.dart';
+import 'speech_grader.dart';
 
-enum LessonPhase { learn, dialogue, quiz, finished }
+enum LessonPhase { learn, dialogue, conversation, quiz, finished }
+
+/// Tentativas por fala na aula de conversação.
+const maxSpeechAttempts = 3;
 
 class ChoiceFeedback {
   const ChoiceFeedback({required this.correct, required this.feedbackPt});
@@ -8,7 +12,8 @@ class ChoiceFeedback {
   final String feedbackPt;
 }
 
-/// Máquina de estados imutável da aula: Ver & Ouvir → Conversa → Quiz.
+/// Máquina de estados imutável da aula: Ver & Ouvir → Conversa → Quiz, ou
+/// Ver & Ouvir → Conversação (aulas em que o aluno responde falando).
 class LessonSession {
   const LessonSession._({
     required this.lesson,
@@ -19,19 +24,32 @@ class LessonSession {
     required this.dialogueMistakes,
     required this.quizIndex,
     required this.answers,
+    required this.turnIndex,
+    required this.attempts,
+    required this.lastGrade,
+    required this.lastHeard,
   });
 
   factory LessonSession.start(Lesson lesson) => LessonSession._(
         lesson: lesson,
-        phase: lesson.vocab.isEmpty ? LessonPhase.dialogue : LessonPhase.learn,
+        phase: lesson.vocab.isEmpty ? _afterLearn(lesson) : LessonPhase.learn,
         learnIndex: 0,
         currentNodeId:
-            lesson.vocab.isEmpty ? lesson.dialogue.startNodeId : null,
+            lesson.vocab.isEmpty ? lesson.dialogue?.startNodeId : null,
         lastFeedback: null,
         dialogueMistakes: 0,
         quizIndex: 0,
         answers: const {},
+        turnIndex: 0,
+        attempts: 0,
+        lastGrade: null,
+        lastHeard: null,
       );
+
+  static LessonPhase _afterLearn(Lesson lesson) =>
+      lesson.kind == LessonKind.conversation
+          ? LessonPhase.conversation
+          : LessonPhase.dialogue;
 
   final Lesson lesson;
   final LessonPhase phase;
@@ -42,6 +60,18 @@ class LessonSession {
   final int quizIndex;
   final Map<String, String> answers;
 
+  /// Fala atual da conversação.
+  final int turnIndex;
+
+  /// Tentativas já feitas na fala atual, com a última correção.
+  final int attempts;
+  final SpeechGrade? lastGrade;
+  final String? lastHeard;
+
+  /// A fala atual acabou: acertou ou gastou as tentativas.
+  bool get turnResolved =>
+      (lastGrade?.exact ?? false) || attempts >= maxSpeechAttempts;
+
   LessonSession copyWith({
     LessonPhase? phase,
     int? learnIndex,
@@ -51,6 +81,11 @@ class LessonSession {
     int? dialogueMistakes,
     int? quizIndex,
     Map<String, String>? answers,
+    int? turnIndex,
+    int? attempts,
+    SpeechGrade? lastGrade,
+    String? lastHeard,
+    bool clearAttempts = false,
   }) =>
       LessonSession._(
         lesson: lesson,
@@ -61,6 +96,10 @@ class LessonSession {
         dialogueMistakes: dialogueMistakes ?? this.dialogueMistakes,
         quizIndex: quizIndex ?? this.quizIndex,
         answers: answers ?? this.answers,
+        turnIndex: turnIndex ?? this.turnIndex,
+        attempts: clearAttempts ? 0 : (attempts ?? this.attempts),
+        lastGrade: clearAttempts ? null : (lastGrade ?? this.lastGrade),
+        lastHeard: clearAttempts ? null : (lastHeard ?? this.lastHeard),
       );
 
   void _require(LessonPhase expected, String op) {
@@ -76,7 +115,12 @@ class LessonSession {
 
   DialogueNode get currentNode {
     _require(LessonPhase.dialogue, 'currentNode');
-    return lesson.dialogue.node(currentNodeId!);
+    return lesson.dialogue!.node(currentNodeId!);
+  }
+
+  ConversationTurn get currentTurn {
+    _require(LessonPhase.conversation, 'currentTurn');
+    return lesson.conversation!.turns[turnIndex];
   }
 
   QuizQuestion get currentQuestion {
@@ -89,9 +133,9 @@ class LessonSession {
     final next = learnIndex + 1;
     if (next >= lesson.vocab.length) {
       return copyWith(
-        phase: LessonPhase.dialogue,
+        phase: _afterLearn(lesson),
         learnIndex: lesson.vocab.length,
-        currentNodeId: lesson.dialogue.startNodeId,
+        currentNodeId: lesson.dialogue?.startNodeId,
       );
     }
     return copyWith(learnIndex: next);
@@ -135,16 +179,53 @@ class LessonSession {
     );
   }
 
-  int get correctCount => lesson.quiz
-      .where((q) => answers[q.id] == q.answer)
-      .length;
+  /// Corrige uma fala (dita ou digitada). Sem nenhuma palavra, ou com a fala
+  /// já encerrada, nada muda e nenhuma tentativa é gasta.
+  LessonSession attemptTurn(String heard) {
+    _require(LessonPhase.conversation, 'attemptTurn');
+    if (turnResolved || speechTokens(heard).isEmpty) return this;
+    final turn = currentTurn;
+    final text = heard.trim();
+    return copyWith(
+      attempts: attempts + 1,
+      lastGrade: gradeSpeech(text, turn.answers),
+      lastHeard: text,
+      // O servidor recebe sempre a última transcrição.
+      answers: {...answers, turn.id: text},
+    );
+  }
+
+  LessonSession nextTurn() {
+    _require(LessonPhase.conversation, 'nextTurn');
+    if (!turnResolved) throw StateError('A fala atual ainda não terminou');
+    final next = turnIndex + 1;
+    return copyWith(
+      turnIndex: next,
+      clearAttempts: true,
+      phase: next >= lesson.conversation!.turns.length
+          ? LessonPhase.finished
+          : LessonPhase.conversation,
+    );
+  }
+
+  int get correctCount {
+    final talk = lesson.conversation;
+    if (talk != null) {
+      return talk.turns
+          .where((t) => gradeSpeech(answers[t.id] ?? '', t.answers).exact)
+          .length;
+    }
+    return lesson.quiz.where((q) => answers[q.id] == q.answer).length;
+  }
 
   /// Ids dos nós percorridos seguindo só escolhas corretas (com guarda de ciclo).
   List<String> get _correctPath {
     final path = <String>[];
-    var id = lesson.dialogue.startNodeId;
+    final dialogue = lesson.dialogue;
+    if (dialogue == null) return path;
+    var id = dialogue.startNodeId;
     while (!path.contains(id)) {
-      final node = lesson.dialogue.nodes.where((n) => n.id == id).firstOrNull;
+      final node = dialogue.nodes.where((n) => n.id == id).firstOrNull;
       if (node == null) break;
       path.add(id);
       final c = node.choices.where((c) => c.correct).firstOrNull;
@@ -154,15 +235,19 @@ class LessonSession {
     return path;
   }
 
-  /// Progresso 0..1 somando as três fases; erros no diálogo não o alteram.
+  /// Progresso 0..1 somando as fases; erros no diálogo ou na fala não o alteram.
   double get progress {
     final path = _correctPath;
-    final total = lesson.vocab.length + path.length + lesson.quiz.length;
+    final total = lesson.vocab.length +
+        path.length +
+        lesson.quiz.length +
+        (lesson.conversation?.turns.length ?? 0);
     if (total == 0) return 1;
     final done = switch (phase) {
       LessonPhase.learn => learnIndex,
       LessonPhase.dialogue =>
         lesson.vocab.length + path.indexOf(currentNodeId!).clamp(0, path.length),
+      LessonPhase.conversation => lesson.vocab.length + turnIndex,
       LessonPhase.quiz => lesson.vocab.length + path.length + quizIndex,
       LessonPhase.finished => total,
     };

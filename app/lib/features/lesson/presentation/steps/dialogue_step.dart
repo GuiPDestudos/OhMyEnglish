@@ -7,9 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/speech/stt_service.dart';
 import '../../../../core/speech/tts_service.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../domain/answer_matcher.dart';
 import '../../domain/lesson.dart';
 import '../../domain/lesson_session.dart';
+import '../../domain/speech_grader.dart';
+import 'chat_bubble.dart';
 import 'feedback_banner.dart';
 
 void _haptic(bool correct) {
@@ -110,24 +111,27 @@ class _DialogueStepState extends ConsumerState<DialogueStep> {
     if (!mounted) return;
     setState(() => _listening = false);
 
-    Choice? best;
-    var bestScore = 0.0;
+    // Só vale a frase inteira e certa: gramática errada não passa.
+    Choice? match;
+    var almost = false;
     if (heard != null) {
-      final h = AnswerMatcher.normalize(heard);
       for (final c in widget.node.choices) {
-        final e = AnswerMatcher.normalize(c.text);
-        if (h.isEmpty || e.isEmpty) continue;
-        final score = AnswerMatcher.similarity(h, e);
-        if (score > bestScore) {
-          bestScore = score;
-          best = c;
+        final grade = gradeSpeech(heard, [c.text]);
+        if (grade.exact) {
+          match = c;
+          break;
         }
+        almost = almost || grade.close;
       }
     }
-    if (best != null && AnswerMatcher.matches(heard!, best.text)) {
-      _choose(best);
+    if (match != null) {
+      _choose(match);
     } else {
-      setState(() => _micMessage = 'Não entendi, tente de novo ou toque numa opção.');
+      setState(
+        () => _micMessage = almost
+            ? 'Quase! Tente falar a frase inteira.'
+            : 'Não entendi, tente de novo ou toque numa opção.',
+      );
     }
   }
 
@@ -142,7 +146,7 @@ class _DialogueStepState extends ConsumerState<DialogueStep> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final d = widget.lesson.dialogue;
+    final d = widget.lesson.dialogue!;
     final wrong = widget.wrongFeedback;
     final showWrong = _wrongIds.isNotEmpty && wrong != null && !wrong.correct;
 
@@ -161,14 +165,14 @@ class _DialogueStepState extends ConsumerState<DialogueStep> {
               ),
               const SizedBox(height: Gaps.m),
               for (final (isUser, text) in _history)
-                _Bubble(
+                ChatBubble(
                   text: text,
                   isUser: isUser,
                   emoji: d.characterEmoji,
                   name: d.characterName,
                   faded: true,
                 ),
-              _Bubble(
+              ChatBubble(
                 text: widget.node.text,
                 isUser: false,
                 emoji: d.characterEmoji,
@@ -246,71 +250,6 @@ class _DialogueStepState extends ConsumerState<DialogueStep> {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _Bubble extends StatelessWidget {
-  const _Bubble({
-    required this.text,
-    required this.isUser,
-    required this.emoji,
-    required this.name,
-    this.trailing,
-    this.faded = false,
-  });
-
-  final String text;
-  final bool isUser;
-  final String emoji;
-  final String name;
-  final Widget? trailing;
-  final bool faded;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final bg = isUser
-        ? theme.colorScheme.primary
-        : theme.colorScheme.surfaceContainerHighest;
-    final fg = isUser ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface;
-    final bubble = Flexible(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: Gaps.m, vertical: Gaps.s + 4),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(AppTheme.radius),
-        ),
-        child: Text(
-          text,
-          style: theme.textTheme.titleMedium?.copyWith(color: fg),
-        ),
-      ),
-    );
-    return Opacity(
-      opacity: faded ? 0.65 : 1,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          mainAxisAlignment:
-              isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (!isUser) ...[
-              Semantics(
-                label: name,
-                child: CircleAvatar(
-                  backgroundColor: theme.colorScheme.secondaryContainer,
-                  child: Text(emoji, style: const TextStyle(fontSize: 22)),
-                ),
-              ),
-              const SizedBox(width: Gaps.s),
-            ],
-            bubble,
-            ?trailing,
-          ],
-        ),
-      ),
     );
   }
 }

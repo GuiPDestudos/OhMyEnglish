@@ -38,7 +38,7 @@ void main() {
       expect(l.vocab, hasLength(6));
       expect(l.quiz, hasLength(5));
       expect(l.quiz[1].type, QuizType.audioToImage);
-      expect(l.dialogue.nodes, hasLength(3));
+      expect(l.dialogue!.nodes, hasLength(3));
       expect(l.speakingEnabled, isFalse);
     });
     test('campo ausente lança FormatException citando o campo', () {

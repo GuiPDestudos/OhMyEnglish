@@ -1,0 +1,20 @@
+[
+  {"name":"igual","heard":"i have a reservation","answers":["I have a reservation."],"exact":true,"close":false,"score":1,"bestAnswer":"I have a reservation.","missing":[],"extras":[]},
+  {"name":"gramática errada não passa","heard":"I has a reservation","answers":["I have a reservation."],"exact":false,"close":true,"score":0.75,"bestAnswer":"I have a reservation.","missing":["have"],"extras":[]},
+  {"name":"artigo faltando","heard":"I have reservation","answers":["I have a reservation."],"exact":false,"close":true,"score":0.75,"bestAnswer":"I have a reservation.","missing":["a"],"extras":[]},
+  {"name":"contração equivale à forma cheia","heard":"I am running late, it is raining","answers":["I'm running late, it's raining"],"exact":true,"close":false,"score":1,"bestAnswer":"I'm running late, it's raining","missing":[],"extras":[]},
+  {"name":"aspas curvas e negação","heard":"I don’t know","answers":["I do not know"],"exact":true,"close":false,"score":1,"bestAnswer":"I do not know","missing":[],"extras":[]},
+  {"name":"reduções faladas","heard":"yeah I wanna go","answers":["Yes, I want to go"],"exact":true,"close":false,"score":1,"bestAnswer":"Yes, I want to go","missing":[],"extras":[]},
+  {"name":"cortesia a mais não custa","heard":"well I need a towel please","answers":["I need a towel"],"exact":true,"close":false,"score":1,"bestAnswer":"I need a towel","missing":[],"extras":[]},
+  {"name":"hesitação é ignorada","heard":"um I need uh a towel","answers":["I need a towel"],"exact":true,"close":false,"score":1,"bestAnswer":"I need a towel","missing":[],"extras":[]},
+  {"name":"palavra a mais custa","heard":"I need a big towel","answers":["I need a towel"],"exact":false,"close":true,"score":0.75,"bestAnswer":"I need a towel","missing":[],"extras":["big"]},
+  {"name":"escolhe a melhor resposta","heard":"just water thanks","answers":["I'd like a soda","Just water, thanks"],"exact":true,"close":false,"score":1,"bestAnswer":"Just water, thanks","missing":[],"extras":[]},
+  {"name":"curinga com duas palavras","heard":"my name is Ana Souza","answers":["My name is {*}"],"exact":true,"close":false,"score":1,"bestAnswer":"My name is {*}","missing":[],"extras":[]},
+  {"name":"curinga exige ao menos uma palavra","heard":"my name is","answers":["My name is {*}"],"exact":false,"close":true,"score":0.75,"bestAnswer":"My name is {*}","missing":["…"],"extras":[]},
+  {"name":"numeral equivale à palavra","heard":"a table for 2","answers":["A table for two, please"],"exact":false,"close":true,"score":0.8,"bestAnswer":"A table for two, please","missing":["please"],"extras":[]},
+  {"name":"junto ou separado","heard":"I need to check-in my carry on","answers":["I need to checkin my carryon"],"exact":true,"close":false,"score":1,"bestAnswer":"I need to checkin my carryon","missing":[],"extras":[]},
+  {"name":"nada a ver","heard":"the weather is nice","answers":["I lost my passport"],"exact":false,"close":false,"score":0,"bestAnswer":"I lost my passport","missing":["I","lost","my","passport"],"extras":["the","weather","is","nice"],"skipDetail":true},
+  {"name":"vazio","heard":"  ","answers":["I lost my passport","My passport is gone"],"exact":false,"close":false,"score":0,"bestAnswer":"I lost my passport","missing":["I","lost","my","passport"],"extras":[]},
+  {"name":"palavra composta junta, com cortesia a mais","heard":"yes I'm a backend developer","answers":["I'm a back end developer"],"exact":true,"close":false,"score":1,"bestAnswer":"I'm a back end developer","missing":[],"extras":[]},
+  {"name":"palavra composta separada, com erro em outra palavra","heard":"I are a back end developer","answers":["I'm a backend developer"],"exact":false,"close":true,"score":0.8,"bestAnswer":"I'm a backend developer","missing":["I'm"],"extras":[]}
+]

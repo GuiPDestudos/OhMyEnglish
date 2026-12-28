@@ -79,6 +79,17 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              if (progress != null) ...[
+                const SizedBox(height: Gaps.m),
+                _DailyGoalCard(
+                  dailyXp: progress.dailyXp,
+                  dailyGoal: progress.dailyGoal,
+                ),
+                if (progress.reviewCount > 0) ...[
+                  const SizedBox(height: Gaps.s),
+                  _ReviewCard(count: progress.reviewCount),
+                ],
+              ],
               const SizedBox(height: Gaps.l),
               AsyncView<List<TrackSummary>>(
                 value: tracks,
@@ -141,11 +152,12 @@ class _TracksContent extends ConsumerWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: others.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             mainAxisSpacing: Gaps.s,
             crossAxisSpacing: Gaps.s,
-            mainAxisExtent: 156,
+            // A parte de texto cresce com a fonte do aparelho.
+            mainAxisExtent: 96 + MediaQuery.textScalerOf(context).scale(60),
           ),
           itemBuilder: (_, i) => _TrackTile(
             track: others[i],
@@ -272,11 +284,87 @@ class _TrackTile extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 '$done/$total lições',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall,
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _DailyGoalCard extends StatelessWidget {
+  const _DailyGoalCard({required this.dailyXp, required this.dailyGoal});
+
+  final int dailyXp;
+  final int dailyGoal;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final reached = dailyXp >= dailyGoal;
+    final text = '$dailyXp de $dailyGoal XP';
+    return Card(
+      child: Semantics(
+        container: true,
+        label: reached ? 'Meta do dia batida: $text' : 'Meta do dia: $text',
+        excludeSemantics: true,
+        child: Padding(
+          padding: const EdgeInsets.all(Gaps.m),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: Gaps.s,
+                children: [
+                  Text(
+                    'Meta do dia',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(text, style: theme.textTheme.titleMedium),
+                ],
+              ),
+              const SizedBox(height: Gaps.s),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: dailyGoal <= 0
+                      ? 0
+                      : (dailyXp / dailyGoal).clamp(0.0, 1.0),
+                  minHeight: 12,
+                ),
+              ),
+              if (reached) ...[
+                const SizedBox(height: Gaps.s),
+                const Text('Meta batida! Mandou muito bem. 🎯'),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({required this.count});
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        minTileHeight: 64,
+        leading: const Icon(Icons.replay_rounded),
+        title: Text('Revisar palavras ($count)'),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => context.push(Routes.review),
       ),
     );
   }

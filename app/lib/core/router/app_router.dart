@@ -10,6 +10,7 @@ import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/lesson/presentation/lesson_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/review/presentation/review_screen.dart';
 import '../../features/tracks/presentation/home_screen.dart';
 import '../../features/tracks/presentation/track_screen.dart';
 
@@ -20,6 +21,7 @@ abstract final class Routes {
   static const onboarding = '/onboarding';
   static const home = '/home';
   static const profile = '/profile';
+  static const review = '/review';
   static String track(String id) => '/tracks/$id';
   static String lesson(String id) => '/lessons/$id';
 }
@@ -72,6 +74,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/lessons/:lessonId',
         builder: (_, s) => LessonScreen(lessonId: s.pathParameters['lessonId']!),
       ),
+      GoRoute(path: Routes.review, builder: (_, _) => const ReviewScreen()),
       GoRoute(
         path: Routes.profile,
         builder: (_, _) => const ProfileScreen(),
