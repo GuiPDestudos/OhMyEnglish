@@ -1,0 +1,259 @@
+{
+  "id": "travel-11",
+  "trackId": "travel",
+  "order": 11,
+  "title": "Hotel check-in",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "reservation",
+      "meaningPt": "reserva",
+      "emoji": "📒",
+      "imageQuery": "hotel reception desk with a booking book",
+      "example": "I have a reservation."
+    },
+    {
+      "id": "v2",
+      "term": "front desk",
+      "meaningPt": "recepção",
+      "emoji": "🛎️",
+      "imageQuery": "hotel front desk with a service bell",
+      "example": "Ask at the front desk."
+    },
+    {
+      "id": "v3",
+      "term": "key card",
+      "meaningPt": "cartão-chave",
+      "emoji": "💳",
+      "imageQuery": "hotel key card in a hand",
+      "example": "My key card doesn't work."
+    },
+    {
+      "id": "v4",
+      "term": "elevator",
+      "meaningPt": "elevador",
+      "emoji": "🛗",
+      "imageQuery": "hotel elevator doors",
+      "example": "The elevator is on the right."
+    },
+    {
+      "id": "v5",
+      "term": "breakfast",
+      "meaningPt": "café da manhã",
+      "emoji": "🥞",
+      "imageQuery": "hotel breakfast buffet",
+      "example": "Is breakfast included?"
+    },
+    {
+      "id": "v6",
+      "term": "floor",
+      "meaningPt": "andar",
+      "emoji": "🏢",
+      "imageQuery": "floor number sign in a hotel hallway",
+      "example": "My room is on the third floor."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Priya",
+    "characterEmoji": "👩‍💼",
+    "settingPt": "Você chega à recepção do hotel.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi, welcome! How can I help you?",
+        "translationPt": "Olá, bem-vindo! Como posso ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hi! Help me, I am a reservation.",
+            "correct": false,
+            "feedbackPt": "Você tem uma reserva, não é uma.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Hi! I have a reserve in the name Silva.",
+            "correct": false,
+            "feedbackPt": "\"Reserve\" é verbo ou reserva de estoque: aqui é \"reservation\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Hi! I have a reservation under Silva.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Under\" + sobrenome é como se diz em nome de quem está.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Found it. Three nights. You're in room three-oh-five, on the third floor.",
+        "translationPt": "Achei. Três noites. Você está no quarto 305, no terceiro andar.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Great. Where is the lift me up?",
+            "correct": false,
+            "feedbackPt": "Não existe essa expressão: diga \"elevator\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Great. I am the third.",
+            "correct": false,
+            "feedbackPt": "Isso não responde nada sobre o quarto.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Great. Where's the elevator?",
+            "correct": true,
+            "feedbackPt": "Boa! Próximo passo natural: achar o elevador.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Right around the corner. Here's your key card.",
+        "translationPt": "Logo ali virando. Aqui está o seu cartão-chave.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Thanks. Is breakfast included?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Pergunta essencial no check-in.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Thanks. I don't want your card.",
+            "correct": false,
+            "feedbackPt": "Sem o cartão você não entra no quarto.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Thanks. Has coffee of the morning?",
+            "correct": false,
+            "feedbackPt": "Café da manhã é \"breakfast\", não tradução ao pé da letra.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yes, from seven to ten, right next to the front desk.",
+        "translationPt": "Sim, das 7 às 10, ao lado da recepção.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "At seven and ten o'clock only, yes?",
+            "correct": false,
+            "feedbackPt": "É um intervalo (\"from... to\"), e ela já explicou.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Awesome, see you in the morning.",
+            "correct": true,
+            "feedbackPt": "Natural! Despedida leve e simpática.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome, I see you on the morning.",
+            "correct": false,
+            "feedbackPt": "O certo é \"see you in the morning\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "floor",
+        "key card",
+        "elevator",
+        "front desk"
+      ],
+      "answer": "front desk"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "My room is on the third ___. (andar)",
+      "options": [
+        "front desk",
+        "breakfast",
+        "elevator",
+        "floor"
+      ],
+      "answer": "floor"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "breakfast",
+        "reservation",
+        "floor",
+        "elevator"
+      ],
+      "answer": "breakfast"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v6",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The ___ is on the right. (elevador)",
+      "options": [
+        "breakfast",
+        "key card",
+        "elevator",
+        "reservation"
+      ],
+      "answer": "elevator"
+    }
+  ]
+}

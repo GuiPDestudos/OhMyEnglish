@@ -1,0 +1,259 @@
+{
+  "id": "work-27",
+  "trackId": "work",
+  "order": 27,
+  "title": "What comes first",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "priority",
+      "meaningPt": "prioridade",
+      "emoji": "🥇",
+      "imageQuery": "gold medal",
+      "example": "What's the top priority today?"
+    },
+    {
+      "id": "v2",
+      "term": "juggle",
+      "meaningPt": "equilibrar várias coisas",
+      "emoji": "🤹",
+      "imageQuery": "juggler with several balls",
+      "example": "I'm trying to juggle three projects."
+    },
+    {
+      "id": "v3",
+      "term": "back burner",
+      "meaningPt": "para segundo plano",
+      "emoji": "🍲",
+      "imageQuery": "pot simmering on the back of a stove",
+      "example": "Let's put that on the back burner."
+    },
+    {
+      "id": "v4",
+      "term": "drop everything",
+      "meaningPt": "largar tudo",
+      "emoji": "🫳",
+      "imageQuery": "papers falling from a hand",
+      "example": "Don't drop everything just for this."
+    },
+    {
+      "id": "v5",
+      "term": "bandwidth",
+      "meaningPt": "tempo e energia disponíveis",
+      "emoji": "🛣️",
+      "imageQuery": "wide highway with many lanes",
+      "example": "I don't have the bandwidth right now."
+    },
+    {
+      "id": "v6",
+      "term": "by end of day",
+      "meaningPt": "até o fim do expediente",
+      "emoji": "🌇",
+      "imageQuery": "city office buildings at sunset",
+      "example": "I need it by end of day."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Kate",
+    "characterEmoji": "👩🏼‍💻",
+    "settingPt": "A Kate chega com mais um pedido quando você já está cheio de coisas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Can you also build the sales report by end of day?",
+        "translationPt": "Você consegue fazer também o relatório de vendas até o fim do dia?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I am playing juggling in the circus today.",
+            "correct": false,
+            "feedbackPt": "\"Juggling\" aqui é figurado: várias tarefas ao mesmo tempo.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I can make it until the end of the day ever.",
+            "correct": false,
+            "feedbackPt": "\"By end of day\" é o prazo; \"until ever\" não existe.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm juggling a lot right now. Which one is the priority?",
+            "correct": true,
+            "feedbackPt": "Sinaliza o limite e pede uma decisão.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Honestly, the report. The boss needs it for tomorrow.",
+        "translationPt": "Sinceramente, o relatório. A chefe precisa para amanhã.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Then the boss is my priority personal.",
+            "correct": false,
+            "feedbackPt": "A ordem está errada e não diz o que será adiado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Okay, then I'll put the redesign on the back burner.",
+            "correct": true,
+            "feedbackPt": "Mostra o que vai ficar para depois.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Okay, I'll burn the back of the redesign.",
+            "correct": false,
+            "feedbackPt": "\"Back burner\" é deixar em segundo plano, não queimar.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Perfect. Do you need any help with the numbers?",
+        "translationPt": "Perfeito. Precisa de ajuda com os números?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "If Leo has the broad band internet.",
+            "correct": false,
+            "feedbackPt": "\"Bandwidth\" aqui é tempo disponível, não internet.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, I need that Leo helps me of numbers.",
+            "correct": false,
+            "feedbackPt": "Tradução literal; diga \"I could use Leo's help\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "If Leo has the bandwidth, that'd be great.",
+            "correct": true,
+            "feedbackPt": "Aceita ajuda sem impor nada ao colega.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I'll ask him. Want me to tell the design team you're delayed?",
+        "translationPt": "Vou perguntar. Quer que eu avise o pessoal do design que você vai atrasar?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll let them know myself, but thanks.",
+            "correct": true,
+            "feedbackPt": "Assume a comunicação e agradece a oferta.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'll leave them to know.",
+            "correct": false,
+            "feedbackPt": "Avisar é \"let them know\", não \"leave\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, delay the design team.",
+            "correct": false,
+            "feedbackPt": "Ela quer saber quem avisa, não quem você quer atrasar.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "drop everything",
+        "back burner",
+        "bandwidth",
+        "by end of day"
+      ],
+      "answer": "by end of day"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v5",
+        "v1"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "What's the top ___ today? (prioridade)",
+      "options": [
+        "drop everything",
+        "bandwidth",
+        "juggle",
+        "priority"
+      ],
+      "answer": "priority"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "juggle",
+        "by end of day",
+        "back burner",
+        "priority"
+      ],
+      "answer": "juggle"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v5",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Don't ___ just for this. (largar tudo)",
+      "options": [
+        "drop everything",
+        "bandwidth",
+        "juggle",
+        "back burner"
+      ],
+      "answer": "drop everything"
+    }
+  ]
+}

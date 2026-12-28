@@ -59,6 +59,19 @@ function isWikimediaUrl(u: unknown): u is string {
   }
 }
 
+export class WikimediaHttpError extends Error {
+  constructor(
+    readonly status: number,
+    readonly retryAfter: string | null,
+  ) {
+    super(`wikimedia HTTP ${status}`);
+    this.name = "WikimediaHttpError";
+  }
+}
+
+const BUSY_CODES = new Set(["cirrussearch-too-busy-error", "ratelimited", "maxlag"]);
+const BUSY_RETRY_SECONDS = "15";
+
 export async function searchWikimedia(q: string, fetchImpl: typeof fetch): Promise<WebImage[]> {
   const params = new URLSearchParams({
     action: "query",
@@ -75,8 +88,11 @@ export async function searchWikimedia(q: string, fetchImpl: typeof fetch): Promi
     headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
     signal: AbortSignal.timeout(5000),
   });
-  if (!res.ok) throw new Error(`wikimedia HTTP ${res.status}`);
+  if (!res.ok) throw new WikimediaHttpError(res.status, res.headers.get("retry-after"));
   const data = (await res.json()) as { error?: unknown; query?: { pages?: Record<string, Page> } };
+  // Sobrecarga também chega como erro dentro de um 200: vale a mesma pausa de um 503, só que curta.
+  const code = (data.error as { code?: unknown } | undefined)?.code;
+  if (typeof code === "string" && BUSY_CODES.has(code)) throw new WikimediaHttpError(503, BUSY_RETRY_SECONDS);
   if (data.error) throw new Error(`wikimedia API error: ${JSON.stringify(data.error).slice(0, 200)}`);
   // Sem `query` = busca sem resultados (resposta legítima): lista vazia.
   const pages = Object.values(data.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));

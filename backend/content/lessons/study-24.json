@@ -1,0 +1,259 @@
+{
+  "id": "study-24",
+  "trackId": "study",
+  "order": 24,
+  "title": "No cheating",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "cheat",
+      "meaningPt": "colar, trapacear",
+      "emoji": "👀",
+      "imageQuery": "student peeking at a classmate's test",
+      "example": "I would never cheat on a test."
+    },
+    {
+      "id": "v2",
+      "term": "cheat sheet",
+      "meaningPt": "cola (papelzinho)",
+      "emoji": "🤏",
+      "imageQuery": "tiny folded paper with small notes hidden in a hand",
+      "example": "He hid a cheat sheet in his sleeve."
+    },
+    {
+      "id": "v3",
+      "term": "proctor",
+      "meaningPt": "fiscal de prova",
+      "emoji": "🕵️",
+      "imageQuery": "supervisor walking between desks during an exam",
+      "example": "The proctor is watching us."
+    },
+    {
+      "id": "v4",
+      "term": "get caught",
+      "meaningPt": "ser pego",
+      "emoji": "🚨",
+      "imageQuery": "teacher confronting a student during a test",
+      "example": "You'll get caught."
+    },
+    {
+      "id": "v5",
+      "term": "honor code",
+      "meaningPt": "código de honestidade",
+      "emoji": "📜",
+      "imageQuery": "student signing an official pledge",
+      "example": "We all signed the honor code."
+    },
+    {
+      "id": "v6",
+      "term": "on your own",
+      "meaningPt": "por conta própria",
+      "emoji": "🧍",
+      "imageQuery": "person working alone at a desk",
+      "example": "You have to do it on your own."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Derek",
+    "characterEmoji": "🧑‍🦲",
+    "settingPt": "Antes da prova, um colega faz uma proposta errada.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Psst. Can I copy your answers during the test?",
+        "translationPt": "Psiu. Posso copiar suas respostas na prova?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure, I drink copies every day.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido nem responde ao pedido.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sorry, I don't think that's a good idea.",
+            "correct": true,
+            "feedbackPt": "Recusa clara e sem briga.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sorry, I don't think that's a good idea not.",
+            "correct": false,
+            "feedbackPt": "O \"not\" no fim inverte e quebra a frase.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Come on! I made a cheat sheet, but it's tiny.",
+        "translationPt": "Qual é! Fiz uma cola, mas é minúscula.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Nice! I love your bed sheets.",
+            "correct": false,
+            "feedbackPt": "\"Cheat sheet\" é cola, não lençol.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Don't do it. You could get caught.",
+            "correct": true,
+            "feedbackPt": "Conselho direto e amigo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Don't make it. You could be catched.",
+            "correct": false,
+            "feedbackPt": "O passado de \"catch\" é \"caught\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "But the proctor never looks back here.",
+        "translationPt": "Mas o fiscal nunca olha para cá.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "The proctor is my favorite food.",
+            "correct": false,
+            "feedbackPt": "Proctor é o fiscal da prova.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It's still paste. We signed the code.",
+            "correct": false,
+            "feedbackPt": "\"Colar\" na prova é \"cheat\", não \"paste\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "It's still cheating. We signed the honor code.",
+            "correct": true,
+            "feedbackPt": "\"Still\" reforça: continua sendo errado.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Fine, you're right. But I'm going to fail.",
+        "translationPt": "Tá, você tem razão. Mas vou reprovar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Not if we will study together yesterday.",
+            "correct": false,
+            "feedbackPt": "Depois de \"if\" não se usa \"will\", e \"yesterday\" é passado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Not if we study together right now.",
+            "correct": true,
+            "feedbackPt": "Recusa a cola e oferece ajuda de verdade.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Congratulations on failing!",
+            "correct": false,
+            "feedbackPt": "Comemorar a reprovação não faz sentido aqui.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cheat",
+        "honor code",
+        "cheat sheet",
+        "get caught"
+      ],
+      "answer": "cheat"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v6",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "He hid a ___ in his sleeve. (cola (papelzinho))",
+      "options": [
+        "cheat sheet",
+        "cheat",
+        "proctor",
+        "on your own"
+      ],
+      "answer": "cheat sheet"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "on your own",
+        "get caught",
+        "proctor",
+        "cheat"
+      ],
+      "answer": "proctor"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "You have to do it ___. (por conta própria)",
+      "options": [
+        "proctor",
+        "on your own",
+        "honor code",
+        "get caught"
+      ],
+      "answer": "on your own"
+    }
+  ]
+}

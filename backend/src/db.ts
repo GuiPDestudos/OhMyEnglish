@@ -37,6 +37,25 @@ const MIGRATIONS: Migration[] = [
       db.exec("ALTER TABLE lesson_progress ADD COLUMN last_xp_at TEXT");
     }
   },
+  // v3: meta diária de XP e revisão das palavras erradas.
+  `
+  ALTER TABLE users ADD COLUMN daily_goal INTEGER NOT NULL DEFAULT 100 CHECK(daily_goal IN (50, 100, 200));
+  ALTER TABLE users ADD COLUMN daily_xp INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN daily_xp_date TEXT;
+  CREATE TABLE review_items (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    lesson_id TEXT NOT NULL,
+    vocab_id TEXT NOT NULL,
+    box INTEGER NOT NULL CHECK(box BETWEEN 0 AND 1),
+    due_at TEXT NOT NULL,
+    PRIMARY KEY(user_id, lesson_id, vocab_id)
+  );
+  CREATE INDEX review_items_due ON review_items (user_id, due_at);
+  `,
+  // v4: cache das buscas de imagem, para não repetir chamadas ao Wikimedia a cada reinício.
+  `
+  CREATE TABLE image_cache (query TEXT PRIMARY KEY, images TEXT NOT NULL, expires_at TEXT NOT NULL);
+  `,
 ];
 
 export function openDb(dbPath: string): Db {

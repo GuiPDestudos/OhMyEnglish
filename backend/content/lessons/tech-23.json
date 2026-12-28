@@ -1,0 +1,259 @@
+{
+  "id": "tech-23",
+  "trackId": "tech",
+  "order": 23,
+  "title": "Rolling back a release",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "roll back",
+      "meaningPt": "voltar à versão anterior",
+      "emoji": "⏪",
+      "imageQuery": "rewind button on a player",
+      "example": "We need to roll back now."
+    },
+    {
+      "id": "v2",
+      "term": "release",
+      "meaningPt": "versão lançada",
+      "emoji": "📦",
+      "imageQuery": "sealed package ready to ship",
+      "example": "The new release went out an hour ago."
+    },
+    {
+      "id": "v3",
+      "term": "break",
+      "meaningPt": "quebrar",
+      "emoji": "🔨",
+      "imageQuery": "hammer breaking a glass",
+      "example": "Did this change break the login?"
+    },
+    {
+      "id": "v4",
+      "term": "safe",
+      "meaningPt": "seguro, sem risco",
+      "emoji": "🦺",
+      "imageQuery": "worker wearing a safety vest",
+      "example": "Is it safe to go back?"
+    },
+    {
+      "id": "v5",
+      "term": "migration",
+      "meaningPt": "mudança na estrutura do banco",
+      "emoji": "🦆",
+      "imageQuery": "flock of birds migrating",
+      "example": "This release has a migration."
+    },
+    {
+      "id": "v6",
+      "term": "hotfix",
+      "meaningPt": "correção urgente em produção",
+      "emoji": "🚒",
+      "imageQuery": "fire truck rushing on a street",
+      "example": "We'll send a hotfix tonight."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Claire",
+    "characterEmoji": "👩🏼‍💼",
+    "settingPt": "Depois do lançamento, a Claire percebe que o login parou.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The login stopped working right after the release. What now?",
+        "translationPt": "O login parou logo depois do lançamento. E agora?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I think we should to roll back.",
+            "correct": false,
+            "feedbackPt": "Depois de \"should\" não se usa \"to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I think we should roll back first and investigate later.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Primeiro estanca o problema.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Now it's three o'clock.",
+            "correct": false,
+            "feedbackPt": "\"What now?\" pergunta o que fazer, não as horas.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Is it safe? Was there a migration in this one?",
+        "translationPt": "É seguro? Teve migration nesta versão?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, the birds left last winter.",
+            "correct": false,
+            "feedbackPt": "\"Migration\" aqui é mudança no banco de dados.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "No migration this time, so going back is safe.",
+            "correct": true,
+            "feedbackPt": "Isso! Sem mudança no banco, voltar é simples.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "No have migration this time.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito: \"There's no migration\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Alright, go for it. Tell me when it's done.",
+        "translationPt": "Certo, manda ver. Me avisa quando terminar.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I will tell you when it will be done.",
+            "correct": false,
+            "feedbackPt": "Depois de \"when\" o inglês usa o presente: \"when it's done\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Rolling back now. Give me two minutes.",
+            "correct": true,
+            "feedbackPt": "Curto e claro, como deve ser numa crise.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Why don't you do it yourself?",
+            "correct": false,
+            "feedbackPt": "Responder assim numa crise é grosseiro.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Login works again! What about the bug itself?",
+        "translationPt": "O login voltou! E o bug em si?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll find what breaked it.",
+            "correct": false,
+            "feedbackPt": "O passado de \"break\" é \"broke\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'll find what broke it and send a hotfix.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Causa primeiro, correção depois.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "The bug can stay there forever.",
+            "correct": false,
+            "feedbackPt": "O erro precisa ser corrigido antes do próximo lançamento.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hotfix",
+        "break",
+        "migration",
+        "release"
+      ],
+      "answer": "release"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "We'll send a ___ tonight. (correção urgente em produção)",
+      "options": [
+        "release",
+        "roll back",
+        "safe",
+        "hotfix"
+      ],
+      "answer": "hotfix"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hotfix",
+        "migration",
+        "roll back",
+        "safe"
+      ],
+      "answer": "safe"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v5"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "This release has a ___. (mudança na estrutura do banco)",
+      "options": [
+        "break",
+        "hotfix",
+        "roll back",
+        "migration"
+      ],
+      "answer": "migration"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "basics-05",
+  "trackId": "basics",
+  "order": 5,
+  "title": "Say that again?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "sorry?",
+      "meaningPt": "como? / o quê?",
+      "emoji": "🤨",
+      "imageQuery": "person cupping ear to hear",
+      "example": "Sorry? I didn't get your name."
+    },
+    {
+      "id": "v2",
+      "term": "one more time",
+      "meaningPt": "mais uma vez",
+      "emoji": "🔁",
+      "imageQuery": "teacher gesturing to repeat",
+      "example": "Can you say that one more time?"
+    },
+    {
+      "id": "v3",
+      "term": "slow down",
+      "meaningPt": "fala mais devagar",
+      "emoji": "🐢",
+      "imageQuery": "hand gesture asking to slow down",
+      "example": "Could you slow down a little?"
+    },
+    {
+      "id": "v4",
+      "term": "loud",
+      "meaningPt": "alto (som)",
+      "emoji": "🔊",
+      "imageQuery": "loud speakers at a party",
+      "example": "The music is so loud in here."
+    },
+    {
+      "id": "v5",
+      "term": "catch that",
+      "meaningPt": "entender o que foi dito",
+      "emoji": "🎣",
+      "imageQuery": "person leaning in to listen",
+      "example": "I didn't catch that, sorry."
+    },
+    {
+      "id": "v6",
+      "term": "spell",
+      "meaningPt": "soletrar",
+      "emoji": "🔤",
+      "imageQuery": "alphabet letter blocks",
+      "example": "How do you spell your last name?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Tasha",
+    "characterEmoji": "👩🏾",
+    "settingPt": "A música está alta na festa e você mal ouve a Tasha.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! I'm Tasha, Ben's roommate!",
+        "translationPt": "Oi! Eu sou a Tasha, colega de casa do Ben!",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sorry? I didn't catch that.",
+            "correct": true,
+            "feedbackPt": "Isso! É o jeito educado e natural de pedir para repetir.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I didn't caught that.",
+            "correct": false,
+            "feedbackPt": "Depois de \"didn't\" o verbo volta ao normal: \"catch\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "What? Repeat!",
+            "correct": false,
+            "feedbackPt": "Soa como uma ordem, meio grosseiro com quem acabou de chegar.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I said I'm Tasha! It's so loud in here!",
+        "translationPt": "Eu disse que sou a Tasha! Que barulho aqui!",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, is very high.",
+            "correct": false,
+            "feedbackPt": "Volume é \"loud\", e a frase precisa do \"it\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I know! Nice to meet you, Tasha.",
+            "correct": true,
+            "feedbackPt": "Boa! Concorde sobre o barulho e cumprimente.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Nice to know you, Tasha.",
+            "correct": false,
+            "feedbackPt": "Ao ser apresentado se diz \"nice to meet you\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "So what do you do when you're not at parties, like, on a normal weekend or whatever?",
+        "translationPt": "Então o que cê faz quando não tá em festa, tipo, num fim de semana normal, sei lá?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Whoa, can you slow down a little?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Slow down\" pede para falar mais devagar.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Can you speak more slow, please, madam?",
+            "correct": false,
+            "feedbackPt": "\"Madam\" numa festa soa estranho, e o certo é \"more slowly\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I do.",
+            "correct": false,
+            "feedbackPt": "Você não entendeu a pergunta, então não dá para concordar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Sure. What do you do for fun?",
+        "translationPt": "Claro. O que você faz pra se divertir?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I play soccer and watch shows.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Duas atividades simples já dão assunto.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I make sports on the weekend.",
+            "correct": false,
+            "feedbackPt": "Com esporte se usa \"play\" ou \"do\", nunca \"make\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I am fun, thank you.",
+            "correct": false,
+            "feedbackPt": "Isso diz que você é divertido, não o que faz.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "loud",
+        "sorry?",
+        "spell",
+        "one more time"
+      ],
+      "answer": "one more time"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v6",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "How do you ___ your last name? (soletrar)",
+      "options": [
+        "loud",
+        "slow down",
+        "spell",
+        "one more time"
+      ],
+      "answer": "spell"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "spell",
+        "catch that",
+        "one more time",
+        "loud"
+      ],
+      "answer": "loud"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v1",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I didn't ___, sorry. (entender o que foi dito)",
+      "options": [
+        "one more time",
+        "sorry?",
+        "catch that",
+        "spell"
+      ],
+      "answer": "catch that"
+    }
+  ]
+}

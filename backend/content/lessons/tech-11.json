@@ -1,0 +1,259 @@
+{
+  "id": "tech-11",
+  "trackId": "tech",
+  "order": 11,
+  "title": "Code review comments",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "nit",
+      "meaningPt": "detalhe bem pequeno",
+      "emoji": "🔍",
+      "imageQuery": "magnifying glass over a tiny detail",
+      "example": "Just a nit: there's an extra space here."
+    },
+    {
+      "id": "v2",
+      "term": "LGTM",
+      "meaningPt": "pra mim está bom (looks good to me)",
+      "emoji": "👍",
+      "imageQuery": "hand giving a thumbs up",
+      "example": "LGTM, you can merge it."
+    },
+    {
+      "id": "v3",
+      "term": "approve",
+      "meaningPt": "aprovar",
+      "emoji": "✅",
+      "imageQuery": "green check mark stamp on paper",
+      "example": "I'll approve it after this change."
+    },
+    {
+      "id": "v4",
+      "term": "request changes",
+      "meaningPt": "pedir alterações",
+      "emoji": "📝",
+      "imageQuery": "person marking corrections on a paper",
+      "example": "I had to request changes this time."
+    },
+    {
+      "id": "v5",
+      "term": "readable",
+      "meaningPt": "fácil de ler",
+      "emoji": "👓",
+      "imageQuery": "reading glasses on an open book",
+      "example": "Short functions are more readable."
+    },
+    {
+      "id": "v6",
+      "term": "suggestion",
+      "meaningPt": "sugestão",
+      "emoji": "💬",
+      "imageQuery": "speech bubble sticky note",
+      "example": "I left a suggestion on line ten."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ruth",
+    "characterEmoji": "👩‍🦳",
+    "settingPt": "A Ruth revisou o seu código e veio comentar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I just looked at your code. Got a second to talk about it?",
+        "translationPt": "Acabei de ver seu código. Tem um segundo para falar dele?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "My code is perfect, so no.",
+            "correct": false,
+            "feedbackPt": "Recusar o retorno soa arrogante numa revisão.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sure, I have a second and a third.",
+            "correct": false,
+            "feedbackPt": "\"Got a second\" é pedir um momento, não contar segundos.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sure. How bad is it?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Um pouco de humor deixa a revisão leve.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Not bad at all! I left one suggestion about the long function.",
+        "translationPt": "Nada mal! Deixei uma sugestão sobre a função longa.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No, long functions are more beautiful.",
+            "correct": false,
+            "feedbackPt": "Contraria a revisão sem nenhum argumento técnico.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Thank you for your sugestion, I will think in it.",
+            "correct": false,
+            "feedbackPt": "O certo é \"suggestion\" e \"think about it\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, I saw it. Should I split it in two?",
+            "correct": true,
+            "feedbackPt": "Isso! Propor a solução mostra que você entendeu.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "That would make it more readable. There's also a nit with a variable name.",
+        "translationPt": "Isso deixaria mais legível. Tem também um detalhezinho num nome de variável.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Good catch. I'll renomeate it.",
+            "correct": false,
+            "feedbackPt": "\"Renomeate\" não existe: o verbo é \"rename\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Good catch. I'll rename it.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Good catch\" agradece quem percebeu o problema.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Catch what? I didn't throw anything.",
+            "correct": false,
+            "feedbackPt": "\"Good catch\" é sobre perceber um detalhe, não pegar um objeto.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Push those two changes and I'll approve it.",
+        "translationPt": "Suba essas duas mudanças e eu aprovo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Awesome, give me ten minutes.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Animado e com prazo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Please push them for me.",
+            "correct": false,
+            "feedbackPt": "A mudança é sua; ela pediu que você faça.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome, I'll push them since ten minutes.",
+            "correct": false,
+            "feedbackPt": "\"Since\" não indica prazo futuro; seria \"in ten minutes\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "request changes",
+        "nit",
+        "suggestion",
+        "readable"
+      ],
+      "answer": "suggestion"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v6",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Short functions are more ___. (fácil de ler)",
+      "options": [
+        "suggestion",
+        "readable",
+        "nit",
+        "request changes"
+      ],
+      "answer": "readable"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "suggestion",
+        "nit",
+        "approve",
+        "LGTM"
+      ],
+      "answer": "nit"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v2",
+        "v6"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I'll ___ it after this change. (aprovar)",
+      "options": [
+        "approve",
+        "readable",
+        "suggestion",
+        "request changes"
+      ],
+      "answer": "approve"
+    }
+  ]
+}

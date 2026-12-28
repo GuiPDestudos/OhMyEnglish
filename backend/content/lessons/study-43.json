@@ -1,0 +1,259 @@
+{
+  "id": "study-43",
+  "trackId": "study",
+  "order": 43,
+  "title": "House rules",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "host family",
+      "meaningPt": "família anfitriã",
+      "emoji": "👨‍👩‍👧",
+      "imageQuery": "family welcoming a young student at the door",
+      "example": "My host family is so kind."
+    },
+    {
+      "id": "v2",
+      "term": "host mom",
+      "meaningPt": "mãe anfitriã",
+      "emoji": "👩‍🍳",
+      "imageQuery": "woman cooking dinner for a guest",
+      "example": "My host mom makes great pancakes."
+    },
+    {
+      "id": "v3",
+      "term": "house rules",
+      "meaningPt": "regras da casa",
+      "emoji": "📜",
+      "imageQuery": "written list of rules on a refrigerator",
+      "example": "Let's go over the house rules."
+    },
+    {
+      "id": "v4",
+      "term": "curfew",
+      "meaningPt": "hora limite para voltar",
+      "emoji": "🌙",
+      "imageQuery": "clock at night beside a front door",
+      "example": "My curfew is eleven on weekdays."
+    },
+    {
+      "id": "v5",
+      "term": "chores",
+      "meaningPt": "tarefas domésticas",
+      "emoji": "🧹",
+      "imageQuery": "person sweeping a kitchen floor",
+      "example": "I help with the chores."
+    },
+    {
+      "id": "v6",
+      "term": "settle in",
+      "meaningPt": "se adaptar, se instalar",
+      "emoji": "🛋️",
+      "imageQuery": "person relaxing in a new room with boxes",
+      "example": "Take a few days to settle in."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Linda",
+    "characterEmoji": "👩🏼‍🦳",
+    "settingPt": "Primeira noite na casa da família anfitriã.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Did you settle in okay, sweetie?",
+        "translationPt": "Conseguiu se instalar bem, querido?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, everyone made me to feel so welcome.",
+            "correct": false,
+            "feedbackPt": "Depois de \"make me\" não vai \"to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, everyone has made me feel so welcome.",
+            "correct": true,
+            "feedbackPt": "Elogio caloroso e gramatical.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I settled the bill already.",
+            "correct": false,
+            "feedbackPt": "\"Settle in\" é se instalar, não \"settle the bill\" (pagar a conta).",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Good! Let's talk about the house rules. Your curfew is eleven on school nights.",
+        "translationPt": "Que bom! Vamos falar das regras. Em dia de aula, seu horário limite para voltar é onze horas.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Eleven? I only have one night.",
+            "correct": false,
+            "feedbackPt": "Ela fala do horário de voltar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "That's fine. And in the ends of week?",
+            "correct": false,
+            "feedbackPt": "\"Fim de semana\" é \"weekend\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "That's fine. What about weekends?",
+            "correct": true,
+            "feedbackPt": "Aceita a regra e pergunta a exceção.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Weekends are flexible, just text me. And everyone helps with chores.",
+        "translationPt": "No fim de semana é flexível, é só mandar mensagem. E todo mundo ajuda nas tarefas.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Happy too, but I'm a guest, not a maid.",
+            "correct": false,
+            "feedbackPt": "Grosseiro: ela pediu colaboração de todos.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Happy to. I can take care with the dishes.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"take care of\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Happy to. I can take care of the dishes.",
+            "correct": true,
+            "feedbackPt": "\"Happy to\" é \"com prazer\". Muito educado.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You're a sweetheart. Anything you need from us?",
+        "translationPt": "Você é um amor. Precisa de alguma coisa da gente?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I need you to do my chores.",
+            "correct": false,
+            "feedbackPt": "Contradiz o combinado e soa abusado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Just the Wi-Fi password, if that's okay.",
+            "correct": true,
+            "feedbackPt": "Pedido leve e educado.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Just the senha of the Wi-Fi, please.",
+            "correct": false,
+            "feedbackPt": "\"Senha\" em inglês é \"password\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "curfew",
+        "host mom",
+        "chores",
+        "host family"
+      ],
+      "answer": "chores"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v6",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "My ___ is so kind. (família anfitriã)",
+      "options": [
+        "curfew",
+        "host family",
+        "chores",
+        "house rules"
+      ],
+      "answer": "host family"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "host family",
+        "curfew",
+        "house rules",
+        "host mom"
+      ],
+      "answer": "host mom"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v6",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Take a few days to ___. (se adaptar, se instalar)",
+      "options": [
+        "host family",
+        "chores",
+        "settle in",
+        "curfew"
+      ],
+      "answer": "settle in"
+    }
+  ]
+}

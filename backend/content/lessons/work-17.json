@@ -1,0 +1,259 @@
+{
+  "id": "work-17",
+  "trackId": "work",
+  "order": 17,
+  "title": "Working from home",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "remote",
+      "meaningPt": "à distância",
+      "emoji": "🏠",
+      "imageQuery": "person working on a laptop at home",
+      "example": "I'm remote on Fridays."
+    },
+    {
+      "id": "v2",
+      "term": "ping",
+      "meaningPt": "mandar um toque por mensagem",
+      "emoji": "🔔",
+      "imageQuery": "chat notification popping up on a phone",
+      "example": "Just ping me if you need anything."
+    },
+    {
+      "id": "v3",
+      "term": "status",
+      "meaningPt": "status no chat",
+      "emoji": "🚦",
+      "imageQuery": "green online indicator on a chat app",
+      "example": "Set your status to busy."
+    },
+    {
+      "id": "v4",
+      "term": "thread",
+      "meaningPt": "conversa encadeada no chat",
+      "emoji": "🧵",
+      "imageQuery": "spool of thread next to a phone chat",
+      "example": "Reply in the thread, please."
+    },
+    {
+      "id": "v5",
+      "term": "away",
+      "meaningPt": "ausente",
+      "emoji": "🚶",
+      "imageQuery": "empty office chair with a jacket",
+      "example": "I'll be away for lunch."
+    },
+    {
+      "id": "v6",
+      "term": "heads down",
+      "meaningPt": "concentrado, sem interrupções",
+      "emoji": "🤫",
+      "imageQuery": "person focused with headphones at a desk",
+      "example": "I'm heads down until noon."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jenna",
+    "characterEmoji": "👩‍🎨",
+    "settingPt": "Você está trabalhando de casa e a Jenna manda mensagem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Morning! Are you remote today? I didn't see you at your desk.",
+        "translationPt": "Bom dia! Está trabalhando de casa hoje? Não te vi na mesa.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yep, I'm working from home today.",
+            "correct": true,
+            "feedbackPt": "\"Working from home\" é a forma mais comum de dizer isso.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm a remote control.",
+            "correct": false,
+            "feedbackPt": "\"Remote\" aqui é trabalho à distância, não controle remoto.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I'm doing home office in the house.",
+            "correct": false,
+            "feedbackPt": "Americanos não dizem \"home office\" assim; diga \"working from home\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Got it. Is it okay if I ping you about the logo later?",
+        "translationPt": "Entendi. Posso te mandar uma mensagem sobre o logo mais tarde?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure, call for me in the later.",
+            "correct": false,
+            "feedbackPt": "\"In the later\" não existe; diga \"later\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure, just ping me anytime after lunch.",
+            "correct": true,
+            "feedbackPt": "Aceitou e já avisou o melhor horário.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, you can ping pong with me.",
+            "correct": false,
+            "feedbackPt": "\"Ping\" é mandar mensagem, não jogar.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Cool. Why is your status red, though?",
+        "translationPt": "Legal. Mas por que o seu status está vermelho?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Because the state of me is red.",
+            "correct": false,
+            "feedbackPt": "Tradução literal; diga \"I'm busy right now\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "My head is down because I'm sad.",
+            "correct": false,
+            "feedbackPt": "\"Heads down\" é estar concentrado, não triste.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'm heads down on a report right now.",
+            "correct": true,
+            "feedbackPt": "Explica que está focado sem soar grosso.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Ha, sorry! I'll leave you a note in the thread instead.",
+        "translationPt": "Ops, desculpa! Vou deixar um recado na conversa então.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll check before to log off.",
+            "correct": false,
+            "feedbackPt": "Depois de \"before\" use \"logging off\" ou \"I log off\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sounds good. I'll check it before I log off.",
+            "correct": true,
+            "feedbackPt": "Combina quando vai ver, o que tranquiliza o colega.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thank you, I will sew it.",
+            "correct": false,
+            "feedbackPt": "\"Thread\" aqui é a conversa no chat, não linha de costura.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "thread",
+        "away",
+        "status",
+        "heads down"
+      ],
+      "answer": "thread"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I'm ___ on Fridays. (à distância)",
+      "options": [
+        "heads down",
+        "remote",
+        "thread",
+        "away"
+      ],
+      "answer": "remote"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "remote",
+        "heads down",
+        "ping",
+        "away"
+      ],
+      "answer": "ping"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I'm ___ until noon. (concentrado, sem interrupções)",
+      "options": [
+        "heads down",
+        "remote",
+        "thread",
+        "away"
+      ],
+      "answer": "heads down"
+    }
+  ]
+}

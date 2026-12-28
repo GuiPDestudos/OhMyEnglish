@@ -1,0 +1,259 @@
+{
+  "id": "work-03",
+  "trackId": "work",
+  "order": 3,
+  "title": "Meeting the team",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "teammate",
+      "meaningPt": "colega de equipe",
+      "emoji": "👥",
+      "imageQuery": "small office team smiling together",
+      "example": "This is Leo, your new teammate."
+    },
+    {
+      "id": "v2",
+      "term": "desk",
+      "meaningPt": "mesa de trabalho",
+      "emoji": "🖥️",
+      "imageQuery": "office desk with computer and chair",
+      "example": "Your desk is right by the window."
+    },
+    {
+      "id": "v3",
+      "term": "show around",
+      "meaningPt": "mostrar o lugar",
+      "emoji": "🗺️",
+      "imageQuery": "employee giving a newcomer an office tour",
+      "example": "Let me show around the new guy after lunch."
+    },
+    {
+      "id": "v4",
+      "term": "heads up",
+      "meaningPt": "aviso antecipado",
+      "emoji": "📣",
+      "imageQuery": "person warning a colleague in an office",
+      "example": "Just a heads up, the elevator is slow."
+    },
+    {
+      "id": "v5",
+      "term": "small talk",
+      "meaningPt": "conversa leve",
+      "emoji": "💬",
+      "imageQuery": "two coworkers chatting casually in a hallway",
+      "example": "I'm not great at small talk."
+    },
+    {
+      "id": "v6",
+      "term": "nickname",
+      "meaningPt": "apelido",
+      "emoji": "🏷️",
+      "imageQuery": "name sticker on a shirt",
+      "example": "My nickname is Gabe."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jordan",
+    "characterEmoji": "🧑‍🦱",
+    "settingPt": "Jordan vai te apresentar para a equipe no corredor do escritório.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there! I'm Jordan, your new teammate. What should I call you?",
+        "translationPt": "Oi! Eu sou Jordan, da sua equipe. Como devo te chamar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I have twenty-five years.",
+            "correct": false,
+            "feedbackPt": "Isso fala de idade (e com erro), mas a pergunta foi o seu nome.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "My name is Gabriel, but my nickname is Gabe.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Você deu o nome e o apelido de um jeito bem natural.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I call of Gabriel.",
+            "correct": false,
+            "feedbackPt": "\"I call of\" não existe; use \"My name is\" ou \"Call me\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Cool, Gabe. Want me to show you around?",
+        "translationPt": "Legal, Gabe. Quer que eu te mostre o lugar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yeah, that'd be great. Thanks!",
+            "correct": true,
+            "feedbackPt": "Isso! \"That'd be great\" aceita a oferta com simpatia.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, I don't show.",
+            "correct": false,
+            "feedbackPt": "Ela se ofereceu para mostrar; essa resposta não faz sentido.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I want that you show me.",
+            "correct": false,
+            "feedbackPt": "\"I want that you\" é tradução do português; diga \"I'd love that\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "This is your desk. Just a heads up, the chair is a little wobbly.",
+        "translationPt": "Esta é a sua mesa. Só um aviso: a cadeira balança um pouco.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Good to meet your head.",
+            "correct": false,
+            "feedbackPt": "\"Heads up\" é um aviso, não tem a ver com cabeça.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Good to know. I'll be careful!",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Good to know\" é como se agradece um aviso.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'm careful yesterday.",
+            "correct": false,
+            "feedbackPt": "Passado sem sentido aqui; para o futuro use \"I'll be careful\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Do you have any questions before we go say hi to everyone?",
+        "translationPt": "Alguma pergunta antes de irmos cumprimentar o pessoal?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I have a doubt about the persons.",
+            "correct": false,
+            "feedbackPt": "\"Doubt\" e \"persons\" soam traduzidos; diga \"I have a question about the people\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Goodbye, see you next year.",
+            "correct": false,
+            "feedbackPt": "Vocês vão cumprimentar o pessoal agora, não se despedir.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Just one: do people here like small talk in the morning?",
+            "correct": true,
+            "feedbackPt": "Boa! Uma pergunta curta e simpática para pegar o clima da equipe.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "heads up",
+        "show around",
+        "desk",
+        "small talk"
+      ],
+      "answer": "heads up"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v5",
+        "v1"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "This is Leo, your new ___. (colega de equipe)",
+      "options": [
+        "show around",
+        "teammate",
+        "heads up",
+        "small talk"
+      ],
+      "answer": "teammate"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "desk",
+        "nickname",
+        "teammate",
+        "small talk"
+      ],
+      "answer": "small talk"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v4",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Your ___ is right by the window. (mesa de trabalho)",
+      "options": [
+        "nickname",
+        "desk",
+        "show around",
+        "heads up"
+      ],
+      "answer": "desk"
+    }
+  ]
+}

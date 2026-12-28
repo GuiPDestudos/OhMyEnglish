@@ -1,0 +1,171 @@
+{
+  "id": "basics-20",
+  "trackId": "basics",
+  "order": 20,
+  "title": "Talk: Something's broken",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "broken",
+      "meaningPt": "quebrado",
+      "emoji": "💔",
+      "imageQuery": "broken window handle",
+      "example": "The window handle is broken."
+    },
+    {
+      "id": "v2",
+      "term": "shower",
+      "meaningPt": "chuveiro",
+      "emoji": "🚿",
+      "imageQuery": "bathroom shower head running",
+      "example": "The shower only runs cold."
+    },
+    {
+      "id": "v3",
+      "term": "hot water",
+      "meaningPt": "água quente",
+      "emoji": "♨️",
+      "imageQuery": "steam from hot water in bathroom",
+      "example": "There's no hot water today."
+    },
+    {
+      "id": "v4",
+      "term": "send someone",
+      "meaningPt": "mandar alguém",
+      "emoji": "👷",
+      "imageQuery": "technician arriving with toolbox",
+      "example": "Could you send someone this week?"
+    },
+    {
+      "id": "v5",
+      "term": "available",
+      "meaningPt": "disponível",
+      "emoji": "📅",
+      "imageQuery": "calendar with a free day marked",
+      "example": "I'm available all afternoon."
+    },
+    {
+      "id": "v6",
+      "term": "neighbor",
+      "meaningPt": "vizinho",
+      "emoji": "🧍",
+      "imageQuery": "neighbor waving over a fence",
+      "example": "My neighbor has the same issue."
+    }
+  ],
+  "conversation": {
+    "characterName": "Mrs. Baker",
+    "characterEmoji": "👵🏼",
+    "settingPt": "Você liga para a dona do apartamento para falar de um problema.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hello, this is Mrs. Baker. Is everything okay?",
+        "translationPt": "Alô, aqui é a sra. Baker. Está tudo bem?",
+        "goalPt": "Cumprimente e diga que há um problema no banheiro.",
+        "hint": "Hi, there's a problem...",
+        "answers": [
+          "Hi Mrs. Baker, there's a problem with something in the bathroom",
+          "Hi Mrs. Baker, there's a problem in the bathroom",
+          "There's a problem with something in the bathroom",
+          "There's a problem in the bathroom",
+          "Hi, we have a problem in the bathroom",
+          "We have a problem in the bathroom",
+          "Hi, I have a problem in the bathroom",
+          "I have a problem in the bathroom",
+          "Not really. There's a problem with the bathroom",
+          "There's a problem with the bathroom"
+        ],
+        "feedbackPt": "\"There's a problem\" apresenta o assunto sem drama."
+      },
+      {
+        "id": "t2",
+        "text": "Oh dear. What's going on?",
+        "translationPt": "Ai, ai. O que está acontecendo?",
+        "goalPt": "Diga que o chuveiro está quebrado.",
+        "hint": "The shower...",
+        "answers": [
+          "The shower is broken",
+          "The shower's broken",
+          "The shower is not working",
+          "The shower doesn't work",
+          "The shower stopped working"
+        ],
+        "feedbackPt": "\"Broken\" e \"not working\" funcionam igualmente."
+      },
+      {
+        "id": "t3",
+        "text": "Do you have any hot water at all?",
+        "translationPt": "Você tem alguma água quente?",
+        "goalPt": "Diga que não, que não há água quente desde ontem.",
+        "hint": "No, there's been...",
+        "answers": [
+          "No, there's been no hot water since yesterday",
+          "There's been no hot water since yesterday",
+          "No, we haven't had any hot water since yesterday",
+          "No, we haven't had hot water since yesterday",
+          "No, I haven't had any hot water since yesterday",
+          "No, I haven't had hot water since yesterday"
+        ],
+        "feedbackPt": "\"Since yesterday\" marca desde quando."
+      },
+      {
+        "id": "t4",
+        "text": "I'm so sorry. What should I do for you?",
+        "translationPt": "Sinto muito. O que posso fazer por você?",
+        "goalPt": "Pergunte se ela pode mandar alguém hoje.",
+        "hint": "Can you send...",
+        "answers": [
+          "Can you please send someone today",
+          "Can you send someone today",
+          "Could you please send someone today",
+          "Could you send someone today",
+          "Would you please send someone today",
+          "Would you send someone today",
+          "Can you send somebody today, please",
+          "Could you send somebody today, please",
+          "Can you send someone over today",
+          "Could you send someone over today"
+        ],
+        "feedbackPt": "\"Could you\" deixa o pedido ainda mais gentil."
+      },
+      {
+        "id": "t5",
+        "text": "I can send a guy at five. Will you be home?",
+        "translationPt": "Posso mandar um rapaz às cinco. Você vai estar em casa?",
+        "goalPt": "Diga que sim, que você vai estar em casa, e agradeça.",
+        "hint": "Yes, I'll be...",
+        "answers": [
+          "Yes, I'll be home. Thank you so much",
+          "Yes, I'll be home. Thank you",
+          "Yes, I'll be home. Thanks so much",
+          "Yes, I'll be home. Thanks",
+          "I'll be home. Thank you so much",
+          "I'll be home. Thank you",
+          "I'll be home. Thanks so much",
+          "I'll be home. Thanks",
+          "Yes, I will. Thank you so much",
+          "Yes, I will. Thank you",
+          "Yes, I will. Thanks so much",
+          "Yes, I will. Thanks",
+          "I will. Thank you so much",
+          "I will. Thank you",
+          "I will. Thanks so much",
+          "I will. Thanks",
+          "Yes, I'll be at home. Thank you so much",
+          "Yes, I'll be at home. Thank you",
+          "Yes, I'll be at home. Thanks so much",
+          "Yes, I'll be at home. Thanks",
+          "I'll be at home. Thank you so much",
+          "I'll be at home. Thank you",
+          "I'll be at home. Thanks so much",
+          "I'll be at home. Thanks"
+        ],
+        "feedbackPt": "\"I'll be home\" dispensa a preposição."
+      }
+    ]
+  }
+}

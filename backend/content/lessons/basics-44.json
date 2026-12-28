@@ -1,0 +1,259 @@
+{
+  "id": "basics-44",
+  "trackId": "basics",
+  "order": 44,
+  "title": "Too much scrolling",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "scroll",
+      "meaningPt": "rolar a tela",
+      "emoji": "📜",
+      "imageQuery": "thumb scrolling on smartphone",
+      "example": "I scroll for hours at night."
+    },
+    {
+      "id": "v2",
+      "term": "post",
+      "meaningPt": "publicar / publicação",
+      "emoji": "📸",
+      "imageQuery": "person taking photo to share",
+      "example": "She didn't post anything today."
+    },
+    {
+      "id": "v3",
+      "term": "go viral",
+      "meaningPt": "viralizar",
+      "emoji": "🚀",
+      "imageQuery": "phone with many notifications",
+      "example": "Cat videos always go viral."
+    },
+    {
+      "id": "v4",
+      "term": "followers",
+      "meaningPt": "seguidores",
+      "emoji": "👥",
+      "imageQuery": "crowd of avatars on a screen",
+      "example": "He has thousands of followers."
+    },
+    {
+      "id": "v5",
+      "term": "log off",
+      "meaningPt": "sair / desconectar",
+      "emoji": "🔌",
+      "imageQuery": "person closing a laptop",
+      "example": "I'm gonna log off early."
+    },
+    {
+      "id": "v6",
+      "term": "fake",
+      "meaningPt": "falso",
+      "emoji": "🤥",
+      "imageQuery": "magnifying glass over a news article",
+      "example": "That story is totally fake."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Tyler",
+    "characterEmoji": "👨‍🎤",
+    "settingPt": "Seu amigo quer diminuir o tempo de tela.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Man, I've got to stop scrolling all night.",
+        "translationPt": "Cara, preciso parar de ficar rolando a tela a noite toda.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Same. I lose the notion of hour.",
+            "correct": false,
+            "feedbackPt": "Perder a noção do tempo é \"lose track of time\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Same. I scroll the floor too.",
+            "correct": false,
+            "feedbackPt": "\"Scroll\" é a tela, não o chão.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Same. I lose track of time.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Same\" mostra que acontece com você também.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Right? Yesterday I saw a dog video for an hour.",
+        "translationPt": "Né? Ontem vi vídeos de cachorro por uma hora.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Ha! Was that the one that stayed viral virus?",
+            "correct": false,
+            "feedbackPt": "Viralizar é \"go viral\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Ha! Did the dog see you for an hour?",
+            "correct": false,
+            "feedbackPt": "Inverte quem viu quem sem sentido.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Ha! Was it the one that went viral?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Pergunta que mantém o papo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Probably. Half of that is fake, just to get followers.",
+        "translationPt": "Provavelmente. Metade é falso, só pra ganhar seguidores.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, you can't believe everything online.",
+            "correct": true,
+            "feedbackPt": "Ótimo comentário!",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, fake is my favorite food.",
+            "correct": false,
+            "feedbackPt": "Não tem relação com o assunto.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, you can't believe in all what is in the internet.",
+            "correct": false,
+            "feedbackPt": "É \"believe everything\", e \"on the internet\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I'm thinking about deleting the app.",
+        "translationPt": "Estou pensando em apagar o aplicativo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Good for you. Try to logging off.",
+            "correct": false,
+            "feedbackPt": "Use \"try logging off\" ou \"try to log off\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Good for you. Try logging off at ten first.",
+            "correct": true,
+            "feedbackPt": "Natural! Apoia e sugere um passo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Good for you. Delete me too.",
+            "correct": false,
+            "feedbackPt": "Quem será apagado é o app, não você.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "go viral",
+        "log off",
+        "fake",
+        "scroll"
+      ],
+      "answer": "scroll"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v5",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'm gonna ___ early. (sair / desconectar)",
+      "options": [
+        "fake",
+        "go viral",
+        "log off",
+        "followers"
+      ],
+      "answer": "log off"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "post",
+        "go viral",
+        "log off",
+        "scroll"
+      ],
+      "answer": "post"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v1",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "That story is totally ___. (falso)",
+      "options": [
+        "post",
+        "log off",
+        "fake",
+        "followers"
+      ],
+      "answer": "fake"
+    }
+  ]
+}

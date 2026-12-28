@@ -1,0 +1,167 @@
+{
+  "id": "basics-40",
+  "trackId": "basics",
+  "order": 40,
+  "title": "Talk: Making plans",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "concert",
+      "meaningPt": "show de música",
+      "emoji": "🎤",
+      "imageQuery": "crowd at a live music show",
+      "example": "There's a free concert downtown."
+    },
+    {
+      "id": "v2",
+      "term": "starts",
+      "meaningPt": "começa",
+      "emoji": "▶️",
+      "imageQuery": "stage lights turning on",
+      "example": "The show starts after sunset."
+    },
+    {
+      "id": "v3",
+      "term": "meet up",
+      "meaningPt": "se encontrar",
+      "emoji": "📍",
+      "imageQuery": "friends meeting at a street corner",
+      "example": "Where should we meet up?"
+    },
+    {
+      "id": "v4",
+      "term": "entrance",
+      "meaningPt": "entrada",
+      "emoji": "🚪",
+      "imageQuery": "main entrance gate of a venue",
+      "example": "Wait for me at the entrance."
+    },
+    {
+      "id": "v5",
+      "term": "ride",
+      "meaningPt": "carona",
+      "emoji": "🚘",
+      "imageQuery": "friend giving a lift in a car",
+      "example": "Do you need a ride?"
+    },
+    {
+      "id": "v6",
+      "term": "sold out",
+      "meaningPt": "esgotado",
+      "emoji": "🎟️",
+      "imageQuery": "sold out sign at ticket booth",
+      "example": "The tickets are sold out."
+    }
+  ],
+  "conversation": {
+    "characterName": "Casey",
+    "characterEmoji": "👩🏿‍🦱",
+    "settingPt": "Sua amiga quer combinar alguma coisa para sábado.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey! Are you free on Saturday?",
+        "translationPt": "Ei! Você está livre no sábado?",
+        "goalPt": "Diga que sim e pergunte o que ela tem em mente.",
+        "hint": "Yeah, what do...",
+        "answers": [
+          "Yeah, I am. What do you have in mind",
+          "I am. What do you have in mind",
+          "Yes, I'm free. What do you have in mind",
+          "I'm free. What do you have in mind",
+          "Yeah, what do you have in mind",
+          "What do you have in mind",
+          "Yeah, I am. What's up",
+          "I am. What's up"
+        ],
+        "feedbackPt": "\"What do you have in mind?\" é \"o que você tem em mente?\"."
+      },
+      {
+        "id": "t2",
+        "text": "There's a free show in the park. Wanna go?",
+        "translationPt": "Tem um show de graça no parque. Quer ir?",
+        "goalPt": "Aceite e diga que parece divertido.",
+        "hint": "Sure, that sounds...",
+        "answers": [
+          "Sure, that sounds like fun",
+          "Sure, that sounds fun",
+          "Yeah, that sounds like fun",
+          "Yeah, that sounds fun",
+          "Yes, that sounds like fun",
+          "Yes, that sounds fun",
+          "That sounds like fun. I'm down",
+          "That sounds like fun. I'm in",
+          "That sounds fun. I'm down",
+          "That sounds fun. I'm in",
+          "Sounds like fun. I'm down",
+          "Sounds like fun. I'm in",
+          "Sounds fun. I'm down",
+          "Sounds fun. I'm in",
+          "I'm down. That sounds fun",
+          "I'm in. That sounds fun",
+          "I'd love to. That sounds fun"
+        ],
+        "feedbackPt": "\"That sounds fun\" reage com entusiasmo."
+      },
+      {
+        "id": "t3",
+        "text": "Cool! What time should we meet up?",
+        "translationPt": "Legal! Que horas a gente se encontra?",
+        "goalPt": "Sugira se encontrarem às sete.",
+        "hint": "How about...",
+        "answers": [
+          "How about seven",
+          "What about seven",
+          "Let's meet up at seven",
+          "Let's meet at seven",
+          "Can we meet up at seven",
+          "Can we meet at seven",
+          "Could we meet up at seven",
+          "Could we meet at seven",
+          "Seven works for me",
+          "Seven is good for me"
+        ],
+        "feedbackPt": "\"How about...\" é a forma fácil de sugerir."
+      },
+      {
+        "id": "t4",
+        "text": "Works for me. Where?",
+        "translationPt": "Pra mim dá. Onde?",
+        "goalPt": "Diga: na entrada principal.",
+        "hint": "At the...",
+        "answers": [
+          "Let's meet at the main entrance",
+          "At the main entrance",
+          "We can meet at the main entrance",
+          "How about at the main entrance"
+        ],
+        "feedbackPt": "\"At\" indica o ponto de encontro."
+      },
+      {
+        "id": "t5",
+        "text": "Perfect. Do you need a ride?",
+        "translationPt": "Perfeito. Precisa de carona?",
+        "goalPt": "Recuse: diga que não, obrigado, que você vai de ônibus.",
+        "hint": "No, thanks. I'll...",
+        "answers": [
+          "No, thanks, I'll take the bus",
+          "No, I'll take the bus",
+          "Thanks, I'll take the bus",
+          "I'll take the bus",
+          "No, thanks, I'm taking the bus",
+          "No, I'm taking the bus",
+          "Thanks, I'm taking the bus",
+          "I'm taking the bus",
+          "No, I'm good, thanks. I'll take the bus",
+          "No, I'm good, I'll take the bus",
+          "I'm good, thanks. I'll take the bus",
+          "I'm good, I'll take the bus"
+        ],
+        "feedbackPt": "\"I'll take the bus\" é \"vou de ônibus\"."
+      }
+    ]
+  }
+}

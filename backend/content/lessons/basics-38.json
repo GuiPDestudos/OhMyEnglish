@@ -1,0 +1,259 @@
+{
+  "id": "basics-38",
+  "trackId": "basics",
+  "order": 38,
+  "title": "New year, new me",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "goal",
+      "meaningPt": "meta",
+      "emoji": "🥅",
+      "imageQuery": "target with arrow in center",
+      "example": "My goal is to read more."
+    },
+    {
+      "id": "v2",
+      "term": "save up",
+      "meaningPt": "juntar dinheiro",
+      "emoji": "🐷",
+      "imageQuery": "coins going into piggy bank",
+      "example": "I'm trying to save up for a car."
+    },
+    {
+      "id": "v3",
+      "term": "quit",
+      "meaningPt": "parar / largar",
+      "emoji": "🛑",
+      "imageQuery": "person refusing a cigarette",
+      "example": "She finally quit smoking."
+    },
+    {
+      "id": "v4",
+      "term": "stick to",
+      "meaningPt": "manter / seguir firme",
+      "emoji": "📌",
+      "imageQuery": "sticky note reminder on wall",
+      "example": "It's hard to stick to a plan."
+    },
+    {
+      "id": "v5",
+      "term": "look forward to",
+      "meaningPt": "estar ansioso por",
+      "emoji": "🤩",
+      "imageQuery": "excited person counting days on calendar",
+      "example": "I really look forward to summer."
+    },
+    {
+      "id": "v6",
+      "term": "give up",
+      "meaningPt": "desistir",
+      "emoji": "🏳️",
+      "imageQuery": "white flag being raised",
+      "example": "Don't give up so easily."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Aunt Joy",
+    "characterEmoji": "👵🏻",
+    "settingPt": "No jantar de fim de ano, sua tia pergunta dos seus planos.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So, any goals for next year?",
+        "translationPt": "E aí, alguma meta para o ano que vem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yeah, I want economize for a trip.",
+            "correct": false,
+            "feedbackPt": "Juntar dinheiro é \"save up\", e falta o \"to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, I had goals next year.",
+            "correct": false,
+            "feedbackPt": "Ano que vem pede presente ou futuro, não \"had\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, I wanna save up for a trip.",
+            "correct": true,
+            "feedbackPt": "Isso! Meta clara e informal.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "How nice! Where do you wanna go?",
+        "translationPt": "Que ótimo! Para onde quer ir?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I wanna go to save up.",
+            "correct": false,
+            "feedbackPt": "Poupar não é um destino.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Chile. I'm looking forward for go.",
+            "correct": false,
+            "feedbackPt": "A estrutura é \"looking forward to going\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Chile. I'm really looking forward to it.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Mostra empolgação.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "And can you actually stick to a budget?",
+        "translationPt": "E você consegue mesmo seguir um orçamento?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'm trying. No more daily delivery!",
+            "correct": true,
+            "feedbackPt": "Divertido e honesto!",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, I glue money on the wall.",
+            "correct": false,
+            "feedbackPt": "Aqui \"stick to\" é seguir firme, não colar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'm trying. I will stick me to it.",
+            "correct": false,
+            "feedbackPt": "\"Stick to\" não é reflexivo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "That's the spirit. Don't give up!",
+        "translationPt": "É assim que se fala. Não desista!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay, I give up, then.",
+            "correct": false,
+            "feedbackPt": "Ela pediu o contrário.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I won't. Thanks, Auntie!",
+            "correct": true,
+            "feedbackPt": "Carinhoso e certinho!",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I don't will give up.",
+            "correct": false,
+            "feedbackPt": "Futuro negativo é \"I won't\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "quit",
+        "give up",
+        "save up",
+        "goal"
+      ],
+      "answer": "goal"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v2",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "It's hard to ___ a plan. (manter / seguir firme)",
+      "options": [
+        "stick to",
+        "quit",
+        "goal",
+        "look forward to"
+      ],
+      "answer": "stick to"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "quit",
+        "save up",
+        "give up",
+        "goal"
+      ],
+      "answer": "save up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v3",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I really ___ summer. (estar ansioso por)",
+      "options": [
+        "goal",
+        "look forward to",
+        "save up",
+        "give up"
+      ],
+      "answer": "look forward to"
+    }
+  ]
+}

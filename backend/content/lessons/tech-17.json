@@ -1,0 +1,259 @@
+{
+  "id": "tech-17",
+  "trackId": "tech",
+  "order": 17,
+  "title": "Naming things",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "naming",
+      "meaningPt": "a escolha de nomes",
+      "emoji": "🏷️",
+      "imageQuery": "blank name tags on a table",
+      "example": "Naming is harder than it looks."
+    },
+    {
+      "id": "v2",
+      "term": "variable",
+      "meaningPt": "variável",
+      "emoji": "📦",
+      "imageQuery": "labeled cardboard box",
+      "example": "This variable holds the total price."
+    },
+    {
+      "id": "v3",
+      "term": "self-explanatory",
+      "meaningPt": "que se explica sozinho",
+      "emoji": "🪧",
+      "imageQuery": "clear road sign with an arrow",
+      "example": "A good name is self-explanatory."
+    },
+    {
+      "id": "v4",
+      "term": "misleading",
+      "meaningPt": "enganoso",
+      "emoji": "🪤",
+      "imageQuery": "mouse trap with cheese",
+      "example": "That name is misleading."
+    },
+    {
+      "id": "v5",
+      "term": "abbreviation",
+      "meaningPt": "abreviação",
+      "emoji": "🔡",
+      "imageQuery": "alphabet letter blocks",
+      "example": "Avoid an abbreviation nobody knows."
+    },
+    {
+      "id": "v6",
+      "term": "convention",
+      "meaningPt": "padrão combinado pelo time",
+      "emoji": "🤝",
+      "imageQuery": "two people shaking hands",
+      "example": "We follow the team convention."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Elena",
+    "characterEmoji": "👩‍🦰",
+    "settingPt": "A Elena não entende uma variável chamada x2 no seu código.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Quick question: what does this variable called \"x two\" do?",
+        "translationPt": "Pergunta rápida: o que faz essa variável chamada \"x two\"?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "It holds the total with tax. Bad name, I know.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Explica e já admite o problema.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "It does the variable.",
+            "correct": false,
+            "feedbackPt": "Não explica nada sobre o que ela guarda.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "It keep the total with tax.",
+            "correct": false,
+            "feedbackPt": "Com \"it\" o verbo leva s, e o natural é \"holds\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Yeah, it's a bit misleading. What would you call it?",
+        "translationPt": "É, confunde um pouco. Como você chamaria?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I would call it by phone.",
+            "correct": false,
+            "feedbackPt": "\"Call it\" aqui é dar nome, não telefonar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Maybe \"total with tax\". It's self-explanatory.",
+            "correct": true,
+            "feedbackPt": "Isso! Um nome que dispensa explicação.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Maybe x three. It's better.",
+            "correct": false,
+            "feedbackPt": "Continua sem dizer o que a variável guarda.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Much better. Should we avoid abbreviations in general?",
+        "translationPt": "Bem melhor. Devemos evitar abreviações em geral?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, shorter is always better, even one letter.",
+            "correct": false,
+            "feedbackPt": "Nomes de uma letra foram justamente o problema.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, we should avoid of them.",
+            "correct": false,
+            "feedbackPt": "\"Avoid\" não pede \"of\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, unless everyone on the team knows them.",
+            "correct": true,
+            "feedbackPt": "Equilibrado: regra com uma exceção sensata.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Cool. Is there a naming convention I should follow?",
+        "translationPt": "Legal. Existe um padrão de nomes que eu deva seguir?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yep, I'll send to you it.",
+            "correct": false,
+            "feedbackPt": "A ordem é \"I'll send it to you\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, there is a convention in a hotel next week.",
+            "correct": false,
+            "feedbackPt": "Aqui \"convention\" é um padrão, não um congresso.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yep, it's in the style guide. I'll send you the link.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Responde e já entrega a fonte.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "misleading",
+        "convention",
+        "abbreviation",
+        "naming"
+      ],
+      "answer": "misleading"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v4",
+        "v1"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "This ___ holds the total price. (variável)",
+      "options": [
+        "abbreviation",
+        "self-explanatory",
+        "naming",
+        "variable"
+      ],
+      "answer": "variable"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "convention",
+        "abbreviation",
+        "self-explanatory",
+        "naming"
+      ],
+      "answer": "convention"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "___ is harder than it looks. (a escolha de nomes)",
+      "options": [
+        "convention",
+        "variable",
+        "self-explanatory",
+        "naming"
+      ],
+      "answer": "naming"
+    }
+  ]
+}

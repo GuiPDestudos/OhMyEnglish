@@ -1,0 +1,259 @@
+{
+  "id": "basics-22",
+  "trackId": "basics",
+  "order": 22,
+  "title": "Cooking together",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "chop",
+      "meaningPt": "picar",
+      "emoji": "🔪",
+      "imageQuery": "knife chopping vegetables on board",
+      "example": "Chop the carrots into small pieces."
+    },
+    {
+      "id": "v2",
+      "term": "stir",
+      "meaningPt": "mexer (a panela)",
+      "emoji": "🥄",
+      "imageQuery": "wooden spoon stirring a pot",
+      "example": "Stir the soup every few minutes."
+    },
+    {
+      "id": "v3",
+      "term": "boil",
+      "meaningPt": "ferver / cozinhar na água",
+      "emoji": "🫕",
+      "imageQuery": "pot of boiling water",
+      "example": "Boil the pasta for ten minutes."
+    },
+    {
+      "id": "v4",
+      "term": "pan",
+      "meaningPt": "frigideira / panela",
+      "emoji": "🍳",
+      "imageQuery": "frying pan on stove",
+      "example": "The pan is too hot."
+    },
+    {
+      "id": "v5",
+      "term": "taste",
+      "meaningPt": "provar (comida)",
+      "emoji": "👅",
+      "imageQuery": "person tasting sauce from spoon",
+      "example": "Can I taste the sauce?"
+    },
+    {
+      "id": "v6",
+      "term": "burn",
+      "meaningPt": "queimar",
+      "emoji": "🔥",
+      "imageQuery": "burnt food in a pan",
+      "example": "Don't let the garlic burn."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Bella",
+    "characterEmoji": "👩🏼‍🍳",
+    "settingPt": "Sua amiga pede ajuda para fazer o jantar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Can you give me a hand with dinner?",
+        "translationPt": "Pode me dar uma mão com o jantar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure! Here is my hand.",
+            "correct": false,
+            "feedbackPt": "\"Give me a hand\" é pedir ajuda, não a mão.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sure! What do you need me to do?",
+            "correct": true,
+            "feedbackPt": "Isso! Oferece ajuda e pede instrução.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sure! What do you need that I do?",
+            "correct": false,
+            "feedbackPt": "Em inglês é \"need me to do\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Chop these onions for me, please.",
+        "translationPt": "Pica essas cebolas pra mim, por favor.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Okay. I will shop the onions.",
+            "correct": false,
+            "feedbackPt": "\"Shop\" é comprar; picar é \"chop\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Okay, big or little slices of water?",
+            "correct": false,
+            "feedbackPt": "Água não se fatia: a pergunta não faz sentido.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Okay. Big or small pieces?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Confirmar o tamanho mostra atenção.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Small. Then toss them in the pan.",
+        "translationPt": "Pequenos. Depois joga na frigideira.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Got it, I'll throw them in the trash.",
+            "correct": false,
+            "feedbackPt": "\"Toss in the pan\" é pôr na frigideira, não jogar fora.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Got it. Should I move them with a spoon to mixing?",
+            "correct": false,
+            "feedbackPt": "Enrolado e errado: basta \"stir\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Got it. Should I stir them?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Stir\" é mexer no fogo.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yes, and don't let them burn!",
+        "translationPt": "Sim, e não deixa queimar!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Relax, I won't let them to burn.",
+            "correct": false,
+            "feedbackPt": "Depois de \"let them\" não vai \"to\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Relax, I love burned onions, more fire!",
+            "correct": false,
+            "feedbackPt": "Faz o contrário do que ela pediu.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Relax, I've got my eye on them.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Keep an eye on\" é vigiar.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pan",
+        "boil",
+        "stir",
+        "chop"
+      ],
+      "answer": "pan"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "___ the carrots into small pieces. (picar)",
+      "options": [
+        "chop",
+        "pan",
+        "burn",
+        "taste"
+      ],
+      "answer": "chop"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "chop",
+        "pan",
+        "boil",
+        "burn"
+      ],
+      "answer": "burn"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v1",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "___ the soup every few minutes. (mexer (a panela))",
+      "options": [
+        "chop",
+        "pan",
+        "stir",
+        "burn"
+      ],
+      "answer": "stir"
+    }
+  ]
+}

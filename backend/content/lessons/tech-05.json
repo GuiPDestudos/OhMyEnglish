@@ -1,0 +1,259 @@
+{
+  "id": "tech-05",
+  "trackId": "tech",
+  "order": 5,
+  "title": "Sprint planning",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "sprint",
+      "meaningPt": "ciclo curto de trabalho do time",
+      "emoji": "🏃",
+      "imageQuery": "runner sprinting on a track",
+      "example": "We have two weeks in this sprint."
+    },
+    {
+      "id": "v2",
+      "term": "story points",
+      "meaningPt": "pontos para medir o esforço",
+      "emoji": "🔢",
+      "imageQuery": "numbered cards on a meeting table",
+      "example": "I'd give this three story points."
+    },
+    {
+      "id": "v3",
+      "term": "scope",
+      "meaningPt": "escopo, o que entra ou não",
+      "emoji": "🔭",
+      "imageQuery": "person looking through a telescope",
+      "example": "The design change is out of scope."
+    },
+    {
+      "id": "v4",
+      "term": "deadline",
+      "meaningPt": "prazo final",
+      "emoji": "⏰",
+      "imageQuery": "alarm clock next to a calendar",
+      "example": "The deadline is Friday."
+    },
+    {
+      "id": "v5",
+      "term": "carry over",
+      "meaningPt": "passar para o próximo ciclo",
+      "emoji": "➡️",
+      "imageQuery": "arrow painted on a road pointing forward",
+      "example": "We may have to carry over the report page."
+    },
+    {
+      "id": "v6",
+      "term": "priority",
+      "meaningPt": "prioridade",
+      "emoji": "🥇",
+      "imageQuery": "gold medal for first place",
+      "example": "Fixing checkout is our top priority."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Omar",
+    "characterEmoji": "👨‍💼",
+    "settingPt": "Reunião de planejamento do sprint com o Omar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Alright, what should be our top priority this sprint?",
+        "translationPt": "Certo, qual deve ser nossa prioridade máxima neste sprint?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'd say the checkout bug. Users are complaining.",
+            "correct": true,
+            "feedbackPt": "Muito bom! \"I'd say\" dá opinião sem parecer imposição.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "The priority is very priority.",
+            "correct": false,
+            "feedbackPt": "A frase não diz qual é a prioridade.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I would say that yes.",
+            "correct": false,
+            "feedbackPt": "A pergunta começa com \"what\": pede uma coisa, não sim ou não.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Agreed. What about the new dashboard? Is it in scope?",
+        "translationPt": "Concordo. E o novo painel? Entra no escopo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, it is in the scoop.",
+            "correct": false,
+            "feedbackPt": "\"Scoop\" é concha ou furo de reportagem; o certo é \"scope\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "The dashboard is from my cousin.",
+            "correct": false,
+            "feedbackPt": "Não diz se o painel entra no sprint.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Maybe just a simple version. The full one is too big.",
+            "correct": true,
+            "feedbackPt": "Isso! Cortar o tamanho é a forma clássica de cuidar do escopo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Makes sense. How many story points for that simple version?",
+        "translationPt": "Faz sentido. Quantos story points para a versão simples?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Probably five points of history.",
+            "correct": false,
+            "feedbackPt": "Falso cognato: aqui é \"story points\", e \"history\" não tem nada a ver.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It costs five dollars.",
+            "correct": false,
+            "feedbackPt": "Story points medem esforço, não dinheiro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Probably five. We've done something similar before.",
+            "correct": true,
+            "feedbackPt": "Natural! Dar o número e o motivo ajuda o time.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Five it is. The deadline is tight, though. What if we don't finish?",
+        "translationPt": "Cinco, então. Mas o prazo está apertado. E se não terminarmos?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "The deadline is dead.",
+            "correct": false,
+            "feedbackPt": "É uma brincadeira sem sentido que não resolve o risco.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "If we will not finish, we cry.",
+            "correct": false,
+            "feedbackPt": "Depois de \"if\" não se usa \"will\", e a resposta não propõe nada.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "We can carry over the dashboard and ship the fix first.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Você protege a prioridade e adia o resto.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "scope",
+        "story points",
+        "carry over",
+        "sprint"
+      ],
+      "answer": "scope"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v2",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I'd give this three ___. (pontos para medir o esforço)",
+      "options": [
+        "carry over",
+        "scope",
+        "sprint",
+        "story points"
+      ],
+      "answer": "story points"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "story points",
+        "deadline",
+        "scope",
+        "sprint"
+      ],
+      "answer": "sprint"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v3",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "We may have to ___ the report page. (passar para o próximo ciclo)",
+      "options": [
+        "sprint",
+        "scope",
+        "priority",
+        "carry over"
+      ],
+      "answer": "carry over"
+    }
+  ]
+}

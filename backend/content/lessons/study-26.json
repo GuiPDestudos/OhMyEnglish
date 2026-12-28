@@ -1,0 +1,259 @@
+{
+  "id": "study-26",
+  "trackId": "study",
+  "order": 26,
+  "title": "A second chance",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "retake",
+      "meaningPt": "refazer (a prova)",
+      "emoji": "🔂",
+      "imageQuery": "student writing a test again in an empty room",
+      "example": "Can I retake the test?"
+    },
+    {
+      "id": "v2",
+      "term": "makeup exam",
+      "meaningPt": "prova substitutiva",
+      "emoji": "📆",
+      "imageQuery": "calendar with a new exam date marked",
+      "example": "The makeup exam is in June."
+    },
+    {
+      "id": "v3",
+      "term": "second chance",
+      "meaningPt": "segunda chance",
+      "emoji": "🌱",
+      "imageQuery": "small plant sprouting again",
+      "example": "Everyone deserves a second chance."
+    },
+    {
+      "id": "v4",
+      "term": "bring up",
+      "meaningPt": "melhorar, subir (a nota)",
+      "emoji": "📈",
+      "imageQuery": "rising line graph",
+      "example": "I want to bring up my score."
+    },
+    {
+      "id": "v5",
+      "term": "GPA",
+      "meaningPt": "média geral do curso",
+      "emoji": "🧮",
+      "imageQuery": "calculator next to a school report",
+      "example": "My GPA went down."
+    },
+    {
+      "id": "v6",
+      "term": "bounce back",
+      "meaningPt": "dar a volta por cima",
+      "emoji": "🏀",
+      "imageQuery": "basketball bouncing high",
+      "example": "You'll bounce back."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Prof. Novak",
+    "characterEmoji": "👩‍🔬",
+    "settingPt": "Você foi mal na prova e vai falar com a professora.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You wanted to talk about your exam?",
+        "translationPt": "Você queria falar sobre a sua prova?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes. I bombed it, so change my score.",
+            "correct": false,
+            "feedbackPt": "Exigir que ela mude a nota não funciona.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes. I failed, and I'd like to make it up.",
+            "correct": true,
+            "feedbackPt": "\"Make it up\" é compensar. Atitude ótima.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes. I was reproved.",
+            "correct": false,
+            "feedbackPt": "\"Reprove\" é repreender; reprovar na prova é \"fail\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "There's a makeup exam in two weeks. Do you want to retake it?",
+        "translationPt": "Tem uma substitutiva daqui a duas semanas. Quer refazer?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Definitely. I need to bring up my grade.",
+            "correct": true,
+            "feedbackPt": "\"Definitely\" mostra que você quer mesmo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Definitely. I need to bring my grade here.",
+            "correct": false,
+            "feedbackPt": "\"Bring up\" é melhorar a nota; sem \"up\" é só trazer.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No, I retake my bag later.",
+            "correct": false,
+            "feedbackPt": "Ela fala de refazer a prova.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Good. Is something making this class hard for you?",
+        "translationPt": "Ótimo. Alguma coisa está deixando essa matéria difícil para você?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Something is making noise outside.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta sobre a sua dificuldade na matéria.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I've been working nights, so I'm behind.",
+            "correct": true,
+            "feedbackPt": "Explica o motivo com clareza: \"I'm behind\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I work at night since two months.",
+            "correct": false,
+            "feedbackPt": "Use \"I've been working nights for two months\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I see. Don't worry about your GPA yet. You can bounce back.",
+        "translationPt": "Entendi. Não se preocupe com a média ainda. Dá para se recuperar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thank you for the second chance.",
+            "correct": true,
+            "feedbackPt": "Agradecimento na medida.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thank you for the second change.",
+            "correct": false,
+            "feedbackPt": "\"Change\" é mudança; chance é \"chance\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I never bounce, I walk.",
+            "correct": false,
+            "feedbackPt": "\"Bounce back\" é se recuperar, não quicar.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "bounce back",
+        "second chance",
+        "retake",
+        "bring up"
+      ],
+      "answer": "second chance"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v5",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Can I ___ the test? (refazer (a prova))",
+      "options": [
+        "makeup exam",
+        "retake",
+        "second chance",
+        "GPA"
+      ],
+      "answer": "retake"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "second chance",
+        "makeup exam",
+        "GPA",
+        "bring up"
+      ],
+      "answer": "makeup exam"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "My ___ went down. (média geral do curso)",
+      "options": [
+        "GPA",
+        "second chance",
+        "bring up",
+        "bounce back"
+      ],
+      "answer": "GPA"
+    }
+  ]
+}

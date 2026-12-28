@@ -1,0 +1,259 @@
+{
+  "id": "tech-45",
+  "trackId": "tech",
+  "order": 45,
+  "title": "First open source contribution",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "open source",
+      "meaningPt": "código aberto",
+      "emoji": "🔓",
+      "imageQuery": "open padlock",
+      "example": "I want to contribute to an open source project."
+    },
+    {
+      "id": "v2",
+      "term": "maintainer",
+      "meaningPt": "quem cuida do projeto",
+      "emoji": "🧑‍🌾",
+      "imageQuery": "gardener caring for plants",
+      "example": "The maintainer replied quickly."
+    },
+    {
+      "id": "v3",
+      "term": "issue",
+      "meaningPt": "problema ou tarefa registrada",
+      "emoji": "❗",
+      "imageQuery": "red exclamation sign",
+      "example": "I found an open issue about dates."
+    },
+    {
+      "id": "v4",
+      "term": "fork",
+      "meaningPt": "cópia sua do repositório",
+      "emoji": "🍴",
+      "imageQuery": "silver fork on a plate",
+      "example": "First, fork the project."
+    },
+    {
+      "id": "v5",
+      "term": "guidelines",
+      "meaningPt": "regras de contribuição",
+      "emoji": "📜",
+      "imageQuery": "old rolled scroll",
+      "example": "Read the guidelines before you start."
+    },
+    {
+      "id": "v6",
+      "term": "newcomer",
+      "meaningPt": "quem está chegando",
+      "emoji": "🐣",
+      "imageQuery": "chick hatching from an egg",
+      "example": "This task is good for a newcomer."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Amara",
+    "characterEmoji": "👩🏿",
+    "settingPt": "A Amara mantém uma biblioteca e você quer ajudar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there! I saw your comment. You want to help out?",
+        "translationPt": "Olá! Vi seu comentário. Quer ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I'd love. Give me the hardest one now.",
+            "correct": false,
+            "feedbackPt": "Falta o \"to\", e pedir o mais difícil de cara não faz sentido.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I only use it, I never help.",
+            "correct": false,
+            "feedbackPt": "Contradiz o comentário que você deixou.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I'd love to. Is there an issue for a newcomer?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Entusiasmo e pedido adequado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure, the date format bug is a nice one. Interested?",
+        "translationPt": "Claro, o bug do formato de data é bom. Interessa?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sounds perfect. I'm interesting on it.",
+            "correct": false,
+            "feedbackPt": "É \"I'm interested in it\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sounds perfect. Can I take that one?",
+            "correct": true,
+            "feedbackPt": "Isso! Pergunta antes de começar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I prefer a date with someone else.",
+            "correct": false,
+            "feedbackPt": "\"Date\" aqui é data, não encontro.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "It's yours. Please read the guidelines before coding.",
+        "translationPt": "É sua. Leia as diretrizes antes de codar, por favor.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Will do. Should I to fork it?",
+            "correct": false,
+            "feedbackPt": "Depois de \"should\" não há \"to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Will do. Should I fork it and open a pull request?",
+            "correct": true,
+            "feedbackPt": "Muito bem! Confirma o fluxo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I don't need guidelines, I'm an expert.",
+            "correct": false,
+            "feedbackPt": "Ignorar as regras do projeto pega mal.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Exactly. And don't worry if it takes a while.",
+        "translationPt": "Isso. E não se preocupe se demorar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks, I really appreciate the patience.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Agradecimento caloroso e natural.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks for your patient.",
+            "correct": false,
+            "feedbackPt": "\"Patient\" é paciente; o substantivo é \"patience\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks, I will worry very much.",
+            "correct": false,
+            "feedbackPt": "Ela pediu justamente para não se preocupar.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "newcomer",
+        "open source",
+        "issue",
+        "guidelines"
+      ],
+      "answer": "guidelines"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v1",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "This task is good for a ___. (quem está chegando)",
+      "options": [
+        "newcomer",
+        "open source",
+        "guidelines",
+        "fork"
+      ],
+      "answer": "newcomer"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "issue",
+        "fork",
+        "guidelines",
+        "open source"
+      ],
+      "answer": "open source"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v1",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I found an open ___ about dates. (problema ou tarefa registrada)",
+      "options": [
+        "issue",
+        "open source",
+        "newcomer",
+        "maintainer"
+      ],
+      "answer": "issue"
+    }
+  ]
+}

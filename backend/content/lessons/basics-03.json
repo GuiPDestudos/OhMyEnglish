@@ -1,0 +1,259 @@
+{
+  "id": "basics-03",
+  "trackId": "basics",
+  "order": 3,
+  "title": "Family photos",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "mom",
+      "meaningPt": "mãe",
+      "emoji": "👩‍🦰",
+      "imageQuery": "mother smiling in family photo",
+      "example": "My mom makes the best pancakes."
+    },
+    {
+      "id": "v2",
+      "term": "dad",
+      "meaningPt": "pai",
+      "emoji": "👨‍🦳",
+      "imageQuery": "father holding a camera",
+      "example": "My dad is really into fishing."
+    },
+    {
+      "id": "v3",
+      "term": "older brother",
+      "meaningPt": "irmão mais velho",
+      "emoji": "🧔",
+      "imageQuery": "two adult brothers side by side",
+      "example": "My older brother lives in Recife."
+    },
+    {
+      "id": "v4",
+      "term": "kid sister",
+      "meaningPt": "irmã caçula",
+      "emoji": "👧",
+      "imageQuery": "little girl with older sibling",
+      "example": "My kid sister is still in school."
+    },
+    {
+      "id": "v5",
+      "term": "grandma",
+      "meaningPt": "vó",
+      "emoji": "👵",
+      "imageQuery": "grandmother hugging grandchild",
+      "example": "Grandma always sends me voice messages."
+    },
+    {
+      "id": "v6",
+      "term": "look alike",
+      "meaningPt": "ser parecidos",
+      "emoji": "👯",
+      "imageQuery": "two sisters who look the same",
+      "example": "You two look alike in this picture."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Nina",
+    "characterEmoji": "👩",
+    "settingPt": "A Nina vê uma foto da sua família no seu celular.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Aww, is that your family?",
+        "translationPt": "Ai, é a sua família?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I have twenty photos.",
+            "correct": false,
+            "feedbackPt": "Ela quer saber quem está na foto, não quantas fotos você tem.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, that's my mom and dad.",
+            "correct": true,
+            "feedbackPt": "Isso! \"That's\" é o jeito normal de apontar alguém numa foto.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, is my family.",
+            "correct": false,
+            "feedbackPt": "Em inglês falta o sujeito: tem que ser \"it's my family\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Who's the tall guy in the back?",
+        "translationPt": "Quem é o cara alto lá atrás?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "He is my brother more old.",
+            "correct": false,
+            "feedbackPt": "\"More old\" não existe: o comparativo é \"older\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "That's my older brother.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Older brother\" já diz tudo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "He's tall, yes.",
+            "correct": false,
+            "feedbackPt": "Isso só repete que ele é alto; a pergunta é quem ele é.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "No way, you two look alike! And the little one?",
+        "translationPt": "Não acredito, vocês dois são muito parecidos! E a pequena?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "That's my kid sister. She's ten.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Kid sister\" é irmã caçula.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "That's my parents.",
+            "correct": false,
+            "feedbackPt": "\"Parents\" são os pais, e ela perguntou pela menininha.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "She has ten years.",
+            "correct": false,
+            "feedbackPt": "Idade em inglês usa o verbo \"to be\": \"she's ten\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "She's adorable. Do you guys get together a lot?",
+        "translationPt": "Ela é um amor. Vocês se reúnem bastante?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Every Sunday, at my grandma's place.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Frequência e lugar respondem tudo numa frase só.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I appreciate your kind interest.",
+            "correct": false,
+            "feedbackPt": "Formal demais para um papo sobre fotos.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, we are together a lot of Sunday.",
+            "correct": false,
+            "feedbackPt": "A frase está quebrada: o certo é \"every Sunday\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "grandma",
+        "kid sister",
+        "mom",
+        "older brother"
+      ],
+      "answer": "grandma"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v6",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "My ___ is still in school. (irmã caçula)",
+      "options": [
+        "kid sister",
+        "grandma",
+        "older brother",
+        "mom"
+      ],
+      "answer": "kid sister"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "older brother",
+        "dad",
+        "look alike",
+        "mom"
+      ],
+      "answer": "look alike"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v4",
+        "v2"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "My ___ lives in Recife. (irmão mais velho)",
+      "options": [
+        "look alike",
+        "kid sister",
+        "older brother",
+        "grandma"
+      ],
+      "answer": "older brother"
+    }
+  ]
+}

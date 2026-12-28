@@ -1,0 +1,259 @@
+{
+  "id": "travel-06",
+  "trackId": "travel",
+  "order": 6,
+  "title": "Immigration desk",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "purpose",
+      "meaningPt": "motivo, propósito",
+      "emoji": "🎯",
+      "imageQuery": "traveler talking to an immigration officer",
+      "example": "What's the purpose of your visit?"
+    },
+    {
+      "id": "v2",
+      "term": "vacation",
+      "meaningPt": "férias",
+      "emoji": "🏖️",
+      "imageQuery": "family with suitcases going on holiday",
+      "example": "I'm here on vacation."
+    },
+    {
+      "id": "v3",
+      "term": "stay",
+      "meaningPt": "ficar, se hospedar",
+      "emoji": "🛏️",
+      "imageQuery": "suitcase in a cozy hotel room",
+      "example": "How long will you stay?"
+    },
+    {
+      "id": "v4",
+      "term": "return ticket",
+      "meaningPt": "passagem de volta",
+      "emoji": "🔁",
+      "imageQuery": "printed flight ticket next to a passport",
+      "example": "I have a return ticket."
+    },
+    {
+      "id": "v5",
+      "term": "passport",
+      "meaningPt": "passaporte",
+      "emoji": "🛂",
+      "imageQuery": "open passport with stamps",
+      "example": "Here's my passport."
+    },
+    {
+      "id": "v6",
+      "term": "fingerprints",
+      "meaningPt": "impressões digitais",
+      "emoji": "👆",
+      "imageQuery": "finger on a fingerprint scanner",
+      "example": "We need your fingerprints."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Officer Reyes",
+    "characterEmoji": "🧑‍💼",
+    "settingPt": "No guichê da imigração.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good morning. Passport, please. What's the purpose of your visit?",
+        "translationPt": "Bom dia. Passaporte, por favor. Qual o motivo da visita?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "My purpose is being happy in life.",
+            "correct": false,
+            "feedbackPt": "Filosófico demais: ele quer saber o motivo da viagem.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm here of vacations.",
+            "correct": false,
+            "feedbackPt": "O certo é \"on vacation\", no singular.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Here you go. I'm here on vacation.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Entrega o documento e responde o motivo.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "How long are you going to stay?",
+        "translationPt": "Quanto tempo você vai ficar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "During two weeks.",
+            "correct": false,
+            "feedbackPt": "Para duração se usa \"for\", não \"during\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Since two weeks.",
+            "correct": false,
+            "feedbackPt": "\"Since\" marca o início no passado, não quanto tempo vai ficar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "For two weeks.",
+            "correct": true,
+            "feedbackPt": "Isso! \"For\" indica a duração.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Do you have a return ticket?",
+        "translationPt": "Você tem passagem de volta?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, I do. It's on my phone.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Diz que tem e onde está.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, I have it in my cellular.",
+            "correct": false,
+            "feedbackPt": "\"Cellular\" não é usado assim: é \"phone\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I am.",
+            "correct": false,
+            "feedbackPt": "A pergunta usa \"do\", então responda \"I do\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "All right. Put your right hand here for fingerprints.",
+        "translationPt": "Certo. Coloque a mão direita aqui para as digitais.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay. Like this?",
+            "correct": true,
+            "feedbackPt": "Natural! Confirmar com \"Like this?\" é muito comum.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Okay. How this?",
+            "correct": false,
+            "feedbackPt": "Para \"assim?\" use \"Like this?\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "No, my fingers are Brazilian.",
+            "correct": false,
+            "feedbackPt": "Recusar sem motivo na imigração não faz sentido.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "vacation",
+        "purpose",
+        "passport",
+        "return ticket"
+      ],
+      "answer": "vacation"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v1",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I have a ___. (passagem de volta)",
+      "options": [
+        "fingerprints",
+        "return ticket",
+        "vacation",
+        "passport"
+      ],
+      "answer": "return ticket"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "fingerprints",
+        "passport",
+        "purpose",
+        "vacation"
+      ],
+      "answer": "passport"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v1",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "We need your ___. (impressões digitais)",
+      "options": [
+        "fingerprints",
+        "stay",
+        "return ticket",
+        "purpose"
+      ],
+      "answer": "fingerprints"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "study-46",
+  "trackId": "study",
+  "order": 46,
+  "title": "Asking for a recommendation",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "recommendation letter",
+      "meaningPt": "carta de recomendação",
+      "emoji": "✉️",
+      "imageQuery": "sealed formal envelope with a signature",
+      "example": "I need a recommendation letter."
+    },
+    {
+      "id": "v2",
+      "term": "reference",
+      "meaningPt": "pessoa de referência",
+      "emoji": "📇",
+      "imageQuery": "contact cards in a small box",
+      "example": "Can I list you as a reference?"
+    },
+    {
+      "id": "v3",
+      "term": "on my behalf",
+      "meaningPt": "em meu favor, por mim",
+      "emoji": "🤝",
+      "imageQuery": "one person speaking up for another",
+      "example": "She wrote to them on my behalf."
+    },
+    {
+      "id": "v4",
+      "term": "heads-up",
+      "meaningPt": "aviso antecipado",
+      "emoji": "🔔",
+      "imageQuery": "notification bell ringing",
+      "example": "Thanks for the heads-up."
+    },
+    {
+      "id": "v5",
+      "term": "strengths",
+      "meaningPt": "pontos fortes",
+      "emoji": "💪",
+      "imageQuery": "flexed muscular arm",
+      "example": "What are your strengths?"
+    },
+    {
+      "id": "v6",
+      "term": "favor",
+      "meaningPt": "favor",
+      "emoji": "🙏",
+      "imageQuery": "hands pressed together asking politely",
+      "example": "Can I ask you a favor?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Prof. Morgan",
+    "characterEmoji": "👨🏼‍🏫",
+    "settingPt": "Você pede uma carta a um professor que te conhece bem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You wanted to see me? What's going on?",
+        "translationPt": "Queria falar comigo? O que houve?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I was wondering if I could ask you a favor.",
+            "correct": true,
+            "feedbackPt": "\"I was wondering if\" é o pedido educado por excelência.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I was wondering if could I ask you a favor.",
+            "correct": false,
+            "feedbackPt": "Dentro de \"if\" a ordem é \"I could\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I want a favor from you, right now.",
+            "correct": false,
+            "feedbackPt": "Impositivo demais para pedir uma gentileza.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure, what do you need?",
+        "translationPt": "Claro, do que você precisa?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Would you be willing writing me a letter?",
+            "correct": false,
+            "feedbackPt": "O certo é \"willing to write\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Can you give me a commercial letter?",
+            "correct": false,
+            "feedbackPt": "Carta de recomendação é \"recommendation letter\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Would you be willing to write me a recommendation letter?",
+            "correct": true,
+            "feedbackPt": "\"Would you be willing to\" deixa a porta aberta para recusar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I'd be glad to. When is it due?",
+        "translationPt": "Com prazer. Para quando é?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "In three weeks. I wanted to give you a head up.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"a heads-up\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "In three weeks. I wanted to give you a heads-up.",
+            "correct": true,
+            "feedbackPt": "Mostra consideração com o tempo dele.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "It's for yesterday, sorry.",
+            "correct": false,
+            "feedbackPt": "Uma carta já vencida não faz sentido ao pedir com antecedência.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Perfect. Send me your résumé and tell me which strengths to highlight.",
+        "translationPt": "Ótimo. Mande o currículo e diga quais pontos fortes destacar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Will do. Thank you for doing this on my behalf.",
+            "correct": true,
+            "feedbackPt": "Confirma e agradece com elegância.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Highlight it yourself, you have a marker.",
+            "correct": false,
+            "feedbackPt": "Grosseiro com quem vai te fazer um favor.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Will do. My forces are many, thank you.",
+            "correct": false,
+            "feedbackPt": "Pontos fortes são \"strengths\", não \"forces\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "recommendation letter",
+        "heads-up",
+        "on my behalf",
+        "strengths"
+      ],
+      "answer": "on my behalf"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v2",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Thanks for the ___. (aviso antecipado)",
+      "options": [
+        "reference",
+        "recommendation letter",
+        "on my behalf",
+        "heads-up"
+      ],
+      "answer": "heads-up"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "recommendation letter",
+        "heads-up",
+        "strengths",
+        "reference"
+      ],
+      "answer": "recommendation letter"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v1",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "What are your ___? (pontos fortes)",
+      "options": [
+        "strengths",
+        "favor",
+        "heads-up",
+        "recommendation letter"
+      ],
+      "answer": "strengths"
+    }
+  ]
+}

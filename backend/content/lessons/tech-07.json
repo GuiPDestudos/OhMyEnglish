@@ -1,0 +1,259 @@
+{
+  "id": "tech-07",
+  "trackId": "tech",
+  "order": 7,
+  "title": "Asking for help",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "stuck",
+      "meaningPt": "travado, sem conseguir avançar",
+      "emoji": "🚙",
+      "imageQuery": "car stuck in deep mud",
+      "example": "I'm stuck on this error."
+    },
+    {
+      "id": "v2",
+      "term": "got a minute",
+      "meaningPt": "tem um minutinho",
+      "emoji": "⏳",
+      "imageQuery": "small hourglass on a desk",
+      "example": "Hey, got a minute?"
+    },
+    {
+      "id": "v3",
+      "term": "walk through",
+      "meaningPt": "explicar passo a passo",
+      "emoji": "🚶",
+      "imageQuery": "footsteps along a trail",
+      "example": "Can you walk through the code with me?"
+    },
+    {
+      "id": "v4",
+      "term": "share my screen",
+      "meaningPt": "compartilhar minha tela",
+      "emoji": "🖥️",
+      "imageQuery": "video call showing a shared screen",
+      "example": "Let me share my screen."
+    },
+    {
+      "id": "v5",
+      "term": "figure out",
+      "meaningPt": "descobrir, entender",
+      "emoji": "💡",
+      "imageQuery": "glowing light bulb over a head",
+      "example": "I can't figure out why it fails."
+    },
+    {
+      "id": "v6",
+      "term": "no rush",
+      "meaningPt": "sem pressa",
+      "emoji": "🐢",
+      "imageQuery": "turtle walking slowly",
+      "example": "Answer when you can, no rush."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Leo",
+    "characterEmoji": "👨‍🦰",
+    "settingPt": "Você está travado num erro e procura o Leo, um dev mais experiente.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, you look a bit lost. Everything okay?",
+        "translationPt": "Ei, você parece meio perdido. Tudo bem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I am lost, please show me the map.",
+            "correct": false,
+            "feedbackPt": "Ele fala de estar perdido na tarefa, não na rua.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Kind of stuck, actually. Got a minute?",
+            "correct": true,
+            "feedbackPt": "Isso! Curto, honesto e educado.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Everything is okay, I'm stucked.",
+            "correct": false,
+            "feedbackPt": "A frase se contradiz, e o certo é \"stuck\", sem \"ed\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. What's going on?",
+        "translationPt": "Claro. O que está acontecendo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm going home.",
+            "correct": false,
+            "feedbackPt": "Ele perguntou qual é o problema, não para onde você vai.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "My test keeps failing and I can't figure out why.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Você disse o problema em uma frase.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I can't discover why the test is failing me.",
+            "correct": false,
+            "feedbackPt": "\"Figure out\" é o natural aqui; \"failing me\" significa que ele decepciona você.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay. What have you tried so far?",
+        "translationPt": "Certo. O que você já tentou?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I already try the logs yesterday.",
+            "correct": false,
+            "feedbackPt": "Falta o passado: \"I already tried\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I have tried nothing yet, you do it.",
+            "correct": false,
+            "feedbackPt": "Passa o trabalho para o colega de um jeito grosseiro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I checked the logs and restarted it. Can I share my screen?",
+            "correct": true,
+            "feedbackPt": "Excelente! Mostrar o que já tentou economiza o tempo do colega.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yeah, go ahead. Walk me through it.",
+        "translationPt": "Pode compartilhar. Me explica passo a passo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure. First I run the test, then this error shows up.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"First... then...\" organiza a explicação.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure. First I running the test.",
+            "correct": false,
+            "feedbackPt": "Falta o verbo na forma certa: \"I run\" ou \"I'm running\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, let's go for a walk.",
+            "correct": false,
+            "feedbackPt": "\"Walk me through\" é pedir explicação, não um passeio.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "got a minute",
+        "share my screen",
+        "figure out",
+        "no rush"
+      ],
+      "answer": "figure out"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v1",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Let me ___. (compartilhar minha tela)",
+      "options": [
+        "share my screen",
+        "walk through",
+        "figure out",
+        "no rush"
+      ],
+      "answer": "share my screen"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "got a minute",
+        "stuck",
+        "share my screen",
+        "no rush"
+      ],
+      "answer": "got a minute"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Answer when you can, ___. (sem pressa)",
+      "options": [
+        "got a minute",
+        "walk through",
+        "no rush",
+        "stuck"
+      ],
+      "answer": "no rush"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "travel-30",
+  "trackId": "travel",
+  "order": 30,
+  "title": "Talk: Day of sightseeing",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "sightseeing",
+      "meaningPt": "passear para ver pontos turísticos",
+      "emoji": "🗼",
+      "imageQuery": "tourists looking at a famous tower",
+      "example": "We went sightseeing all day."
+    },
+    {
+      "id": "v2",
+      "term": "landmark",
+      "meaningPt": "ponto turístico, marco",
+      "emoji": "🏛️",
+      "imageQuery": "famous historic monument",
+      "example": "That's a famous landmark."
+    },
+    {
+      "id": "v3",
+      "term": "view",
+      "meaningPt": "vista",
+      "emoji": "🌄",
+      "imageQuery": "panoramic view from a lookout",
+      "example": "The view is amazing."
+    },
+    {
+      "id": "v4",
+      "term": "ticket booth",
+      "meaningPt": "bilheteria",
+      "emoji": "🎫",
+      "imageQuery": "small ticket booth at an attraction",
+      "example": "Ask at the ticket booth."
+    },
+    {
+      "id": "v5",
+      "term": "sunset",
+      "meaningPt": "pôr do sol",
+      "emoji": "🌇",
+      "imageQuery": "sunset over a city",
+      "example": "Let's watch the sunset."
+    },
+    {
+      "id": "v6",
+      "term": "street food",
+      "meaningPt": "comida de rua",
+      "emoji": "🌭",
+      "imageQuery": "street food stall with customers",
+      "example": "I love trying street food."
+    }
+  ],
+  "conversation": {
+    "characterName": "Chloe",
+    "characterEmoji": "👱‍♀️",
+    "settingPt": "Na bilheteria de um mirante, uma atendente conversa com você.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi! Is this your first time visiting?",
+        "translationPt": "Oi! É a sua primeira visita?",
+        "goalPt": "Diga que sim e que está muito animado.",
+        "hint": "Yes, and I'm...",
+        "answers": [
+          "Yes, and I'm so excited",
+          "Yes, I'm so excited",
+          "I'm so excited",
+          "Yes, and I'm really excited",
+          "Yes, I'm really excited",
+          "I'm really excited",
+          "Yes, it is. I'm super excited",
+          "I'm super excited",
+          "Yes, it is, and I can't wait",
+          "Yes, it is and I can't wait",
+          "Yes, and I'm very excited",
+          "Yes, I'm very excited",
+          "I'm very excited"
+        ],
+        "feedbackPt": "\"So excited\" é o entusiasmo típico do inglês falado."
+      },
+      {
+        "id": "t2",
+        "text": "Love that! How many tickets do you need?",
+        "translationPt": "Adorei! De quantos ingressos você precisa?",
+        "goalPt": "Peça dois ingressos para adultos.",
+        "hint": "Two adult...",
+        "answers": [
+          "Two adult tickets, please",
+          "Two adult tickets",
+          "Two adults, please",
+          "Two adults",
+          "Can I get two adult tickets, please",
+          "Can I get two adult tickets",
+          "Can I have two adult tickets, please",
+          "Can I have two adult tickets",
+          "Could I get two adult tickets, please",
+          "Could I get two adult tickets",
+          "Could I have two adult tickets, please",
+          "Could I have two adult tickets",
+          "I'd like two adult tickets, please",
+          "I'd like two adult tickets",
+          "I need two adult tickets, please",
+          "I need two adult tickets",
+          "Just two adult tickets, please",
+          "Just two adult tickets",
+          "Two tickets for adults, please",
+          "Two tickets for adults"
+        ],
+        "feedbackPt": "Antes de \"tickets\", \"adult\" fica no singular."
+      },
+      {
+        "id": "t3",
+        "text": "You got it. The last elevator up is at nine.",
+        "translationPt": "Pode deixar. O último elevador sobe às nove.",
+        "goalPt": "Pergunte que horas é o pôr do sol.",
+        "hint": "What time is...",
+        "answers": [
+          "Okay. What time is the sunset",
+          "Okay. What time is sunset",
+          "What time is the sunset",
+          "What time is sunset",
+          "Okay. What time does the sun set",
+          "What time does the sun set",
+          "Okay. When is the sunset",
+          "Okay. When is sunset",
+          "When is the sunset",
+          "When is sunset",
+          "Okay. What time is the sunset today",
+          "Okay. What time is the sunset tonight",
+          "What time is the sunset today",
+          "What time is the sunset tonight",
+          "Okay. Do you know what time the sunset is",
+          "Do you know what time the sunset is"
+        ],
+        "feedbackPt": "\"What time is sunset?\" é o jeito mais direto."
+      },
+      {
+        "id": "t4",
+        "text": "Around seven thirty. The view from the top is amazing then.",
+        "translationPt": "Lá pelas sete e meia. A vista lá de cima fica incrível.",
+        "goalPt": "Diga que mal pode esperar para ver.",
+        "hint": "I can't...",
+        "answers": [
+          "Nice. I can't wait to see it",
+          "I can't wait to see it",
+          "Nice. I can't wait to see that",
+          "I can't wait to see that",
+          "Nice. I can't wait",
+          "I can't wait",
+          "Nice. I can't wait to see the view",
+          "I can't wait to see the view",
+          "Nice. I'm dying to see it",
+          "I'm dying to see it"
+        ],
+        "feedbackPt": "\"Can't wait\" expressa expectativa positiva."
+      },
+      {
+        "id": "t5",
+        "text": "Enjoy! Anything else I can help with?",
+        "translationPt": "Aproveite! Posso ajudar em mais alguma coisa?",
+        "goalPt": "Pergunte onde pode experimentar comida de rua.",
+        "hint": "Where can I...",
+        "answers": [
+          "Yes, where can I try some street food",
+          "Yes, where can I try street food",
+          "Yes, where can I get some street food",
+          "Yes, where can I get street food",
+          "Yes, where can I find some street food",
+          "Yes, where can I find street food",
+          "Where can I try some street food",
+          "Where can I try street food",
+          "Where can I get some street food",
+          "Where can I get street food",
+          "Where can I find some street food",
+          "Where can I find street food",
+          "Yes, where can I try good street food",
+          "Yes, where can I get good street food",
+          "Yes, where can I find good street food",
+          "Where can I try good street food",
+          "Where can I get good street food",
+          "Where can I find good street food",
+          "Yes, do you know where I can try some street food",
+          "Yes, do you know where I can try street food",
+          "Yes, do you know where I can get some street food",
+          "Yes, do you know where I can get street food",
+          "Yes, do you know where I can find some street food",
+          "Yes, do you know where I can find street food",
+          "Do you know where I can try some street food",
+          "Do you know where I can try street food",
+          "Do you know where I can get some street food",
+          "Do you know where I can get street food",
+          "Do you know where I can find some street food",
+          "Do you know where I can find street food",
+          "Yes, is there any street food around here",
+          "Yes, is there any street food nearby",
+          "Yes, is there street food around here",
+          "Yes, is there street food nearby",
+          "Is there any street food around here",
+          "Is there any street food nearby",
+          "Is there street food around here",
+          "Is there street food nearby"
+        ],
+        "feedbackPt": "\"Where can I try...?\" é ótimo para descobrir sabores locais."
+      }
+    ]
+  }
+}

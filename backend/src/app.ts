@@ -7,7 +7,8 @@ import { loadContent, type Content } from "./content/loader.js";
 import { openDb, type Db } from "./db.js";
 import { lessonsRoutes } from "./lessons/routes.js";
 import { progressRoutes } from "./progress/routes.js";
-import { imagesRoutes } from "./images/routes.js";
+import { reviewRoutes } from "./review/routes.js";
+import { imagesRoutes, type ImagesOptions } from "./images/routes.js";
 import { errorHandler, notFoundHandler } from "./errors.js";
 import { UsersRepo } from "./users/repo.js";
 
@@ -20,6 +21,8 @@ export interface BuildAppOptions {
   corsOrigins?: string[];
   /** Pasta de conteúdo (padrão: backend/content). */
   contentDir?: string;
+  /** Relógio e limites da busca de imagens (só para testes). */
+  images?: ImagesOptions;
 }
 
 declare module "fastify" {
@@ -55,7 +58,8 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   await app.register(authRoutes, { users, content });
   await app.register(lessonsRoutes, { db, content });
   await app.register(progressRoutes, { db, content });
-  await app.register(imagesRoutes, { fetchImpl: opts.fetchImpl });
+  await app.register(reviewRoutes, { db, content });
+  await app.register(imagesRoutes, { db, fetchImpl: opts.fetchImpl, ...opts.images });
 
   return app;
 }

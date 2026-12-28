@@ -1,0 +1,259 @@
+{
+  "id": "travel-46",
+  "trackId": "travel",
+  "order": 46,
+  "title": "Insider tips",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "locals",
+      "meaningPt": "moradores locais",
+      "emoji": "🧑‍🌾",
+      "imageQuery": "neighbors chatting at a street market",
+      "example": "Ask the locals."
+    },
+    {
+      "id": "v2",
+      "term": "hidden gem",
+      "meaningPt": "tesouro escondido",
+      "emoji": "💎",
+      "imageQuery": "charming small cafe in a quiet alley",
+      "example": "This place is a hidden gem."
+    },
+    {
+      "id": "v3",
+      "term": "tourist trap",
+      "meaningPt": "armadilha para turista",
+      "emoji": "🪤",
+      "imageQuery": "crowded souvenir street with high prices",
+      "example": "That restaurant is a tourist trap."
+    },
+    {
+      "id": "v4",
+      "term": "off the beaten path",
+      "meaningPt": "fora do roteiro comum",
+      "emoji": "🧭",
+      "imageQuery": "narrow dirt path through the countryside",
+      "example": "We love places off the beaten path."
+    },
+    {
+      "id": "v5",
+      "term": "must-see",
+      "meaningPt": "imperdível",
+      "emoji": "⭐",
+      "imageQuery": "famous viewpoint with a crowd",
+      "example": "The old market is a must-see."
+    },
+    {
+      "id": "v6",
+      "term": "rush hour",
+      "meaningPt": "horário de pico",
+      "emoji": "🚦",
+      "imageQuery": "crowded street during peak traffic",
+      "example": "Avoid rush hour."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Rosa",
+    "characterEmoji": "👩🏽",
+    "settingPt": "A dona de uma banca de frutas te dá dicas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You're not from around here, are you? Looking for something fun?",
+        "translationPt": "Você não é daqui, né? Procurando algo legal?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "No, I was born in that banana.",
+            "correct": false,
+            "feedbackPt": "A resposta não faz sentido nenhum.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, anywhere that's not a tourist trap.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Já diz o que quer evitar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, some place that not is a trap of tourists.",
+            "correct": false,
+            "feedbackPt": "É \"that's not a tourist trap\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Smart. There's a little taco stand by the river. Total hidden gem.",
+        "translationPt": "Esperto. Tem uma barraca de tacos perto do rio. Um achado.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Ooh, is it walking distance?",
+            "correct": true,
+            "feedbackPt": "Boa! \"Walking distance\" é \"dá para ir a pé\".",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Ooh, is the gem expensive?",
+            "correct": false,
+            "feedbackPt": "\"Hidden gem\" é um lugar ótimo, não uma joia.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Is it distance of walk?",
+            "correct": false,
+            "feedbackPt": "A expressão é \"walking distance\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ten minutes on foot. Just go before the dinner rush.",
+        "translationPt": "Dez minutos a pé. Só vá antes da correria do jantar.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Good to know. Have more something I can't lose?",
+            "correct": false,
+            "feedbackPt": "Perder um passeio é \"miss\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Good to know. Anything else I shouldn't miss?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aproveita para pedir mais dicas.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Good to know. I never rush my dinner.",
+            "correct": false,
+            "feedbackPt": "\"Dinner rush\" é o movimento do jantar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "The night market on Saturdays. It's a must-see, trust me.",
+        "translationPt": "A feira noturna aos sábados. É imperdível, confia.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll definitely check it out. Thanks!",
+            "correct": true,
+            "feedbackPt": "Natural! \"Check it out\" é \"vou conferir\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I trust nobody. Bye.",
+            "correct": false,
+            "feedbackPt": "Grosseiro com quem está ajudando.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I will definitely check out it. Thanks!",
+            "correct": false,
+            "feedbackPt": "Com pronome, ele vai no meio: \"check it out\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "off the beaten path",
+        "tourist trap",
+        "locals",
+        "rush hour"
+      ],
+      "answer": "tourist trap"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v6",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "The old market is a ___. (imperdível)",
+      "options": [
+        "off the beaten path",
+        "rush hour",
+        "tourist trap",
+        "must-see"
+      ],
+      "answer": "must-see"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hidden gem",
+        "tourist trap",
+        "must-see",
+        "locals"
+      ],
+      "answer": "hidden gem"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v1",
+        "v2"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Avoid ___. (horário de pico)",
+      "options": [
+        "hidden gem",
+        "rush hour",
+        "must-see",
+        "off the beaten path"
+      ],
+      "answer": "rush hour"
+    }
+  ]
+}

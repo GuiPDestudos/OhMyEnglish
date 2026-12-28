@@ -1,0 +1,259 @@
+{
+  "id": "study-48",
+  "trackId": "study",
+  "order": 48,
+  "title": "What comes next",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "gap year",
+      "meaningPt": "ano sabático",
+      "emoji": "🏕️",
+      "imageQuery": "young backpacker camping in nature",
+      "example": "I might take a gap year."
+    },
+    {
+      "id": "v2",
+      "term": "grad school",
+      "meaningPt": "pós-graduação",
+      "emoji": "🔬",
+      "imageQuery": "researcher working late in a university lab",
+      "example": "He's going to grad school."
+    },
+    {
+      "id": "v3",
+      "term": "job hunt",
+      "meaningPt": "busca por emprego",
+      "emoji": "🔭",
+      "imageQuery": "person searching job listings",
+      "example": "The job hunt is exhausting."
+    },
+    {
+      "id": "v4",
+      "term": "figure out",
+      "meaningPt": "descobrir, resolver",
+      "emoji": "🗝️",
+      "imageQuery": "key opening an old lock",
+      "example": "I still need to figure out my plans."
+    },
+    {
+      "id": "v5",
+      "term": "career",
+      "meaningPt": "carreira",
+      "emoji": "🪜",
+      "imageQuery": "person climbing a ladder",
+      "example": "I want a career in health."
+    },
+    {
+      "id": "v6",
+      "term": "keep in touch",
+      "meaningPt": "manter contato",
+      "emoji": "📱",
+      "imageQuery": "friends video calling on a phone",
+      "example": "Promise to keep in touch."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ryan",
+    "characterEmoji": "🧑🏼‍🎓",
+    "settingPt": "Na última semana, um amigo pergunta sobre o futuro.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So, we're basically done. Have you figured out what's next?",
+        "translationPt": "Então, a gente praticamente acabou. Já resolveu o próximo passo?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sort of. I'm in doubt between grad school or to work.",
+            "correct": false,
+            "feedbackPt": "Use \"torn between A and B\", com as formas paralelas.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sort of. I'm torn between grad school and working.",
+            "correct": true,
+            "feedbackPt": "\"Torn between\" é \"dividido entre\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Next is the letter after \"next\".",
+            "correct": false,
+            "feedbackPt": "Ele pergunta os seus planos.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I hear you. I'm taking a gap year to travel.",
+        "translationPt": "Te entendo. Vou tirar um ano sabático para viajar.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "That sounds awesome. To where you go?",
+            "correct": false,
+            "feedbackPt": "Diga \"Where are you going?\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Be careful with the gap in the floor.",
+            "correct": false,
+            "feedbackPt": "\"Gap year\" é um intervalo de um ano.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "That sounds awesome. Where are you headed?",
+            "correct": true,
+            "feedbackPt": "\"Where are you headed?\" é \"para onde vai?\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "South America first. But won't the job hunt stress you out?",
+        "translationPt": "América do Sul primeiro. Mas a busca por emprego não vai te estressar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I never hunt animals.",
+            "correct": false,
+            "feedbackPt": "\"Job hunt\" é procurar emprego.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Probably, but I'd rather start my career now.",
+            "correct": true,
+            "feedbackPt": "\"I'd rather\" mostra preferência com naturalidade.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Probably, but I'd rather to start now.",
+            "correct": false,
+            "feedbackPt": "Depois de \"I'd rather\" não vai \"to\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Makes sense. Promise we'll keep in touch?",
+        "translationPt": "Faz sentido. Promete que a gente mantém contato?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Of course. Send me lots of pictures!",
+            "correct": true,
+            "feedbackPt": "Promete e ainda dá um motivo para se falarem.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Of course. We'll keep in contact with touch.",
+            "correct": false,
+            "feedbackPt": "Basta \"keep in touch\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sorry, don't touch me.",
+            "correct": false,
+            "feedbackPt": "\"Keep in touch\" é manter contato.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "gap year",
+        "job hunt",
+        "keep in touch",
+        "career"
+      ],
+      "answer": "job hunt"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v1",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I might take a ___. (ano sabático)",
+      "options": [
+        "gap year",
+        "grad school",
+        "career",
+        "figure out"
+      ],
+      "answer": "gap year"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "keep in touch",
+        "gap year",
+        "grad school",
+        "figure out"
+      ],
+      "answer": "grad school"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v2",
+        "v1"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Promise to ___. (manter contato)",
+      "options": [
+        "keep in touch",
+        "grad school",
+        "career",
+        "gap year"
+      ],
+      "answer": "keep in touch"
+    }
+  ]
+}

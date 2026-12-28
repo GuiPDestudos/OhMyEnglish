@@ -4,9 +4,12 @@ import type { Content } from "../content/loader.js";
 import type { Db } from "../db.js";
 import { ApiError } from "../errors.js";
 import { isUnlocked, loadProgress } from "../lessons/unlock.js";
+import { gradeSpeech } from "../lessons/speech.js";
+import { dueItems, recordMistakes } from "../review/items.js";
+import { creditActivity, dailyXpOn, readActivity } from "./credit.js";
 import { starsFor, xpFor } from "./scoring.js";
 import { TzQuerySchema } from "../auth/routes.js";
-import { effectiveStreak, localDate, nextStreak } from "./streak.js";
+import { effectiveStreak, localDate } from "./streak.js";
 
 const REPEAT_XP_COOLDOWN_MS = 20 * 3600 * 1000;
 
@@ -20,12 +23,6 @@ const CompleteSchema = z.object({
 export interface ProgressRoutesDeps {
   db: Db;
   content: Content;
-}
-
-interface UserState {
-  xp: number;
-  streak: number;
-  last_active_date: string | null;
 }
 
 export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesDeps): Promise<void> {
@@ -53,14 +50,23 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
 
         // A nota oficial é calculada aqui: respostas a questões inexistentes são ignoradas,
         // questão sem resposta conta como errada.
-        const correct = lesson.quiz.filter(
-          (q) => Object.hasOwn(body.answers, q.id) && body.answers[q.id] === q.answer,
-        ).length;
-        const total = lesson.quiz.length;
+        const answer = (id: string) => (Object.hasOwn(body.answers, id) ? body.answers[id]! : undefined);
+        const now = new Date();
+        let correct: number;
+        let total: number;
+        if (lesson.kind === "conversation") {
+          const { turns } = lesson.conversation;
+          correct = turns.filter((t) => gradeSpeech(answer(t.id) ?? "", t.answers).exact).length;
+          total = turns.length;
+        } else {
+          const wrong = lesson.quiz.filter((q) => answer(q.id) !== q.answer);
+          total = lesson.quiz.length;
+          correct = total - wrong.length;
+          recordMistakes(db, userId, lesson.id, wrong.map((q) => q.vocabId), now);
+        }
         const stars = starsFor(correct, total);
 
         const prevStars = progress.get(lesson.id) ?? 0;
-        const now = new Date();
         const nowIso = now.toISOString();
         const firstCompletion = prevStars === 0 && stars >= 1;
         // Repetição só rende XP se a última concessão nesta lição foi há mais de 20h (anti-farm).
@@ -84,20 +90,12 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
              last_xp_at = COALESCE(excluded.last_xp_at, last_xp_at)`,
         ).run(userId, lesson.id, stars, correct, nowIso, xpEarned > 0 ? nowIso : null);
 
-        const user = db
-          .prepare("SELECT xp, streak, last_active_date FROM users WHERE id = ?")
-          .get(userId) as UserState;
-        let { streak } = user;
-        if (stars >= 1) {
-          const today = localDate(new Date(), body.tzOffsetMinutes);
-          streak = nextStreak(user.last_active_date, today, user.streak);
-          db.prepare("UPDATE users SET xp = xp + ?, streak = ?, last_active_date = ? WHERE id = ?").run(
-            xpEarned,
-            streak,
-            today,
-            userId,
-          );
-        }
+        const activity = creditActivity(db, userId, {
+          counts: stars >= 1,
+          xp: xpEarned,
+          tzOffsetMinutes: body.tzOffsetMinutes,
+          now,
+        });
 
         let unlockedLessonId: string | null = null;
         if (prevStars === 0 && stars >= 1) {
@@ -105,7 +103,8 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
             content.lessonsByTrack.get(lesson.trackId)?.find((l) => l.order === lesson.order + 1)?.id ?? null;
         }
 
-        return { correct, total, stars, xpEarned, totalXp: user.xp + xpEarned, streak, unlockedLessonId };
+        const { totalXp, streak, dailyXp, dailyGoal } = activity;
+        return { correct, total, stars, xpEarned, totalXp, streak, unlockedLessonId, dailyXp, dailyGoal };
       });
 
       return { result: run() };
@@ -114,7 +113,7 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
 
   app.get("/me/progress", { preHandler: app.authenticate }, async (req) => {
     const { tzOffsetMinutes } = TzQuerySchema.parse(req.query);
-    const user = db.prepare("SELECT xp, streak, last_active_date FROM users WHERE id = ?").get(req.user.sub) as UserState;
+    const user = readActivity(db, req.user.sub);
     const progress = loadProgress(db, req.user.sub);
     const tracks = content.tracks.map((t) => {
       const lessons = content.lessonsByTrack.get(t.id) ?? [];
@@ -125,7 +124,16 @@ export async function progressRoutes(app: FastifyInstance, deps: ProgressRoutesD
       };
     });
     const lessonsCompleted = tracks.reduce((n, t) => n + t.completed, 0);
-    const streak = effectiveStreak(user.last_active_date, localDate(new Date(), tzOffsetMinutes), user.streak);
-    return { xp: user.xp, streak, lessonsCompleted, tracks };
+    const now = new Date();
+    const today = localDate(now, tzOffsetMinutes);
+    return {
+      xp: user.xp,
+      streak: effectiveStreak(user.last_active_date, today, user.streak),
+      lessonsCompleted,
+      tracks,
+      dailyXp: dailyXpOn(user, today),
+      dailyGoal: user.daily_goal,
+      reviewCount: dueItems(db, content, req.user.sub, now).length,
+    };
   });
 }

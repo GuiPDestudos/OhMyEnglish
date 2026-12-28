@@ -1,0 +1,259 @@
+{
+  "id": "basics-31",
+  "trackId": "basics",
+  "order": 31,
+  "title": "You seem off",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "upset",
+      "meaningPt": "chateado",
+      "emoji": "😟",
+      "imageQuery": "sad person sitting alone",
+      "example": "Are you upset with me?"
+    },
+    {
+      "id": "v2",
+      "term": "stressed out",
+      "meaningPt": "estressado",
+      "emoji": "😫",
+      "imageQuery": "stressed person with head in hands",
+      "example": "I've been stressed out lately."
+    },
+    {
+      "id": "v3",
+      "term": "bummed",
+      "meaningPt": "desanimado / chateado",
+      "emoji": "😞",
+      "imageQuery": "disappointed person looking down",
+      "example": "I'm so bummed about the game."
+    },
+    {
+      "id": "v4",
+      "term": "vent",
+      "meaningPt": "desabafar",
+      "emoji": "🗣️",
+      "imageQuery": "friend talking while another listens",
+      "example": "I just need to vent for a minute."
+    },
+    {
+      "id": "v5",
+      "term": "cheer up",
+      "meaningPt": "animar(-se)",
+      "emoji": "🌈",
+      "imageQuery": "friend comforting another with a smile",
+      "example": "Come on, cheer up, it will be fine."
+    },
+    {
+      "id": "v6",
+      "term": "overwhelmed",
+      "meaningPt": "sobrecarregado",
+      "emoji": "🌊",
+      "imageQuery": "person buried under paperwork",
+      "example": "I feel a bit overwhelmed today."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ivy",
+    "characterEmoji": "👩🏻‍🦰",
+    "settingPt": "Sua amiga percebe que você não está bem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, you seem kinda off. Are you okay?",
+        "translationPt": "Ei, você parece meio estranho. Tudo bem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I'm off, turn me on.",
+            "correct": false,
+            "feedbackPt": "Soa muito estranho; \"off\" aqui é \"meio pra baixo\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Not really. I'm with a lot of stress.",
+            "correct": false,
+            "feedbackPt": "O natural é \"I'm stressed out\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Not really. I'm pretty stressed out.",
+            "correct": true,
+            "feedbackPt": "Isso! Honesto e natural entre amigos.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Aw, you do look upset. Wanna talk about it?",
+        "translationPt": "Ah, você parece mesmo chateado. Quer conversar sobre isso?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yeah, I need to ventilate.",
+            "correct": false,
+            "feedbackPt": "\"Ventilate\" é arejar um ambiente.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yeah, I want talking about.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I want to talk about it\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, I kind of need to vent.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Vent\" é desabafar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Go ahead. I'm all ears.",
+        "translationPt": "Manda. Sou toda ouvidos.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "The school and the work is very much.",
+            "correct": false,
+            "feedbackPt": "Sem artigos aqui, e o plural pede \"are just too much\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "School and work are just too much.",
+            "correct": true,
+            "feedbackPt": "Claro e direto, muito bom!",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "You have very big ears.",
+            "correct": false,
+            "feedbackPt": "\"All ears\" é expressão: ela só quer ouvir.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "That sounds rough. Let's grab ice cream.",
+        "translationPt": "Parece pesado. Vamos tomar um sorvete.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "That would totally happy me.",
+            "correct": false,
+            "feedbackPt": "\"Happy\" não é verbo; use \"cheer me up\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, ice cream is very rough.",
+            "correct": false,
+            "feedbackPt": "\"Rough\" era a sua situação, não o sorvete.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "That would totally cheer me up.",
+            "correct": true,
+            "feedbackPt": "Fofo! Aceita e mostra gratidão.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cheer up",
+        "overwhelmed",
+        "vent",
+        "bummed"
+      ],
+      "answer": "vent"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v1",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I'm so ___ about the game. (desanimado / chateado)",
+      "options": [
+        "overwhelmed",
+        "bummed",
+        "upset",
+        "stressed out"
+      ],
+      "answer": "bummed"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "upset",
+        "cheer up",
+        "stressed out",
+        "overwhelmed"
+      ],
+      "answer": "upset"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v5",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I've been ___ lately. (estressado)",
+      "options": [
+        "stressed out",
+        "cheer up",
+        "overwhelmed",
+        "bummed"
+      ],
+      "answer": "stressed out"
+    }
+  ]
+}

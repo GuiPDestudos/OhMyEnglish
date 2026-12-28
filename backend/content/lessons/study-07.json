@@ -1,0 +1,259 @@
+{
+  "id": "study-07",
+  "trackId": "study",
+  "order": 7,
+  "title": "Which room is it?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "lecture hall",
+      "meaningPt": "auditório de aulas",
+      "emoji": "🏛️",
+      "imageQuery": "large university lecture hall with rows of seats",
+      "example": "The class is in the main lecture hall."
+    },
+    {
+      "id": "v2",
+      "term": "building",
+      "meaningPt": "prédio",
+      "emoji": "🏢",
+      "imageQuery": "brick university building exterior",
+      "example": "The science building is new."
+    },
+    {
+      "id": "v3",
+      "term": "upstairs",
+      "meaningPt": "no andar de cima",
+      "emoji": "⬆️",
+      "imageQuery": "people walking up a staircase",
+      "example": "The computer lab is upstairs."
+    },
+    {
+      "id": "v4",
+      "term": "down the hall",
+      "meaningPt": "no fim do corredor",
+      "emoji": "🚪",
+      "imageQuery": "long school corridor with doors",
+      "example": "The restroom is down the hall."
+    },
+    {
+      "id": "v5",
+      "term": "campus map",
+      "meaningPt": "mapa do campus",
+      "emoji": "🗺️",
+      "imageQuery": "person reading a campus map on a board",
+      "example": "Check the campus map."
+    },
+    {
+      "id": "v6",
+      "term": "around the corner",
+      "meaningPt": "virando a esquina",
+      "emoji": "↪️",
+      "imageQuery": "pedestrian turning a street corner",
+      "example": "The café is around the corner."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sam",
+    "characterEmoji": "🧑‍🦱",
+    "settingPt": "Você está perdido e para um aluno no pátio.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You look a bit lost. Need a hand?",
+        "translationPt": "Você parece meio perdido. Precisa de ajuda?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, where is the Hill Prediction?",
+            "correct": false,
+            "feedbackPt": "Prédio é \"building\", não \"prediction\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, please. I have two hands.",
+            "correct": false,
+            "feedbackPt": "\"Need a hand?\" é \"precisa de ajuda?\", não é sobre mãos.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, please. Where's the Hill Building?",
+            "correct": true,
+            "feedbackPt": "Direto e educado. É assim que se pede direção.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "It's the red building, just around the corner. What class is it?",
+        "translationPt": "É o prédio vermelho, virando a esquina. Que aula é?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It's History, in room B.",
+            "correct": true,
+            "feedbackPt": "Curto e claro: matéria e sala.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "It's History, on the room B.",
+            "correct": false,
+            "feedbackPt": "Sala é com \"in\": \"in room B\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "It's my favorite color.",
+            "correct": false,
+            "feedbackPt": "Ele perguntou qual é a aula, não a cor.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Oh, room B is upstairs, down the hall on your left.",
+        "translationPt": "Ah, a sala B fica lá em cima, no fim do corredor à sua esquerda.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Upstairs, then left. Got it!",
+            "correct": true,
+            "feedbackPt": "Repetir o caminho é uma ótima forma de confirmar.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Downstairs, then right. Got it!",
+            "correct": false,
+            "feedbackPt": "Você entendeu o contrário: é em cima e à esquerda.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'm left-handed too!",
+            "correct": false,
+            "feedbackPt": "\"On your left\" indica direção, não qual mão você usa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yep. If you get lost again, check the campus map by the door.",
+        "translationPt": "Isso. Se se perder de novo, olhe o mapa do campus perto da porta.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks, I'll eat the map.",
+            "correct": false,
+            "feedbackPt": "O mapa é para consultar, não para comer.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Will do. Thanks a lot!",
+            "correct": true,
+            "feedbackPt": "\"Will do\" é o \"pode deixar\" do inglês falado.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I will make. Thanks a lot!",
+            "correct": false,
+            "feedbackPt": "\"Pode deixar\" é \"will do\", não \"will make\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "down the hall",
+        "campus map",
+        "building",
+        "lecture hall"
+      ],
+      "answer": "down the hall"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v6",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Check the ___. (mapa do campus)",
+      "options": [
+        "down the hall",
+        "campus map",
+        "upstairs",
+        "lecture hall"
+      ],
+      "answer": "campus map"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "lecture hall",
+        "upstairs",
+        "campus map",
+        "building"
+      ],
+      "answer": "upstairs"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v4",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "The class is in the main ___. (auditório de aulas)",
+      "options": [
+        "campus map",
+        "lecture hall",
+        "around the corner",
+        "building"
+      ],
+      "answer": "lecture hall"
+    }
+  ]
+}

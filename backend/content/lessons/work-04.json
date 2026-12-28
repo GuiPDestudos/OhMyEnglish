@@ -1,0 +1,259 @@
+{
+  "id": "work-04",
+  "trackId": "work",
+  "order": 4,
+  "title": "Getting your badge",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "badge",
+      "meaningPt": "crachá",
+      "emoji": "🪪",
+      "imageQuery": "employee ID badge on a lanyard",
+      "example": "You need your badge to get in."
+    },
+    {
+      "id": "v2",
+      "term": "front desk",
+      "meaningPt": "recepção",
+      "emoji": "🛎️",
+      "imageQuery": "reception counter in an office lobby",
+      "example": "Ask at the front desk."
+    },
+    {
+      "id": "v3",
+      "term": "sign in",
+      "meaningPt": "registrar a entrada",
+      "emoji": "✍️",
+      "imageQuery": "visitor writing in a sign-in book",
+      "example": "Please sign in before you go up."
+    },
+    {
+      "id": "v4",
+      "term": "lanyard",
+      "meaningPt": "cordão do crachá",
+      "emoji": "📿",
+      "imageQuery": "lanyard around a neck",
+      "example": "Here's a blue lanyard for you."
+    },
+    {
+      "id": "v5",
+      "term": "elevator",
+      "meaningPt": "elevador",
+      "emoji": "🛗",
+      "imageQuery": "open elevator doors in a lobby",
+      "example": "Take the elevator to the third floor."
+    },
+    {
+      "id": "v6",
+      "term": "picture ID",
+      "meaningPt": "documento com foto",
+      "emoji": "🆔",
+      "imageQuery": "identity card with photo on a counter",
+      "example": "I need to see a picture ID."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Denise",
+    "characterEmoji": "👩‍💼",
+    "settingPt": "Você chega à recepção do prédio para pegar o seu crachá.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good morning! Are you here to pick up a badge?",
+        "translationPt": "Bom dia! Veio buscar um crachá?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I'm here to pick a badger.",
+            "correct": false,
+            "feedbackPt": "\"Badger\" é um texugo; o crachá é \"badge\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I have here.",
+            "correct": false,
+            "feedbackPt": "\"Have here\" não funciona; confirme com \"Yes, I am\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I am. It's my first week here.",
+            "correct": true,
+            "feedbackPt": "Certinho! Resposta curta e com o contexto que a recepção precisa.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Great. Can I see a picture ID, please?",
+        "translationPt": "Ótimo. Posso ver um documento com foto?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure, take a picture of me.",
+            "correct": false,
+            "feedbackPt": "Ela quer ver um documento, não tirar uma foto.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure, here's my passport.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Here's\" é o jeito natural de entregar algo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "My identity is very good.",
+            "correct": false,
+            "feedbackPt": "Falso cognato de situação: \"identity\" não é o documento; diga \"Here's my ID\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Thanks. Now sign in here, and I'll print it.",
+        "translationPt": "Obrigada. Agora registre a entrada aqui que eu imprimo.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I signed in the elevator tomorrow.",
+            "correct": false,
+            "feedbackPt": "Mistura passado com \"tomorrow\" e não faz sentido aqui.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I will assign my name.",
+            "correct": false,
+            "feedbackPt": "\"Assign\" é atribuir uma tarefa; assinar é \"sign\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No problem. Do I write my full name?",
+            "correct": true,
+            "feedbackPt": "Ótima pergunta, clara e direta.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yep. Here's your lanyard. The elevator is on your left.",
+        "translationPt": "Isso. Aqui está o cordão. O elevador fica à sua esquerda.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "You're welcome, sir.",
+            "correct": false,
+            "feedbackPt": "Quem ajudou foi ela; \"you're welcome\" seria a resposta dela.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks for your helping me much.",
+            "correct": false,
+            "feedbackPt": "O certo é \"Thanks for your help\" ou \"for helping me\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome, thanks for your help!",
+            "correct": true,
+            "feedbackPt": "Natural! Fechou a conversa agradecendo.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "badge",
+        "elevator",
+        "front desk",
+        "sign in"
+      ],
+      "answer": "badge"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v4",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Please ___ before you go up. (registrar a entrada)",
+      "options": [
+        "front desk",
+        "sign in",
+        "picture ID",
+        "badge"
+      ],
+      "answer": "sign in"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sign in",
+        "badge",
+        "front desk",
+        "lanyard"
+      ],
+      "answer": "front desk"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v4",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Here's a blue ___ for you. (cordão do crachá)",
+      "options": [
+        "front desk",
+        "lanyard",
+        "picture ID",
+        "badge"
+      ],
+      "answer": "lanyard"
+    }
+  ]
+}

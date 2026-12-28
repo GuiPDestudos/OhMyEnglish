@@ -1,0 +1,259 @@
+{
+  "id": "basics-26",
+  "trackId": "basics",
+  "order": 26,
+  "title": "At the pharmacy",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "sore throat",
+      "meaningPt": "dor de garganta",
+      "emoji": "🤒",
+      "imageQuery": "person holding sore throat",
+      "example": "I woke up with a sore throat."
+    },
+    {
+      "id": "v2",
+      "term": "runny nose",
+      "meaningPt": "nariz escorrendo",
+      "emoji": "🤧",
+      "imageQuery": "person blowing nose with tissue",
+      "example": "This runny nose is driving me crazy."
+    },
+    {
+      "id": "v3",
+      "term": "cough",
+      "meaningPt": "tosse / tossir",
+      "emoji": "😷",
+      "imageQuery": "person coughing into elbow",
+      "example": "I have a dry cough."
+    },
+    {
+      "id": "v4",
+      "term": "pill",
+      "meaningPt": "comprimido",
+      "emoji": "💊",
+      "imageQuery": "pills from a blister pack",
+      "example": "Take one pill after meals."
+    },
+    {
+      "id": "v5",
+      "term": "drowsy",
+      "meaningPt": "sonolento",
+      "emoji": "😪",
+      "imageQuery": "person dozing at a counter",
+      "example": "That medicine makes me drowsy."
+    },
+    {
+      "id": "v6",
+      "term": "over the counter",
+      "meaningPt": "sem receita",
+      "emoji": "🏪",
+      "imageQuery": "pharmacy counter with medicine boxes",
+      "example": "You can buy it over the counter."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Dr. Patel",
+    "characterEmoji": "👨🏽‍⚕️",
+    "settingPt": "Você procura um remédio para resfriado.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there. What's going on?",
+        "translationPt": "Olá. O que você está sentindo?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm going on the street.",
+            "correct": false,
+            "feedbackPt": "\"What's going on\" pergunta o problema, não para onde você vai.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I am with pain of throat.",
+            "correct": false,
+            "feedbackPt": "O natural é \"I have a sore throat\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I have a sore throat and a runny nose.",
+            "correct": true,
+            "feedbackPt": "Isso! Sintomas claros e com artigo.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Any fever or cough?",
+        "translationPt": "Alguma febre ou tosse?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "A little cough, but no fever.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Responde as duas coisas.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, any.",
+            "correct": false,
+            "feedbackPt": "Não diz qual dos dois você tem.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "A little cough, but not have fever.",
+            "correct": false,
+            "feedbackPt": "O certo é \"no fever\" ou \"I don't have a fever\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "These should help. They're over the counter.",
+        "translationPt": "Estes devem ajudar. Não precisa de receita.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Will they make me to sleepy?",
+            "correct": false,
+            "feedbackPt": "Depois de \"make me\" não vai \"to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Should I drink them over the counter?",
+            "correct": false,
+            "feedbackPt": "\"Over the counter\" é sem receita, não o local de tomar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Will they make me drowsy?",
+            "correct": true,
+            "feedbackPt": "Ótima pergunta sobre efeito colateral!",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Nope. Just take one every eight hours.",
+        "translationPt": "Não. É só tomar um a cada oito horas.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Got it. Thanks a lot!",
+            "correct": true,
+            "feedbackPt": "Natural! Confirma que entendeu.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, I won't give you one.",
+            "correct": false,
+            "feedbackPt": "Você é quem vai tomar, não dar.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Got it. I'll drink one eight by eight hours.",
+            "correct": false,
+            "feedbackPt": "Comprimido se \"take\", e é \"every eight hours\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pill",
+        "over the counter",
+        "runny nose",
+        "sore throat"
+      ],
+      "answer": "pill"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v5"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "That medicine makes me ___. (sonolento)",
+      "options": [
+        "runny nose",
+        "drowsy",
+        "cough",
+        "sore throat"
+      ],
+      "answer": "drowsy"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pill",
+        "cough",
+        "sore throat",
+        "over the counter"
+      ],
+      "answer": "sore throat"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v1",
+        "v6"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "You can buy it ___. (sem receita)",
+      "options": [
+        "sore throat",
+        "drowsy",
+        "cough",
+        "over the counter"
+      ],
+      "answer": "over the counter"
+    }
+  ]
+}

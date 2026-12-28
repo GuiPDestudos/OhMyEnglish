@@ -1,0 +1,259 @@
+{
+  "id": "travel-26",
+  "trackId": "travel",
+  "order": 26,
+  "title": "A day at the beach",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "sunscreen",
+      "meaningPt": "protetor solar",
+      "emoji": "🧴",
+      "imageQuery": "bottle of sunscreen on a beach towel",
+      "example": "Did you bring sunscreen?"
+    },
+    {
+      "id": "v2",
+      "term": "lifeguard",
+      "meaningPt": "salva-vidas",
+      "emoji": "🛟",
+      "imageQuery": "lifeguard tower on a beach",
+      "example": "Ask the lifeguard."
+    },
+    {
+      "id": "v3",
+      "term": "waves",
+      "meaningPt": "ondas",
+      "emoji": "🌊",
+      "imageQuery": "big ocean waves",
+      "example": "The waves are huge today."
+    },
+    {
+      "id": "v4",
+      "term": "umbrella",
+      "meaningPt": "guarda-sol",
+      "emoji": "⛱️",
+      "imageQuery": "colorful beach umbrella on sand",
+      "example": "Let's rent an umbrella."
+    },
+    {
+      "id": "v5",
+      "term": "sunburn",
+      "meaningPt": "queimadura de sol",
+      "emoji": "🔥",
+      "imageQuery": "person with red sunburned shoulders",
+      "example": "I got a bad sunburn."
+    },
+    {
+      "id": "v6",
+      "term": "watch my stuff",
+      "meaningPt": "ficar de olho nas minhas coisas",
+      "emoji": "👀",
+      "imageQuery": "bag and towel on the sand",
+      "example": "Can you watch my stuff?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Tyler",
+    "characterEmoji": "🏄",
+    "settingPt": "Um surfista puxa papo na areia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! Those waves are insane today, right?",
+        "translationPt": "E aí! Essas ondas estão surreais hoje, né?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I'm insane too.",
+            "correct": false,
+            "feedbackPt": "\"Insane\" elogia as ondas, não as pessoas.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Totally! Is it safe to swim, though?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Though\" no final é muito comum na fala.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Totally! It is secure for swimming myself?",
+            "correct": false,
+            "feedbackPt": "Perigo/segurança aqui é \"safe\", e a ordem é \"is it\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Near the lifeguard you're good. Past the rocks, not so much.",
+        "translationPt": "Perto do salva-vidas é tranquilo. Depois das pedras, nem tanto.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Good to know. I'll stick close to the tower.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Stick close to\" é ficar perto.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Good to know. I'll glue in the tower.",
+            "correct": false,
+            "feedbackPt": "\"Stick close\" não é colar em alguma coisa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Cool, I'll swim past the rocks then.",
+            "correct": false,
+            "feedbackPt": "Ele acabou de avisar que ali é perigoso.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Smart. You've got sunscreen on? You're looking kinda red.",
+        "translationPt": "Esperto. Passou protetor? Você está meio vermelho.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Ugh, I forgot. I'm going to get a sunburn.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"I'm going to get...\" fala do que vai acontecer.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Ugh, I forgot. I will stay burned of sun.",
+            "correct": false,
+            "feedbackPt": "O certo é \"get a sunburn\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No, red is my favorite color.",
+            "correct": false,
+            "feedbackPt": "Ele está preocupado com o sol, não falando de cores.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Here, use mine. Want to hit the water after?",
+        "translationPt": "Toma, usa o meu. Quer cair na água depois?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, let's punch the water.",
+            "correct": false,
+            "feedbackPt": "\"Hit the water\" é entrar no mar, não bater nele.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, if someone can watch my stuff.",
+            "correct": true,
+            "feedbackPt": "Natural! Aceita com uma condição prática.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, if someone assists my things.",
+            "correct": false,
+            "feedbackPt": "\"Assist\" é ajudar; ficar de olho é \"watch\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "watch my stuff",
+        "sunscreen",
+        "waves",
+        "sunburn"
+      ],
+      "answer": "watch my stuff"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v2",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Let's rent an ___. (guarda-sol)",
+      "options": [
+        "umbrella",
+        "lifeguard",
+        "waves",
+        "watch my stuff"
+      ],
+      "answer": "umbrella"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sunscreen",
+        "waves",
+        "sunburn",
+        "lifeguard"
+      ],
+      "answer": "sunscreen"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v3",
+        "v5"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I got a bad ___. (queimadura de sol)",
+      "options": [
+        "waves",
+        "sunscreen",
+        "lifeguard",
+        "sunburn"
+      ],
+      "answer": "sunburn"
+    }
+  ]
+}

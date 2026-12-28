@@ -1,0 +1,201 @@
+{
+  "id": "work-19",
+  "trackId": "work",
+  "order": 19,
+  "title": "Talk: Moving a meeting",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "set up",
+      "meaningPt": "marcar, organizar",
+      "emoji": "🛠️",
+      "imageQuery": "person organizing a meeting on a laptop",
+      "example": "I'll set up a call."
+    },
+    {
+      "id": "v2",
+      "term": "postpone",
+      "meaningPt": "adiar oficialmente",
+      "emoji": "⏸️",
+      "imageQuery": "pause button on a screen",
+      "example": "We had to postpone the demo."
+    },
+    {
+      "id": "v3",
+      "term": "move up",
+      "meaningPt": "antecipar",
+      "emoji": "⏫",
+      "imageQuery": "calendar event dragged to an earlier day",
+      "example": "Can we move up the meeting?"
+    },
+    {
+      "id": "v4",
+      "term": "time slot",
+      "meaningPt": "horário vago",
+      "emoji": "🕳️",
+      "imageQuery": "empty block in a weekly planner",
+      "example": "There's a free time slot on Monday."
+    },
+    {
+      "id": "v5",
+      "term": "double-booked",
+      "meaningPt": "com dois compromissos no mesmo horário",
+      "emoji": "👯",
+      "imageQuery": "two events at the same time on a calendar",
+      "example": "Oops, I'm double-booked."
+    },
+    {
+      "id": "v6",
+      "term": "confirm",
+      "meaningPt": "confirmar",
+      "emoji": "☑️",
+      "imageQuery": "checked box on a form",
+      "example": "Please confirm by tonight."
+    }
+  ],
+  "conversation": {
+    "characterName": "Megan",
+    "characterEmoji": "👩‍🔬",
+    "settingPt": "A Megan passa na sua mesa para falar da reunião de amanhã.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey, quick thing: are you still good for our meeting tomorrow?",
+        "translationPt": "Oi, coisa rápida: está de pé a nossa reunião de amanhã?",
+        "goalPt": "Peça desculpa e diga que você tem dois compromissos no mesmo horário.",
+        "hint": "Sorry, I'm...",
+        "answers": [
+          "I'm sorry, I'm double-booked tomorrow",
+          "I'm sorry, I'm double-booked",
+          "Sorry, I'm double-booked tomorrow",
+          "Sorry, I'm double-booked",
+          "Oh, sorry, I'm double-booked tomorrow",
+          "Oh, sorry, I'm double-booked",
+          "I'm sorry, I have a clash tomorrow",
+          "I'm sorry, I have a clash",
+          "Sorry, I have a clash tomorrow",
+          "Sorry, I have a clash",
+          "Oh, sorry, I have a clash tomorrow",
+          "Oh, sorry, I have a clash",
+          "Actually, I'm double-booked tomorrow. I'm sorry",
+          "Actually, I'm double-booked tomorrow. Sorry",
+          "Actually, I'm double-booked. I'm sorry",
+          "Actually, I'm double-booked. Sorry",
+          "I'm double-booked tomorrow. I'm sorry",
+          "I'm double-booked tomorrow. Sorry",
+          "I'm double-booked. I'm sorry",
+          "I'm double-booked. Sorry"
+        ],
+        "feedbackPt": "\"I'm double-booked\" explica o problema em três palavras."
+      },
+      {
+        "id": "t2",
+        "text": "Oh no. Do you want to push it back or cancel?",
+        "translationPt": "Ah, não. Quer adiar ou cancelar?",
+        "goalPt": "Peça para remarcarem a reunião.",
+        "hint": "Can we...",
+        "answers": [
+          "Can we reschedule, please?",
+          "Can we reschedule?",
+          "Could we reschedule, please?",
+          "Could we reschedule?",
+          "Can we reschedule it, please?",
+          "Can we reschedule it?",
+          "Can we reschedule the meeting, please?",
+          "Can we reschedule the meeting?",
+          "Could we reschedule it, please?",
+          "Could we reschedule it?",
+          "Could we reschedule the meeting, please?",
+          "Could we reschedule the meeting?",
+          "Can we push it back, please?",
+          "Can we push it back?",
+          "Let's reschedule it",
+          "Let's reschedule the meeting",
+          "I'd like to reschedule it",
+          "I'd like to reschedule the meeting"
+        ],
+        "feedbackPt": "\"Reschedule\" já significa marcar para outro momento."
+      },
+      {
+        "id": "t3",
+        "text": "Sure. I have a time slot on Friday morning.",
+        "translationPt": "Claro. Tenho um horário livre na sexta de manhã.",
+        "goalPt": "Diga que sexta de manhã está ótimo para você.",
+        "hint": "Friday morning...",
+        "answers": [
+          "Friday morning works for me",
+          "Friday morning works",
+          "Friday morning is great for me",
+          "Friday morning is great",
+          "Friday morning is perfect for me",
+          "Friday morning is perfect",
+          "Friday morning is fine for me",
+          "Friday morning is fine",
+          "Friday morning is good for me",
+          "Friday morning is good",
+          "Yeah, that works for me",
+          "That works for me",
+          "Yeah, Friday works for me",
+          "Yeah, Friday works",
+          "Friday works for me",
+          "Friday works",
+          "Perfect, Friday morning works for me",
+          "Perfect, Friday morning works",
+          "Great, Friday morning works for me",
+          "Great, Friday morning works"
+        ],
+        "feedbackPt": "\"Works for me\" é o jeito mais comum de aceitar um horário."
+      },
+      {
+        "id": "t4",
+        "text": "Great. Same meeting room, or should we do a video call?",
+        "translationPt": "Ótimo. Mesma sala ou fazemos por vídeo?",
+        "goalPt": "Diga que prefere uma chamada de vídeo porque vai trabalhar de casa.",
+        "hint": "A video call...",
+        "answers": [
+          "A video call, please. I'm working from home",
+          "A video call. I'm working from home",
+          "A video call is better. I'm working from home",
+          "Let's do a video call. I'm working from home",
+          "I'd rather do a video call because I'm working from home",
+          "I'd prefer to do a video call because I'm working from home",
+          "A video call, because I'm working from home"
+        ],
+        "feedbackPt": "\"Working from home\" diz que você não estará no escritório."
+      },
+      {
+        "id": "t5",
+        "text": "No problem. I'll set it up and send the invite.",
+        "translationPt": "Sem problema. Vou organizar e mandar o convite.",
+        "goalPt": "Agradeça e diga que vai confirmar quando o convite chegar.",
+        "hint": "Thanks, I'll...",
+        "answers": [
+          "Thanks! I'll confirm when I get it",
+          "Thanks! I'll confirm when I get the invite",
+          "Thank you! I'll confirm when I get it",
+          "Thank you! I'll confirm when I get the invite",
+          "Thanks. I'll confirm it when the invite arrives",
+          "Thanks. I'll confirm it when the invite gets here",
+          "Thanks. I'll confirm when the invite arrives",
+          "Thanks. I'll confirm when the invite gets here",
+          "Thank you. I'll confirm it when the invite arrives",
+          "Thank you. I'll confirm it when the invite gets here",
+          "Thank you. I'll confirm when the invite arrives",
+          "Thank you. I'll confirm when the invite gets here",
+          "Thanks, I'll confirm as soon as I get it",
+          "Thanks, I'll confirm as soon as I get the invite",
+          "Thank you, I'll confirm as soon as I get it",
+          "Thank you, I'll confirm as soon as I get the invite",
+          "Great, thanks. I'll confirm when I get it",
+          "Great, thanks. I'll confirm when I get the invite",
+          "Perfect, thanks. I'll confirm when I get it",
+          "Perfect, thanks. I'll confirm when I get the invite"
+        ],
+        "feedbackPt": "Depois de \"when\" usamos o presente: \"when I get it\"."
+      }
+    ]
+  }
+}

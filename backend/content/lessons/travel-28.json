@@ -1,0 +1,259 @@
+{
+  "id": "travel-28",
+  "trackId": "travel",
+  "order": 28,
+  "title": "Taking photos",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "take a picture",
+      "meaningPt": "tirar uma foto",
+      "emoji": "📷",
+      "imageQuery": "person holding a camera to photograph friends",
+      "example": "Could you take a picture of us?"
+    },
+    {
+      "id": "v2",
+      "term": "selfie",
+      "meaningPt": "selfie",
+      "emoji": "🤳",
+      "imageQuery": "friends taking a selfie",
+      "example": "Let's take a selfie."
+    },
+    {
+      "id": "v3",
+      "term": "background",
+      "meaningPt": "fundo (da foto)",
+      "emoji": "🏞️",
+      "imageQuery": "mountain landscape behind a person",
+      "example": "Get the tower in the background."
+    },
+    {
+      "id": "v4",
+      "term": "zoom in",
+      "meaningPt": "aproximar (a câmera)",
+      "emoji": "🔍",
+      "imageQuery": "fingers zooming on a phone screen",
+      "example": "Can you zoom in a little?"
+    },
+    {
+      "id": "v5",
+      "term": "one more",
+      "meaningPt": "mais uma",
+      "emoji": "☝️",
+      "imageQuery": "photographer asking for another shot",
+      "example": "Can you take one more?"
+    },
+    {
+      "id": "v6",
+      "term": "blurry",
+      "meaningPt": "borrada, tremida",
+      "emoji": "🌫️",
+      "imageQuery": "out of focus photograph",
+      "example": "This one came out blurry."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Aisha",
+    "characterEmoji": "🧕",
+    "settingPt": "No mirante, você pede a uma turista para tirar uma foto.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! You guys look like you need a photographer.",
+        "translationPt": "Oi! Parece que vocês precisam de um fotógrafo.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes! Can you make a photo for we?",
+            "correct": false,
+            "feedbackPt": "Foto se \"take\", e depois de \"for\" é \"us\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes! Would you mind to take a picture of us?",
+            "correct": false,
+            "feedbackPt": "Depois de \"mind\" vem \"taking\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes! Would you mind taking a picture of us?",
+            "correct": true,
+            "feedbackPt": "Excelente! \"Would you mind + -ing\" é muito educado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Not at all! Do you want the mountains in the background?",
+        "translationPt": "Imagina! Quer as montanhas no fundo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No mountains, move them, please.",
+            "correct": false,
+            "feedbackPt": "Não dá para mudar as montanhas de lugar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yeah, and take our body whole.",
+            "correct": false,
+            "feedbackPt": "A ordem é \"our whole body\", e \"take\" soa como levar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, and could you get our whole body?",
+            "correct": true,
+            "feedbackPt": "Boa! \"Get\" é enquadrar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Got it. Say cheese! Hmm, that one came out a bit blurry.",
+        "translationPt": "Pronto. Olha o passarinho! Hmm, essa saiu meio tremida.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No worries, take more one.",
+            "correct": false,
+            "feedbackPt": "A ordem certa é \"one more\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It's okay, I love cheese.",
+            "correct": false,
+            "feedbackPt": "\"Say cheese\" é só para você sorrir.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No worries, can you take one more?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"No worries\" deixa a pessoa à vontade.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "There we go, way better. Want one of me to take a selfie with you all?",
+        "translationPt": "Agora sim, bem melhor. Querem uma selfie comigo junto?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, enter inside of the photo.",
+            "correct": false,
+            "feedbackPt": "Ninguém fala assim: diga \"get in here\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, get in here!",
+            "correct": true,
+            "feedbackPt": "Natural! \"Get in here\" é \"chega mais\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "No, you are blurry.",
+            "correct": false,
+            "feedbackPt": "A foto saiu tremida, não ela.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "background",
+        "selfie",
+        "one more",
+        "zoom in"
+      ],
+      "answer": "selfie"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v4",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Could you ___ of us? (tirar uma foto)",
+      "options": [
+        "take a picture",
+        "zoom in",
+        "selfie",
+        "blurry"
+      ],
+      "answer": "take a picture"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "selfie",
+        "zoom in",
+        "take a picture",
+        "one more"
+      ],
+      "answer": "one more"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Get the tower in the ___. (fundo (da foto))",
+      "options": [
+        "blurry",
+        "one more",
+        "background",
+        "take a picture"
+      ],
+      "answer": "background"
+    }
+  ]
+}

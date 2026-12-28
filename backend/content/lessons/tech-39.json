@@ -1,0 +1,175 @@
+{
+  "id": "tech-39",
+  "trackId": "tech",
+  "order": 39,
+  "title": "Talk: planning an architecture",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "load balancer",
+      "meaningPt": "distribuidor de tráfego",
+      "emoji": "🚦",
+      "imageQuery": "traffic light at an intersection",
+      "example": "The load balancer splits the traffic."
+    },
+    {
+      "id": "v2",
+      "term": "peak",
+      "meaningPt": "momento de maior uso",
+      "emoji": "🏔️",
+      "imageQuery": "snowy mountain peak",
+      "example": "Traffic hits its peak at noon."
+    },
+    {
+      "id": "v3",
+      "term": "redundancy",
+      "meaningPt": "cópia de reserva",
+      "emoji": "🛞",
+      "imageQuery": "spare tire in a car trunk",
+      "example": "We need redundancy for the database."
+    },
+    {
+      "id": "v4",
+      "term": "single point of failure",
+      "meaningPt": "peça que derruba tudo se falhar",
+      "emoji": "🃏",
+      "imageQuery": "house of cards",
+      "example": "That server is a single point of failure."
+    },
+    {
+      "id": "v5",
+      "term": "keep it simple",
+      "meaningPt": "não complicar",
+      "emoji": "🪶",
+      "imageQuery": "single light feather",
+      "example": "Let's keep it simple."
+    },
+    {
+      "id": "v6",
+      "term": "go for it",
+      "meaningPt": "manda ver",
+      "emoji": "🏁",
+      "imageQuery": "checkered finish flag",
+      "example": "If you're sure, go for it."
+    }
+  ],
+  "conversation": {
+    "characterName": "Noah",
+    "characterEmoji": "👨🏼‍🏫",
+    "settingPt": "O Noah, arquiteto, conversa sobre o desenho do novo sistema.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "So, we have one server. What worries you?",
+        "translationPt": "Então, temos um servidor. O que preocupa você?",
+        "goalPt": "Diga que ele é um ponto único de falha.",
+        "hint": "It's a single...",
+        "answers": [
+          "It's a single point of failure",
+          "I think it's a single point of failure",
+          "That server is a single point of failure",
+          "I think the server is a single point of failure",
+          "The server is a single point of failure"
+        ],
+        "feedbackPt": "\"Single point of failure\" é o termo que todo arquiteto usa."
+      },
+      {
+        "id": "t2",
+        "text": "Good point. What would you add?",
+        "translationPt": "Bem lembrado. O que você acrescentaria?",
+        "goalPt": "Diga que acrescentaria um segundo servidor.",
+        "hint": "I would add...",
+        "answers": [
+          "I would add a second server",
+          "I'd add a second server",
+          "I'd add another server",
+          "I would add another server",
+          "Maybe we should add a second server",
+          "Maybe we should add another server",
+          "We should add a second server",
+          "We should add another server",
+          "Maybe we could add a second server",
+          "Maybe we could add another server",
+          "We could add a second server",
+          "We could add another server"
+        ],
+        "feedbackPt": "\"I'd\" é a forma curta e natural de \"I would\"."
+      },
+      {
+        "id": "t3",
+        "text": "Okay. And how do the users reach both?",
+        "translationPt": "Certo. E como os usuários chegam aos dois?",
+        "goalPt": "Diga que vocês podem usar um load balancer.",
+        "hint": "We can use...",
+        "answers": [
+          "We can use a load balancer",
+          "We could use a load balancer",
+          "With a load balancer",
+          "A load balancer",
+          "We need a load balancer",
+          "We can add a load balancer",
+          "A load balancer can split the traffic",
+          "A load balancer can share the traffic"
+        ],
+        "feedbackPt": "\"We can use\" apresenta a solução sem rodeios."
+      },
+      {
+        "id": "t4",
+        "text": "Should we also split it into ten small services?",
+        "translationPt": "Devemos dividir em dez serviços pequenos também?",
+        "goalPt": "Diga que não, que é melhor manter simples.",
+        "hint": "No, let's...",
+        "answers": [
+          "No, let's keep it simple",
+          "Let's keep it simple",
+          "No, I think we should keep it simple",
+          "No, we should keep it simple",
+          "I think we should keep it simple",
+          "We should keep it simple",
+          "No, I'd say keep it simple",
+          "No, keep it simple",
+          "I'd say keep it simple",
+          "Keep it simple",
+          "No, I would keep it simple",
+          "I would keep it simple",
+          "No, I'd keep it simple",
+          "I'd keep it simple"
+        ],
+        "feedbackPt": "\"Let's keep it simple\" é um argumento respeitado em tecnologia."
+      },
+      {
+        "id": "t5",
+        "text": "Agreed. Want to write up the proposal?",
+        "translationPt": "Concordo. Quer escrever a proposta?",
+        "goalPt": "Diga que sim, que você vai escrevê-la nesta semana.",
+        "hint": "Sure, I'll write...",
+        "answers": [
+          "Sure, I'll write it up this week",
+          "Sure, I'll write it this week",
+          "I'll write it up this week",
+          "I'll write it this week",
+          "Yes, I will write it up this week",
+          "Yes, I will write it this week",
+          "I will write it up this week",
+          "I will write it this week",
+          "Sure, I'll write up the proposal this week",
+          "Sure, I'll write the proposal this week",
+          "I'll write up the proposal this week",
+          "I'll write the proposal this week",
+          "Sure, I can write it up this week",
+          "Sure, I can write it this week",
+          "I can write it up this week",
+          "I can write it this week",
+          "Sure, I'll do it this week",
+          "Sure I'll do it this week",
+          "Of course, I'll do it this week",
+          "Of course I'll do it this week"
+        ],
+        "feedbackPt": "\"Write up\" é colocar no papel de forma organizada."
+      }
+    ]
+  }
+}

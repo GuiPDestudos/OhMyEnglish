@@ -1,0 +1,259 @@
+{
+  "id": "travel-27",
+  "trackId": "travel",
+  "order": 27,
+  "title": "Souvenir shopping",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "souvenir",
+      "meaningPt": "lembrancinha",
+      "emoji": "🗿",
+      "imageQuery": "shelf of travel souvenirs",
+      "example": "I need a souvenir for my mom."
+    },
+    {
+      "id": "v2",
+      "term": "magnet",
+      "meaningPt": "ímã de geladeira",
+      "emoji": "🧲",
+      "imageQuery": "fridge magnets from trips",
+      "example": "This magnet is cute."
+    },
+    {
+      "id": "v3",
+      "term": "handmade",
+      "meaningPt": "feito à mão",
+      "emoji": "🧶",
+      "imageQuery": "artisan making crafts by hand",
+      "example": "Is this handmade?"
+    },
+    {
+      "id": "v4",
+      "term": "on sale",
+      "meaningPt": "em promoção",
+      "emoji": "🔖",
+      "imageQuery": "sale sign in a shop window",
+      "example": "Are these on sale?"
+    },
+    {
+      "id": "v5",
+      "term": "just looking",
+      "meaningPt": "só olhando",
+      "emoji": "👀",
+      "imageQuery": "person browsing shop shelves",
+      "example": "I'm just looking, thanks."
+    },
+    {
+      "id": "v6",
+      "term": "gift wrap",
+      "meaningPt": "embrulhar para presente",
+      "emoji": "🎀",
+      "imageQuery": "shop clerk wrapping a present",
+      "example": "Could you gift wrap it?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "June",
+    "characterEmoji": "👵",
+    "settingPt": "A dona de uma lojinha de artesanato te cumprimenta.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi, hon! Can I help you find anything?",
+        "translationPt": "Oi, querido! Posso ajudar a achar alguma coisa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm just looking for now, thanks.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Recusa a ajuda sem ser seco.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm only seeing, thank you.",
+            "correct": false,
+            "feedbackPt": "\"Só olhando\" é \"just looking\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "No. Stop.",
+            "correct": false,
+            "feedbackPt": "Muito grosseiro para quem só ofereceu ajuda.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Take your time. Everything on that table is handmade.",
+        "translationPt": "Fique à vontade. Tudo naquela mesa é feito à mão.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "These bowls are gorgeous. You did make they?",
+            "correct": false,
+            "feedbackPt": "A pergunta é \"Did you make them?\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I don't have a table at home.",
+            "correct": false,
+            "feedbackPt": "Ela falou das peças, não da sua mesa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "These bowls are gorgeous. Did you make them?",
+            "correct": true,
+            "feedbackPt": "Boa! Elogiar e perguntar rende conversa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "My sister does. The small ones are on sale, two for twenty.",
+        "translationPt": "Minha irmã que faz. Os pequenos estão em promoção, dois por vinte.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'll take two. One's a gift for my mom.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"I'll take\" é o \"vou levar\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'll take the sister.",
+            "correct": false,
+            "feedbackPt": "A irmã não está à venda!",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I will get two of them for twenty of age.",
+            "correct": false,
+            "feedbackPt": "Vinte é o preço, e \"of age\" é idade.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "How sweet! Want me to gift wrap hers?",
+        "translationPt": "Que amor! Quer que eu embrulhe o dela para presente?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "That'd be lovely, if it's not too much trouble.",
+            "correct": true,
+            "feedbackPt": "Natural! Aceita com delicadeza.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, she doesn't like to be wrapped.",
+            "correct": false,
+            "feedbackPt": "O embrulho é para o presente, não para a sua mãe.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, wrap me the present of she.",
+            "correct": false,
+            "feedbackPt": "O certo é \"wrap hers\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "handmade",
+        "magnet",
+        "souvenir",
+        "gift wrap"
+      ],
+      "answer": "magnet"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v6",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I need a ___ for my mom. (lembrancinha)",
+      "options": [
+        "magnet",
+        "souvenir",
+        "just looking",
+        "gift wrap"
+      ],
+      "answer": "souvenir"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "gift wrap",
+        "on sale",
+        "souvenir",
+        "magnet"
+      ],
+      "answer": "on sale"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v5",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Is this ___? (feito à mão)",
+      "options": [
+        "just looking",
+        "souvenir",
+        "on sale",
+        "handmade"
+      ],
+      "answer": "handmade"
+    }
+  ]
+}

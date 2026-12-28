@@ -37,8 +37,11 @@ export async function lessonsRoutes(app: FastifyInstance, deps: LessonsRoutesDep
       level: l.level,
       locked: !isUnlocked(l, progress, content),
       bestStars: progress.get(l.id) ?? 0,
+      unit: Math.ceil(l.order / 10),
+      kind: l.kind,
     }));
-    return { track: summary(track), lessons };
+    const units = track.units.map((u, i) => ({ number: i + 1, title: u.title }));
+    return { track: summary(track), units, lessons };
   });
 
   app.get<{ Params: { lessonId: string } }>("/lessons/:lessonId", { preHandler: app.authenticate }, async (req) => {

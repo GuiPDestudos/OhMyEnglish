@@ -1,0 +1,259 @@
+{
+  "id": "basics-15",
+  "trackId": "basics",
+  "order": 15,
+  "title": "Rough night",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "sleepy",
+      "meaningPt": "com sono",
+      "emoji": "🥱",
+      "imageQuery": "person yawning at desk",
+      "example": "I get sleepy after lunch."
+    },
+    {
+      "id": "v2",
+      "term": "stayed up",
+      "meaningPt": "fiquei acordado até tarde",
+      "emoji": "🌙",
+      "imageQuery": "person awake late with phone",
+      "example": "I stayed up way too late."
+    },
+    {
+      "id": "v3",
+      "term": "nap",
+      "meaningPt": "cochilo",
+      "emoji": "🛋️",
+      "imageQuery": "person napping on a couch",
+      "example": "A short nap always helps."
+    },
+    {
+      "id": "v4",
+      "term": "snore",
+      "meaningPt": "roncar",
+      "emoji": "🔈",
+      "imageQuery": "man sleeping with open mouth",
+      "example": "Some people snore really badly."
+    },
+    {
+      "id": "v5",
+      "term": "tossing and turning",
+      "meaningPt": "rolando na cama",
+      "emoji": "🔄",
+      "imageQuery": "restless person in bed",
+      "example": "I was tossing and turning all night."
+    },
+    {
+      "id": "v6",
+      "term": "wide awake",
+      "meaningPt": "totalmente desperto",
+      "emoji": "👀",
+      "imageQuery": "person with wide open eyes at night",
+      "example": "At three I was still wide awake."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Dana",
+    "characterEmoji": "👩🏿",
+    "settingPt": "No trabalho, a Dana nota sua cara de sono.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You look sleepy. Rough night?",
+        "translationPt": "Você está com cara de sono. Noite difícil?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yeah, I stayed up way too late.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Stay up\" é não ir dormir.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, I am with sleep.",
+            "correct": false,
+            "feedbackPt": "\"Com sono\" é \"I'm sleepy\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, I woke up too late to sleep.",
+            "correct": false,
+            "feedbackPt": "A frase se contradiz e não explica o sono.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "What kept you up?",
+        "translationPt": "O que te deixou acordado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "My roommate snores like crazy.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Like crazy\" é muito, demais.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Up is where my bedroom is.",
+            "correct": false,
+            "feedbackPt": "\"Kept you up\" é o que impediu você de dormir.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Because the coffee yesterday I drank it.",
+            "correct": false,
+            "feedbackPt": "Ordem de português: \"I drank coffee\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Oh no. Did you get any sleep at all?",
+        "translationPt": "Ah, não. Você dormiu alguma coisa?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Barely. I was tossing and turning.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Barely\" é quase nada.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I got a lot of dream.",
+            "correct": false,
+            "feedbackPt": "Não se diz assim, e você está cansado.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I slept nothing.",
+            "correct": false,
+            "feedbackPt": "\"Yes\" não combina com \"nothing\", e seria \"I didn't sleep at all\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You should take a nap at lunch.",
+        "translationPt": "Você devia tirar um cochilo no almoço.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Good idea. I really need one.",
+            "correct": true,
+            "feedbackPt": "Natural! \"One\" retoma \"nap\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, I'm wide awake asleep.",
+            "correct": false,
+            "feedbackPt": "Frase sem sentido: ou se está acordado ou dormindo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Good idea. I will make a nap.",
+            "correct": false,
+            "feedbackPt": "Cochilo se \"take\", não se \"make\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "wide awake",
+        "tossing and turning",
+        "sleepy",
+        "stayed up"
+      ],
+      "answer": "sleepy"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v4",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I ___ way too late. (fiquei acordado até tarde)",
+      "options": [
+        "tossing and turning",
+        "snore",
+        "sleepy",
+        "stayed up"
+      ],
+      "answer": "stayed up"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "stayed up",
+        "nap",
+        "snore",
+        "tossing and turning"
+      ],
+      "answer": "nap"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v1",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Some people ___ really badly. (roncar)",
+      "options": [
+        "tossing and turning",
+        "sleepy",
+        "snore",
+        "stayed up"
+      ],
+      "answer": "snore"
+    }
+  ]
+}

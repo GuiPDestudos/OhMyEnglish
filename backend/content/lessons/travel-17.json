@@ -1,0 +1,259 @@
+{
+  "id": "travel-17",
+  "trackId": "travel",
+  "order": 17,
+  "title": "Asking directions",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "block",
+      "meaningPt": "quarteirão",
+      "emoji": "🧱",
+      "imageQuery": "city street corner with buildings",
+      "example": "It's just one block away."
+    },
+    {
+      "id": "v2",
+      "term": "corner",
+      "meaningPt": "esquina",
+      "emoji": "📐",
+      "imageQuery": "street corner with a cafe",
+      "example": "The bank is on the corner."
+    },
+    {
+      "id": "v3",
+      "term": "turn left",
+      "meaningPt": "virar à esquerda",
+      "emoji": "⬅️",
+      "imageQuery": "left turn road sign",
+      "example": "Turn left at the light."
+    },
+    {
+      "id": "v4",
+      "term": "straight ahead",
+      "meaningPt": "em frente",
+      "emoji": "⬆️",
+      "imageQuery": "long straight road",
+      "example": "Go straight ahead."
+    },
+    {
+      "id": "v5",
+      "term": "traffic light",
+      "meaningPt": "semáforo",
+      "emoji": "🚦",
+      "imageQuery": "traffic light at an intersection",
+      "example": "Stop at the traffic light."
+    },
+    {
+      "id": "v6",
+      "term": "pharmacy",
+      "meaningPt": "farmácia",
+      "emoji": "💊",
+      "imageQuery": "pharmacy storefront with a green cross",
+      "example": "Is there a pharmacy nearby?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mr. Lee",
+    "characterEmoji": "👴",
+    "settingPt": "Na calçada, um senhor te ajuda a achar um lugar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey there. You looking for something?",
+        "translationPt": "Opa. Procurando alguma coisa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, is there a pharmacy around here?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Around here\" é \"por aqui\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, has a pharmacy here near?",
+            "correct": false,
+            "feedbackPt": "Em inglês \"há\" é \"is there\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I'm looking pretty today.",
+            "correct": false,
+            "feedbackPt": "\"Looking for\" é procurar; sem \"for\" muda o sentido.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. Go straight ahead for two blocks.",
+        "translationPt": "Claro. Siga em frente por dois quarteirões.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Two blocks, then what?",
+            "correct": true,
+            "feedbackPt": "Boa! Pede o próximo passo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I don't play with blocks.",
+            "correct": false,
+            "feedbackPt": "\"Blocks\" aqui são quarteirões.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Two blocks, after what I do?",
+            "correct": false,
+            "feedbackPt": "A pergunta natural é \"then what?\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Then turn left at the traffic light. It's on the corner.",
+        "translationPt": "Depois vire à esquerda no semáforo. Fica na esquina.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "So right at the light?",
+            "correct": false,
+            "feedbackPt": "Ele disse esquerda (\"left\").",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "So I leave the light in the corner?",
+            "correct": false,
+            "feedbackPt": "\"Left\" aqui é esquerda, não \"deixar\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "So left at the light, on the corner?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Repetir o caminho confirma que entendeu.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You got it. It's about a five-minute walk.",
+        "translationPt": "Isso aí. São uns cinco minutos a pé.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Awesome, thanks for your helping me much.",
+            "correct": false,
+            "feedbackPt": "\"Your help\" já basta.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Awesome, thanks for your help!",
+            "correct": true,
+            "feedbackPt": "Natural! Agradecimento completo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome, I'll take a plane.",
+            "correct": false,
+            "feedbackPt": "São cinco minutos a pé: não precisa de avião.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "traffic light",
+        "pharmacy",
+        "straight ahead",
+        "turn left"
+      ],
+      "answer": "pharmacy"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v5",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Go ___. (em frente)",
+      "options": [
+        "traffic light",
+        "straight ahead",
+        "corner",
+        "turn left"
+      ],
+      "answer": "straight ahead"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pharmacy",
+        "block",
+        "turn left",
+        "corner"
+      ],
+      "answer": "block"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v2",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "___ at the light. (virar à esquerda)",
+      "options": [
+        "corner",
+        "straight ahead",
+        "turn left",
+        "block"
+      ],
+      "answer": "turn left"
+    }
+  ]
+}

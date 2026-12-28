@@ -1,0 +1,259 @@
+{
+  "id": "study-12",
+  "trackId": "study",
+  "order": 12,
+  "title": "Group project",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "group project",
+      "meaningPt": "trabalho em grupo",
+      "emoji": "🧑‍🤝‍🧑",
+      "imageQuery": "students working on a poster together",
+      "example": "Our group project is about water."
+    },
+    {
+      "id": "v2",
+      "term": "split up",
+      "meaningPt": "dividir (as tarefas)",
+      "emoji": "➗",
+      "imageQuery": "pizza being divided into slices for friends",
+      "example": "Let's split up the work."
+    },
+    {
+      "id": "v3",
+      "term": "deadline",
+      "meaningPt": "prazo final",
+      "emoji": "⏰",
+      "imageQuery": "alarm clock beside a pile of papers",
+      "example": "The deadline is tomorrow."
+    },
+    {
+      "id": "v4",
+      "term": "pitch in",
+      "meaningPt": "ajudar, colaborar",
+      "emoji": "🙌",
+      "imageQuery": "several hands helping to lift a box",
+      "example": "Everyone has to pitch in."
+    },
+    {
+      "id": "v5",
+      "term": "share",
+      "meaningPt": "compartilhar",
+      "emoji": "📤",
+      "imageQuery": "person sending a document from a laptop",
+      "example": "I'll share the file with you."
+    },
+    {
+      "id": "v6",
+      "term": "catch up",
+      "meaningPt": "se atualizar, alcançar o atrasado",
+      "emoji": "🔜",
+      "imageQuery": "student reading to recover missed lessons",
+      "example": "I need to catch up this weekend."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Maya",
+    "characterEmoji": "👩🏽",
+    "settingPt": "A primeira reunião do trabalho em grupo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Okay, team. How do we want to split up the work?",
+        "translationPt": "Certo, pessoal. Como a gente vai dividir o trabalho?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "The work is split like my hair.",
+            "correct": false,
+            "feedbackPt": "Não diz qual parte você vai fazer.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I can do the research, if that's okay.",
+            "correct": true,
+            "feedbackPt": "Você se oferece e ainda consulta o grupo. Muito bom.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I can make the search, if it's okay.",
+            "correct": false,
+            "feedbackPt": "Pesquisa acadêmica é \"research\", e se usa \"do\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sounds good. Kevin, you make the poster. The deadline is next week.",
+        "translationPt": "Ótimo. Kevin, você faz o cartaz. O prazo é semana que vem.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm Kevin's deadline.",
+            "correct": false,
+            "feedbackPt": "Deadline é o prazo do trabalho, não uma pessoa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Should we meet again on Monday?",
+            "correct": true,
+            "feedbackPt": "\"Should we...?\" é ótimo para propor algo ao grupo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Should we to meet again Monday?",
+            "correct": false,
+            "feedbackPt": "\"Should we\" já vem seguido direto do verbo: \"Should we meet\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Monday works. Can you share your part by Sunday?",
+        "translationPt": "Segunda funciona. Você consegue mandar sua parte até domingo?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I don't share my food.",
+            "correct": false,
+            "feedbackPt": "Ela fala da sua parte do trabalho, não de comida.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No problem, I send you the link yesterday.",
+            "correct": false,
+            "feedbackPt": "\"Yesterday\" pede passado e o combinado é futuro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No problem, I'll send you the link.",
+            "correct": true,
+            "feedbackPt": "Compromisso claro: diz que vai e como.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Awesome. Everyone needs to pitch in this time.",
+        "translationPt": "Show. Dessa vez todo mundo precisa ajudar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I never pitch in baseball.",
+            "correct": false,
+            "feedbackPt": "\"Pitch in\" aqui é colaborar, não arremessar.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Totally agree. We've got this.",
+            "correct": true,
+            "feedbackPt": "\"We've got this\" é o \"a gente dá conta\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I am agree with you.",
+            "correct": false,
+            "feedbackPt": "\"Agree\" já é verbo: diga só \"I agree\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "group project",
+        "split up",
+        "share",
+        "pitch in"
+      ],
+      "answer": "group project"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v6",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'll ___ the file with you. (compartilhar)",
+      "options": [
+        "share",
+        "split up",
+        "group project",
+        "deadline"
+      ],
+      "answer": "share"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "split up",
+        "catch up",
+        "pitch in",
+        "share"
+      ],
+      "answer": "split up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v5",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "The ___ is tomorrow. (prazo final)",
+      "options": [
+        "catch up",
+        "group project",
+        "deadline",
+        "share"
+      ],
+      "answer": "deadline"
+    }
+  ]
+}

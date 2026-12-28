@@ -1,0 +1,165 @@
+{
+  "id": "tech-50",
+  "trackId": "tech",
+  "order": 50,
+  "title": "Talk: where you're headed",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "long term",
+      "meaningPt": "longo prazo",
+      "emoji": "🌄",
+      "imageQuery": "sunrise over distant hills",
+      "example": "My long term goal is to lead a team."
+    },
+    {
+      "id": "v2",
+      "term": "goal",
+      "meaningPt": "meta",
+      "emoji": "🥅",
+      "imageQuery": "soccer goal net",
+      "example": "What's your goal for this year?"
+    },
+    {
+      "id": "v3",
+      "term": "level up",
+      "meaningPt": "subir de nível",
+      "emoji": "🎮",
+      "imageQuery": "video game controller",
+      "example": "I want to level up my skills."
+    },
+    {
+      "id": "v4",
+      "term": "lead",
+      "meaningPt": "liderar",
+      "emoji": "🚩",
+      "imageQuery": "guide holding a red flag",
+      "example": "Someday I'd like to lead a project."
+    },
+    {
+      "id": "v5",
+      "term": "side project",
+      "meaningPt": "projeto pessoal",
+      "emoji": "🧶",
+      "imageQuery": "ball of yarn with knitting needles",
+      "example": "I build a side project on weekends."
+    },
+    {
+      "id": "v6",
+      "term": "give back",
+      "meaningPt": "retribuir",
+      "emoji": "🎀",
+      "imageQuery": "ribbon tied on a gift",
+      "example": "I want to give back to the community."
+    }
+  ],
+  "conversation": {
+    "characterName": "Tom",
+    "characterEmoji": "👨🏻‍🏫",
+    "settingPt": "O Tom, seu mentor, pergunta para onde você quer ir.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "So, where do you see yourself in five years?",
+        "translationPt": "Então, onde você se vê daqui a cinco anos?",
+        "goalPt": "Diga que quer liderar um time.",
+        "hint": "I want to...",
+        "answers": [
+          "I want to lead a team",
+          "I'd like to lead a team",
+          "I would like to lead a team",
+          "In five years, I want to be leading a team",
+          "I want to be leading a team",
+          "I think I want to lead a team"
+        ],
+        "feedbackPt": "\"I'd like to\" soa mais suave que \"I want to\"."
+      },
+      {
+        "id": "t2",
+        "text": "Great goal. What do you need to work on?",
+        "translationPt": "Ótima meta. No que você precisa trabalhar?",
+        "goalPt": "Diga que precisa melhorar sua comunicação.",
+        "hint": "I need to...",
+        "answers": [
+          "I need to improve my communication skills",
+          "I need to improve my communication",
+          "I need to work on my communication skills",
+          "I need to work on my communication",
+          "I have to improve my communication skills",
+          "I have to improve my communication",
+          "I think I need to get better at communication",
+          "I need to get better at communication",
+          "I need to get better at communicating"
+        ],
+        "feedbackPt": "\"Get better at\" é uma forma simples de dizer melhorar."
+      },
+      {
+        "id": "t3",
+        "text": "Honest answer. Are you doing anything outside work?",
+        "translationPt": "Resposta sincera. Faz algo fora do trabalho?",
+        "goalPt": "Diga que sim, que tem um projeto pessoal.",
+        "hint": "Yes, I have...",
+        "answers": [
+          "Yes, I have a side project",
+          "I have a side project",
+          "Yes, I've got a side project",
+          "I've got a side project",
+          "Yes, I'm working on a side project",
+          "I'm working on a side project",
+          "Yes, I am, I have a side project",
+          "Yes, I am I have a side project",
+          "I am, I have a side project",
+          "I am I have a side project",
+          "Yes, I'm building a side project",
+          "I'm building a side project"
+        ],
+        "feedbackPt": "\"Side project\" conta muito em entrevistas e conversas de carreira."
+      },
+      {
+        "id": "t4",
+        "text": "Cool! Is it something people can use?",
+        "translationPt": "Legal! É algo que as pessoas possam usar?",
+        "goalPt": "Diga que ainda não, mas em breve.",
+        "hint": "Not yet...",
+        "answers": [
+          "No, not yet, but soon",
+          "No, not yet but soon",
+          "Not yet, but soon",
+          "Not yet but soon",
+          "No, not yet, but it will be soon",
+          "No, not yet but it will be soon",
+          "Not yet, but it will be soon",
+          "Not yet but it will be soon",
+          "No, not yet, but hopefully soon",
+          "No, not yet but hopefully soon",
+          "Not yet, but hopefully soon",
+          "Not yet but hopefully soon"
+        ],
+        "feedbackPt": "\"Hopefully soon\" mostra expectativa sem prometer."
+      },
+      {
+        "id": "t5",
+        "text": "Love it. Any way I can help?",
+        "translationPt": "Adorei. Posso ajudar de algum jeito?",
+        "goalPt": "Peça que ele seja seu mentor.",
+        "hint": "Could you...",
+        "answers": [
+          "Yes, could you mentor me",
+          "Could you mentor me",
+          "Yes, can you mentor me",
+          "Can you mentor me",
+          "Yes, would you mentor me",
+          "Would you mentor me",
+          "Yes, could you be my mentor",
+          "Could you be my mentor",
+          "Yes, would you be my mentor",
+          "Would you be my mentor"
+        ],
+        "feedbackPt": "Com \"could\" ou \"would\" o pedido fica mais gentil."
+      }
+    ]
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "id": "study-27",
+  "trackId": "study",
+  "order": 27,
+  "title": "Meeting a tutor",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "tutor",
+      "meaningPt": "monitor, professor particular",
+      "emoji": "🧑‍🏫",
+      "imageQuery": "older student helping another with homework",
+      "example": "My tutor is really patient."
+    },
+    {
+      "id": "v2",
+      "term": "session",
+      "meaningPt": "sessão, atendimento",
+      "emoji": "🕐",
+      "imageQuery": "one on one study appointment at a table",
+      "example": "Our session lasts one hour."
+    },
+    {
+      "id": "v3",
+      "term": "walk me through",
+      "meaningPt": "me explica passo a passo",
+      "emoji": "👣",
+      "imageQuery": "footprints leading step by step",
+      "example": "Can you walk me through this problem?"
+    },
+    {
+      "id": "v4",
+      "term": "weak spot",
+      "meaningPt": "ponto fraco",
+      "emoji": "🎯",
+      "imageQuery": "arrow missing the center of a target",
+      "example": "Fractions are my weak spot."
+    },
+    {
+      "id": "v5",
+      "term": "sign-up sheet",
+      "meaningPt": "lista de inscrição",
+      "emoji": "🖊️",
+      "imageQuery": "clipboard with names listed on a door",
+      "example": "Put your name on the sign-up sheet."
+    },
+    {
+      "id": "v6",
+      "term": "make sense",
+      "meaningPt": "fazer sentido",
+      "emoji": "💡",
+      "imageQuery": "light bulb turning on above a head",
+      "example": "Does that make sense?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ethan",
+    "characterEmoji": "👨🏼‍🎓",
+    "settingPt": "Sua primeira sessão de monitoria de matemática.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi, I'm your tutor. What's your weak spot?",
+        "translationPt": "Oi, sou seu monitor. Qual é o seu ponto fraco?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Honestly, equations. I get lost.",
+            "correct": true,
+            "feedbackPt": "\"Honestly\" abre bem uma confissão.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "My weak spot is very strong.",
+            "correct": false,
+            "feedbackPt": "A frase se contradiz e não diz a dificuldade.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Honestly, the equations lose me myself.",
+            "correct": false,
+            "feedbackPt": "Basta \"I get lost\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "No problem. Show me one you're struggling with.",
+        "translationPt": "Sem problema. Me mostre uma que está difícil.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "This one. Can you walk me through it?",
+            "correct": true,
+            "feedbackPt": "Pedido perfeito para explicação passo a passo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "This one. Can you walk with me in it?",
+            "correct": false,
+            "feedbackPt": "\"Walk with me\" é caminhar comigo; é \"walk me through\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I prefer to show you my dog.",
+            "correct": false,
+            "feedbackPt": "Ele pediu um exercício.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "First, move the number to the other side. Does that make sense?",
+        "translationPt": "Primeiro, passe o número para o outro lado. Faz sentido?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, it does. So then I divide?",
+            "correct": true,
+            "feedbackPt": "Confirma e testa o próximo passo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, it makes. So then I divide?",
+            "correct": false,
+            "feedbackPt": "A resposta curta é \"it does\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, it does sentence.",
+            "correct": false,
+            "feedbackPt": "\"Sense\" é sentido; \"sentence\" é frase.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Exactly! You're getting it. Same time for our next session?",
+        "translationPt": "Exato! Você está pegando. Mesmo horário na próxima?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sounds great. I'll be here.",
+            "correct": true,
+            "feedbackPt": "Confirma presença de forma simpática.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Same here, I don't have a watch.",
+            "correct": false,
+            "feedbackPt": "Ele quer marcar o horário do próximo encontro.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sounds great. I'll assist the class.",
+            "correct": false,
+            "feedbackPt": "\"Assist\" é ajudar; comparecer é \"attend\" ou \"be there\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sign-up sheet",
+        "make sense",
+        "walk me through",
+        "session"
+      ],
+      "answer": "make sense"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v1",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Our ___ lasts one hour. (sessão, atendimento)",
+      "options": [
+        "session",
+        "walk me through",
+        "weak spot",
+        "sign-up sheet"
+      ],
+      "answer": "session"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sign-up sheet",
+        "session",
+        "weak spot",
+        "walk me through"
+      ],
+      "answer": "sign-up sheet"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v5",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "My ___ is really patient. (monitor, professor particular)",
+      "options": [
+        "session",
+        "walk me through",
+        "tutor",
+        "weak spot"
+      ],
+      "answer": "tutor"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "travel-41",
+  "trackId": "travel",
+  "order": 41,
+  "title": "Making new friends",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "hang out",
+      "meaningPt": "passar um tempo junto",
+      "emoji": "🛋️",
+      "imageQuery": "friends relaxing together at a hostel",
+      "example": "We should hang out sometime."
+    },
+    {
+      "id": "v2",
+      "term": "hostel",
+      "meaningPt": "albergue",
+      "emoji": "🏠",
+      "imageQuery": "hostel dorm room with bunk beds",
+      "example": "I'm staying at a hostel."
+    },
+    {
+      "id": "v3",
+      "term": "backpacking",
+      "meaningPt": "mochilão",
+      "emoji": "🎒",
+      "imageQuery": "traveler with a large backpack on a trail",
+      "example": "I've been backpacking for a month."
+    },
+    {
+      "id": "v4",
+      "term": "where are you from",
+      "meaningPt": "de onde você é",
+      "emoji": "🌎",
+      "imageQuery": "two travelers chatting with a world map behind",
+      "example": "So, where are you from?"
+    },
+    {
+      "id": "v5",
+      "term": "keep in touch",
+      "meaningPt": "manter contato",
+      "emoji": "📱",
+      "imageQuery": "friends exchanging phone contacts",
+      "example": "Let's keep in touch."
+    },
+    {
+      "id": "v6",
+      "term": "join us",
+      "meaningPt": "vem com a gente",
+      "emoji": "🙌",
+      "imageQuery": "group of friends waving someone over",
+      "example": "Do you want to join us?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Liam",
+    "characterEmoji": "🧑‍🦰",
+    "settingPt": "Na área comum do albergue, um viajante puxa assunto.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, I don't think we've met. I'm Liam. Where are you from?",
+        "translationPt": "E aí, acho que a gente não se conhece. Sou o Liam. De onde você é?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm of Brazil, I arrived today morning.",
+            "correct": false,
+            "feedbackPt": "É \"from Brazil\" e \"this morning\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm from Brazil, just got in this morning.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Just got in\" é \"acabei de chegar\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm from the hostel kitchen.",
+            "correct": false,
+            "feedbackPt": "Ele quer saber sua origem, não de onde você saiu agora.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "No way! I was backpacking in Brazil last year. How long are you around?",
+        "translationPt": "Mentira! Fiz mochilão no Brasil ano passado. Fica aqui quanto tempo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Till Friday, then I'm heading north.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Till\" é a forma falada de \"until\".",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Until Friday, after I go to the north direction.",
+            "correct": false,
+            "feedbackPt": "Fala natural: \"then I'm heading north\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I'm around one meter and seventy.",
+            "correct": false,
+            "feedbackPt": "\"Around\" aqui é \"por aqui\", não altura.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sweet. A few of us are grabbing food later, if you want to join us.",
+        "translationPt": "Show. Uns de nós vão comer mais tarde, se quiser ir junto.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'd love to! What time are you heading out?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceita com entusiasmo e combina.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No thanks, I'm already a member.",
+            "correct": false,
+            "feedbackPt": "É um convite para comer, não um clube.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'd love! What hours you go to out?",
+            "correct": false,
+            "feedbackPt": "Falta o \"to\" em \"I'd love to\", e a pergunta é \"What time...?\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Around eight. Meet us in the lobby, yeah?",
+        "translationPt": "Lá pelas oito. Encontra a gente no saguão, pode ser?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sounds too loud, sorry.",
+            "correct": false,
+            "feedbackPt": "\"Sounds like\" quer dizer \"parece\", não é barulho.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "It sounds a plan. I see you in there.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"sounds like a plan\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sounds like a plan. See you there!",
+            "correct": true,
+            "feedbackPt": "Natural! \"Sounds like a plan\" é \"combinado\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hang out",
+        "where are you from",
+        "backpacking",
+        "hostel"
+      ],
+      "answer": "hostel"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v6",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "So, ___? (de onde você é)",
+      "options": [
+        "backpacking",
+        "where are you from",
+        "hostel",
+        "hang out"
+      ],
+      "answer": "where are you from"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "where are you from",
+        "hang out",
+        "join us",
+        "hostel"
+      ],
+      "answer": "hang out"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v4",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I've been ___ for a month. (mochilão)",
+      "options": [
+        "join us",
+        "keep in touch",
+        "where are you from",
+        "backpacking"
+      ],
+      "answer": "backpacking"
+    }
+  ]
+}

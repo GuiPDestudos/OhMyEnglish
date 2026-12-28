@@ -1,0 +1,259 @@
+{
+  "id": "travel-48",
+  "trackId": "travel",
+  "order": 48,
+  "title": "Telling the story",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "highlight",
+      "meaningPt": "ponto alto",
+      "emoji": "✨",
+      "imageQuery": "spectacular moment with fireworks",
+      "example": "The highlight was the boat ride."
+    },
+    {
+      "id": "v2",
+      "term": "jet lag",
+      "meaningPt": "cansaço de fuso horário",
+      "emoji": "😵‍💫",
+      "imageQuery": "tired traveler yawning with a suitcase",
+      "example": "I still have jet lag."
+    },
+    {
+      "id": "v3",
+      "term": "ended up",
+      "meaningPt": "acabei (fazendo)",
+      "emoji": "🔀",
+      "imageQuery": "person taking an unexpected path",
+      "example": "We ended up at a beach party."
+    },
+    {
+      "id": "v4",
+      "term": "at first",
+      "meaningPt": "no começo",
+      "emoji": "🌅",
+      "imageQuery": "nervous traveler arriving in a new city",
+      "example": "At first I was nervous."
+    },
+    {
+      "id": "v5",
+      "term": "next time",
+      "meaningPt": "da próxima vez",
+      "emoji": "🔜",
+      "imageQuery": "travel journal with plans",
+      "example": "Next time I'll go north."
+    },
+    {
+      "id": "v6",
+      "term": "you had to be there",
+      "meaningPt": "só estando lá pra entender",
+      "emoji": "😂",
+      "imageQuery": "friends laughing at an inside joke",
+      "example": "It was hilarious, you had to be there."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jess",
+    "characterEmoji": "👱",
+    "settingPt": "De volta à rotina, uma colega quer saber da viagem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Look who's back! So, how was the trip?",
+        "translationPt": "Olha quem voltou! E aí, como foi a viagem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Amazing! I'm still a bit jet-lagged, though.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Jet-lagged\" é o adjetivo de \"jet lag\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "It was on a plane.",
+            "correct": false,
+            "feedbackPt": "Ela quer saber como foi, não o meio de transporte.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Amazing! I'm still with fuse horary.",
+            "correct": false,
+            "feedbackPt": "\"Fuso horário\" não vira \"fuse horary\": diga \"jet lag\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I bet. What was the highlight?",
+        "translationPt": "Imagino. Qual foi o ponto alto?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Probably the night we lost us and finished in a party.",
+            "correct": false,
+            "feedbackPt": "É \"got lost\" e \"ended up\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "The light was very high.",
+            "correct": false,
+            "feedbackPt": "\"Highlight\" é o melhor momento.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Probably the night we got lost and ended up at a street party.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Ended up\" conta o desfecho inesperado.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "No way! Weren't you freaking out?",
+        "translationPt": "Sério?! Você não surtou?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I was not freaky.",
+            "correct": false,
+            "feedbackPt": "\"Freaking out\" é entrar em pânico, não ser estranho.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "At first, yeah. But the people were super welcoming.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Mostra a mudança de sentimento.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "In the first, yes. But people was super welcome.",
+            "correct": false,
+            "feedbackPt": "É \"at first\", e \"people were welcoming\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "That's so cool. Would you go back?",
+        "translationPt": "Que demais. Você voltaria?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "In a heartbeat. Next time, you're coming with me.",
+            "correct": true,
+            "feedbackPt": "Natural! \"In a heartbeat\" é \"na hora\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "In one heart. Next time you go with I.",
+            "correct": false,
+            "feedbackPt": "É \"in a heartbeat\" e \"with me\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I would went back.",
+            "correct": false,
+            "feedbackPt": "Depois de \"would\" vem o verbo na base: \"would go\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "you had to be there",
+        "highlight",
+        "ended up",
+        "next time"
+      ],
+      "answer": "highlight"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v4",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "___ I'll go north. (da próxima vez)",
+      "options": [
+        "at first",
+        "you had to be there",
+        "next time",
+        "jet lag"
+      ],
+      "answer": "next time"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "highlight",
+        "you had to be there",
+        "ended up",
+        "next time"
+      ],
+      "answer": "ended up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v3",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "___ I was nervous. (no começo)",
+      "options": [
+        "jet lag",
+        "at first",
+        "ended up",
+        "you had to be there"
+      ],
+      "answer": "at first"
+    }
+  ]
+}

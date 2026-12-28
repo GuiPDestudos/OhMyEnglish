@@ -1,0 +1,259 @@
+{
+  "id": "tech-04",
+  "trackId": "tech",
+  "order": 4,
+  "title": "Picking up a ticket",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "ticket",
+      "meaningPt": "tarefa registrada no sistema do time",
+      "emoji": "🎫",
+      "imageQuery": "paper admission ticket",
+      "example": "I'm working on a ticket about the search bar."
+    },
+    {
+      "id": "v2",
+      "term": "backlog",
+      "meaningPt": "lista de tarefas que esperam",
+      "emoji": "📚",
+      "imageQuery": "tall stack of books waiting to be read",
+      "example": "That idea is still in the backlog."
+    },
+    {
+      "id": "v3",
+      "term": "pick up",
+      "meaningPt": "pegar (uma tarefa)",
+      "emoji": "🖐️",
+      "imageQuery": "hand picking up a card from a table",
+      "example": "Can I pick up this one?"
+    },
+    {
+      "id": "v4",
+      "term": "assign",
+      "meaningPt": "atribuir a alguém",
+      "emoji": "👉",
+      "imageQuery": "manager pointing at a team member",
+      "example": "Just assign it to me."
+    },
+    {
+      "id": "v5",
+      "term": "board",
+      "meaningPt": "quadro de tarefas",
+      "emoji": "📋",
+      "imageQuery": "kanban board with sticky notes",
+      "example": "Move the card on the board when you start."
+    },
+    {
+      "id": "v6",
+      "term": "up for grabs",
+      "meaningPt": "disponível pra quem quiser",
+      "emoji": "🙋",
+      "imageQuery": "several hands raised in an office",
+      "example": "The login task is up for grabs."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Nina",
+    "characterEmoji": "👩‍🦱",
+    "settingPt": "A Nina, sua líder, está olhando o quadro de tarefas com você.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You're done with your first task, right? What's next for you?",
+        "translationPt": "Você terminou sua primeira tarefa, né? O que vem agora?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Next is Tuesday.",
+            "correct": false,
+            "feedbackPt": "\"What's next for you\" pergunta sua próxima tarefa, não o dia.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I want to catch a ticket to the cinema.",
+            "correct": false,
+            "feedbackPt": "Ela fala de tarefa do time, e \"catch a ticket\" não é o jeito de dizer.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Not sure yet. Is there a ticket I can pick up?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Perguntar o que pode pegar mostra iniciativa.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. The search bug is up for grabs. Interested?",
+        "translationPt": "Claro. O bug da busca está livre. Interessa?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, I have interesting.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I'm interested\"; \"interesting\" significa interessante.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, I didn't break the search.",
+            "correct": false,
+            "feedbackPt": "Ninguém acusou você; a pergunta é se quer a tarefa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, I can take it. Should I assign it to myself?",
+            "correct": true,
+            "feedbackPt": "Boa! \"Take it\" é o jeito simples de dizer que você assume.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Go ahead. And move the card on the board so people know.",
+        "translationPt": "Pode ir. E mova o cartão no quadro para o pessoal saber.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Will do. I'm putting it in progress now.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Will do\" é o \"pode deixar\" do inglês.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "People already know everything.",
+            "correct": false,
+            "feedbackPt": "Soa como recusa e ignora o pedido.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I will make it, I'm moving the table.",
+            "correct": false,
+            "feedbackPt": "\"Board\" aqui é o quadro de tarefas, não uma mesa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Great. If it looks bigger than expected, just tell me.",
+        "translationPt": "Ótimo. Se parecer maior do que o esperado, é só me avisar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sounds good. I'll let you know by tomorrow.",
+            "correct": true,
+            "feedbackPt": "Natural! Você concorda e ainda dá um prazo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sounds good. I'll let you to know.",
+            "correct": false,
+            "feedbackPt": "Depois de \"let you\" o verbo vem sem \"to\": \"let you know\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, the ticket is very big of size.",
+            "correct": false,
+            "feedbackPt": "Ela pediu um aviso futuro, e \"big of size\" não existe.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "ticket",
+        "up for grabs",
+        "assign",
+        "backlog"
+      ],
+      "answer": "ticket"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v3",
+        "v1",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Move the card on the ___ when you start. (quadro de tarefas)",
+      "options": [
+        "pick up",
+        "up for grabs",
+        "assign",
+        "board"
+      ],
+      "answer": "board"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "board",
+        "backlog",
+        "pick up",
+        "ticket"
+      ],
+      "answer": "pick up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v6",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "The login task is ___. (disponível pra quem quiser)",
+      "options": [
+        "backlog",
+        "board",
+        "ticket",
+        "up for grabs"
+      ],
+      "answer": "up for grabs"
+    }
+  ]
+}

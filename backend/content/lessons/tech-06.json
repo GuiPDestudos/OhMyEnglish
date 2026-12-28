@@ -1,0 +1,259 @@
+{
+  "id": "tech-06",
+  "trackId": "tech",
+  "order": 6,
+  "title": "Team chat messages",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "channel",
+      "meaningPt": "canal de conversa",
+      "emoji": "📺",
+      "imageQuery": "television remote changing stations",
+      "example": "Post it in the team channel."
+    },
+    {
+      "id": "v2",
+      "term": "thread",
+      "meaningPt": "conversa em respostas a uma mensagem",
+      "emoji": "🧵",
+      "imageQuery": "spool of sewing thread",
+      "example": "Let's keep the details in a thread."
+    },
+    {
+      "id": "v3",
+      "term": "ping",
+      "meaningPt": "mandar um toque, chamar",
+      "emoji": "🔔",
+      "imageQuery": "phone with a notification bell icon",
+      "example": "Just ping me when you're free."
+    },
+    {
+      "id": "v4",
+      "term": "mute",
+      "meaningPt": "silenciar",
+      "emoji": "🔇",
+      "imageQuery": "person holding a finger to lips",
+      "example": "I mute notifications when I need to focus."
+    },
+    {
+      "id": "v5",
+      "term": "typo",
+      "meaningPt": "erro de digitação",
+      "emoji": "✏️",
+      "imageQuery": "pencil correcting a word on paper",
+      "example": "Sorry, there was a typo in my message."
+    },
+    {
+      "id": "v6",
+      "term": "follow up",
+      "meaningPt": "retomar o assunto depois",
+      "emoji": "🔄",
+      "imageQuery": "person writing a reminder in a planner",
+      "example": "I'll follow up with you after lunch."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Bea",
+    "characterEmoji": "👩‍🎨",
+    "settingPt": "A Bea, designer do time, chama você no chat.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! Sorry to ping you. Did you see my message in the channel?",
+        "translationPt": "Oi! Desculpa chamar. Você viu minha mensagem no canal?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I don't watch TV channels.",
+            "correct": false,
+            "feedbackPt": "\"Channel\" aqui é o canal do chat.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Not yet, I was in the mute.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I had it on mute\"; \"in the mute\" não existe.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Not yet, I had it on mute. What's up?",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"What's up?\" convida a pessoa a explicar.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "The button color on the home screen looks wrong. Can you check?",
+        "translationPt": "A cor do botão na tela inicial está errada. Pode conferir?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure, I'll take a look. Can you send a screenshot in the thread?",
+            "correct": true,
+            "feedbackPt": "Isso! Pedir a imagem na thread deixa tudo organizado.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure, I'll give a look.",
+            "correct": false,
+            "feedbackPt": "O natural é \"take a look\"; \"give a look\" é tradução do português.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I prefer blue, personally.",
+            "correct": false,
+            "feedbackPt": "Sua cor favorita não responde ao pedido de conferir.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Just sent it. Oh, and ignore the typo in my last one.",
+        "translationPt": "Acabei de mandar. Ah, e ignore o erro de digitação na última.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "What typo of person are you?",
+            "correct": false,
+            "feedbackPt": "\"Typo\" é erro de digitação, não \"tipo\" de pessoa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I accept your formal apology for the typographical mistake.",
+            "correct": false,
+            "feedbackPt": "Formal demais para um chat entre colegas.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Ha, no worries. I see the image now.",
+            "correct": true,
+            "feedbackPt": "Leve e simpático, como num chat de verdade.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Thanks! Should I wait, or follow up tomorrow?",
+        "translationPt": "Valeu! Espero ou falo de novo amanhã?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Wait me one hour.",
+            "correct": false,
+            "feedbackPt": "Em inglês é \"wait for me\" ou \"give me an hour\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Give me an hour. I'll reply in the thread.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Prazo curto e lugar da resposta.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, you should.",
+            "correct": false,
+            "feedbackPt": "Ela deu duas opções; só \"yes\" não escolhe nenhuma.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "typo",
+        "follow up",
+        "ping",
+        "mute"
+      ],
+      "answer": "typo"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I ___ notifications when I need to focus. (silenciar)",
+      "options": [
+        "mute",
+        "channel",
+        "typo",
+        "ping"
+      ],
+      "answer": "mute"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mute",
+        "ping",
+        "channel",
+        "thread"
+      ],
+      "answer": "ping"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v3",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Post it in the team ___. (canal de conversa)",
+      "options": [
+        "channel",
+        "follow up",
+        "ping",
+        "typo"
+      ],
+      "answer": "channel"
+    }
+  ]
+}

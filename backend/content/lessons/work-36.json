@@ -1,0 +1,259 @@
+{
+  "id": "work-36",
+  "trackId": "work",
+  "order": 36,
+  "title": "Questions from the audience",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "great question",
+      "meaningPt": "ótima pergunta",
+      "emoji": "🌟",
+      "imageQuery": "glowing star",
+      "example": "That's a great question."
+    },
+    {
+      "id": "v2",
+      "term": "off the record",
+      "meaningPt": "sem registro, extraoficialmente",
+      "emoji": "🤫",
+      "imageQuery": "person whispering to another",
+      "example": "Off the record, I agree."
+    },
+    {
+      "id": "v3",
+      "term": "rephrase",
+      "meaningPt": "dizer de outro jeito",
+      "emoji": "🔄",
+      "imageQuery": "two arrows forming a cycle",
+      "example": "Could you rephrase that?"
+    },
+    {
+      "id": "v4",
+      "term": "in a nutshell",
+      "meaningPt": "em resumo",
+      "emoji": "🥜",
+      "imageQuery": "peanut shell opened",
+      "example": "In a nutshell, it saves money."
+    },
+    {
+      "id": "v5",
+      "term": "ballpark figure",
+      "meaningPt": "número aproximado",
+      "emoji": "🏟️",
+      "imageQuery": "baseball stadium from above",
+      "example": "Can you give me a ballpark figure?"
+    },
+    {
+      "id": "v6",
+      "term": "offline",
+      "meaningPt": "depois, em particular",
+      "emoji": "📴",
+      "imageQuery": "disconnected cable on a desk",
+      "example": "Let's discuss it offline."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mrs. Bennett",
+    "characterEmoji": "👩🏾‍🦱",
+    "settingPt": "Depois da apresentação, uma diretora começa a fazer perguntas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Interesting talk. How is this different from what we already have?",
+        "translationPt": "Interessante. Em que isso é diferente do que já temos?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Great question. In a nut, is automatic.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"in a nutshell\", e falta o sujeito \"it\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Great question. In a nutshell, it's all automatic.",
+            "correct": true,
+            "feedbackPt": "Valoriza a pergunta e responde em uma frase.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "It is different because it is not equal.",
+            "correct": false,
+            "feedbackPt": "Resposta circular que não diz a diferença.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "And how much would it cost us per year? Roughly.",
+        "translationPt": "E quanto custaria por ano? Mais ou menos.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "We can play ball in the park for that.",
+            "correct": false,
+            "feedbackPt": "\"Ballpark figure\" é estimativa, não um jogo.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "It costs around of ten thousand of dollar.",
+            "correct": false,
+            "feedbackPt": "Sem \"of\" e com plural: \"around ten thousand dollars\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "As a ballpark figure, around ten thousand dollars.",
+            "correct": true,
+            "feedbackPt": "Dá uma estimativa deixando claro que é aproximada.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Would it work with a system that, uh, talks to the other system?",
+        "translationPt": "Funcionaria com um sistema que, hum, conversa com o outro?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Sorry, could you rephrase that?",
+            "correct": true,
+            "feedbackPt": "Pede reformulação sem constranger ninguém.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Sorry, can you repeat again more one time?",
+            "correct": false,
+            "feedbackPt": "Há excesso de palavras; \"one more time\" é a ordem certa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Your question is very confused and bad.",
+            "correct": false,
+            "feedbackPt": "Criticar a pergunta da diretora é rude.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I mean, does it connect to our old database?",
+        "translationPt": "Quero dizer, conecta com o nosso banco de dados antigo?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'm not sure, so yes, it is one hundred percent.",
+            "correct": false,
+            "feedbackPt": "Contradiz a si mesmo e promete sem saber.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Let's take the database off the line.",
+            "correct": false,
+            "feedbackPt": "\"Take it offline\" é conversar depois, não desligar o banco.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'm not sure. Can we take it offline after this?",
+            "correct": true,
+            "feedbackPt": "Honesto, e leva o detalhe para depois.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "rephrase",
+        "ballpark figure",
+        "off the record",
+        "great question"
+      ],
+      "answer": "great question"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v4",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Let's discuss it ___. (depois, em particular)",
+      "options": [
+        "offline",
+        "off the record",
+        "in a nutshell",
+        "rephrase"
+      ],
+      "answer": "offline"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "in a nutshell",
+        "rephrase",
+        "off the record",
+        "great question"
+      ],
+      "answer": "in a nutshell"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v1",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "___, I agree. (sem registro, extraoficialmente)",
+      "options": [
+        "offline",
+        "off the record",
+        "ballpark figure",
+        "rephrase"
+      ],
+      "answer": "off the record"
+    }
+  ]
+}

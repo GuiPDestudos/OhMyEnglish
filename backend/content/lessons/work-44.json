@@ -1,0 +1,259 @@
+{
+  "id": "work-44",
+  "trackId": "work",
+  "order": 44,
+  "title": "Performance review",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "review",
+      "meaningPt": "avaliação de desempenho",
+      "emoji": "📝",
+      "imageQuery": "manager filling out an evaluation form",
+      "example": "My review is next week."
+    },
+    {
+      "id": "v2",
+      "term": "exceed",
+      "meaningPt": "superar (expectativas)",
+      "emoji": "🚀",
+      "imageQuery": "rocket breaking through clouds",
+      "example": "You tend to exceed expectations."
+    },
+    {
+      "id": "v3",
+      "term": "goal",
+      "meaningPt": "meta",
+      "emoji": "🥅",
+      "imageQuery": "soccer goal net",
+      "example": "What's your main goal?"
+    },
+    {
+      "id": "v4",
+      "term": "step up",
+      "meaningPt": "assumir mais responsabilidade",
+      "emoji": "⬆️",
+      "imageQuery": "person climbing to a higher step",
+      "example": "It's your turn to step up."
+    },
+    {
+      "id": "v5",
+      "term": "blind spot",
+      "meaningPt": "ponto cego (falha não percebida)",
+      "emoji": "🙈",
+      "imageQuery": "car side mirror",
+      "example": "Everyone has a blind spot."
+    },
+    {
+      "id": "v6",
+      "term": "grow",
+      "meaningPt": "crescer, evoluir",
+      "emoji": "🌳",
+      "imageQuery": "young tree growing",
+      "example": "I want to grow as a leader."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Howard",
+    "characterEmoji": "👨🏻‍🦳",
+    "settingPt": "É dia da sua avaliação anual com o gerente, Howard.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Let's start with you. How do you think this year went?",
+        "translationPt": "Comecemos por você. Como acha que foi o ano?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "The year went to December.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre o seu desempenho, não o calendário.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I think was good, very much.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito: \"I think it was good\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Pretty well. I met my main goal and learned a lot.",
+            "correct": true,
+            "feedbackPt": "Avaliação honesta apoiada em fatos.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I agree. During the launch, you really managed to step up.",
+        "translationPt": "Concordo. No lançamento, você realmente assumiu a frente.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Thanks, I stepped up the stairs.",
+            "correct": false,
+            "feedbackPt": "\"Step up\" é assumir responsabilidade, não subir escada.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, it was not me, never.",
+            "correct": false,
+            "feedbackPt": "Negar o próprio mérito soa estranho.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Thanks, I'm glad it showed.",
+            "correct": true,
+            "feedbackPt": "Recebe o elogio com naturalidade.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "One thing though: you might have a blind spot with deadlines.",
+        "translationPt": "Só uma coisa: talvez você tenha um ponto cego com prazos.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It's not true and you know.",
+            "correct": false,
+            "feedbackPt": "Negar de imediato impede o aprendizado.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'm not blind, I see everything.",
+            "correct": false,
+            "feedbackPt": "\"Blind spot\" é uma falha não percebida, não cegueira.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I didn't realize that. Can you give me an example?",
+            "correct": true,
+            "feedbackPt": "Pede exemplo em vez de se defender.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "The March report, for instance. Where do you want to be next year?",
+        "translationPt": "O relatório de março, por exemplo. Onde quer estar no ano que vem?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I want to be in the beach.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre a carreira, e o certo seria \"at the beach\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I would like grow up in a leader.",
+            "correct": false,
+            "feedbackPt": "\"Grow up\" é crescer de criança; diga \"grow into a leader\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Noted. I'd like to grow into a lead role.",
+            "correct": true,
+            "feedbackPt": "Aceita o ponto e mostra ambição.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "review",
+        "grow",
+        "step up",
+        "blind spot"
+      ],
+      "answer": "grow"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v3",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "You tend to ___ expectations. (superar (expectativas))",
+      "options": [
+        "exceed",
+        "grow",
+        "goal",
+        "blind spot"
+      ],
+      "answer": "exceed"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "review",
+        "goal",
+        "step up",
+        "blind spot"
+      ],
+      "answer": "goal"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v1",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "My ___ is next week. (avaliação de desempenho)",
+      "options": [
+        "grow",
+        "step up",
+        "review",
+        "blind spot"
+      ],
+      "answer": "review"
+    }
+  ]
+}

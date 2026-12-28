@@ -1,0 +1,259 @@
+{
+  "id": "work-38",
+  "trackId": "work",
+  "order": 38,
+  "title": "Business trip",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "expense report",
+      "meaningPt": "relatório de despesas",
+      "emoji": "🧾",
+      "imageQuery": "pile of receipts and a form",
+      "example": "Fill out the expense report."
+    },
+    {
+      "id": "v2",
+      "term": "receipt",
+      "meaningPt": "comprovante, recibo",
+      "emoji": "🎫",
+      "imageQuery": "paper receipt from a store",
+      "example": "Keep every receipt."
+    },
+    {
+      "id": "v3",
+      "term": "layover",
+      "meaningPt": "escala (de voo)",
+      "emoji": "🛬",
+      "imageQuery": "travelers waiting at an airport gate",
+      "example": "I have a three-hour layover."
+    },
+    {
+      "id": "v4",
+      "term": "per diem",
+      "meaningPt": "diária para despesas",
+      "emoji": "🍔",
+      "imageQuery": "meal paid with cash at a restaurant",
+      "example": "Our per diem covers meals."
+    },
+    {
+      "id": "v5",
+      "term": "red-eye",
+      "meaningPt": "voo noturno",
+      "emoji": "🌙",
+      "imageQuery": "airplane wing at night",
+      "example": "I'm taking the red-eye."
+    },
+    {
+      "id": "v6",
+      "term": "reimburse",
+      "meaningPt": "reembolsar despesas",
+      "emoji": "💳",
+      "imageQuery": "credit card and money on a desk",
+      "example": "They'll reimburse you next month."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Paula",
+    "characterEmoji": "👩🏽‍🦰",
+    "settingPt": "A Paula, do financeiro, explica as regras da sua viagem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So you're flying to Chicago on Monday. Got your flights?",
+        "translationPt": "Então você vai para Chicago na segunda. Já tem os voos?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I will fly with my arms.",
+            "correct": false,
+            "feedbackPt": "Ela quer saber se os voos estão comprados.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I have a lay over the sofa.",
+            "correct": false,
+            "feedbackPt": "\"Layover\" é escala de voo, não deitar no sofá.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yep, there's a short layover in Atlanta.",
+            "correct": true,
+            "feedbackPt": "Confirma e dá o detalhe relevante.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "And coming back? Please don't tell me it's the red-eye.",
+        "translationPt": "E a volta? Não me diga que é o voo noturno.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No, my eye is not red.",
+            "correct": false,
+            "feedbackPt": "\"Red-eye\" é o voo da madrugada.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "It is, but I can sleep anywhere.",
+            "correct": true,
+            "feedbackPt": "Responde com bom humor e sinceridade.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I return in the next week past.",
+            "correct": false,
+            "feedbackPt": "\"Next\" e \"past\" se contradizem.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Brave. Remember, the per diem covers meals, not drinks.",
+        "translationPt": "Que coragem. Lembre: a diária cobre refeições, não bebidas.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "So my drinks are covered, great.",
+            "correct": false,
+            "feedbackPt": "Ela disse justamente o contrário.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Got it. Do I need to save my receipts?",
+            "correct": true,
+            "feedbackPt": "Pergunta prática sobre a regra.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Got it. Do I need to save my recipes?",
+            "correct": false,
+            "feedbackPt": "\"Receipt\" é recibo; \"recipe\" é receita.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Every single one. Send the expense report when you're back.",
+        "translationPt": "Todos, sem exceção. Mande o relatório quando voltar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Will do. How long until you reimburse me?",
+            "correct": true,
+            "feedbackPt": "Confirma e tira a dúvida sobre o prazo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I will send the expensive report.",
+            "correct": false,
+            "feedbackPt": "\"Expense\" é despesa; \"expensive\" é caro.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Will do. How long do you reimburse me of?",
+            "correct": false,
+            "feedbackPt": "A pergunta certa é \"How long until you reimburse me?\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "reimburse",
+        "per diem",
+        "expense report",
+        "receipt"
+      ],
+      "answer": "expense report"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v3",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'm taking the ___. (voo noturno)",
+      "options": [
+        "receipt",
+        "reimburse",
+        "red-eye",
+        "expense report"
+      ],
+      "answer": "red-eye"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "layover",
+        "per diem",
+        "reimburse",
+        "receipt"
+      ],
+      "answer": "layover"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v5",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Our ___ covers meals. (diária para despesas)",
+      "options": [
+        "red-eye",
+        "expense report",
+        "per diem",
+        "layover"
+      ],
+      "answer": "per diem"
+    }
+  ]
+}

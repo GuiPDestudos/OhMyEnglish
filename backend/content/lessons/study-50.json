@@ -1,0 +1,158 @@
+{
+  "id": "study-50",
+  "trackId": "study",
+  "order": 50,
+  "title": "Talk: Your big plans",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "goal",
+      "meaningPt": "objetivo, meta",
+      "emoji": "🥅",
+      "imageQuery": "soccer ball entering a net",
+      "example": "My goal is to speak fluently."
+    },
+    {
+      "id": "v2",
+      "term": "abroad",
+      "meaningPt": "no exterior",
+      "emoji": "🌎",
+      "imageQuery": "globe with a small airplane circling it",
+      "example": "I want to live abroad."
+    },
+    {
+      "id": "v3",
+      "term": "look forward to",
+      "meaningPt": "esperar com ansiedade boa",
+      "emoji": "🤗",
+      "imageQuery": "child waiting eagerly at a window",
+      "example": "I look forward to meeting you."
+    },
+    {
+      "id": "v4",
+      "term": "degree",
+      "meaningPt": "diploma de curso superior",
+      "emoji": "🏫",
+      "imageQuery": "university building with columns",
+      "example": "She has a degree in law."
+    },
+    {
+      "id": "v5",
+      "term": "field",
+      "meaningPt": "área de atuação",
+      "emoji": "🌾",
+      "imageQuery": "wide green farm field",
+      "example": "What field are you in?"
+    },
+    {
+      "id": "v6",
+      "term": "someday",
+      "meaningPt": "um dia, no futuro",
+      "emoji": "🌅",
+      "imageQuery": "sunrise over the horizon",
+      "example": "I'll go there someday."
+    }
+  ],
+  "conversation": {
+    "characterName": "Daniel",
+    "characterEmoji": "👨🏽‍💼",
+    "settingPt": "Numa entrevista para um programa de intercâmbio.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Thanks for coming in. Why do you want to study abroad?",
+        "translationPt": "Obrigado por vir. Por que você quer estudar fora?",
+        "goalPt": "Diga que quer melhorar o seu inglês.",
+        "hint": "I want to...",
+        "answers": [
+          "Because I want to improve my English",
+          "I want to improve my English",
+          "Because I'd like to improve my English",
+          "I'd like to improve my English",
+          "I really want to improve my English",
+          "I want to go to improve my English",
+          "To improve my English",
+          "My goal is to improve my English"
+        ],
+        "feedbackPt": "\"Improve\" é o verbo certo para \"melhorar\" uma habilidade."
+      },
+      {
+        "id": "t2",
+        "text": "Great reason. What field are you interested in?",
+        "translationPt": "Ótimo motivo. Que área te interessa?",
+        "goalPt": "Diga que se interessa por engenharia.",
+        "hint": "I'm interested in...",
+        "answers": [
+          "I'm really interested in engineering",
+          "I'm very interested in engineering",
+          "I'm interested in engineering",
+          "I'm most interested in engineering",
+          "Engineering",
+          "My field is engineering",
+          "I'd like to study engineering"
+        ],
+        "feedbackPt": "\"Interested in\", nunca \"interested on\"."
+      },
+      {
+        "id": "t3",
+        "text": "Nice. And what's your goal after you get your degree?",
+        "translationPt": "Legal. E qual é o seu objetivo depois de se formar?",
+        "goalPt": "Diga que quer trabalhar em uma empresa internacional.",
+        "hint": "I want to work...",
+        "answers": [
+          "I want to work for an international company",
+          "I want to work at an international company",
+          "I'd like to work for an international company",
+          "I'd like to work at an international company",
+          "My goal is to work for an international company",
+          "My goal is to work at an international company",
+          "I hope to work for an international company someday",
+          "I hope to work for an international company",
+          "I hope to work at an international company someday",
+          "I hope to work at an international company"
+        ],
+        "feedbackPt": "\"Work for\" e \"work at\" funcionam com empresas."
+      },
+      {
+        "id": "t4",
+        "text": "How would you handle being far from your family?",
+        "translationPt": "Como você lidaria com a distância da família?",
+        "goalPt": "Diga que vai sentir falta deles, mas vai ligar toda semana.",
+        "hint": "I'll miss them, but...",
+        "answers": [
+          "I'll miss them, but I'll call them every week",
+          "I'll miss them, but I'll call every week",
+          "I'll miss them, but I will call them every week",
+          "I'll miss them, but I will call every week",
+          "I'm going to miss them, but I'll call them every week",
+          "I'm going to miss them, but I'll call every week",
+          "I'll miss my family, but I'll call them every week",
+          "I'll miss my family, but I'll call every week",
+          "I'd miss them, but I'd call them every week",
+          "I'd miss them, but I'd call every week"
+        ],
+        "feedbackPt": "\"Miss\" é sentir falta; saudade se diz com ele."
+      },
+      {
+        "id": "t5",
+        "text": "Good answer. We'll be in touch next month.",
+        "translationPt": "Boa resposta. Entramos em contato no mês que vem.",
+        "goalPt": "Agradeça e diga que está ansioso para ter notícias (hearing from you).",
+        "hint": "Thank you, I look...",
+        "answers": [
+          "Thank you, I look forward to hearing from you",
+          "I look forward to hearing from you",
+          "Thank you, I'm looking forward to hearing from you",
+          "I'm looking forward to hearing from you",
+          "Thanks, I look forward to hearing from you",
+          "Thanks, I'm looking forward to hearing from you",
+          "Thank you so much. I look forward to hearing from you"
+        ],
+        "feedbackPt": "Depois de \"look forward to\" vem o verbo com \"-ing\"."
+      }
+    ]
+  }
+}

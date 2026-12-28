@@ -1,0 +1,259 @@
+{
+  "id": "work-35",
+  "trackId": "work",
+  "order": 35,
+  "title": "Opening your presentation",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "kick off",
+      "meaningPt": "dar início",
+      "emoji": "⚽",
+      "imageQuery": "soccer player kicking the ball to start a game",
+      "example": "Let's kick off with a question."
+    },
+    {
+      "id": "v2",
+      "term": "walk you through",
+      "meaningPt": "explicar passo a passo",
+      "emoji": "👣",
+      "imageQuery": "footprints on a path",
+      "example": "I'll walk you through the plan."
+    },
+    {
+      "id": "v3",
+      "term": "overview",
+      "meaningPt": "visão geral",
+      "emoji": "🗻",
+      "imageQuery": "wide mountain view from above",
+      "example": "Here's a quick overview."
+    },
+    {
+      "id": "v4",
+      "term": "hold questions",
+      "meaningPt": "guardar as perguntas",
+      "emoji": "🤐",
+      "imageQuery": "person with a finger on lips",
+      "example": "Please hold questions until the end."
+    },
+    {
+      "id": "v5",
+      "term": "moving on",
+      "meaningPt": "passando adiante",
+      "emoji": "➡️",
+      "imageQuery": "arrow sign pointing right",
+      "example": "Moving on to the next part."
+    },
+    {
+      "id": "v6",
+      "term": "nervous",
+      "meaningPt": "nervoso, ansioso",
+      "emoji": "😬",
+      "imageQuery": "anxious person biting lip before speaking",
+      "example": "I'm a little nervous."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ethan",
+    "characterEmoji": "🧑🏽‍🏫",
+    "settingPt": "O Ethan ajuda você a ensaiar a abertura da apresentação.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Okay, pretend I'm the client. How do you kick off?",
+        "translationPt": "Certo, finja que sou o cliente. Como você começa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hello, I will walk you to the door.",
+            "correct": false,
+            "feedbackPt": "\"Walk you through\" é explicar, não acompanhar até a saída.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Thanks for coming! I'm going to walk you through our plan.",
+            "correct": true,
+            "feedbackPt": "Abertura calorosa e que situa o público.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Thank you for come. Let's go the plan.",
+            "correct": false,
+            "feedbackPt": "É \"for coming\", e \"go the plan\" não existe.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Good start. And then?",
+        "translationPt": "Bom começo. E depois?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "First, a quick overview, and then the details.",
+            "correct": true,
+            "feedbackPt": "Mostra o roteiro antes de entrar nele.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Then is after the before.",
+            "correct": false,
+            "feedbackPt": "Frase sem sentido; diga o que vem em seguida.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "First, I will see over the details.",
+            "correct": false,
+            "feedbackPt": "\"Overview\" é visão geral; \"see over\" não serve.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "What if I interrupt you in the middle?",
+        "translationPt": "E se eu te interromper no meio?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I ask you to shut up, please.",
+            "correct": false,
+            "feedbackPt": "Mandar calar a boca é grosseiro, mesmo com \"please\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'll ask you to hold questions until the end.",
+            "correct": true,
+            "feedbackPt": "Controla o ritmo com educação.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I will hold you until the end.",
+            "correct": false,
+            "feedbackPt": "Quem se guarda são as perguntas, não o cliente.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You seem a bit tense. Are you okay?",
+        "translationPt": "Você parece tenso. Está bem?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'm a little nerd.",
+            "correct": false,
+            "feedbackPt": "\"Nervous\" é nervoso; \"nerd\" é outra coisa.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I am with nervous.",
+            "correct": false,
+            "feedbackPt": "Com adjetivo basta \"I'm nervous\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Just a little nervous, but I'll be fine.",
+            "correct": true,
+            "feedbackPt": "Admite o nervosismo com confiança.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "walk you through",
+        "kick off",
+        "nervous",
+        "moving on"
+      ],
+      "answer": "walk you through"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v6",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Here's a quick ___. (visão geral)",
+      "options": [
+        "overview",
+        "nervous",
+        "hold questions",
+        "walk you through"
+      ],
+      "answer": "overview"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "kick off",
+        "walk you through",
+        "moving on",
+        "hold questions"
+      ],
+      "answer": "moving on"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v5",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Please ___ until the end. (guardar as perguntas)",
+      "options": [
+        "hold questions",
+        "nervous",
+        "kick off",
+        "walk you through"
+      ],
+      "answer": "hold questions"
+    }
+  ]
+}

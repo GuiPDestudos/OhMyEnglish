@@ -1,0 +1,259 @@
+{
+  "id": "study-37",
+  "trackId": "study",
+  "order": 37,
+  "title": "Rehearsal time",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rehearse",
+      "meaningPt": "ensaiar",
+      "emoji": "🎭",
+      "imageQuery": "actors practicing on a stage",
+      "example": "Let's rehearse one more time."
+    },
+    {
+      "id": "v2",
+      "term": "speak up",
+      "meaningPt": "falar mais alto",
+      "emoji": "📢",
+      "imageQuery": "person speaking into a megaphone",
+      "example": "Please speak up a little."
+    },
+    {
+      "id": "v3",
+      "term": "eye contact",
+      "meaningPt": "contato visual",
+      "emoji": "👁️",
+      "imageQuery": "speaker looking directly at listeners",
+      "example": "Try to make eye contact."
+    },
+    {
+      "id": "v4",
+      "term": "cue cards",
+      "meaningPt": "fichas de apoio",
+      "emoji": "🗂️",
+      "imageQuery": "presenter holding small index cards",
+      "example": "I wrote cue cards."
+    },
+    {
+      "id": "v5",
+      "term": "run-through",
+      "meaningPt": "ensaio corrido, passada",
+      "emoji": "🔁",
+      "imageQuery": "group doing a full practice of a show",
+      "example": "That was a good run-through."
+    },
+    {
+      "id": "v6",
+      "term": "over time",
+      "meaningPt": "além do tempo",
+      "emoji": "⏰",
+      "imageQuery": "clock showing that the limit has passed",
+      "example": "Don't go over time."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Isabel",
+    "characterEmoji": "👩🏽‍🦰",
+    "settingPt": "Último ensaio antes da apresentação.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Ready for one last run-through?",
+        "translationPt": "Pronto para uma última passada?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yep. Stop me if I mess up.",
+            "correct": true,
+            "feedbackPt": "\"Mess up\" é errar, bem informal.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yep, I'll run through the park.",
+            "correct": false,
+            "feedbackPt": "\"Run-through\" é um ensaio, não corrida.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yep. Stop me if I will mess up.",
+            "correct": false,
+            "feedbackPt": "Depois de \"if\" não se usa \"will\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "You're reading too much. Look up and make eye contact.",
+        "translationPt": "Você está lendo demais. Levante os olhos e encare a plateia.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Right. I'll only peek at my cue cards.",
+            "correct": true,
+            "feedbackPt": "\"Peek\" é dar uma olhadinha.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Right. I'll only spy my cue cards.",
+            "correct": false,
+            "feedbackPt": "\"Spy\" é espionar; olhadinha é \"peek\" ou \"glance\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "My eyes don't have a contract.",
+            "correct": false,
+            "feedbackPt": "\"Eye contact\" é contato visual.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Also, speak up. I can barely hear you.",
+        "translationPt": "E fale mais alto. Quase não te escuto.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Sorry. Is this more good?",
+            "correct": false,
+            "feedbackPt": "O comparativo de \"good\" é \"better\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Sorry. Is this better?",
+            "correct": true,
+            "feedbackPt": "Testa a voz e pede confirmação.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Sorry, I don't speak upstairs.",
+            "correct": false,
+            "feedbackPt": "\"Speak up\" é falar mais alto.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Much better. But you went a minute over time.",
+        "translationPt": "Bem melhor. Mas você passou um minuto do tempo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll court the last example.",
+            "correct": false,
+            "feedbackPt": "\"Cut\" é cortar; \"court\" é tribunal ou quadra.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'll cut the last example.",
+            "correct": true,
+            "feedbackPt": "Resolve o problema com um corte objetivo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Great, the longer the better.",
+            "correct": false,
+            "feedbackPt": "Passar do tempo é um problema, não uma vantagem.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "rehearse",
+        "run-through",
+        "speak up",
+        "cue cards"
+      ],
+      "answer": "run-through"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v4",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Try to make ___. (contato visual)",
+      "options": [
+        "speak up",
+        "over time",
+        "rehearse",
+        "eye contact"
+      ],
+      "answer": "eye contact"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "eye contact",
+        "rehearse",
+        "over time",
+        "cue cards"
+      ],
+      "answer": "over time"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v4",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I wrote ___. (fichas de apoio)",
+      "options": [
+        "run-through",
+        "eye contact",
+        "over time",
+        "cue cards"
+      ],
+      "answer": "cue cards"
+    }
+  ]
+}

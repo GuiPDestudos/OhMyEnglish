@@ -1,0 +1,259 @@
+{
+  "id": "travel-31",
+  "trackId": "travel",
+  "order": 31,
+  "title": "Where's my bag?",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "missing",
+      "meaningPt": "sumido, faltando",
+      "emoji": "❓",
+      "imageQuery": "empty airport baggage carousel",
+      "example": "My bag is missing."
+    },
+    {
+      "id": "v2",
+      "term": "claim tag",
+      "meaningPt": "etiqueta comprovante da bagagem",
+      "emoji": "🏷️",
+      "imageQuery": "luggage claim sticker on a ticket",
+      "example": "Here's my claim tag."
+    },
+    {
+      "id": "v3",
+      "term": "file a report",
+      "meaningPt": "registrar uma reclamação",
+      "emoji": "📝",
+      "imageQuery": "clerk and traveler filling a form at a counter",
+      "example": "You need to file a report."
+    },
+    {
+      "id": "v4",
+      "term": "tracking number",
+      "meaningPt": "número de rastreio",
+      "emoji": "🔢",
+      "imageQuery": "phone screen showing a tracking code",
+      "example": "Here is your tracking number."
+    },
+    {
+      "id": "v5",
+      "term": "deliver",
+      "meaningPt": "entregar",
+      "emoji": "🚚",
+      "imageQuery": "courier carrying a suitcase to a door",
+      "example": "We can deliver it to you."
+    },
+    {
+      "id": "v6",
+      "term": "toiletries",
+      "meaningPt": "itens de higiene",
+      "emoji": "🪥",
+      "imageQuery": "toothbrush and travel bottles in a pouch",
+      "example": "All my toiletries are in there."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Gloria",
+    "characterEmoji": "👩‍🔧",
+    "settingPt": "Sua mala não apareceu e você vai ao balcão de bagagem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there. You look stressed. What happened?",
+        "translationPt": "Oi. Você parece estressado. O que houve?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "My bag never showed up. It's missing.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Never showed up\" é \"não apareceu\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "My bag didn't appeared.",
+            "correct": false,
+            "feedbackPt": "Depois de \"didn't\" o verbo fica na base: \"didn't appear\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I lost my patience in the plane.",
+            "correct": false,
+            "feedbackPt": "O problema a relatar é a mala.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh no, I'm sorry. Do you still have your claim tag?",
+        "translationPt": "Ah não, sinto muito. Você ainda tem a etiqueta da bagagem?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, I have it glued with my embark card.",
+            "correct": false,
+            "feedbackPt": "\"Embark card\" não existe: é \"boarding pass\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, I didn't claim anything yet.",
+            "correct": false,
+            "feedbackPt": "A \"claim tag\" é a etiqueta da mala, não uma reclamação.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, it's stuck to my boarding pass.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Stuck to\" é \"colada em\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Great. Let's file a report. What does the bag look like?",
+        "translationPt": "Ótimo. Vamos registrar. Como é a mala?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It looks very happy.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre a aparência física da mala.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It's a medium black suitcase with a red ribbon.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Tamanho, cor e detalhe ajudam muito.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "It looks like a suitcase black medium.",
+            "correct": false,
+            "feedbackPt": "A ordem é \"medium black suitcase\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Got it. Once we find it, we'll deliver it to your hotel.",
+        "translationPt": "Anotado. Assim que acharmos, entregamos no seu hotel.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks. What about my toiletries for tonight?",
+            "correct": true,
+            "feedbackPt": "Natural! Pergunta prática sobre a primeira noite.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Great, deliver me to the hotel too.",
+            "correct": false,
+            "feedbackPt": "Eles entregam a mala, não você.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks. And my things of bathroom for this night?",
+            "correct": false,
+            "feedbackPt": "Use \"toiletries\" e \"tonight\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "claim tag",
+        "deliver",
+        "file a report",
+        "toiletries"
+      ],
+      "answer": "claim tag"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v3",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "You need to ___. (registrar uma reclamação)",
+      "options": [
+        "tracking number",
+        "file a report",
+        "toiletries",
+        "deliver"
+      ],
+      "answer": "file a report"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "tracking number",
+        "claim tag",
+        "file a report",
+        "toiletries"
+      ],
+      "answer": "toiletries"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v5",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "My bag is ___. (sumido, faltando)",
+      "options": [
+        "tracking number",
+        "file a report",
+        "missing",
+        "claim tag"
+      ],
+      "answer": "missing"
+    }
+  ]
+}

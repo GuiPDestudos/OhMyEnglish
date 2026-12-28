@@ -1,0 +1,259 @@
+{
+  "id": "travel-16",
+  "trackId": "travel",
+  "order": 16,
+  "title": "Renting a car",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rental car",
+      "meaningPt": "carro alugado",
+      "emoji": "🚙",
+      "imageQuery": "car rental parking lot with cars",
+      "example": "The rental car is outside."
+    },
+    {
+      "id": "v2",
+      "term": "driver's license",
+      "meaningPt": "carteira de motorista",
+      "emoji": "🪪",
+      "imageQuery": "driver's license card in a hand",
+      "example": "Here's my driver's license."
+    },
+    {
+      "id": "v3",
+      "term": "insurance",
+      "meaningPt": "seguro",
+      "emoji": "🛡️",
+      "imageQuery": "car insurance document and keys",
+      "example": "Does it include insurance?"
+    },
+    {
+      "id": "v4",
+      "term": "gas",
+      "meaningPt": "gasolina",
+      "emoji": "⛽",
+      "imageQuery": "fuel nozzle at a gas station",
+      "example": "Gas is expensive here."
+    },
+    {
+      "id": "v5",
+      "term": "full tank",
+      "meaningPt": "tanque cheio",
+      "emoji": "🛢️",
+      "imageQuery": "car fuel gauge showing full",
+      "example": "Return it with a full tank."
+    },
+    {
+      "id": "v6",
+      "term": "mileage",
+      "meaningPt": "quilometragem (em milhas)",
+      "emoji": "🛣️",
+      "imageQuery": "car odometer on the dashboard",
+      "example": "Is the mileage unlimited?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Tasha",
+    "characterEmoji": "👩🏾",
+    "settingPt": "No balcão da locadora de carros.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! Picking up a car today?",
+        "translationPt": "Oi! Vai retirar um carro hoje?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I rented a car of rent.",
+            "correct": false,
+            "feedbackPt": "Redundante: diga \"a rental car\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I'm picking up my friend.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta sobre o carro, não sobre pessoas.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I booked a rental car online.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Booked\" é reservei.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Great. I'll need your driver's license, please.",
+        "translationPt": "Ótimo. Vou precisar da sua carteira de motorista.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Here you go.",
+            "correct": true,
+            "feedbackPt": "Curto e certo ao entregar algo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sorry, I don't drive cars, I just rent them.",
+            "correct": false,
+            "feedbackPt": "Para alugar um carro você precisa dirigir.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Here is my letter of driver.",
+            "correct": false,
+            "feedbackPt": "Carteira de motorista é \"driver's license\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Thanks. Would you like to add insurance?",
+        "translationPt": "Obrigada. Quer adicionar seguro?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "What does it cover?",
+            "correct": true,
+            "feedbackPt": "Boa! Entender a cobertura antes de aceitar.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, I'm already secure person.",
+            "correct": false,
+            "feedbackPt": "\"Secure person\" não tem a ver com seguro de carro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "What does it cover me of?",
+            "correct": false,
+            "feedbackPt": "Sobra o \"me of\": pergunte \"What does it cover?\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Damage and theft. Also, bring it back with a full tank.",
+        "translationPt": "Danos e roubo. E devolva com o tanque cheio.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay, I'll bring a tank.",
+            "correct": false,
+            "feedbackPt": "\"Tank\" é o tanque do carro, não um tanque de guerra.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Okay, I'll add it. And I'll fill up the gas.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceita e confirma a regra.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Okay, I'll return the tank full of me.",
+            "correct": false,
+            "feedbackPt": "Frase sem sentido: quem enche o tanque é você, com \"gas\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "insurance",
+        "gas",
+        "full tank",
+        "mileage"
+      ],
+      "answer": "mileage"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v2",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Return it with a ___. (tanque cheio)",
+      "options": [
+        "full tank",
+        "rental car",
+        "driver's license",
+        "mileage"
+      ],
+      "answer": "full tank"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mileage",
+        "gas",
+        "rental car",
+        "driver's license"
+      ],
+      "answer": "driver's license"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v5",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "___ is expensive here. (gasolina)",
+      "options": [
+        "insurance",
+        "gas",
+        "driver's license",
+        "full tank"
+      ],
+      "answer": "gas"
+    }
+  ]
+}

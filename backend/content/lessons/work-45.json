@@ -1,0 +1,259 @@
+{
+  "id": "work-45",
+  "trackId": "work",
+  "order": 45,
+  "title": "Booking time off",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "time off",
+      "meaningPt": "folga, dias livres",
+      "emoji": "🏖️",
+      "imageQuery": "beach chair under an umbrella",
+      "example": "I need some time off."
+    },
+    {
+      "id": "v2",
+      "term": "PTO",
+      "meaningPt": "folga remunerada",
+      "emoji": "🌴",
+      "imageQuery": "palm trees on a sunny beach",
+      "example": "I still have PTO left."
+    },
+    {
+      "id": "v3",
+      "term": "blackout dates",
+      "meaningPt": "datas em que não se pode tirar folga",
+      "emoji": "⛔",
+      "imageQuery": "calendar with blocked days",
+      "example": "December has blackout dates."
+    },
+    {
+      "id": "v4",
+      "term": "coverage",
+      "meaningPt": "cobertura (quem segura o trabalho)",
+      "emoji": "🛡️",
+      "imageQuery": "shield",
+      "example": "Do we have coverage?"
+    },
+    {
+      "id": "v5",
+      "term": "burned out",
+      "meaningPt": "esgotado",
+      "emoji": "🕯️",
+      "imageQuery": "candle burned down to the end",
+      "example": "I'm feeling burned out."
+    },
+    {
+      "id": "v6",
+      "term": "recharge",
+      "meaningPt": "recarregar as energias",
+      "emoji": "🔋",
+      "imageQuery": "phone battery charging",
+      "example": "I just need to recharge."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Lindsay",
+    "characterEmoji": "👩🏼‍🦰",
+    "settingPt": "Você quer pedir uns dias de folga à coordenadora, Lindsay.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, you asked for a minute. What's up?",
+        "translationPt": "Oi, você pediu um minuto. O que houve?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I would like to take off my shoes.",
+            "correct": false,
+            "feedbackPt": "\"Take time off\" é tirar folga, não os sapatos.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'd like to take some time off in July.",
+            "correct": true,
+            "feedbackPt": "Pedido claro, com o período.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I want to take vacations in the July.",
+            "correct": false,
+            "feedbackPt": "Em inglês é \"vacation\" no singular e \"in July\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Let me check. July has no blackout dates. How many days?",
+        "translationPt": "Deixa eu ver. Julho não tem datas bloqueadas. Quantos dias?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Five days. I have plenty of PTO left.",
+            "correct": true,
+            "feedbackPt": "Informa a quantidade e que tem saldo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Five days. My PTO is a very good pet.",
+            "correct": false,
+            "feedbackPt": "PTO é folga remunerada, não um animal.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I will be out the days five.",
+            "correct": false,
+            "feedbackPt": "A ordem certa é \"five days\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "That's fine by me, but who'll handle coverage?",
+        "translationPt": "Por mim tudo bem, mas quem vai cobrir?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Nobody, I don't care about it.",
+            "correct": false,
+            "feedbackPt": "Demonstra descaso e pode derrubar o pedido.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Ben agreed to cover my accounts.",
+            "correct": true,
+            "feedbackPt": "Chega com a solução já combinada.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "The coverage is the blanket of my bed.",
+            "correct": false,
+            "feedbackPt": "\"Coverage\" é quem segura o trabalho, não um cobertor.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Great, approved. Honestly, you looked a bit burned out lately.",
+        "translationPt": "Ótimo, aprovado. Sinceramente, você parecia meio esgotado.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, I am a little fired.",
+            "correct": false,
+            "feedbackPt": "\"Fired\" é demitido.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yeah, I really need to recharge.",
+            "correct": true,
+            "feedbackPt": "Confirma com sinceridade e sem drama.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I burned my hand at home.",
+            "correct": false,
+            "feedbackPt": "\"Burned out\" é esgotamento, não queimadura.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "time off",
+        "blackout dates",
+        "coverage",
+        "PTO"
+      ],
+      "answer": "coverage"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v6",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I need some ___. (folga, dias livres)",
+      "options": [
+        "time off",
+        "PTO",
+        "recharge",
+        "coverage"
+      ],
+      "answer": "time off"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "blackout dates",
+        "time off",
+        "coverage",
+        "PTO"
+      ],
+      "answer": "PTO"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v1",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'm feeling ___. (esgotado)",
+      "options": [
+        "blackout dates",
+        "recharge",
+        "coverage",
+        "burned out"
+      ],
+      "answer": "burned out"
+    }
+  ]
+}

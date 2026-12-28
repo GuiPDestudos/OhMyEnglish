@@ -1,0 +1,259 @@
+{
+  "id": "basics-13",
+  "trackId": "basics",
+  "order": 13,
+  "title": "Crazy weather",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "pouring",
+      "meaningPt": "chovendo muito",
+      "emoji": "🌧️",
+      "imageQuery": "heavy rain on a street",
+      "example": "It's pouring out there right now."
+    },
+    {
+      "id": "v2",
+      "term": "freezing",
+      "meaningPt": "um gelo / muito frio",
+      "emoji": "🥶",
+      "imageQuery": "person shivering in winter coat",
+      "example": "I'm freezing without my jacket."
+    },
+    {
+      "id": "v3",
+      "term": "chilly",
+      "meaningPt": "friozinho",
+      "emoji": "🍃",
+      "imageQuery": "person wearing sweater on windy day",
+      "example": "It gets chilly after sunset."
+    },
+    {
+      "id": "v4",
+      "term": "muggy",
+      "meaningPt": "abafado",
+      "emoji": "🥵",
+      "imageQuery": "sweating person on humid day",
+      "example": "It's so muggy this afternoon."
+    },
+    {
+      "id": "v5",
+      "term": "forecast",
+      "meaningPt": "previsão do tempo",
+      "emoji": "📺",
+      "imageQuery": "weather forecast on television",
+      "example": "The forecast says sunshine tomorrow."
+    },
+    {
+      "id": "v6",
+      "term": "umbrella",
+      "meaningPt": "guarda-chuva",
+      "emoji": "☂️",
+      "imageQuery": "colorful open umbrella",
+      "example": "Take an umbrella with you."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mr. Ellis",
+    "characterEmoji": "👴",
+    "settingPt": "No portão, o vizinho comenta o tempo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Some weather we're having, huh?",
+        "translationPt": "Que tempo, hein?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, we have weather.",
+            "correct": false,
+            "feedbackPt": "Não acrescenta nada e soa estranho.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I know, is raining very much strong.",
+            "correct": false,
+            "feedbackPt": "Falta o \"it\" e a ordem está errada: \"it's pouring\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I know, it's pouring!",
+            "correct": true,
+            "feedbackPt": "Isso! Concordar é a regra no papo sobre o tempo.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "This morning it was so muggy.",
+        "translationPt": "De manhã estava tão abafado.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Right? And now it's chilly.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Right?\" funciona como \"né?\".",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Right? I am a muggy person.",
+            "correct": false,
+            "feedbackPt": "\"Muggy\" descreve o clima, não uma pessoa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Right? And now is making cold.",
+            "correct": false,
+            "feedbackPt": "Frio não se \"faz\" em inglês: \"it's cold\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Did you catch the forecast?",
+        "translationPt": "Você viu a previsão?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, the forecast will rain.",
+            "correct": false,
+            "feedbackPt": "A previsão não chove: diga \"it says rain\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, I didn't caught any fish.",
+            "correct": false,
+            "feedbackPt": "\"Catch\" aqui é ver ou ouvir, e não se usa \"caught\" após \"didn't\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, more rain all week.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Curto e informativo.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Well, you'd better take an umbrella.",
+        "translationPt": "Bom, é melhor levar um guarda-chuva.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Good call. I almost forgot it.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Good call\" é \"boa ideia\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, the umbrella takes me.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido: quem leva é você.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Good call. I will telephone you.",
+            "correct": false,
+            "feedbackPt": "\"Good call\" é elogio ao conselho, não ligação.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "forecast",
+        "chilly",
+        "freezing",
+        "pouring"
+      ],
+      "answer": "forecast"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v6",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Take an ___ with you. (guarda-chuva)",
+      "options": [
+        "pouring",
+        "chilly",
+        "freezing",
+        "umbrella"
+      ],
+      "answer": "umbrella"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "umbrella",
+        "chilly",
+        "muggy",
+        "pouring"
+      ],
+      "answer": "chilly"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v5",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I'm ___ without my jacket. (um gelo / muito frio)",
+      "options": [
+        "muggy",
+        "pouring",
+        "chilly",
+        "freezing"
+      ],
+      "answer": "freezing"
+    }
+  ]
+}

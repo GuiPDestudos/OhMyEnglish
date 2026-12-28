@@ -1,0 +1,194 @@
+{
+  "id": "basics-19",
+  "trackId": "basics",
+  "order": 19,
+  "title": "Talk: Your daily routine",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "wake up",
+      "meaningPt": "acordar",
+      "emoji": "🌅",
+      "imageQuery": "person stretching in bed at sunrise",
+      "example": "I wake up pretty early."
+    },
+    {
+      "id": "v2",
+      "term": "get ready",
+      "meaningPt": "se arrumar",
+      "emoji": "🪞",
+      "imageQuery": "person getting ready in front of mirror",
+      "example": "It takes me forever to get ready."
+    },
+    {
+      "id": "v3",
+      "term": "get home",
+      "meaningPt": "chegar em casa",
+      "emoji": "🏡",
+      "imageQuery": "person unlocking front door at dusk",
+      "example": "I usually get home late."
+    },
+    {
+      "id": "v4",
+      "term": "work out",
+      "meaningPt": "malhar",
+      "emoji": "🏋️",
+      "imageQuery": "person lifting weights in gym",
+      "example": "I work out twice a week."
+    },
+    {
+      "id": "v5",
+      "term": "chill",
+      "meaningPt": "relaxar",
+      "emoji": "🧘",
+      "imageQuery": "person relaxing with a mug",
+      "example": "On Sundays I just chill."
+    },
+    {
+      "id": "v6",
+      "term": "bedtime",
+      "meaningPt": "hora de dormir",
+      "emoji": "🛏️",
+      "imageQuery": "made bed with night lamp",
+      "example": "My bedtime changes every day."
+    }
+  ],
+  "conversation": {
+    "characterName": "Kim",
+    "characterEmoji": "👩🏻‍💻",
+    "settingPt": "Uma nova colega quer saber como é a sua rotina.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "So, are you a morning person?",
+        "translationPt": "Então, você é uma pessoa matinal?",
+        "goalPt": "Diga que não e que você sempre perde a hora.",
+        "hint": "Not really. I always...",
+        "answers": [
+          "No, not really. I always oversleep",
+          "Not really. I always oversleep",
+          "No, I'm not. I always oversleep",
+          "No, I always oversleep",
+          "I always oversleep",
+          "Not at all. I always oversleep"
+        ],
+        "feedbackPt": "\"Not really\" é o \"não muito\" mais usado."
+      },
+      {
+        "id": "t2",
+        "text": "Ha! What do you do after you get up?",
+        "translationPt": "Ha! O que você faz depois de levantar?",
+        "goalPt": "Diga que toma café e se arruma para o trabalho.",
+        "hint": "I have coffee and...",
+        "answers": [
+          "I have some coffee and get ready for work",
+          "I have coffee and get ready for work",
+          "I drink some coffee and get ready for work",
+          "I drink coffee and get ready for work",
+          "I grab some coffee and get ready for work",
+          "I grab coffee and get ready for work",
+          "I have a coffee, then I get ready for work",
+          "I have a coffee, then get ready for work",
+          "I have coffee, then I get ready for work",
+          "I have coffee, then get ready for work",
+          "I drink a coffee, then I get ready for work",
+          "I drink a coffee, then get ready for work",
+          "I drink coffee, then I get ready for work",
+          "I drink coffee, then get ready for work",
+          "I grab a coffee, then I get ready for work",
+          "I grab a coffee, then get ready for work",
+          "I grab coffee, then I get ready for work",
+          "I grab coffee, then get ready for work",
+          "I get ready for work and have some coffee",
+          "I get ready for work and have coffee",
+          "I get ready for work and drink some coffee",
+          "I get ready for work and drink coffee",
+          "I get ready for work and grab some coffee",
+          "I get ready for work and grab coffee"
+        ],
+        "feedbackPt": "\"Get ready for work\" resume banho, roupa e tudo mais."
+      },
+      {
+        "id": "t3",
+        "text": "And when do you get home?",
+        "translationPt": "E quando você chega em casa?",
+        "goalPt": "Diga que geralmente chega em casa à noite.",
+        "hint": "I usually...",
+        "answers": [
+          "I usually get back home late at night",
+          "I usually get back home late in the evening",
+          "I usually get back home at night",
+          "I usually get back home in the evening",
+          "I usually get home late at night",
+          "I usually get home late in the evening",
+          "I usually get home at night",
+          "I usually get home in the evening",
+          "Usually, I get back home at night",
+          "Usually, I get back home in the evening",
+          "Usually, I get home at night",
+          "Usually, I get home in the evening",
+          "I get back home at night",
+          "I get back home in the evening",
+          "I get home at night",
+          "I get home in the evening",
+          "I usually get back at night",
+          "I usually get back in the evening"
+        ],
+        "feedbackPt": "\"Get home\" não leva \"to\"."
+      },
+      {
+        "id": "t4",
+        "text": "Do you help out around the house?",
+        "translationPt": "Você ajuda em casa?",
+        "goalPt": "Diga que sim, que lava a louça e leva o lixo para fora.",
+        "hint": "Yeah, I do...",
+        "answers": [
+          "Yeah, I do the dishes and take out the trash",
+          "Yeah, I do the dishes and take out the garbage",
+          "I do the dishes and take out the trash",
+          "I do the dishes and take out the garbage",
+          "Yes, I do. I do the dishes and take out the trash",
+          "Yes, I do. I do the dishes and take out the garbage",
+          "I do. I do the dishes and take out the trash",
+          "I do. I do the dishes and take out the garbage",
+          "Yeah, I do the dishes and take the trash out",
+          "Yeah, I do the dishes and take the garbage out",
+          "I do the dishes and take the trash out",
+          "I do the dishes and take the garbage out"
+        ],
+        "feedbackPt": "\"Do the dishes\" e \"take out the trash\" são expressões fixas."
+      },
+      {
+        "id": "t5",
+        "text": "Nice. And how do you chill at night?",
+        "translationPt": "Legal. E como você relaxa à noite?",
+        "goalPt": "Diga que assiste a uma série e vai para a cama cedo.",
+        "hint": "I watch...",
+        "answers": [
+          "I watch a show and go to bed early",
+          "I watch a series and go to bed early",
+          "I watch some shows and go to bed early",
+          "I usually watch a show and go to bed early",
+          "I usually watch a series and go to bed early",
+          "I usually watch some shows and go to bed early",
+          "I watch a show, then I go to bed early",
+          "I watch a show, then go to bed early",
+          "I watch a series, then I go to bed early",
+          "I watch a series, then go to bed early",
+          "I usually watch a show, then I go to bed early",
+          "I usually watch a show, then go to bed early",
+          "I usually watch a series, then I go to bed early",
+          "I usually watch a series, then go to bed early",
+          "I just watch a show and go to bed early",
+          "I just watch a show and go to sleep early",
+          "I just watch a series and go to bed early",
+          "I just watch a series and go to sleep early"
+        ],
+        "feedbackPt": "\"Go to bed early\" não leva artigo."
+      }
+    ]
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "id": "basics-28",
+  "trackId": "basics",
+  "order": 28,
+  "title": "At the checkout",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "checkout",
+      "meaningPt": "caixa (da loja)",
+      "emoji": "🧮",
+      "imageQuery": "supermarket checkout counter",
+      "example": "The checkout line is huge."
+    },
+    {
+      "id": "v2",
+      "term": "bag",
+      "meaningPt": "sacola",
+      "emoji": "👜",
+      "imageQuery": "reusable shopping bag with groceries",
+      "example": "I brought my own bag."
+    },
+    {
+      "id": "v3",
+      "term": "change",
+      "meaningPt": "troco",
+      "emoji": "🪙",
+      "imageQuery": "coins and bills as change",
+      "example": "Keep the change."
+    },
+    {
+      "id": "v4",
+      "term": "tap",
+      "meaningPt": "aproximar o cartão",
+      "emoji": "📶",
+      "imageQuery": "contactless card payment",
+      "example": "You can tap your card here."
+    },
+    {
+      "id": "v5",
+      "term": "total",
+      "meaningPt": "valor total",
+      "emoji": "🧾",
+      "imageQuery": "cash register screen",
+      "example": "Your total is on the screen."
+    },
+    {
+      "id": "v6",
+      "term": "points",
+      "meaningPt": "pontos de fidelidade",
+      "emoji": "⭐",
+      "imageQuery": "loyalty card with stars",
+      "example": "Do you collect points here?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Trevor",
+    "characterEmoji": "👨🏻‍💼",
+    "settingPt": "O caixa da loja está passando suas compras.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! Did you find everything okay?",
+        "translationPt": "Oi! Achou tudo direitinho?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "No, I'm not a finder.",
+            "correct": false,
+            "feedbackPt": "Frase sem sentido no caixa.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I found, thanks.",
+            "correct": false,
+            "feedbackPt": "\"Find\" pede objeto: \"I found everything\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I did, thanks.",
+            "correct": true,
+            "feedbackPt": "Isso! Resposta curta usando \"did\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Great. Do you want a bag?",
+        "translationPt": "Ótimo. Quer uma sacola?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No thanks, I brought my own.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"My own\" é a minha própria.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "No thanks, I bring a bag yesterday.",
+            "correct": false,
+            "feedbackPt": "Passado de \"bring\" é \"brought\", e ontem não importa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No thanks, I brought the my own.",
+            "correct": false,
+            "feedbackPt": "\"My own\" não leva \"the\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Your total's on the screen. Cash or card?",
+        "translationPt": "O total está na tela. Dinheiro ou cartão?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Card. Can I tap?",
+            "correct": true,
+            "feedbackPt": "Curto e natural, excelente!",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, I'm paying.",
+            "correct": false,
+            "feedbackPt": "Ele quer saber a forma de pagamento.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I will pay with the letter.",
+            "correct": false,
+            "feedbackPt": "\"Letter\" é carta; cartão é \"card\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Sure thing. Do you want your receipt?",
+        "translationPt": "Claro. Quer a nota?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Nah, I'm good. Have a nice one!",
+            "correct": true,
+            "feedbackPt": "Natural! \"I'm good\" recusa com leveza.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, you have it a good day for yourself.",
+            "correct": false,
+            "feedbackPt": "Construção confusa: diga \"have a nice one\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "No, I am well of health.",
+            "correct": false,
+            "feedbackPt": "\"I'm good\" é a recusa; saúde não vem ao caso.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "points",
+        "total",
+        "checkout",
+        "bag"
+      ],
+      "answer": "total"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v4",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Keep the ___. (troco)",
+      "options": [
+        "total",
+        "change",
+        "bag",
+        "points"
+      ],
+      "answer": "change"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "total",
+        "points",
+        "tap",
+        "bag"
+      ],
+      "answer": "tap"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v3",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I brought my own ___. (sacola)",
+      "options": [
+        "tap",
+        "total",
+        "bag",
+        "change"
+      ],
+      "answer": "bag"
+    }
+  ]
+}

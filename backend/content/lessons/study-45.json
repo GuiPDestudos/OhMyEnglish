@@ -1,0 +1,259 @@
+{
+  "id": "study-45",
+  "trackId": "study",
+  "order": 45,
+  "title": "Landing an internship",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "internship",
+      "meaningPt": "estágio",
+      "emoji": "💼",
+      "imageQuery": "young intern working at an office desk",
+      "example": "I'm looking for an internship."
+    },
+    {
+      "id": "v2",
+      "term": "résumé",
+      "meaningPt": "currículo",
+      "emoji": "📄",
+      "imageQuery": "printed curriculum vitae on a table",
+      "example": "Send me your résumé."
+    },
+    {
+      "id": "v3",
+      "term": "paid",
+      "meaningPt": "remunerado",
+      "emoji": "💵",
+      "imageQuery": "employee receiving a paycheck",
+      "example": "Is it a paid position?"
+    },
+    {
+      "id": "v4",
+      "term": "hands-on",
+      "meaningPt": "prático, mão na massa",
+      "emoji": "🛠️",
+      "imageQuery": "apprentice using tools in a workshop",
+      "example": "I want hands-on experience."
+    },
+    {
+      "id": "v5",
+      "term": "mentor",
+      "meaningPt": "mentor",
+      "emoji": "🧭",
+      "imageQuery": "experienced worker guiding a newcomer",
+      "example": "My mentor taught me a lot."
+    },
+    {
+      "id": "v6",
+      "term": "opening",
+      "meaningPt": "vaga aberta",
+      "emoji": "🪟",
+      "imageQuery": "open window letting in light",
+      "example": "There's an opening in marketing."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Rachel",
+    "characterEmoji": "👩🏻‍💼",
+    "settingPt": "Numa feira de carreiras, no estande de uma empresa.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there! Are you looking for an internship?",
+        "translationPt": "Olá! Você está procurando estágio?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I am. Do you have any vacations for summer?",
+            "correct": false,
+            "feedbackPt": "\"Vacation\" é férias; vaga é \"opening\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I am. Do you have any openings for this summer?",
+            "correct": true,
+            "feedbackPt": "Confirma e pergunta sobre vagas: perfeito.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I am. I'm looking at it right now.",
+            "correct": false,
+            "feedbackPt": "Não pergunta nada nem mostra interesse na vaga.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "We do, in the design team. What kind of experience are you after?",
+        "translationPt": "Temos, na equipe de design. Que tipo de experiência você busca?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Something hands-on, where I can work on real projects.",
+            "correct": true,
+            "feedbackPt": "Diz exatamente o que quer aprender.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Something where I can to work real projects.",
+            "correct": false,
+            "feedbackPt": "Depois de \"can\" não vai \"to\", e é \"work on\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Something with the hands on the table.",
+            "correct": false,
+            "feedbackPt": "\"Hands-on\" é experiência prática, não posição das mãos.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "You'd love it, then. Each intern gets a mentor.",
+        "translationPt": "Então você vai adorar. Cada estagiário ganha um mentor.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "That sounds amazing. Is it payed?",
+            "correct": false,
+            "feedbackPt": "A forma correta é \"paid\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "That sounds amazing. Is it paid?",
+            "correct": true,
+            "feedbackPt": "Pergunta direta e totalmente aceitável.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Amazing. How much do you earn, Rachel?",
+            "correct": false,
+            "feedbackPt": "Pergunta invasiva sobre o salário dela.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yes, it is. Do you happen to have your résumé with you?",
+        "translationPt": "É sim. Por acaso você está com o seu currículo?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I do, here's a copy.",
+            "correct": true,
+            "feedbackPt": "Curto e preparado.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, here's my resume of the book.",
+            "correct": false,
+            "feedbackPt": "Ela quer o seu currículo, não o resumo de um livro.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I happen to not know what happens.",
+            "correct": false,
+            "feedbackPt": "Não responde se você trouxe o currículo.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mentor",
+        "opening",
+        "hands-on",
+        "résumé"
+      ],
+      "answer": "opening"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v5",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I want ___ experience. (prático, mão na massa)",
+      "options": [
+        "paid",
+        "opening",
+        "internship",
+        "hands-on"
+      ],
+      "answer": "hands-on"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "résumé",
+        "hands-on",
+        "mentor",
+        "internship"
+      ],
+      "answer": "résumé"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v4",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I'm looking for an ___. (estágio)",
+      "options": [
+        "internship",
+        "hands-on",
+        "paid",
+        "résumé"
+      ],
+      "answer": "internship"
+    }
+  ]
+}

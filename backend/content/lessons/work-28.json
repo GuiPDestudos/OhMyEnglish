@@ -1,0 +1,259 @@
+{
+  "id": "work-28",
+  "trackId": "work",
+  "order": 28,
+  "title": "Brainstorming session",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "brainstorm",
+      "meaningPt": "gerar ideias em grupo",
+      "emoji": "🧠",
+      "imageQuery": "team writing ideas on a whiteboard",
+      "example": "Let's brainstorm for ten minutes."
+    },
+    {
+      "id": "v2",
+      "term": "off the top of my head",
+      "meaningPt": "assim de cabeça",
+      "emoji": "🎲",
+      "imageQuery": "rolling dice",
+      "example": "I can't say off the top of my head."
+    },
+    {
+      "id": "v3",
+      "term": "build on",
+      "meaningPt": "complementar (uma ideia)",
+      "emoji": "🧱",
+      "imageQuery": "stacked building blocks",
+      "example": "I'd like to build on that."
+    },
+    {
+      "id": "v4",
+      "term": "throw out",
+      "meaningPt": "lançar, jogar na roda",
+      "emoji": "🥏",
+      "imageQuery": "person throwing a frisbee",
+      "example": "Can I throw out a wild idea?"
+    },
+    {
+      "id": "v5",
+      "term": "out there",
+      "meaningPt": "diferentão, ousado",
+      "emoji": "🛸",
+      "imageQuery": "flying saucer in the night sky",
+      "example": "That one is a bit out there."
+    },
+    {
+      "id": "v6",
+      "term": "narrow down",
+      "meaningPt": "reduzir as opções",
+      "emoji": "⏬",
+      "imageQuery": "funnel filtering marbles",
+      "example": "Now let's narrow down the list."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Lucas",
+    "characterEmoji": "🧑🏻‍🎨",
+    "settingPt": "Vocês precisam de um tema para a campanha e o Lucas puxa a conversa.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Alright, let's brainstorm. What comes to mind for the campaign?",
+        "translationPt": "Bora gerar ideias. O que vem à cabeça para a campanha?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "On the top of my hair, save time.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"off the top of my head\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Off the top of my head, something about saving time.",
+            "correct": true,
+            "feedbackPt": "Lança uma ideia inicial sem pretensão.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "My mind comes to the campaign by bus.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre ideias, não sobre deslocamento.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Nice. I like it. Anyone want to build on that?",
+        "translationPt": "Boa, gostei. Alguém quer complementar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No one wants build, because is Monday.",
+            "correct": false,
+            "feedbackPt": "Falta \"to\" e o sujeito \"it\", e não contribui.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yeah, maybe show a day with two extra hours.",
+            "correct": true,
+            "feedbackPt": "Pega a ideia e a torna visual.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I want to construct a building.",
+            "correct": false,
+            "feedbackPt": "\"Build on\" é desenvolver a ideia, não construir prédio.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ooh. Okay, any wild ones? Don't hold back.",
+        "translationPt": "Alguma ideia maluca? Sem se segurar.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Let me throw the clock out the window.",
+            "correct": false,
+            "feedbackPt": "\"Throw out\" uma ideia é propor, não jogar o relógio fora.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Let me throw out one: a clock that runs backwards.",
+            "correct": true,
+            "feedbackPt": "Apresenta a ideia ousada sem medo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I have wild animals in my house.",
+            "correct": false,
+            "feedbackPt": "\"Wild ones\" são ideias malucas, não bichos.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Love it, it's out there. We have twelve ideas. Now what?",
+        "translationPt": "Adorei, é ousada. Temos doze ideias. E agora?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Now is the time of the now.",
+            "correct": false,
+            "feedbackPt": "Frase vazia; diga o que fazer em seguida.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Let's narrow them down to three and vote.",
+            "correct": true,
+            "feedbackPt": "Ótimo próximo passo para decidir.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Let's make the ideas more narrow and thin.",
+            "correct": false,
+            "feedbackPt": "\"Narrow down\" é reduzir a quantidade, não afinar.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "off the top of my head",
+        "build on",
+        "out there",
+        "narrow down"
+      ],
+      "answer": "out there"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v6",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Now let's ___ the list. (reduzir as opções)",
+      "options": [
+        "throw out",
+        "brainstorm",
+        "out there",
+        "narrow down"
+      ],
+      "answer": "narrow down"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "brainstorm",
+        "throw out",
+        "out there",
+        "off the top of my head"
+      ],
+      "answer": "brainstorm"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v1",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I can't say ___. (assim de cabeça)",
+      "options": [
+        "brainstorm",
+        "build on",
+        "off the top of my head",
+        "narrow down"
+      ],
+      "answer": "off the top of my head"
+    }
+  ]
+}

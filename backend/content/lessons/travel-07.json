@@ -1,0 +1,259 @@
+{
+  "id": "travel-07",
+  "trackId": "travel",
+  "order": 7,
+  "title": "Bags and customs",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "baggage claim",
+      "meaningPt": "esteira de bagagem",
+      "emoji": "🛄",
+      "imageQuery": "suitcases on an airport baggage carousel",
+      "example": "Where's the baggage claim?"
+    },
+    {
+      "id": "v2",
+      "term": "suitcase",
+      "meaningPt": "mala",
+      "emoji": "🧳",
+      "imageQuery": "large rolling suitcase",
+      "example": "My suitcase is black."
+    },
+    {
+      "id": "v3",
+      "term": "cart",
+      "meaningPt": "carrinho de bagagem",
+      "emoji": "🛒",
+      "imageQuery": "airport luggage cart loaded with bags",
+      "example": "I need a cart for these bags."
+    },
+    {
+      "id": "v4",
+      "term": "customs",
+      "meaningPt": "alfândega",
+      "emoji": "🛃",
+      "imageQuery": "customs checkpoint at an airport",
+      "example": "We have to go through customs."
+    },
+    {
+      "id": "v5",
+      "term": "declare",
+      "meaningPt": "declarar",
+      "emoji": "📝",
+      "imageQuery": "customs declaration form and pen",
+      "example": "Do you have anything to declare?"
+    },
+    {
+      "id": "v6",
+      "term": "gifts",
+      "meaningPt": "presentes",
+      "emoji": "🎁",
+      "imageQuery": "wrapped presents in an open bag",
+      "example": "These are gifts for my family."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Officer Kim",
+    "characterEmoji": "👩‍✈️",
+    "settingPt": "Depois de pegar as malas, você passa pela alfândega.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there. Did you get everything from baggage claim?",
+        "translationPt": "Olá. Pegou tudo na esteira de bagagem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, only this my suitcase.",
+            "correct": false,
+            "feedbackPt": "Não se junta \"this\" e \"my\". Diga \"just this suitcase\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, just this suitcase and my backpack.",
+            "correct": true,
+            "feedbackPt": "Boa! Diz exatamente o que você tem.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I claim a lot.",
+            "correct": false,
+            "feedbackPt": "\"Claim\" no sentido de reclamar não cabe aqui.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Anything to declare?",
+        "translationPt": "Algo a declarar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, I declare I love this city.",
+            "correct": false,
+            "feedbackPt": "\"Declare\" na alfândega é informar itens, não sentimentos.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, I don't have nothing.",
+            "correct": false,
+            "feedbackPt": "Dupla negativa: use \"I don't have anything\" ou \"nothing\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No, nothing to declare.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Resposta padrão na alfândega.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Are you bringing any food or gifts?",
+        "translationPt": "Está trazendo comida ou presentes?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Just a few small gifts. No food.",
+            "correct": true,
+            "feedbackPt": "Isso! Responde as duas partes com clareza.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'm bringing it to you.",
+            "correct": false,
+            "feedbackPt": "Parece que os presentes são para o agente!",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Just some presents smalls.",
+            "correct": false,
+            "feedbackPt": "Adjetivo vem antes e não vai para o plural: \"small presents\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "That's fine. You're all set. Enjoy your trip.",
+        "translationPt": "Tudo bem. Está liberado. Boa viagem.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks! Where can I find a cart?",
+            "correct": true,
+            "feedbackPt": "Natural! Agradece e já pede a informação.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "You're welcome. Sit down.",
+            "correct": false,
+            "feedbackPt": "Quem agradece é você, e não se manda o agente sentar.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks! Where I can find a cart?",
+            "correct": false,
+            "feedbackPt": "Na pergunta a ordem é \"where can I\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "baggage claim",
+        "cart",
+        "declare",
+        "gifts"
+      ],
+      "answer": "baggage claim"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v1",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I need a ___ for these bags. (carrinho de bagagem)",
+      "options": [
+        "cart",
+        "customs",
+        "gifts",
+        "suitcase"
+      ],
+      "answer": "cart"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "gifts",
+        "customs",
+        "suitcase",
+        "declare"
+      ],
+      "answer": "declare"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v3",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "My ___ is black. (mala)",
+      "options": [
+        "baggage claim",
+        "gifts",
+        "customs",
+        "suitcase"
+      ],
+      "answer": "suitcase"
+    }
+  ]
+}

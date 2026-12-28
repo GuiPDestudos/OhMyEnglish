@@ -1,0 +1,209 @@
+{
+  "id": "travel-19",
+  "trackId": "travel",
+  "order": 19,
+  "title": "Talk: At the hotel",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "receptionist",
+      "meaningPt": "recepcionista",
+      "emoji": "💁‍♀️",
+      "imageQuery": "hotel receptionist smiling at a guest",
+      "example": "The receptionist was very helpful."
+    },
+    {
+      "id": "v2",
+      "term": "single room",
+      "meaningPt": "quarto de solteiro",
+      "emoji": "🛏️",
+      "imageQuery": "small hotel room with one bed",
+      "example": "I booked a single room."
+    },
+    {
+      "id": "v3",
+      "term": "password",
+      "meaningPt": "senha",
+      "emoji": "🔑",
+      "imageQuery": "wifi password written on a small card",
+      "example": "What's the Wi-Fi password?"
+    },
+    {
+      "id": "v4",
+      "term": "pool",
+      "meaningPt": "piscina",
+      "emoji": "🏊",
+      "imageQuery": "hotel swimming pool",
+      "example": "Is the pool open?"
+    },
+    {
+      "id": "v5",
+      "term": "noisy",
+      "meaningPt": "barulhento",
+      "emoji": "📢",
+      "imageQuery": "person covering ears in bed",
+      "example": "The street is very noisy."
+    },
+    {
+      "id": "v6",
+      "term": "lobby",
+      "meaningPt": "saguão",
+      "emoji": "🛋️",
+      "imageQuery": "hotel lobby with sofas",
+      "example": "I'll wait in the lobby."
+    }
+  ],
+  "conversation": {
+    "characterName": "Grace",
+    "characterEmoji": "💁‍♀️",
+    "settingPt": "Você conversa com a recepcionista do hotel.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi! Welcome. Do you have a reservation?",
+        "translationPt": "Oi! Bem-vindo. Você tem reserva?",
+        "goalPt": "Diga que sim, que você tem uma reserva.",
+        "hint": "Yes, I have...",
+        "answers": [
+          "Yes, I have a reservation",
+          "I have a reservation",
+          "Yes, I do",
+          "I do",
+          "Yes, I've got a reservation",
+          "I've got a reservation",
+          "Yes, I booked a room",
+          "Yes, I reserved a room",
+          "I booked a room",
+          "I reserved a room",
+          "Yes, I have a booking",
+          "I have a booking"
+        ],
+        "feedbackPt": "\"Yes, I do\" sozinho já responde."
+      },
+      {
+        "id": "t2",
+        "text": "Great. What name is it under?",
+        "translationPt": "Ótimo. Está em nome de quem?",
+        "goalPt": "Diga seu nome (ex.: \"It's under...\").",
+        "hint": "It's under...",
+        "answers": [
+          "It's under {*}",
+          "It's under the name {*}",
+          "Under the name {*}",
+          "My name is {*}",
+          "The name is {*}",
+          "It's under my name, {*}",
+          "It's under my name {*}"
+        ],
+        "feedbackPt": "\"It's under...\" é a fórmula de hotel e restaurante."
+      },
+      {
+        "id": "t3",
+        "text": "Got it, a single room for two nights. Anything you need?",
+        "translationPt": "Achei, quarto de solteiro por duas noites. Precisa de algo?",
+        "goalPt": "Pergunte qual é a senha do Wi-Fi.",
+        "hint": "What's the...",
+        "answers": [
+          "What's the Wi-Fi password, please",
+          "What's the Wi-Fi password",
+          "What's the wifi password, please",
+          "What's the wifi password",
+          "What's the wi fi password, please",
+          "What's the wi fi password",
+          "Yes, can I have the Wi-Fi password, please",
+          "Yes, can I have the Wi-Fi password",
+          "Yes, can I have the wifi password, please",
+          "Yes, can I have the wifi password",
+          "Yes, can I have the wi fi password, please",
+          "Yes, can I have the wi fi password",
+          "Yes, can I get the Wi-Fi password, please",
+          "Yes, can I get the Wi-Fi password",
+          "Yes, can I get the wifi password, please",
+          "Yes, can I get the wifi password",
+          "Yes, can I get the wi fi password, please",
+          "Yes, can I get the wi fi password",
+          "Can I have the Wi-Fi password, please",
+          "Can I have the Wi-Fi password",
+          "Can I have the wifi password, please",
+          "Can I have the wifi password",
+          "Can I have the wi fi password, please",
+          "Can I have the wi fi password",
+          "Can I get the Wi-Fi password, please",
+          "Can I get the Wi-Fi password",
+          "Can I get the wifi password, please",
+          "Can I get the wifi password",
+          "Can I get the wi fi password, please",
+          "Can I get the wi fi password",
+          "Yes, what is the password for the Wi-Fi",
+          "Yes, what is the password for the wifi",
+          "Yes, what is the password for the wi fi",
+          "What is the password for the Wi-Fi",
+          "What is the password for the wifi",
+          "What is the password for the wi fi",
+          "Yes, could you tell me the Wi-Fi password, please",
+          "Yes, could you tell me the Wi-Fi password",
+          "Yes, could you tell me the wifi password, please",
+          "Yes, could you tell me the wifi password",
+          "Yes, could you tell me the wi fi password, please",
+          "Yes, could you tell me the wi fi password",
+          "Could you tell me the Wi-Fi password, please",
+          "Could you tell me the Wi-Fi password",
+          "Could you tell me the wifi password, please",
+          "Could you tell me the wifi password",
+          "Could you tell me the wi fi password, please",
+          "Could you tell me the wi fi password"
+        ],
+        "feedbackPt": "\"What's the Wi-Fi password?\" é a pergunta mais útil da viagem."
+      },
+      {
+        "id": "t4",
+        "text": "It's on your key card. The pool is open until nine, too.",
+        "translationPt": "Está no seu cartão-chave. A piscina também fica aberta até as nove.",
+        "goalPt": "Pergunte se o café da manhã está incluso.",
+        "hint": "Is breakfast...",
+        "answers": [
+          "Cool. Is breakfast included",
+          "Great. Is breakfast included",
+          "Is breakfast included",
+          "Cool. Does it include breakfast",
+          "Great. Does it include breakfast",
+          "Does it include breakfast",
+          "Cool. Is breakfast free",
+          "Great. Is breakfast free",
+          "Is breakfast free",
+          "Cool. Do you include breakfast",
+          "Great. Do you include breakfast",
+          "Do you include breakfast",
+          "Cool. Is breakfast part of the price",
+          "Great. Is breakfast part of the price",
+          "Is breakfast part of the price"
+        ],
+        "feedbackPt": "\"Included\" é a palavra certa para \"incluso\"."
+      },
+      {
+        "id": "t5",
+        "text": "Yes, it is. Enjoy your stay!",
+        "translationPt": "Está sim. Boa estadia!",
+        "goalPt": "Agradeça bastante.",
+        "hint": "Thank you...",
+        "answers": [
+          "Thank you so much",
+          "Thank you very much",
+          "Thanks so much",
+          "Thanks a lot",
+          "Great, thank you",
+          "Thank you",
+          "Great, thanks",
+          "Thanks",
+          "Thank you, you too",
+          "Thank you you too",
+          "Awesome, thanks so much"
+        ],
+        "feedbackPt": "\"Thanks a lot\" é informal e simpático."
+      }
+    ]
+  }
+}

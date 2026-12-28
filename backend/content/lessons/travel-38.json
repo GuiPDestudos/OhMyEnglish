@@ -1,0 +1,259 @@
+{
+  "id": "travel-38",
+  "trackId": "travel",
+  "order": 38,
+  "title": "Flat tire",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "flat tire",
+      "meaningPt": "pneu furado",
+      "emoji": "🛞",
+      "imageQuery": "car with a flat tire on the road",
+      "example": "We got a flat tire."
+    },
+    {
+      "id": "v2",
+      "term": "spare",
+      "meaningPt": "estepe",
+      "emoji": "⭕",
+      "imageQuery": "spare tire in a car trunk",
+      "example": "Is there a spare?"
+    },
+    {
+      "id": "v3",
+      "term": "jack",
+      "meaningPt": "macaco (do carro)",
+      "emoji": "🏗️",
+      "imageQuery": "car jack lifting a vehicle",
+      "example": "We need a jack."
+    },
+    {
+      "id": "v4",
+      "term": "pull over",
+      "meaningPt": "encostar o carro",
+      "emoji": "🅿️",
+      "imageQuery": "car stopped on the road shoulder",
+      "example": "Let's pull over here."
+    },
+    {
+      "id": "v5",
+      "term": "tow truck",
+      "meaningPt": "guincho",
+      "emoji": "🛻",
+      "imageQuery": "tow truck carrying a car",
+      "example": "I'll call a tow truck."
+    },
+    {
+      "id": "v6",
+      "term": "roadside",
+      "meaningPt": "beira da estrada",
+      "emoji": "🛣️",
+      "imageQuery": "car stopped at the side of a highway",
+      "example": "We're stuck on the roadside."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Hank",
+    "characterEmoji": "👨‍🔧",
+    "settingPt": "Você liga para a assistência na estrada.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Roadside assistance, this is Hank. What's the problem?",
+        "translationPt": "Assistência na estrada, aqui é o Hank. Qual o problema?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hi, our tire is punched.",
+            "correct": false,
+            "feedbackPt": "Pneu furado é \"flat tire\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Hi, my apartment is flat.",
+            "correct": false,
+            "feedbackPt": "\"Flat\" aqui é pneu vazio.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Hi, we've got a flat tire.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Curto e direto.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Okay. Did you pull over somewhere safe?",
+        "translationPt": "Certo. Vocês encostaram num lugar seguro?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, we are in the acostament.",
+            "correct": false,
+            "feedbackPt": "\"Acostament\" não existe: é \"shoulder\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, we're on the shoulder near exit ten.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Shoulder\" é o acostamento.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I hurt my shoulder.",
+            "correct": false,
+            "feedbackPt": "Ele quer saber onde o carro está.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Good. Do you have a spare and a jack?",
+        "translationPt": "Bom. Vocês têm estepe e macaco?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "We have a monkey in the car.",
+            "correct": false,
+            "feedbackPt": "Macaco de carro é \"jack\", não o animal.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "There's a spare, but I can't find the jack.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Diz o que tem e o que falta.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Has a spare, but no the jack.",
+            "correct": false,
+            "feedbackPt": "Comece com \"there's\" e evite \"no the\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "No problem. I'll send a tow truck. Give me thirty minutes.",
+        "translationPt": "Sem problema. Vou mandar um guincho. Me dê trinta minutos.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks. We will stay waiting you with the car arriving.",
+            "correct": false,
+            "feedbackPt": "Frase embolada: diga \"we'll stay with the car\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks. We'll stay with the car.",
+            "correct": true,
+            "feedbackPt": "Natural! Confirma onde vão esperar.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks. I give you thirty minutes of my time.",
+            "correct": false,
+            "feedbackPt": "Ele só pede que você espere.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "roadside",
+        "spare",
+        "tow truck",
+        "pull over"
+      ],
+      "answer": "roadside"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v3",
+        "v1"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Let's ___ here. (encostar o carro)",
+      "options": [
+        "pull over",
+        "roadside",
+        "spare",
+        "tow truck"
+      ],
+      "answer": "pull over"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "spare",
+        "pull over",
+        "flat tire",
+        "tow truck"
+      ],
+      "answer": "flat tire"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v4",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'll call a ___. (guincho)",
+      "options": [
+        "jack",
+        "flat tire",
+        "pull over",
+        "tow truck"
+      ],
+      "answer": "tow truck"
+    }
+  ]
+}

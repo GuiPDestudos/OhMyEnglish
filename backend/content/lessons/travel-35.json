@@ -1,0 +1,259 @@
+{
+  "id": "travel-35",
+  "trackId": "travel",
+  "order": 35,
+  "title": "I was robbed",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "stolen",
+      "meaningPt": "roubado, furtado",
+      "emoji": "🥷",
+      "imageQuery": "hand taking a wallet from a bag",
+      "example": "My phone was stolen."
+    },
+    {
+      "id": "v2",
+      "term": "wallet",
+      "meaningPt": "carteira",
+      "emoji": "👛",
+      "imageQuery": "brown leather wallet",
+      "example": "I lost my wallet."
+    },
+    {
+      "id": "v3",
+      "term": "police report",
+      "meaningPt": "boletim de ocorrência",
+      "emoji": "🚓",
+      "imageQuery": "police officer writing a report",
+      "example": "I need a police report."
+    },
+    {
+      "id": "v4",
+      "term": "credit cards",
+      "meaningPt": "cartões de crédito",
+      "emoji": "💳",
+      "imageQuery": "several credit cards",
+      "example": "I have to block my credit cards."
+    },
+    {
+      "id": "v5",
+      "term": "witness",
+      "meaningPt": "testemunha",
+      "emoji": "👁️",
+      "imageQuery": "person pointing while talking to police",
+      "example": "Was there a witness?"
+    },
+    {
+      "id": "v6",
+      "term": "happened",
+      "meaningPt": "aconteceu",
+      "emoji": "⏰",
+      "imageQuery": "police officer asking a person questions",
+      "example": "It happened an hour ago."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Officer Diaz",
+    "characterEmoji": "👮‍♀️",
+    "settingPt": "Na delegacia, você relata um furto.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good evening. How can I help you?",
+        "translationPt": "Boa noite. Como posso ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "My wallet was stolen on the subway.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Voz passiva: \"was stolen\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I was stolen my wallet.",
+            "correct": false,
+            "feedbackPt": "Quem é roubado é o objeto: \"my wallet was stolen\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Someone stole me.",
+            "correct": false,
+            "feedbackPt": "Isso diz que levaram você.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I'm sorry to hear that. When did it happen?",
+        "translationPt": "Lamento. Quando aconteceu?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It happens every day at six.",
+            "correct": false,
+            "feedbackPt": "Ele quer saber deste episódio, no passado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "About an hour ago, around six.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Ago\" situa no passado.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "It has one hour.",
+            "correct": false,
+            "feedbackPt": "\"Faz uma hora\" é \"an hour ago\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay. What was in it?",
+        "translationPt": "Certo. O que havia nela?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It was in my pocket.",
+            "correct": false,
+            "feedbackPt": "A pergunta é o que havia dentro, não onde estava.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Some cash and two credit cards.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Lista curta e útil.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Some moneys and two cards of credit.",
+            "correct": false,
+            "feedbackPt": "\"Money\" não tem plural, e é \"credit cards\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Block the cards right away. I'll print a police report for you.",
+        "translationPt": "Bloqueie os cartões já. Vou imprimir o boletim para você.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thank you. I'll call my bank right now.",
+            "correct": true,
+            "feedbackPt": "Natural! Mostra a ação imediata.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thank you. I call to my bank now yet.",
+            "correct": false,
+            "feedbackPt": "\"Call\" não leva \"to\", e \"now yet\" está errado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thank you. I will block the police.",
+            "correct": false,
+            "feedbackPt": "O que se bloqueia são os cartões.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "wallet",
+        "stolen",
+        "police report",
+        "witness"
+      ],
+      "answer": "wallet"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v4",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "My phone was ___. (roubado, furtado)",
+      "options": [
+        "wallet",
+        "witness",
+        "stolen",
+        "police report"
+      ],
+      "answer": "stolen"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "stolen",
+        "witness",
+        "happened",
+        "police report"
+      ],
+      "answer": "police report"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v5",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "It ___ an hour ago. (aconteceu)",
+      "options": [
+        "happened",
+        "stolen",
+        "wallet",
+        "police report"
+      ],
+      "answer": "happened"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "study-34",
+  "trackId": "study",
+  "order": 34,
+  "title": "Fixing the slides",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "slides",
+      "meaningPt": "slides da apresentação",
+      "emoji": "🖼️",
+      "imageQuery": "projected presentation slide on a screen",
+      "example": "I'm still working on the slides."
+    },
+    {
+      "id": "v2",
+      "term": "bullet point",
+      "meaningPt": "tópico com marcador",
+      "emoji": "🔹",
+      "imageQuery": "presentation page with a short bulleted list",
+      "example": "Keep each bullet point short."
+    },
+    {
+      "id": "v3",
+      "term": "chart",
+      "meaningPt": "gráfico",
+      "emoji": "📊",
+      "imageQuery": "colorful bar chart",
+      "example": "Add a chart to show the numbers."
+    },
+    {
+      "id": "v4",
+      "term": "font",
+      "meaningPt": "tipo de letra",
+      "emoji": "🔤",
+      "imageQuery": "printed alphabet in different typefaces",
+      "example": "Use a bigger font."
+    },
+    {
+      "id": "v5",
+      "term": "cluttered",
+      "meaningPt": "poluído, cheio demais",
+      "emoji": "🌪️",
+      "imageQuery": "very messy desk covered with objects",
+      "example": "This page looks cluttered."
+    },
+    {
+      "id": "v6",
+      "term": "template",
+      "meaningPt": "modelo pronto",
+      "emoji": "📐",
+      "imageQuery": "blank presentation layout design",
+      "example": "I used a free template."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ava",
+    "characterEmoji": "👩🏻‍🎨",
+    "settingPt": "Sua dupla revisa os slides com você.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Can I be honest about the slides?",
+        "translationPt": "Posso ser sincera sobre os slides?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Please make. What's wrong with them?",
+            "correct": false,
+            "feedbackPt": "O certo é \"Please do\" ou \"Sure\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Please do. What's wrong with them?",
+            "correct": true,
+            "feedbackPt": "\"Please do\" é \"por favor, seja\". Elegante e natural.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "No, you can be a liar.",
+            "correct": false,
+            "feedbackPt": "Não combina com quem quer melhorar o trabalho.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "They're a bit cluttered. There's way too much text.",
+        "translationPt": "Estão meio poluídos. Tem texto demais.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Should I cut it down to a few ball points?",
+            "correct": false,
+            "feedbackPt": "Tópico é \"bullet point\"; \"ball point\" é ponta de caneta.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Should I cut it down to a few bullet points?",
+            "correct": true,
+            "feedbackPt": "\"Cut down\" é reduzir. Muito bom.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Should I add three more pages of text?",
+            "correct": false,
+            "feedbackPt": "Isso piora justamente o problema apontado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Yes! And the font is tiny. Nobody in the back can read it.",
+        "translationPt": "Sim! E a letra é minúscula. Ninguém no fundo vai conseguir ler.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'll make it more big.",
+            "correct": false,
+            "feedbackPt": "O comparativo de \"big\" é \"bigger\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "The fountain is outside.",
+            "correct": false,
+            "feedbackPt": "\"Font\" é o tipo de letra, não uma fonte de água.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'll make it bigger.",
+            "correct": true,
+            "feedbackPt": "Solução direta em poucas palavras.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Also, a chart would explain those numbers better.",
+        "translationPt": "E um gráfico explicaria melhor esses números.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Good idea. A pie chart might work.",
+            "correct": true,
+            "feedbackPt": "\"Pie chart\" é o gráfico de pizza.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Good idea, I love apple pie.",
+            "correct": false,
+            "feedbackPt": "Falar de sobremesa não responde à sugestão.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Good idea. A pizza graphic might work.",
+            "correct": false,
+            "feedbackPt": "Gráfico de pizza é \"pie chart\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "font",
+        "bullet point",
+        "chart",
+        "cluttered"
+      ],
+      "answer": "cluttered"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v2",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Add a ___ to show the numbers. (gráfico)",
+      "options": [
+        "cluttered",
+        "slides",
+        "chart",
+        "bullet point"
+      ],
+      "answer": "chart"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "chart",
+        "slides",
+        "font",
+        "bullet point"
+      ],
+      "answer": "slides"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v5",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Keep each ___ short. (tópico com marcador)",
+      "options": [
+        "chart",
+        "template",
+        "bullet point",
+        "font"
+      ],
+      "answer": "bullet point"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "basics-06",
+  "trackId": "basics",
+  "order": 6,
+  "title": "Who's calling?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "hang on",
+      "meaningPt": "peraí / um momento",
+      "emoji": "✋",
+      "imageQuery": "person holding phone asking to wait",
+      "example": "Hang on, let me get a pen."
+    },
+    {
+      "id": "v2",
+      "term": "call back",
+      "meaningPt": "ligar de volta",
+      "emoji": "📲",
+      "imageQuery": "person returning a phone call",
+      "example": "I'll call back after lunch."
+    },
+    {
+      "id": "v3",
+      "term": "voicemail",
+      "meaningPt": "caixa postal",
+      "emoji": "📼",
+      "imageQuery": "phone screen showing voice message",
+      "example": "Your call went straight to voicemail."
+    },
+    {
+      "id": "v4",
+      "term": "message",
+      "meaningPt": "recado",
+      "emoji": "📝",
+      "imageQuery": "handwritten note next to a phone",
+      "example": "Can I leave a message for her?"
+    },
+    {
+      "id": "v5",
+      "term": "breaking up",
+      "meaningPt": "ligação cortando",
+      "emoji": "📶",
+      "imageQuery": "person struggling with bad phone signal",
+      "example": "Sorry, you're breaking up a bit."
+    },
+    {
+      "id": "v6",
+      "term": "battery",
+      "meaningPt": "bateria",
+      "emoji": "🔋",
+      "imageQuery": "phone with low battery icon",
+      "example": "My battery is about to die."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Kevin",
+    "characterEmoji": "🧔🏽",
+    "settingPt": "Você liga para sua amiga Julia, mas quem atende é o irmão dela.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hello? This is Kevin.",
+        "translationPt": "Alô? Aqui é o Kevin.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hi, who speaks?",
+            "correct": false,
+            "feedbackPt": "Tradução literal: o natural é \"who's this?\", e ele já se identificou.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I am Lucas. I want Julia.",
+            "correct": false,
+            "feedbackPt": "Soa brusco e estranho; no telefone diga \"it's Lucas\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Hi, it's Lucas. Is Julia there?",
+            "correct": true,
+            "feedbackPt": "Isso! Ao telefone, \"it's...\" é como se apresenta.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Hang on... nope, she's in the shower.",
+        "translationPt": "Peraí... não, ela está no banho.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Great, put her on!",
+            "correct": false,
+            "feedbackPt": "Ela está no banho, não pode atender agora.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "No problem. I will return the call to back.",
+            "correct": false,
+            "feedbackPt": "Não se mistura \"return\" com \"back\": diga \"I'll call back\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No problem. I'll call back later.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Call back\" é ligar de novo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure thing. Wanna leave a message?",
+        "translationPt": "Claro. Quer deixar um recado?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, tell her movie night is Friday.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Tell her...\" passa o recado direto.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, say to she movie night is Friday.",
+            "correct": false,
+            "feedbackPt": "O certo é \"tell her\": pronome objeto e sem \"to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I have a massage.",
+            "correct": false,
+            "feedbackPt": "\"Massage\" é massagem; recado é \"message\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Got it. Sorry, you're breaking up.",
+        "translationPt": "Anotado. Desculpa, sua voz está cortando.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I am not broken, I am fine.",
+            "correct": false,
+            "feedbackPt": "\"Breaking up\" aqui é a ligação falhando, não você.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "My bad, my battery's dying. Bye!",
+            "correct": true,
+            "feedbackPt": "Natural! Explica o problema e se despede.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I wish you a pleasant evening, sir.",
+            "correct": false,
+            "feedbackPt": "Formal demais para o irmão de uma amiga.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "battery",
+        "voicemail",
+        "call back",
+        "hang on"
+      ],
+      "answer": "battery"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v1",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Can I leave a ___ for her? (recado)",
+      "options": [
+        "voicemail",
+        "call back",
+        "message",
+        "hang on"
+      ],
+      "answer": "message"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hang on",
+        "message",
+        "call back",
+        "breaking up"
+      ],
+      "answer": "call back"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v6",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Sorry, you're ___ a bit. (ligação cortando)",
+      "options": [
+        "call back",
+        "breaking up",
+        "message",
+        "voicemail"
+      ],
+      "answer": "breaking up"
+    }
+  ]
+}

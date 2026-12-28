@@ -1,0 +1,259 @@
+{
+  "id": "work-32",
+  "trackId": "work",
+  "order": 32,
+  "title": "Handling a complaint",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "refund",
+      "meaningPt": "reembolso",
+      "emoji": "💵",
+      "imageQuery": "cash being handed back at a counter",
+      "example": "We can offer a full refund."
+    },
+    {
+      "id": "v2",
+      "term": "replacement",
+      "meaningPt": "item de reposição",
+      "emoji": "📦",
+      "imageQuery": "delivery box handed to a customer",
+      "example": "A replacement is on the way."
+    },
+    {
+      "id": "v3",
+      "term": "make it up to you",
+      "meaningPt": "compensar você",
+      "emoji": "💐",
+      "imageQuery": "bouquet of flowers given as an apology",
+      "example": "Let us make it up to you."
+    },
+    {
+      "id": "v4",
+      "term": "frustrating",
+      "meaningPt": "irritante, frustrante",
+      "emoji": "😤",
+      "imageQuery": "annoyed person looking at a broken device",
+      "example": "I know this is frustrating."
+    },
+    {
+      "id": "v5",
+      "term": "look into",
+      "meaningPt": "investigar, verificar",
+      "emoji": "🕵️",
+      "imageQuery": "detective with a magnifying glass",
+      "example": "I'll look into it right away."
+    },
+    {
+      "id": "v6",
+      "term": "shipping",
+      "meaningPt": "envio, frete",
+      "emoji": "🚛",
+      "imageQuery": "cargo truck on a highway",
+      "example": "Shipping is on us."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ms. Carter",
+    "characterEmoji": "👩🏼‍🦳",
+    "settingPt": "Uma cliente, a senhora Carter, escreveu muito irritada e agora ligou.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "This is the second time my order arrived broken. I'm really upset.",
+        "translationPt": "É a segunda vez que meu pedido chega quebrado. Estou muito chateada.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Calm down, it is only a box.",
+            "correct": false,
+            "feedbackPt": "Minimizar o problema irrita ainda mais a cliente.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm so sorry. That must be really frustrating.",
+            "correct": true,
+            "feedbackPt": "Reconhece o sentimento antes de resolver.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm so sorry, you must be very frustrated me.",
+            "correct": false,
+            "feedbackPt": "O \"me\" sobra e inverte o sentido da frase.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "It is. What are you going to do about it?",
+        "translationPt": "É, sim. O que você vai fazer a respeito?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'll look into it now and send a replacement.",
+            "correct": true,
+            "feedbackPt": "Promete investigar e já dá a solução.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I'm going to do nothing, sorry.",
+            "correct": false,
+            "feedbackPt": "Recusar qualquer ação não resolve a reclamação.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I will look for it into the box.",
+            "correct": false,
+            "feedbackPt": "Investigar é \"look into it\", sem separar assim.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Honestly, I'd prefer my money back.",
+        "translationPt": "Sinceramente, prefiro meu dinheiro de volta.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No problem, I will refuse your money.",
+            "correct": false,
+            "feedbackPt": "\"Refund\" é reembolsar; \"refuse\" é recusar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I give your money back yesterday.",
+            "correct": false,
+            "feedbackPt": "Passado com \"give\" errado e promessa impossível.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No problem. I can issue a full refund today.",
+            "correct": true,
+            "feedbackPt": "Aceita o pedido e informa quando.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Fine. But I'm not sure I'll order from you again.",
+        "translationPt": "Está bem. Mas não sei se compro de vocês de novo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I understand. To make it up to you, shipping is on us next time.",
+            "correct": true,
+            "feedbackPt": "Oferece compensação sem pressionar.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "To make up your face, we pay the ship.",
+            "correct": false,
+            "feedbackPt": "\"Make it up to you\" é compensar, e frete é \"shipping\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Okay, then goodbye forever.",
+            "correct": false,
+            "feedbackPt": "Desistir do cliente assim é o pior caminho.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "replacement",
+        "refund",
+        "look into",
+        "frustrating"
+      ],
+      "answer": "frustrating"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v1",
+        "v2"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "___ is on us. (envio, frete)",
+      "options": [
+        "refund",
+        "replacement",
+        "shipping",
+        "look into"
+      ],
+      "answer": "shipping"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "frustrating",
+        "replacement",
+        "look into",
+        "make it up to you"
+      ],
+      "answer": "replacement"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v2",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'll ___ it right away. (investigar, verificar)",
+      "options": [
+        "frustrating",
+        "replacement",
+        "look into",
+        "make it up to you"
+      ],
+      "answer": "look into"
+    }
+  ]
+}

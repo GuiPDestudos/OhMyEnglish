@@ -1,4 +1,5 @@
-import type { Lesson, Track } from "./schema.js";
+import { gradeSpeech } from "../lessons/speech.js";
+import type { ConversationLesson, Lesson, StandardLesson, Track } from "./schema.js";
 
 const FORMAL_WORDS = ["shall", "whom", "furthermore", "moreover", "henceforth", "I would like to inquire"];
 
@@ -57,29 +58,87 @@ export function validateContent(
     const orders = ls.map((l) => l.order).sort((a, b) => a - b);
     const ok = orders.every((o, i) => o === i + 1);
     if (!ok) v.push(`track ${trackId}: lesson order must be contiguous 1..${ls.length}, got [${orders.join(", ")}]`);
+    validateTrackLessons(trackId, tracks.find((t) => t.id === trackId), ls, v);
   }
 
   for (const l of lessons) validateLesson(l, v);
   return v;
 }
 
+/** Unidades suficientes (10 aulas cada) e nada de título ou termo repetido na trilha. */
+function validateTrackLessons(trackId: string, track: Track | undefined, ls: Lesson[], v: string[]): void {
+  const needed = Math.ceil(ls.length / 10);
+  if (track && track.units.length < needed) {
+    v.push(`track ${trackId}: needs ${needed} units for ${ls.length} lessons, has ${track.units.length}`);
+  }
+  const titles = new Map<string, string>();
+  const terms = new Map<string, string>();
+  const claim = (map: Map<string, string>, what: string, value: string, id: string): void => {
+    const key = value.trim().toLowerCase();
+    const owner = map.get(key);
+    if (owner !== undefined) v.push(`${id}: ${what} '${value}' already used in track ${trackId} (${owner})`);
+    else map.set(key, id);
+  };
+  for (const l of [...ls].sort((a, b) => a.order - b.order)) {
+    claim(titles, "title", l.title, l.id);
+    for (const x of l.vocab) claim(terms, "term", x.term, l.id);
+  }
+}
+
+function checkInformal(id: string, where: string, text: string, v: string[]): void {
+  for (const { word, re } of FORMAL_RES) {
+    if (re.test(text)) v.push(`${id}: ${where} contains formal word '${word}'`);
+  }
+}
+
 function validateLesson(l: Lesson, v: string[]): void {
+  const id = l.id;
+
+  // --- Regra 1: ids de vocabulário únicos
+  for (const d of dupes(l.vocab.map((x) => x.id))) v.push(`${id}: duplicate vocab id '${d}'`);
+
+  // --- Regra 7: emoji do vocabulário
+  for (const x of l.vocab) {
+    if (x.emoji.trim() === "") v.push(`${id}: vocab ${x.id} has empty emoji`);
+  }
+
+  // --- Regra 6: informalidade
+  for (const x of l.vocab) checkInformal(id, `vocab ${x.id} example`, x.example, v);
+
+  if (l.kind === "conversation") validateConversation(l, v);
+  else validateStandard(l, v);
+}
+
+function validateConversation(l: ConversationLesson, v: string[]): void {
+  const id = l.id;
+  if (!l.speakingEnabled) v.push(`${id}: conversation requires speakingEnabled`);
+  const { turns } = l.conversation;
+  if (turns.length !== 5) v.push(`${id}: conversation must have 5 turns, has ${turns.length}`);
+  for (const d of dupes(turns.map((t) => t.id))) v.push(`${id}: duplicate turn id '${d}'`);
+  for (const t of turns) {
+    checkInformal(id, `turn ${t.id} text`, t.text, v);
+    if (t.answers.length === 0) v.push(`${id}: turn ${t.id} has no answers`);
+    for (const a of t.answers) {
+      checkInformal(id, `turn ${t.id} answer`, a, v);
+      // Exata contra ela mesma equivale a exata contra o turno (e evita custo quadrático).
+      if (!gradeSpeech(a.replaceAll("{*}", "something"), [a]).exact) {
+        v.push(`${id}: turn ${t.id} answer '${a}' is not accepted by the grader`);
+      }
+    }
+  }
+}
+
+function validateStandard(l: StandardLesson, v: string[]): void {
   const id = l.id;
 
   // --- Regra 3
   if (l.speakingEnabled && l.level < 2) v.push(`${id}: speakingEnabled requires level >= 2`);
 
   // --- Regra 1: ids internos únicos
-  for (const d of dupes(l.vocab.map((x) => x.id))) v.push(`${id}: duplicate vocab id '${d}'`);
   for (const d of dupes(l.dialogue.nodes.map((n) => n.id))) v.push(`${id}: duplicate node id '${d}'`);
   const allChoices = l.dialogue.nodes.flatMap((n) => n.choices);
   for (const d of dupes(allChoices.map((c) => c.id))) v.push(`${id}: duplicate choice id '${d}'`);
   for (const d of dupes(l.quiz.map((q) => q.id))) v.push(`${id}: duplicate question id '${d}'`);
-
-  // --- Regra 7: emoji do vocabulário
-  for (const x of l.vocab) {
-    if (x.emoji.trim() === "") v.push(`${id}: vocab ${x.id} has empty emoji`);
-  }
 
   // --- Regra 4: diálogo
   const nodes = new Map(l.dialogue.nodes.map((n) => [n.id, n]));
@@ -187,14 +246,8 @@ function validateLesson(l: Lesson, v: string[]): void {
   }
 
   // --- Regra 6: informalidade
-  const check = (where: string, text: string): void => {
-    for (const { word, re } of FORMAL_RES) {
-      if (re.test(text)) v.push(`${id}: ${where} contains formal word '${word}'`);
-    }
-  };
-  for (const x of l.vocab) check(`vocab ${x.id} example`, x.example);
   for (const n of l.dialogue.nodes) {
-    check(`node ${n.id} text`, n.text);
-    for (const c of n.choices) if (c.correct) check(`choice ${c.id} text`, c.text);
+    checkInformal(id, `node ${n.id} text`, n.text, v);
+    for (const c of n.choices) if (c.correct) checkInformal(id, `choice ${c.id} text`, c.text, v);
   }
 }

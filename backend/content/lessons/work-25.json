@@ -1,0 +1,259 @@
+{
+  "id": "work-25",
+  "trackId": "work",
+  "order": 25,
+  "title": "My mistake",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "my bad",
+      "meaningPt": "foi mal, erro meu",
+      "emoji": "🙇",
+      "imageQuery": "person bowing in apology",
+      "example": "Oh, my bad!"
+    },
+    {
+      "id": "v2",
+      "term": "mess up",
+      "meaningPt": "fazer besteira",
+      "emoji": "🫠",
+      "imageQuery": "spilled coffee over papers",
+      "example": "Everyone can mess up sometimes."
+    },
+    {
+      "id": "v3",
+      "term": "fix",
+      "meaningPt": "consertar",
+      "emoji": "🩹",
+      "imageQuery": "bandage on a cracked object",
+      "example": "I can fix it in ten minutes."
+    },
+    {
+      "id": "v4",
+      "term": "wrong version",
+      "meaningPt": "versão errada",
+      "emoji": "🗃️",
+      "imageQuery": "two folders with different documents",
+      "example": "I sent the wrong version."
+    },
+    {
+      "id": "v5",
+      "term": "double-check",
+      "meaningPt": "conferir de novo",
+      "emoji": "🔍",
+      "imageQuery": "person carefully reviewing a document",
+      "example": "Always double-check the numbers."
+    },
+    {
+      "id": "v6",
+      "term": "own up",
+      "meaningPt": "assumir a culpa",
+      "emoji": "☝️",
+      "imageQuery": "person raising a finger to admit something",
+      "example": "It's good to own up to it."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Stella",
+    "characterEmoji": "👩🏽‍💼",
+    "settingPt": "A Stella percebeu que o arquivo enviado ao cliente está errado.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Did you send the client this file? The prices look old.",
+        "translationPt": "Você mandou este arquivo ao cliente? Os preços parecem antigos.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I didn't nothing.",
+            "correct": false,
+            "feedbackPt": "Dupla negativa; e negar não ajuda a resolver.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Oh no, my bad. I sent the wrong version.",
+            "correct": true,
+            "feedbackPt": "Assume o erro de cara, sem enrolar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Oh, my bed. It was the wrong version.",
+            "correct": false,
+            "feedbackPt": "\"My bed\" é a minha cama; a expressão é \"my bad\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Okay. It happens. Can it be fixed before they open it?",
+        "translationPt": "Tudo bem, acontece. Dá para consertar antes de abrirem?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I fix the clock before.",
+            "correct": false,
+            "feedbackPt": "Ela fala do arquivo, não de consertar relógio.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, it happens me always.",
+            "correct": false,
+            "feedbackPt": "Falta o \"to\", e dizer que é sempre assim piora.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I think so. I'll send the right one now with a short note.",
+            "correct": true,
+            "feedbackPt": "Já traz a solução e como avisar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Good. And how do we avoid this next time?",
+        "translationPt": "Ótimo. E como evitamos isso na próxima?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'll make a double chicken.",
+            "correct": false,
+            "feedbackPt": "\"Double-check\" é conferir; \"chicken\" é frango.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'll double-check the file name before I hit send.",
+            "correct": true,
+            "feedbackPt": "Mostra um passo prático de prevenção.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "We avoid to send emails forever.",
+            "correct": false,
+            "feedbackPt": "Depois de \"avoid\" vem \"sending\", e a ideia é absurda.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Sounds good. Thanks for owning up right away.",
+        "translationPt": "Boa. Obrigada por assumir na hora.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Of course, I own everything here.",
+            "correct": false,
+            "feedbackPt": "\"Own up\" é assumir o erro, não ser dono.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "You're welcome for my mess up you.",
+            "correct": false,
+            "feedbackPt": "Frase sem sentido; um \"of course\" basta.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Of course. I'd rather tell you than hide it.",
+            "correct": true,
+            "feedbackPt": "Reforça a confiança com uma frase sincera.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "own up",
+        "my bad",
+        "double-check",
+        "fix"
+      ],
+      "answer": "double-check"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v2",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I can ___ it in ten minutes. (consertar)",
+      "options": [
+        "mess up",
+        "double-check",
+        "fix",
+        "wrong version"
+      ],
+      "answer": "fix"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mess up",
+        "own up",
+        "double-check",
+        "my bad"
+      ],
+      "answer": "own up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v1",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Oh, ___! (foi mal, erro meu)",
+      "options": [
+        "my bad",
+        "wrong version",
+        "fix",
+        "own up"
+      ],
+      "answer": "my bad"
+    }
+  ]
+}

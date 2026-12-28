@@ -1,0 +1,259 @@
+{
+  "id": "tech-31",
+  "trackId": "tech",
+  "order": 31,
+  "title": "Designing an endpoint",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "endpoint",
+      "meaningPt": "endereço de uma função do servidor",
+      "emoji": "🚪",
+      "imageQuery": "front door of a house",
+      "example": "We need a new endpoint for orders."
+    },
+    {
+      "id": "v2",
+      "term": "request",
+      "meaningPt": "pedido enviado ao servidor",
+      "emoji": "📤",
+      "imageQuery": "hand sending a letter",
+      "example": "The request needs a user id."
+    },
+    {
+      "id": "v3",
+      "term": "response",
+      "meaningPt": "resposta do servidor",
+      "emoji": "📬",
+      "imageQuery": "open mailbox with a letter",
+      "example": "The response comes back in a second."
+    },
+    {
+      "id": "v4",
+      "term": "payload",
+      "meaningPt": "conteúdo enviado junto",
+      "emoji": "🚚",
+      "imageQuery": "delivery truck full of boxes",
+      "example": "The payload is too big."
+    },
+    {
+      "id": "v5",
+      "term": "status code",
+      "meaningPt": "número que diz o resultado",
+      "emoji": "🔢",
+      "imageQuery": "big printed numbers",
+      "example": "What status code should we return?"
+    },
+    {
+      "id": "v6",
+      "term": "versioning",
+      "meaningPt": "controle de versões",
+      "emoji": "🗃️",
+      "imageQuery": "labeled archive boxes",
+      "example": "Versioning helps us not break old apps."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Lucas",
+    "characterEmoji": "👨🏻‍💼",
+    "settingPt": "O Lucas, do time mobile, precisa de dados do seu servidor.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The app needs the user's order history. Can your side give us that?",
+        "translationPt": "O app precisa do histórico de pedidos. O seu lado consegue entregar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure, I can add an end for it.",
+            "correct": false,
+            "feedbackPt": "\"End\" é fim; o nome é \"endpoint\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "The user can ask by email.",
+            "correct": false,
+            "feedbackPt": "O app precisa buscar os dados no servidor.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sure, I can add an endpoint for it.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceita e diz como.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Nice. What should I send in the request?",
+        "translationPt": "Legal. O que eu mando no request?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Just send to me the user id and nothing of page.",
+            "correct": false,
+            "feedbackPt": "A ordem e o \"nothing of\" estão errados.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "You should request me very politely.",
+            "correct": false,
+            "feedbackPt": "\"Request\" aqui é o pedido técnico ao servidor.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Just the user id and the page number.",
+            "correct": true,
+            "feedbackPt": "Isso! Curto e exato.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "And if the user has no orders, what do I get back?",
+        "translationPt": "E se o usuário não tiver pedidos, o que recebo?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "An empty list, with a success status code.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Lista vazia não é erro.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "You get back to home.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre a resposta do servidor.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "A empty list.",
+            "correct": false,
+            "feedbackPt": "Antes de vogal é \"an\": \"an empty list\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Makes sense. Will old versions of the app break?",
+        "translationPt": "Faz sentido. Versões antigas do app vão quebrar?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "No, it's new, so nothing changes for them.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Adicionar não quebra quem já existe.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, will not break nothing.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito e há duas negativas.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "No, old people don't use it.",
+            "correct": false,
+            "feedbackPt": "\"Old versions\" são versões do app, não idades.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "endpoint",
+        "response",
+        "payload",
+        "request"
+      ],
+      "answer": "response"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v1",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The ___ is too big. (conteúdo enviado junto)",
+      "options": [
+        "request",
+        "payload",
+        "endpoint",
+        "response"
+      ],
+      "answer": "payload"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "endpoint",
+        "response",
+        "request",
+        "status code"
+      ],
+      "answer": "status code"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v1",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The ___ needs a user id. (pedido enviado ao servidor)",
+      "options": [
+        "status code",
+        "request",
+        "versioning",
+        "payload"
+      ],
+      "answer": "request"
+    }
+  ]
+}

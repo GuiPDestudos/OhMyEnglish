@@ -1,0 +1,175 @@
+{
+  "id": "travel-20",
+  "trackId": "travel",
+  "order": 20,
+  "title": "Talk: Getting around",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "passenger",
+      "meaningPt": "passageiro",
+      "emoji": "🧑‍🤝‍🧑",
+      "imageQuery": "passengers sitting on a train",
+      "example": "Every passenger needs a ticket."
+    },
+    {
+      "id": "v2",
+      "term": "station",
+      "meaningPt": "estação",
+      "emoji": "🚉",
+      "imageQuery": "large train station hall",
+      "example": "The station is over there."
+    },
+    {
+      "id": "v3",
+      "term": "map",
+      "meaningPt": "mapa",
+      "emoji": "🗺️",
+      "imageQuery": "folded city map in hands",
+      "example": "Can you show me on the map?"
+    },
+    {
+      "id": "v4",
+      "term": "bridge",
+      "meaningPt": "ponte",
+      "emoji": "🌉",
+      "imageQuery": "bridge over a river",
+      "example": "Walk across the bridge."
+    },
+    {
+      "id": "v5",
+      "term": "parking lot",
+      "meaningPt": "estacionamento",
+      "emoji": "🅿️",
+      "imageQuery": "parking lot full of cars",
+      "example": "The car is in the parking lot."
+    },
+    {
+      "id": "v6",
+      "term": "far",
+      "meaningPt": "longe",
+      "emoji": "📏",
+      "imageQuery": "person looking at a distant city",
+      "example": "Is it far from here?"
+    }
+  ],
+  "conversation": {
+    "characterName": "Ben",
+    "characterEmoji": "🧑",
+    "settingPt": "Um morador te ajuda a se localizar perto da estação.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey, you okay? You look lost.",
+        "translationPt": "Ei, tudo bem? Você parece perdido.",
+        "goalPt": "Diga que sim, está um pouco perdido.",
+        "hint": "Yeah, I'm a little...",
+        "answers": [
+          "Yeah, I'm a little lost",
+          "I'm a little lost",
+          "Yeah, I'm a bit lost",
+          "I'm a bit lost",
+          "Yeah, I am kind of lost",
+          "I am kind of lost",
+          "Yeah, I think I'm lost",
+          "I think I'm lost",
+          "Yeah, a little bit",
+          "Yeah, a little",
+          "A little bit",
+          "A little"
+        ],
+        "feedbackPt": "\"A little lost\" suaviza e soa bem natural."
+      },
+      {
+        "id": "t2",
+        "text": "Where are you trying to go?",
+        "translationPt": "Para onde você está tentando ir?",
+        "goalPt": "Diga que está procurando a estação de trem.",
+        "hint": "I'm looking for...",
+        "answers": [
+          "I'm looking for the train station",
+          "I'm trying to go to the train station",
+          "To the train station",
+          "I want to go to the train station",
+          "I want to get to the train station",
+          "I need to go to the train station",
+          "I need to get to the train station",
+          "The train station"
+        ],
+        "feedbackPt": "\"Looking for\" é o jeito comum de dizer \"procurando\"."
+      },
+      {
+        "id": "t3",
+        "text": "Oh, it's close. Just cross the bridge.",
+        "translationPt": "Ah, está perto. É só atravessar a ponte.",
+        "goalPt": "Pergunte se fica longe a pé.",
+        "hint": "Is it far...",
+        "answers": [
+          "Is it far, though",
+          "Is it far",
+          "Is it far on foot",
+          "Is it far to walk",
+          "Is it a long walk",
+          "How far is it on foot",
+          "How far is it from here",
+          "How far is it"
+        ],
+        "feedbackPt": "\"Is it far?\" resolve em três palavras."
+      },
+      {
+        "id": "t4",
+        "text": "Nah, five minutes. Want me to show you on the map?",
+        "translationPt": "Que nada, cinco minutos. Quer que eu mostre no mapa?",
+        "goalPt": "Aceite com \"sim, por favor\" ou \"seria ótimo\".",
+        "hint": "Yes, that would...",
+        "answers": [
+          "Yes, please",
+          "Please",
+          "Yes, that would be great",
+          "That would be great",
+          "Yes, that'd be great",
+          "That'd be great",
+          "Yes, that would be awesome",
+          "That would be awesome",
+          "Sure, that would help",
+          "Yes, please show me",
+          "Please show me"
+        ],
+        "feedbackPt": "\"That'd be great\" é uma forma calorosa de aceitar."
+      },
+      {
+        "id": "t5",
+        "text": "There you go. You're all set!",
+        "translationPt": "Prontinho. Tudo certo!",
+        "goalPt": "Agradeça pela ajuda.",
+        "hint": "Thanks for...",
+        "answers": [
+          "Great, thanks for your help",
+          "Great, thank you for your help",
+          "Thanks for your help",
+          "Thank you for your help",
+          "Great, thanks for the help",
+          "Great, thank you for the help",
+          "Thanks for the help",
+          "Thank you for the help",
+          "Great, thanks for helping me",
+          "Great, thank you for helping me",
+          "Thanks for helping me",
+          "Thank you for helping me",
+          "Great, thank you so much",
+          "Thank you so much",
+          "Great, thanks a lot",
+          "Thanks a lot",
+          "Great, I appreciate it",
+          "Great, I appreciate your help",
+          "I appreciate it",
+          "I appreciate your help"
+        ],
+        "feedbackPt": "\"Thanks for your help\" é sempre bem recebido."
+      }
+    ]
+  }
+}

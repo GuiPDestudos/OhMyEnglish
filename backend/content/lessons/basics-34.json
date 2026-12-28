@@ -1,0 +1,259 @@
+{
+  "id": "basics-34",
+  "trackId": "basics",
+  "order": 34,
+  "title": "I have to cancel",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "cancel",
+      "meaningPt": "cancelar / desmarcar",
+      "emoji": "❌",
+      "imageQuery": "calendar event being crossed out",
+      "example": "Sorry, I have to cancel."
+    },
+    {
+      "id": "v2",
+      "term": "something came up",
+      "meaningPt": "surgiu um imprevisto",
+      "emoji": "⚠️",
+      "imageQuery": "person looking at urgent phone message",
+      "example": "Sorry I'm late, something came up."
+    },
+    {
+      "id": "v3",
+      "term": "reschedule",
+      "meaningPt": "remarcar",
+      "emoji": "🔁",
+      "imageQuery": "hand moving a date on calendar",
+      "example": "Can we reschedule for next week?"
+    },
+    {
+      "id": "v4",
+      "term": "flake",
+      "meaningPt": "furar (um compromisso)",
+      "emoji": "👻",
+      "imageQuery": "person waiting alone at a table",
+      "example": "Please don't flake on me again."
+    },
+    {
+      "id": "v5",
+      "term": "make it up",
+      "meaningPt": "compensar",
+      "emoji": "🎁",
+      "imageQuery": "friend giving a small gift as apology",
+      "example": "I'll make it up to you."
+    },
+    {
+      "id": "v6",
+      "term": "free",
+      "meaningPt": "livre",
+      "emoji": "🆓",
+      "imageQuery": "empty schedule page",
+      "example": "Are you free on Tuesday?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Miles",
+    "characterEmoji": "🧑🏾",
+    "settingPt": "Você precisa desmarcar o cinema com o Miles.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! Are you still free for the movie tonight?",
+        "translationPt": "E aí! Você ainda está livre pro cinema hoje?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Actually, something came up. I can't go.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Actually\" prepara a má notícia.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, the movie is on the TV.",
+            "correct": false,
+            "feedbackPt": "Ele quer saber se você está livre, não onde passa o filme.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Actually, happened a thing. I can't go.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"something came up\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Aw, man. Is everything okay?",
+        "translationPt": "Ah, não. Está tudo bem?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yeah, I just have to help my mom.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Tranquiliza e explica.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yeah, I just must helping my mom.",
+            "correct": false,
+            "feedbackPt": "Depois de \"have to\" vem a forma base: \"help\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No, everything is a movie.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido nem explica.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "No worries. Family first.",
+        "translationPt": "Sem estresse. Família em primeiro lugar.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Can we reschedule for Saturday?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Propõe nova data e mostra interesse.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Can we remark it to Saturday?",
+            "correct": false,
+            "feedbackPt": "\"Remark\" é comentar; remarcar é \"reschedule\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Can we cancel family for Saturday?",
+            "correct": false,
+            "feedbackPt": "Desmarca-se o cinema, não a família.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Saturday's good. But no flaking this time!",
+        "translationPt": "Sábado está bom. Mas sem furar dessa vez!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I promise. The snacks are in me.",
+            "correct": false,
+            "feedbackPt": "\"Por minha conta\" é \"on me\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I promise I will flake a lot.",
+            "correct": false,
+            "feedbackPt": "Promete justamente o que ele pediu para não fazer.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I promise. Snacks are on me.",
+            "correct": true,
+            "feedbackPt": "Simpático! \"On me\" é \"por minha conta\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "reschedule",
+        "flake",
+        "cancel",
+        "free"
+      ],
+      "answer": "reschedule"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v1",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Please don't ___ on me again. (furar (um compromisso))",
+      "options": [
+        "make it up",
+        "free",
+        "flake",
+        "reschedule"
+      ],
+      "answer": "flake"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "something came up",
+        "free",
+        "flake",
+        "cancel"
+      ],
+      "answer": "something came up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v5",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Sorry, I have to ___. (cancelar / desmarcar)",
+      "options": [
+        "cancel",
+        "make it up",
+        "free",
+        "reschedule"
+      ],
+      "answer": "cancel"
+    }
+  ]
+}

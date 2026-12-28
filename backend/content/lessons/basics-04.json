@@ -1,0 +1,259 @@
+{
+  "id": "basics-04",
+  "trackId": "basics",
+  "order": 4,
+  "title": "Where do you live?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "downtown",
+      "meaningPt": "centro da cidade",
+      "emoji": "🏙️",
+      "imageQuery": "busy city center street",
+      "example": "I work downtown, near the big library."
+    },
+    {
+      "id": "v2",
+      "term": "neighborhood",
+      "meaningPt": "bairro",
+      "emoji": "🏘️",
+      "imageQuery": "quiet residential neighborhood houses",
+      "example": "My neighborhood is super quiet at night."
+    },
+    {
+      "id": "v3",
+      "term": "grew up",
+      "meaningPt": "cresci / cresceu",
+      "emoji": "🌱",
+      "imageQuery": "child playing in a small town street",
+      "example": "I grew up in a tiny town."
+    },
+    {
+      "id": "v4",
+      "term": "apartment",
+      "meaningPt": "apartamento",
+      "emoji": "🏢",
+      "imageQuery": "small apartment building balcony",
+      "example": "Our apartment is on the third floor."
+    },
+    {
+      "id": "v5",
+      "term": "around the corner",
+      "meaningPt": "logo ali na esquina",
+      "emoji": "↩️",
+      "imageQuery": "bakery on a street corner",
+      "example": "There's a bakery around the corner."
+    },
+    {
+      "id": "v6",
+      "term": "commute",
+      "meaningPt": "trajeto até o trabalho",
+      "emoji": "🚌",
+      "imageQuery": "people riding a crowded bus",
+      "example": "My commute takes forever on Mondays."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Marcus",
+    "characterEmoji": "👨",
+    "settingPt": "Na fila do curso, o Marcus puxa assunto sobre o seu bairro.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So, where do you live?",
+        "translationPt": "E aí, onde você mora?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I leave near downtown.",
+            "correct": false,
+            "feedbackPt": "\"Leave\" é ir embora; morar é \"live\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I live in a neighborhood near downtown.",
+            "correct": true,
+            "feedbackPt": "Isso! \"I live in...\" é direto e natural.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I am living on the Brazil.",
+            "correct": false,
+            "feedbackPt": "País não leva \"the\" nem \"on\": seria \"in Brazil\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh cool. A house or an apartment?",
+        "translationPt": "Ah, legal. Casa ou apartamento?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "A small departament.",
+            "correct": false,
+            "feedbackPt": "Falso amigo: apartamento é \"apartment\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "A small apartment, on the second floor.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Resposta curta com um detalhe mantém o papo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I am.",
+            "correct": false,
+            "feedbackPt": "A pergunta é de escolha, então \"yes\" não serve.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Is that where you grew up?",
+        "translationPt": "Foi lá que você cresceu?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I grow up there now.",
+            "correct": false,
+            "feedbackPt": "Infância é passado: \"grew up\", não \"grow up\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Nope, I grew up in a small town.",
+            "correct": true,
+            "feedbackPt": "Muito bom! \"Nope\" é um \"não\" bem casual.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "No, I was born to grow there.",
+            "correct": false,
+            "feedbackPt": "Essa frase não faz sentido; diga onde você cresceu.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Got it. Is your commute bad?",
+        "translationPt": "Entendi. Seu trajeto é ruim?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, my commute is very delicious.",
+            "correct": false,
+            "feedbackPt": "\"Delicious\" é para comida, não para trajeto.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Not really, work is around the corner.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Not really\" suaviza o \"não\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I commute a car blue.",
+            "correct": false,
+            "feedbackPt": "Falta a preposição e a ordem está trocada.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "downtown",
+        "neighborhood",
+        "grew up",
+        "commute"
+      ],
+      "answer": "neighborhood"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v6",
+        "v1"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "There's a bakery ___. (logo ali na esquina)",
+      "options": [
+        "apartment",
+        "grew up",
+        "around the corner",
+        "downtown"
+      ],
+      "answer": "around the corner"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "commute",
+        "grew up",
+        "apartment",
+        "neighborhood"
+      ],
+      "answer": "commute"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v6",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I work ___, near the big library. (centro da cidade)",
+      "options": [
+        "neighborhood",
+        "apartment",
+        "commute",
+        "downtown"
+      ],
+      "answer": "downtown"
+    }
+  ]
+}

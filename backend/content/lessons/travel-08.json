@@ -1,0 +1,259 @@
+{
+  "id": "travel-08",
+  "trackId": "travel",
+  "order": 8,
+  "title": "Changing money",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "exchange",
+      "meaningPt": "trocar (dinheiro)",
+      "emoji": "💱",
+      "imageQuery": "currency exchange booth at an airport",
+      "example": "I'd like to exchange some reais."
+    },
+    {
+      "id": "v2",
+      "term": "dollars",
+      "meaningPt": "dólares",
+      "emoji": "💵",
+      "imageQuery": "stack of dollar bills",
+      "example": "I need two hundred dollars."
+    },
+    {
+      "id": "v3",
+      "term": "rate",
+      "meaningPt": "cotação, taxa de câmbio",
+      "emoji": "📈",
+      "imageQuery": "exchange rate board with currencies",
+      "example": "What's the rate today?"
+    },
+    {
+      "id": "v4",
+      "term": "fee",
+      "meaningPt": "tarifa",
+      "emoji": "🏷️",
+      "imageQuery": "receipt showing a service charge",
+      "example": "Is there a fee?"
+    },
+    {
+      "id": "v5",
+      "term": "small bills",
+      "meaningPt": "notas pequenas",
+      "emoji": "💴",
+      "imageQuery": "small value banknotes in a hand",
+      "example": "Can I get small bills?"
+    },
+    {
+      "id": "v6",
+      "term": "receipt",
+      "meaningPt": "recibo",
+      "emoji": "🧾",
+      "imageQuery": "printed receipt on a counter",
+      "example": "Here's your receipt."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Teller",
+    "characterEmoji": "🧑‍🦱",
+    "settingPt": "No balcão de câmbio do aeroporto.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! How can I help you?",
+        "translationPt": "Oi! Como posso ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'd like to exchange some reais for dollars.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Exchange X for Y\" é a frase-chave.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'd like to change my reais by dollars.",
+            "correct": false,
+            "feedbackPt": "Troca-se uma coisa \"for\" outra, não \"by\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I want to make an exchange student.",
+            "correct": false,
+            "feedbackPt": "\"Exchange student\" é aluno de intercâmbio.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. The rate is on the screen, plus a small fee.",
+        "translationPt": "Claro. A cotação está na tela, mais uma pequena tarifa.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "What a nice screen!",
+            "correct": false,
+            "feedbackPt": "Ignora a informação importante sobre a tarifa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "How many is the fee?",
+            "correct": false,
+            "feedbackPt": "Para dinheiro é \"how much\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "How much is the fee?",
+            "correct": true,
+            "feedbackPt": "Boa! Sempre vale perguntar antes de fechar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "It's three dollars. Is that okay?",
+        "translationPt": "São três dólares. Tudo bem?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, that works. Can I get small bills?",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"That works\" é o \"pode ser\" do dia a dia.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes. Can I get little accounts?",
+            "correct": false,
+            "feedbackPt": "\"Conta\" não é nota de dinheiro: use \"bills\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, it works very much the fee.",
+            "correct": false,
+            "feedbackPt": "Frase embolada. Diga apenas \"that works\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Of course. Here's your money. Anything else?",
+        "translationPt": "Claro. Aqui está seu dinheiro. Mais alguma coisa?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Just the receipt, please.",
+            "correct": true,
+            "feedbackPt": "Isso! Curto e educado.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Anything else is good.",
+            "correct": false,
+            "feedbackPt": "Não diz se você quer algo ou não.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Just the recipe, please.",
+            "correct": false,
+            "feedbackPt": "\"Recipe\" é receita de comida; recibo é \"receipt\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "dollars",
+        "rate",
+        "small bills",
+        "fee"
+      ],
+      "answer": "fee"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v5",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I need two hundred ___. (dólares)",
+      "options": [
+        "exchange",
+        "small bills",
+        "fee",
+        "dollars"
+      ],
+      "answer": "dollars"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "exchange",
+        "rate",
+        "dollars",
+        "fee"
+      ],
+      "answer": "exchange"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v2",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Can I get ___? (notas pequenas)",
+      "options": [
+        "small bills",
+        "receipt",
+        "dollars",
+        "exchange"
+      ],
+      "answer": "small bills"
+    }
+  ]
+}

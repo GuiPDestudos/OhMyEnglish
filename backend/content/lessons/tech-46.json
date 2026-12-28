@@ -1,0 +1,259 @@
+{
+  "id": "tech-46",
+  "trackId": "tech",
+  "order": 46,
+  "title": "Giving a tech talk",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "audience",
+      "meaningPt": "plateia",
+      "emoji": "👏",
+      "imageQuery": "hands clapping in a theater",
+      "example": "The audience asked great questions."
+    },
+    {
+      "id": "v2",
+      "term": "slides",
+      "meaningPt": "slides da apresentação",
+      "emoji": "🎞️",
+      "imageQuery": "film strip frames",
+      "example": "My slides are almost ready."
+    },
+    {
+      "id": "v3",
+      "term": "rehearse",
+      "meaningPt": "ensaiar",
+      "emoji": "🎻",
+      "imageQuery": "violinist practicing",
+      "example": "I'll rehearse it tonight."
+    },
+    {
+      "id": "v4",
+      "term": "live demo",
+      "meaningPt": "demonstração ao vivo",
+      "emoji": "🎪",
+      "imageQuery": "circus tent",
+      "example": "A live demo can go wrong."
+    },
+    {
+      "id": "v5",
+      "term": "takeaway",
+      "meaningPt": "lição principal",
+      "emoji": "🎁",
+      "imageQuery": "small wrapped gift",
+      "example": "What's the main takeaway?"
+    },
+    {
+      "id": "v6",
+      "term": "stage fright",
+      "meaningPt": "medo de palco",
+      "emoji": "😰",
+      "imageQuery": "nervous person sweating",
+      "example": "I still get stage fright."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Luis",
+    "characterEmoji": "👨🏽‍🎤",
+    "settingPt": "O Luis organiza um encontro de devs e convida você para palestrar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Would you like to speak at our next meetup?",
+        "translationPt": "Quer palestrar no nosso próximo encontro?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'd love, but I have scare of stage.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I'd love to\" e \"stage fright\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'd love to, but I get stage fright.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceita e conta a preocupação.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I speak Portuguese at home.",
+            "correct": false,
+            "feedbackPt": "Não responde ao convite.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Everyone does. Just start with something you know well.",
+        "translationPt": "Todo mundo tem. Comece com algo que você conhece bem.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "How about talk about of our checkout?",
+            "correct": false,
+            "feedbackPt": "\"Talk about of\" está errado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "How about how we fixed our slow checkout?",
+            "correct": true,
+            "feedbackPt": "Isso! Um caso real é ótimo tema.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I know well my house.",
+            "correct": false,
+            "feedbackPt": "O tema precisa interessar uma plateia de devs.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Love it. What should people remember afterwards?",
+        "translationPt": "Adorei. O que o pessoal deve lembrar depois?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "The main takeaway: measure first, then optimize.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Uma mensagem clara.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "They should remember my birthday.",
+            "correct": false,
+            "feedbackPt": "Ele pergunta a mensagem da palestra.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "They should to remember all slides.",
+            "correct": false,
+            "feedbackPt": "\"Should to\" não existe, e ninguém decora tudo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Great. Are you planning a live demo?",
+        "translationPt": "Ótimo. Vai fazer demonstração ao vivo?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Maybe a recorded one. It's more safe than safest.",
+            "correct": false,
+            "feedbackPt": "A comparação não faz sentido: diga \"safer\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Maybe a recorded one. It's safer.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Evita imprevistos com bom senso.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I will make a demonstration of life.",
+            "correct": false,
+            "feedbackPt": "\"Live demo\" é demonstração ao vivo.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "live demo",
+        "slides",
+        "rehearse",
+        "takeaway"
+      ],
+      "answer": "takeaway"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v1",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I still get ___. (medo de palco)",
+      "options": [
+        "live demo",
+        "audience",
+        "stage fright",
+        "slides"
+      ],
+      "answer": "stage fright"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "live demo",
+        "audience",
+        "rehearse",
+        "slides"
+      ],
+      "answer": "rehearse"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v2",
+        "v6"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "The ___ asked great questions. (plateia)",
+      "options": [
+        "slides",
+        "stage fright",
+        "live demo",
+        "audience"
+      ],
+      "answer": "audience"
+    }
+  ]
+}

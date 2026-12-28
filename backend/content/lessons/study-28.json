@@ -1,0 +1,259 @@
+{
+  "id": "study-28",
+  "trackId": "study",
+  "order": 28,
+  "title": "Asking about a grade",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "points off",
+      "meaningPt": "pontos descontados",
+      "emoji": "➖",
+      "imageQuery": "red minus marks on a test",
+      "example": "Why did I get points off?"
+    },
+    {
+      "id": "v2",
+      "term": "rubric",
+      "meaningPt": "critérios de correção",
+      "emoji": "📐",
+      "imageQuery": "grading table with criteria and scores",
+      "example": "Read the rubric before you write."
+    },
+    {
+      "id": "v3",
+      "term": "double-check",
+      "meaningPt": "conferir de novo",
+      "emoji": "🔎",
+      "imageQuery": "magnifying glass over a document",
+      "example": "Could you double-check the total?"
+    },
+    {
+      "id": "v4",
+      "term": "mistake",
+      "meaningPt": "erro",
+      "emoji": "✖️",
+      "imageQuery": "eraser correcting a wrong word",
+      "example": "It was a silly mistake."
+    },
+    {
+      "id": "v5",
+      "term": "partial credit",
+      "meaningPt": "nota parcial",
+      "emoji": "½",
+      "imageQuery": "test question marked half correct",
+      "example": "I got partial credit for it."
+    },
+    {
+      "id": "v6",
+      "term": "go over",
+      "meaningPt": "repassar, rever junto",
+      "emoji": "👓",
+      "imageQuery": "teacher and student looking at a test together",
+      "example": "Can we go over my test?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mr. Brooks",
+    "characterEmoji": "👨🏿‍🏫",
+    "settingPt": "Depois da aula, com a prova corrigida na mão.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Sure, come in. What's up?",
+        "translationPt": "Claro, entre. O que manda?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Could we go on top of question two?",
+            "correct": false,
+            "feedbackPt": "\"Go over\" é rever; não se troca por \"on top of\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "The ceiling is up.",
+            "correct": false,
+            "feedbackPt": "\"What's up?\" é \"o que houve?\", não pergunta o que há em cima.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Could we go over question two?",
+            "correct": true,
+            "feedbackPt": "Pedido educado e específico.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Let's see. You got some points off there.",
+        "translationPt": "Vamos ver. Aí você perdeu uns pontos.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I think there might be a mistake in the total.",
+            "correct": true,
+            "feedbackPt": "\"Might be\" aponta o erro com delicadeza.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I think it can to be a mistake.",
+            "correct": false,
+            "feedbackPt": "Depois de modal não se usa \"to\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "You did mistake. Fix it now.",
+            "correct": false,
+            "feedbackPt": "Soa acusador e a forma é \"made a mistake\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Let me double-check... Oh, you're right. I added it wrong.",
+        "translationPt": "Deixa eu conferir... Ah, você tem razão. Somei errado.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I knew you couldn't count.",
+            "correct": false,
+            "feedbackPt": "Grosseiro depois de ele admitir o erro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No worries. It happens.",
+            "correct": true,
+            "feedbackPt": "Gentil: não constrange o professor.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "No worries. It passes.",
+            "correct": false,
+            "feedbackPt": "\"Acontece\" é \"it happens\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I'll also give you partial credit for showing your work.",
+        "translationPt": "Também vou dar nota parcial por você ter mostrado o raciocínio.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Awesome, thanks for taking another look.",
+            "correct": true,
+            "feedbackPt": "\"Take another look\" é \"olhar de novo\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks for taking another looking.",
+            "correct": false,
+            "feedbackPt": "Depois de \"another\" vem o substantivo \"look\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome, but I don't want a credit card.",
+            "correct": false,
+            "feedbackPt": "\"Partial credit\" é nota parcial, não cartão.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "points off",
+        "partial credit",
+        "rubric",
+        "double-check"
+      ],
+      "answer": "partial credit"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v2",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Why did I get ___? (pontos descontados)",
+      "options": [
+        "points off",
+        "rubric",
+        "mistake",
+        "go over"
+      ],
+      "answer": "points off"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "partial credit",
+        "rubric",
+        "double-check",
+        "points off"
+      ],
+      "answer": "double-check"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v5",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Can we ___ my test? (repassar, rever junto)",
+      "options": [
+        "double-check",
+        "go over",
+        "partial credit",
+        "rubric"
+      ],
+      "answer": "go over"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "tech-44",
+  "trackId": "tech",
+  "order": 44,
+  "title": "Asking for a promotion",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "promotion",
+      "meaningPt": "promoção",
+      "emoji": "🪜",
+      "imageQuery": "ladder going up",
+      "example": "I'd like to talk about a promotion."
+    },
+    {
+      "id": "v2",
+      "term": "raise",
+      "meaningPt": "aumento de salário",
+      "emoji": "💰",
+      "imageQuery": "bag of money",
+      "example": "Are you asking for a raise too?"
+    },
+    {
+      "id": "v3",
+      "term": "ownership",
+      "meaningPt": "responsabilidade de dono",
+      "emoji": "🏡",
+      "imageQuery": "house keys on a ring",
+      "example": "I took ownership of the billing service."
+    },
+    {
+      "id": "v4",
+      "term": "mentor",
+      "meaningPt": "orientar alguém",
+      "emoji": "🦉",
+      "imageQuery": "wise owl on a branch",
+      "example": "I mentor two new developers."
+    },
+    {
+      "id": "v5",
+      "term": "expectations",
+      "meaningPt": "o que se espera",
+      "emoji": "🎯",
+      "imageQuery": "dartboard with darts",
+      "example": "What are the expectations for the next level?"
+    },
+    {
+      "id": "v6",
+      "term": "gap",
+      "meaningPt": "lacuna, o que falta",
+      "emoji": "🕳️",
+      "imageQuery": "deep hole in the ground",
+      "example": "Is there any gap I need to close?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Greg",
+    "characterEmoji": "👨🏼‍💼",
+    "settingPt": "Você marcou uma conversa com o Greg sobre subir de nível.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You wanted to chat about your career. Go ahead.",
+        "translationPt": "Você queria falar da sua carreira. Pode falar.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Give me a promotion now or I leave.",
+            "correct": false,
+            "feedbackPt": "Ameaça fecha a conversa antes de começar.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'd like to work toward a promotion to senior.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Claro e educado.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I would like working for a promotion.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I'd like to work toward\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Good to know. Why do you think you're ready?",
+        "translationPt": "Bom saber. Por que acha que está pronto?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I've taken ownership of billing and I mentor two people.",
+            "correct": true,
+            "feedbackPt": "Isso! Provas concretas valem mais.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I am mentoring since two people.",
+            "correct": false,
+            "feedbackPt": "\"Since\" não funciona aqui: \"I mentor two people\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Because I'm here for a long time and I want money.",
+            "correct": false,
+            "feedbackPt": "Tempo de casa e vontade não demonstram capacidade.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Those count. I'm not sure it's enough yet, though.",
+        "translationPt": "Isso conta. Mas não sei se já é suficiente.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "That's fair. What gap I need close?",
+            "correct": false,
+            "feedbackPt": "Falta o auxiliar e o \"to\": \"do I need to close\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "That's fair. What gap do I still need to close?",
+            "correct": true,
+            "feedbackPt": "Muito bem! Aceita e pede o caminho.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "That's unfair and you know it.",
+            "correct": false,
+            "feedbackPt": "Reagir na defensiva prejudica você.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Leading a bigger project. Can we plan one for next quarter?",
+        "translationPt": "Liderar um projeto maior. Planejamos um para o próximo trimestre?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Absolutely. Can we write down the expectations too?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Registrar evita mal-entendidos.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Absolutely. Can we write the expectatives?",
+            "correct": false,
+            "feedbackPt": "\"Expectative\" não se usa; é \"expectations\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I will lead the quarter of a pizza.",
+            "correct": false,
+            "feedbackPt": "\"Quarter\" aqui é trimestre.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "gap",
+        "raise",
+        "ownership",
+        "promotion"
+      ],
+      "answer": "raise"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "What are the ___ for the next level? (o que se espera)",
+      "options": [
+        "ownership",
+        "gap",
+        "expectations",
+        "promotion"
+      ],
+      "answer": "expectations"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mentor",
+        "ownership",
+        "promotion",
+        "expectations"
+      ],
+      "answer": "mentor"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v4",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Is there any ___ I need to close? (lacuna, o que falta)",
+      "options": [
+        "gap",
+        "raise",
+        "expectations",
+        "mentor"
+      ],
+      "answer": "gap"
+    }
+  ]
+}

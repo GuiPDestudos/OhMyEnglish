@@ -1,0 +1,259 @@
+{
+  "id": "tech-47",
+  "trackId": "tech",
+  "order": 47,
+  "title": "Working remotely",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "remote",
+      "meaningPt": "a distância",
+      "emoji": "🏝️",
+      "imageQuery": "small island in the sea",
+      "example": "I work fully remote."
+    },
+    {
+      "id": "v2",
+      "term": "time zone",
+      "meaningPt": "fuso horário",
+      "emoji": "🌐",
+      "imageQuery": "globe with meridian lines",
+      "example": "We're in a different time zone."
+    },
+    {
+      "id": "v3",
+      "term": "overlap",
+      "meaningPt": "horário em comum",
+      "emoji": "⭕",
+      "imageQuery": "two overlapping circles",
+      "example": "We have four hours of overlap."
+    },
+    {
+      "id": "v4",
+      "term": "async",
+      "meaningPt": "sem precisar ser ao vivo",
+      "emoji": "✉️",
+      "imageQuery": "sealed letter envelope",
+      "example": "Send it async and I'll read it later."
+    },
+    {
+      "id": "v5",
+      "term": "camera off",
+      "meaningPt": "câmera desligada",
+      "emoji": "📷",
+      "imageQuery": "camera with a lens cap",
+      "example": "I joined with my camera off."
+    },
+    {
+      "id": "v6",
+      "term": "sign off",
+      "meaningPt": "encerrar o dia",
+      "emoji": "👋",
+      "imageQuery": "waving hand goodbye",
+      "example": "I'm going to sign off now."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Keiko",
+    "characterEmoji": "👩🏻‍🦱",
+    "settingPt": "A Keiko trabalha do outro lado do mundo, no mesmo time.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! It's late here. What time is it for you?",
+        "translationPt": "Oi! Já é tarde aqui. Que horas são aí?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Still morning. We're in very different time zones.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Responde e comenta o fuso.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Still morning. We are in different time zone.",
+            "correct": false,
+            "feedbackPt": "Plural ou artigo: \"different time zones\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "It's time to the lunch.",
+            "correct": false,
+            "feedbackPt": "\"Time to the lunch\" está errado, e ela pergunta as horas.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "True. Is there a good time for us to meet live?",
+        "translationPt": "Verdade. Tem um bom horário para falarmos ao vivo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "We have about two hours of overlap in my morning.",
+            "correct": true,
+            "feedbackPt": "Isso! Mostra a janela disponível.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "We have two hours of overlapping of us.",
+            "correct": false,
+            "feedbackPt": "A construção é \"two hours of overlap\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Live is good, I love to live.",
+            "correct": false,
+            "feedbackPt": "\"Meet live\" é reunir ao vivo.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay. For smaller things, how should I send them?",
+        "translationPt": "Certo. Para coisas menores, como envio?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Just post them async and I answer yesterday.",
+            "correct": false,
+            "feedbackPt": "\"Yesterday\" não combina com algo futuro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Just post them async and I'll answer when I'm in.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Não exige resposta imediata.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Send me a pigeon.",
+            "correct": false,
+            "feedbackPt": "Não é uma resposta séria para o time.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Perfect. I should get some sleep now.",
+        "translationPt": "Perfeito. Vou dormir agora.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sleep well! I'll sign off later today.",
+            "correct": true,
+            "feedbackPt": "Natural! Despedida leve entre fusos.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, stay here working with me.",
+            "correct": false,
+            "feedbackPt": "Pedir para ela não dormir é inconveniente.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Good night! I will sleep you too.",
+            "correct": false,
+            "feedbackPt": "\"Sleep you too\" não existe.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "camera off",
+        "remote",
+        "sign off",
+        "time zone"
+      ],
+      "answer": "time zone"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v5",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "We have four hours of ___. (horário em comum)",
+      "options": [
+        "camera off",
+        "remote",
+        "overlap",
+        "async"
+      ],
+      "answer": "overlap"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sign off",
+        "time zone",
+        "async",
+        "camera off"
+      ],
+      "answer": "sign off"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v5",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I work fully ___. (a distância)",
+      "options": [
+        "camera off",
+        "sign off",
+        "async",
+        "remote"
+      ],
+      "answer": "remote"
+    }
+  ]
+}

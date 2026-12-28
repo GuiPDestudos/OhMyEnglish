@@ -1,0 +1,259 @@
+{
+  "id": "study-38",
+  "trackId": "study",
+  "order": 38,
+  "title": "Questions from the class",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "Q&A",
+      "meaningPt": "perguntas e respostas",
+      "emoji": "🙋‍♀️",
+      "imageQuery": "audience member raising a hand to ask",
+      "example": "We'll have a Q&A at the end."
+    },
+    {
+      "id": "v2",
+      "term": "audience",
+      "meaningPt": "plateia",
+      "emoji": "👥",
+      "imageQuery": "crowd seated watching a speaker",
+      "example": "The audience loved it."
+    },
+    {
+      "id": "v3",
+      "term": "great question",
+      "meaningPt": "ótima pergunta",
+      "emoji": "👍",
+      "imageQuery": "speaker giving a thumbs up",
+      "example": "That's a great question."
+    },
+    {
+      "id": "v4",
+      "term": "elaborate",
+      "meaningPt": "explicar com mais detalhes",
+      "emoji": "🔬",
+      "imageQuery": "close inspection of details through a lens",
+      "example": "Can you elaborate on that?"
+    },
+    {
+      "id": "v5",
+      "term": "get back to you",
+      "meaningPt": "responder depois",
+      "emoji": "📩",
+      "imageQuery": "envelope arriving in an inbox",
+      "example": "I'll get back to you."
+    },
+    {
+      "id": "v6",
+      "term": "wrap up",
+      "meaningPt": "encerrar",
+      "emoji": "🎁",
+      "imageQuery": "hands wrapping a present",
+      "example": "Let's wrap up."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jordan",
+    "characterEmoji": "🧑🏿",
+    "settingPt": "Fim da apresentação: um colega da plateia pergunta.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Nice talk! I have a question. Where did your data come from?",
+        "translationPt": "Boa apresentação! Tenho uma pergunta. De onde vieram os dados?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Great question. We surveyed our classmates.",
+            "correct": true,
+            "feedbackPt": "Elogiar a pergunta dá um segundo para pensar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Great question. We interviewed to our classmates.",
+            "correct": false,
+            "feedbackPt": "\"Interview\" não leva \"to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "The data is on Friday.",
+            "correct": false,
+            "feedbackPt": "\"Data\" são dados, não uma data.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Cool. Can you elaborate on the sleep results?",
+        "translationPt": "Legal. Pode detalhar os resultados sobre o sono?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure. The most of people sleeps less.",
+            "correct": false,
+            "feedbackPt": "É \"most people sleep\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure. Most people sleep less during exams.",
+            "correct": true,
+            "feedbackPt": "Resposta direta com o achado principal.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Sure, I'm very elaborate today.",
+            "correct": false,
+            "feedbackPt": "Ele pediu mais detalhes, não um autoelogio.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Did you compare freshmen and seniors?",
+        "translationPt": "Vocês compararam calouros e veteranos?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Not yet, but I can get back to you on that.",
+            "correct": true,
+            "feedbackPt": "Ótima saída quando você não tem a resposta.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Not yet, but I can return you on that.",
+            "correct": false,
+            "feedbackPt": "\"Dar retorno\" é \"get back to you\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I compared two shoes.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre os grupos de alunos.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Fair enough. Thanks!",
+        "translationPt": "Justo. Valeu!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thank you. Let's wrap up there.",
+            "correct": true,
+            "feedbackPt": "Encerra com segurança.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thank you. Let's rap there.",
+            "correct": false,
+            "feedbackPt": "\"Wrap\" é encerrar; \"rap\" é o estilo de música.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "You're fair enough too, pretty boy.",
+            "correct": false,
+            "feedbackPt": "\"Fair enough\" é \"justo\", não um elogio à aparência.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "great question",
+        "audience",
+        "Q&A",
+        "wrap up"
+      ],
+      "answer": "wrap up"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v2",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Can you ___ on that? (explicar com mais detalhes)",
+      "options": [
+        "great question",
+        "elaborate",
+        "audience",
+        "Q&A"
+      ],
+      "answer": "elaborate"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "Q&A",
+        "elaborate",
+        "audience",
+        "great question"
+      ],
+      "answer": "great question"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "We'll have a ___ at the end. (perguntas e respostas)",
+      "options": [
+        "elaborate",
+        "get back to you",
+        "great question",
+        "Q&A"
+      ],
+      "answer": "Q&A"
+    }
+  ]
+}

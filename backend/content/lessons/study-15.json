@@ -1,0 +1,259 @@
+{
+  "id": "study-15",
+  "trackId": "study",
+  "order": 15,
+  "title": "Lab day",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "lab",
+      "meaningPt": "laboratório",
+      "emoji": "🔬",
+      "imageQuery": "school science laboratory with microscopes",
+      "example": "We have lab on Thursdays."
+    },
+    {
+      "id": "v2",
+      "term": "goggles",
+      "meaningPt": "óculos de proteção",
+      "emoji": "🥽",
+      "imageQuery": "student wearing safety goggles",
+      "example": "Put your goggles on."
+    },
+    {
+      "id": "v3",
+      "term": "gloves",
+      "meaningPt": "luvas",
+      "emoji": "🧤",
+      "imageQuery": "hands in protective gloves",
+      "example": "These gloves are too big."
+    },
+    {
+      "id": "v4",
+      "term": "beaker",
+      "meaningPt": "béquer",
+      "emoji": "🧪",
+      "imageQuery": "glass beaker with blue liquid",
+      "example": "Pour the water into the beaker."
+    },
+    {
+      "id": "v5",
+      "term": "experiment",
+      "meaningPt": "experimento",
+      "emoji": "⚗️",
+      "imageQuery": "chemistry experiment with flasks and tubes",
+      "example": "The experiment worked."
+    },
+    {
+      "id": "v6",
+      "term": "lab partner",
+      "meaningPt": "dupla de laboratório",
+      "emoji": "👯",
+      "imageQuery": "two students doing an experiment together",
+      "example": "Who's your lab partner?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Raj",
+    "characterEmoji": "👨🏽‍🔬",
+    "settingPt": "Sua primeira aula prática, ao lado da sua dupla.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Looks like we're lab partners. Ready?",
+        "translationPt": "Parece que somos a dupla. Pronto?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm not ready for a relationship.",
+            "correct": false,
+            "feedbackPt": "\"Lab partner\" é a dupla da aula, não namoro.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Ready! What we do first?",
+            "correct": false,
+            "feedbackPt": "Faltou o auxiliar \"do\" na pergunta.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Ready! What do we do first?",
+            "correct": true,
+            "feedbackPt": "Animado e prático, ótima pergunta.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "First, safety. Put on your goggles and gloves.",
+        "translationPt": "Primeiro, segurança. Coloque os óculos e as luvas.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Okay. Where are the gloves?",
+            "correct": true,
+            "feedbackPt": "Faz o que foi pedido e pergunta onde estão.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Okay, I'll dress my googles website.",
+            "correct": false,
+            "feedbackPt": "\"Goggles\" são óculos de proteção, não um site.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Okay. Where is the gloves?",
+            "correct": false,
+            "feedbackPt": "\"Gloves\" é plural: \"Where are\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "In that drawer. Now, can you fill the beaker halfway?",
+        "translationPt": "Naquela gaveta. Agora, pode encher o béquer até a metade?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Sure. Is this enough?",
+            "correct": true,
+            "feedbackPt": "Mostrar e perguntar se está bom é o natural.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Sure, I'll fill out the form.",
+            "correct": false,
+            "feedbackPt": "Ele pediu para encher o béquer, não preencher formulário.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Sure. Is this the enough?",
+            "correct": false,
+            "feedbackPt": "\"Enough\" não leva \"the\" aqui.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Perfect. Look, it's turning green! The experiment worked.",
+        "translationPt": "Perfeito. Olha, está ficando verde! O experimento deu certo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "That's so cool!",
+            "correct": true,
+            "feedbackPt": "\"So cool\" é a reação mais espontânea.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "That's so cold!",
+            "correct": false,
+            "feedbackPt": "\"Cold\" é frio; \"legal\" é \"cool\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Call the police, please.",
+            "correct": false,
+            "feedbackPt": "O resultado é o esperado, não há emergência.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "experiment",
+        "lab",
+        "gloves",
+        "lab partner"
+      ],
+      "answer": "lab"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v6",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "These ___ are too big. (luvas)",
+      "options": [
+        "gloves",
+        "lab partner",
+        "experiment",
+        "goggles"
+      ],
+      "answer": "gloves"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "gloves",
+        "goggles",
+        "beaker",
+        "lab partner"
+      ],
+      "answer": "lab partner"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v2",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "The ___ worked. (experimento)",
+      "options": [
+        "goggles",
+        "lab partner",
+        "experiment",
+        "gloves"
+      ],
+      "answer": "experiment"
+    }
+  ]
+}

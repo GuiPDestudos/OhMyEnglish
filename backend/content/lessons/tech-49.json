@@ -1,0 +1,178 @@
+{
+  "id": "tech-49",
+  "trackId": "tech",
+  "order": 49,
+  "title": "Talk: your dream job",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "passionate",
+      "meaningPt": "apaixonado pelo que faz",
+      "emoji": "🔥",
+      "imageQuery": "burning campfire",
+      "example": "I'm passionate about clean code."
+    },
+    {
+      "id": "v2",
+      "term": "role",
+      "meaningPt": "cargo, função",
+      "emoji": "🎬",
+      "imageQuery": "movie clapperboard",
+      "example": "What role are you looking for?"
+    },
+    {
+      "id": "v3",
+      "term": "team player",
+      "meaningPt": "quem joga pelo time",
+      "emoji": "⚽",
+      "imageQuery": "soccer ball on the grass",
+      "example": "I'm a team player."
+    },
+    {
+      "id": "v4",
+      "term": "self-taught",
+      "meaningPt": "autodidata",
+      "emoji": "📘",
+      "imageQuery": "person studying alone with a book",
+      "example": "I'm a self-taught programmer."
+    },
+    {
+      "id": "v5",
+      "term": "eager",
+      "meaningPt": "com muita vontade",
+      "emoji": "🐶",
+      "imageQuery": "excited puppy waiting",
+      "example": "I'm eager to learn."
+    },
+    {
+      "id": "v6",
+      "term": "look forward to",
+      "meaningPt": "aguardar com expectativa",
+      "emoji": "🔮",
+      "imageQuery": "crystal ball",
+      "example": "I look forward to hearing from you."
+    }
+  ],
+  "conversation": {
+    "characterName": "Sandra",
+    "characterEmoji": "👩🏾‍💼",
+    "settingPt": "Entrevista final com a Sandra, diretora de engenharia.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Welcome! What kind of role are you looking for?",
+        "translationPt": "Boas-vindas! Que tipo de vaga você procura?",
+        "goalPt": "Diga que procura uma vaga de desenvolvimento back-end.",
+        "hint": "I'm looking for...",
+        "answers": [
+          "I'm looking for a back end developer role",
+          "I'm looking for a back end engineering role",
+          "I'm looking for a back end role",
+          "I'm looking for a role as a back end developer",
+          "I'm looking for a role in back end development",
+          "I'm looking for a job as a back end developer",
+          "I want to work as a back end developer"
+        ],
+        "feedbackPt": "\"Looking for a role\" é o jeito padrão em entrevistas."
+      },
+      {
+        "id": "t2",
+        "text": "Nice. What are you passionate about?",
+        "translationPt": "Legal. Pelo que você é apaixonado?",
+        "goalPt": "Diga que é apaixonado por resolver problemas.",
+        "hint": "I'm passionate...",
+        "answers": [
+          "I'm really passionate about solving problems",
+          "I'm passionate about solving problems",
+          "I'm very passionate about solving problems",
+          "I'm passionate about problem solving",
+          "I think I'm passionate about solving hard problems",
+          "I think I'm passionate about solving problems",
+          "I'm passionate about solving hard problems",
+          "I really love solving problems",
+          "I love solving problems"
+        ],
+        "feedbackPt": "\"Passionate about\" é seguido de substantivo ou verbo com \"-ing\"."
+      },
+      {
+        "id": "t3",
+        "text": "Good. How did you learn to program?",
+        "translationPt": "Bom. Como você aprendeu a programar?",
+        "goalPt": "Diga que é autodidata.",
+        "hint": "I'm...",
+        "answers": [
+          "I'm self-taught",
+          "I am a self-taught programmer",
+          "I am a self-taught developer",
+          "I taught myself how to program",
+          "I taught myself how to code",
+          "I learned on my own",
+          "I taught myself",
+          "Mostly I'm self-taught"
+        ],
+        "feedbackPt": "\"I taught myself\" é outra forma natural de dizer isso."
+      },
+      {
+        "id": "t4",
+        "text": "Interesting. Why should we hire you?",
+        "translationPt": "Interessante. Por que deveríamos contratar você?",
+        "goalPt": "Diga que aprende rápido.",
+        "hint": "I'm a...",
+        "answers": [
+          "I'm a really fast learner",
+          "I'm a fast learner",
+          "I'm a very fast learner",
+          "I'm a quick learner",
+          "I learn really fast",
+          "I learn really quickly",
+          "I learn fast",
+          "I learn quickly",
+          "I learn very fast",
+          "I learn very quickly",
+          "Because I'm a fast learner",
+          "Because I'm a quick learner",
+          "Because I learn fast",
+          "Because I learn quickly"
+        ],
+        "feedbackPt": "\"Quick learner\" é um clássico que funciona bem."
+      },
+      {
+        "id": "t5",
+        "text": "We'll be in touch next week. Thanks for your time!",
+        "translationPt": "Entraremos em contato na semana que vem. Obrigada pelo seu tempo!",
+        "goalPt": "Agradeça e diga que aguarda o retorno dela.",
+        "hint": "Thank you, I look...",
+        "answers": [
+          "Thanks, I look forward to hearing from you",
+          "Thanks I look forward to hearing from you",
+          "Thank you, I look forward to hearing from you",
+          "Thank you I look forward to hearing from you",
+          "Thanks, I'm looking forward to hearing from you",
+          "Thanks I'm looking forward to hearing from you",
+          "Thank you, I'm looking forward to hearing from you",
+          "Thank you I'm looking forward to hearing from you",
+          "Thanks so much, I look forward to it",
+          "Thanks so much I look forward to it",
+          "Thanks, I look forward to it",
+          "Thanks I look forward to it",
+          "Thank you so much, I look forward to it",
+          "Thank you so much I look forward to it",
+          "Thank you, I look forward to it",
+          "Thank you I look forward to it",
+          "Thanks, Sandra, I look forward to hearing from you",
+          "Thanks, Sandra I look forward to hearing from you",
+          "Thanks Sandra, I look forward to hearing from you",
+          "Thanks Sandra I look forward to hearing from you",
+          "Thank you, Sandra, I look forward to hearing from you",
+          "Thank you, Sandra I look forward to hearing from you",
+          "Thank you Sandra, I look forward to hearing from you",
+          "Thank you Sandra I look forward to hearing from you"
+        ],
+        "feedbackPt": "Depois de \"look forward to\" vem o verbo com \"-ing\"."
+      }
+    ]
+  }
+}

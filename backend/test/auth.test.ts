@@ -33,7 +33,7 @@ describe("registro", () => {
     expect(res.statusCode).toBe(201);
     const b = res.json();
     expect(typeof b.token).toBe("string");
-    expect(b.user).toEqual({ id: expect.any(Number), name: "Ana", email: "ana@x.com", xp: 0, streak: 0, selectedTrackId: null });
+    expect(b.user).toEqual({ id: expect.any(Number), name: "Ana", email: "ana@x.com", xp: 0, streak: 0, selectedTrackId: null, dailyGoal: 100 });
     expect(JSON.stringify(b)).not.toMatch(/password|hash/i);
   });
 
@@ -180,7 +180,7 @@ describe("banco", () => {
   it("openDb é idempotente (migrações não rodam duas vezes) e liga foreign_keys", () => {
     const db = openDb(":memory:");
     expect(db.pragma("foreign_keys", { simple: true })).toBe(1);
-    expect(db.prepare("SELECT COUNT(*) c FROM schema_version").get()).toEqual({ c: 2 });
+    expect(db.prepare("SELECT COUNT(*) c FROM schema_version").get()).toEqual({ c: 4 });
     expect(() => db.prepare("INSERT INTO lesson_progress (user_id, lesson_id, best_stars, best_correct, attempts, last_attempt_at) VALUES (1,'x',1,1,1,'now')").run()).toThrow(/FOREIGN KEY/);
     expect(() => db.prepare("INSERT INTO users (name,email,password_hash,xp) VALUES ('a','a','h',-1)").run()).toThrow(/CHECK/);
     db.close();
@@ -202,7 +202,7 @@ describe("banco", () => {
       const db = openDb(file);
       const cols = (db.prepare("PRAGMA table_info(lesson_progress)").all() as { name: string }[]).map((c) => c.name);
       expect(cols).toContain("last_xp_at");
-      expect(db.prepare("SELECT MAX(version) v FROM schema_version").get()).toEqual({ v: 2 });
+      expect(db.prepare("SELECT MAX(version) v FROM schema_version").get()).toEqual({ v: 4 });
       expect(db.prepare("SELECT best_stars, last_xp_at FROM lesson_progress").get()).toEqual({ best_stars: 3, last_xp_at: null });
       db.close();
     }

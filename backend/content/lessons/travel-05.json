@@ -1,0 +1,259 @@
+{
+  "id": "travel-05",
+  "trackId": "travel",
+  "order": 5,
+  "title": "On the plane",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "seatbelt",
+      "meaningPt": "cinto de segurança",
+      "emoji": "💺",
+      "imageQuery": "fastened airplane seatbelt",
+      "example": "Please fasten your seatbelt."
+    },
+    {
+      "id": "v2",
+      "term": "blanket",
+      "meaningPt": "cobertor",
+      "emoji": "🛌",
+      "imageQuery": "folded airline blanket on a seat",
+      "example": "Can I have a blanket?"
+    },
+    {
+      "id": "v3",
+      "term": "headphones",
+      "meaningPt": "fones de ouvido",
+      "emoji": "🎧",
+      "imageQuery": "headphones on an airplane seat",
+      "example": "Do you have headphones?"
+    },
+    {
+      "id": "v4",
+      "term": "window shade",
+      "meaningPt": "cortina da janela",
+      "emoji": "🪟",
+      "imageQuery": "hand closing an airplane window shade",
+      "example": "Could you open the window shade?"
+    },
+    {
+      "id": "v5",
+      "term": "snack",
+      "meaningPt": "lanche",
+      "emoji": "🍪",
+      "imageQuery": "small airline snack on a tray table",
+      "example": "Would you like a snack?"
+    },
+    {
+      "id": "v6",
+      "term": "turbulence",
+      "meaningPt": "turbulência",
+      "emoji": "🌩️",
+      "imageQuery": "airplane flying through dark clouds",
+      "example": "There's some turbulence ahead."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Flight attendant",
+    "characterEmoji": "💁",
+    "settingPt": "A comissária passa pelo seu assento.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "We're expecting some turbulence. Is your seatbelt on?",
+        "translationPt": "Vamos pegar um pouco de turbulência. Seu cinto está afivelado?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I am with the belt.",
+            "correct": false,
+            "feedbackPt": "Tradução de \"estou com o cinto\". Diga \"it's on\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I put it in the tray.",
+            "correct": false,
+            "feedbackPt": "O cinto de segurança fica em você, não em bandeja.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, it's on.",
+            "correct": true,
+            "feedbackPt": "Curto e certo: \"it's on\" quer dizer que está afivelado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Thanks. Can I get you anything, like a snack or a drink?",
+        "translationPt": "Obrigada. Quer alguma coisa, um lanche ou uma bebida?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Give me water and cover.",
+            "correct": false,
+            "feedbackPt": "Soa como ordem, e \"cover\" não é cobertor: é \"blanket\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I'm getting anything.",
+            "correct": false,
+            "feedbackPt": "Isso não pede nada. Diga o que você quer.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Could I get a water and a blanket?",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Could I get...?\" é o pedido educado mais usado.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure thing. Would you like headphones for the movie?",
+        "translationPt": "Claro. Quer fones de ouvido para o filme?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, thanks. I brought the mine.",
+            "correct": false,
+            "feedbackPt": "Não se usa \"the mine\". Diga \"my own\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, thanks. I brought my own.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"My own\" quer dizer os seus próprios.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I don't need them.",
+            "correct": false,
+            "feedbackPt": "\"Yes\" e \"I don't need\" se contradizem.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Okay. Could you open your window shade for landing?",
+        "translationPt": "Certo. Pode abrir a cortina da janela para o pouso?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "For nothing.",
+            "correct": false,
+            "feedbackPt": "Tradução de \"de nada\", que não é resposta a um pedido.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, no problem.",
+            "correct": true,
+            "feedbackPt": "Simples e simpático. É assim que se concorda.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, I will open the shadow.",
+            "correct": false,
+            "feedbackPt": "\"Shadow\" é sombra projetada; a cortina é \"shade\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "headphones",
+        "snack",
+        "window shade",
+        "blanket"
+      ],
+      "answer": "snack"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v4",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Can I have a ___? (cobertor)",
+      "options": [
+        "seatbelt",
+        "blanket",
+        "turbulence",
+        "window shade"
+      ],
+      "answer": "blanket"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "blanket",
+        "window shade",
+        "headphones",
+        "turbulence"
+      ],
+      "answer": "turbulence"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v6",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Please fasten your ___. (cinto de segurança)",
+      "options": [
+        "snack",
+        "turbulence",
+        "seatbelt",
+        "window shade"
+      ],
+      "answer": "seatbelt"
+    }
+  ]
+}

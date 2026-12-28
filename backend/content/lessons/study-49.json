@@ -1,0 +1,199 @@
+{
+  "id": "study-49",
+  "trackId": "study",
+  "order": 49,
+  "title": "Talk: Arriving abroad",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "suitcase",
+      "meaningPt": "mala",
+      "emoji": "🧳",
+      "imageQuery": "large suitcase standing in a hallway",
+      "example": "My suitcase is so heavy."
+    },
+    {
+      "id": "v2",
+      "term": "jet lag",
+      "meaningPt": "cansaço do fuso horário",
+      "emoji": "🥱",
+      "imageQuery": "yawning traveler at an airport",
+      "example": "I have terrible jet lag."
+    },
+    {
+      "id": "v3",
+      "term": "guest room",
+      "meaningPt": "quarto de hóspedes",
+      "emoji": "🛏️",
+      "imageQuery": "tidy spare bedroom with a made bed",
+      "example": "You'll sleep in the guest room."
+    },
+    {
+      "id": "v4",
+      "term": "make yourself at home",
+      "meaningPt": "sinta-se em casa",
+      "emoji": "🏡",
+      "imageQuery": "cozy living room with an open door",
+      "example": "Come in and make yourself at home."
+    },
+    {
+      "id": "v5",
+      "term": "towel",
+      "meaningPt": "toalha",
+      "emoji": "🧖",
+      "imageQuery": "folded bath towels",
+      "example": "Here's a clean towel."
+    },
+    {
+      "id": "v6",
+      "term": "flight",
+      "meaningPt": "voo",
+      "emoji": "✈️",
+      "imageQuery": "airplane flying above the clouds",
+      "example": "How was your flight?"
+    }
+  ],
+  "conversation": {
+    "characterName": "Carol",
+    "characterEmoji": "👩‍🦰",
+    "settingPt": "Você acaba de chegar à casa da sua família anfitriã.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "You made it! How was your flight?",
+        "translationPt": "Você chegou! Como foi o voo?",
+        "goalPt": "Diga que foi longo, mas bom.",
+        "hint": "It was long, but...",
+        "answers": [
+          "It was long, but it was good",
+          "It was long, but it was nice",
+          "It was long, but it was fine",
+          "It was long, but good",
+          "It was long, but nice",
+          "It was long, but fine",
+          "It was long but good",
+          "Long but good",
+          "My flight was long, but it was good",
+          "My flight was long, but it was nice",
+          "My flight was long, but it was fine",
+          "My flight was long, but good",
+          "My flight was long, but nice",
+          "My flight was long, but fine",
+          "Pretty long, but good",
+          "Pretty long, but nice",
+          "Pretty long, but fine"
+        ],
+        "feedbackPt": "Juntar um ponto ruim e um bom com \"but\" soa muito natural."
+      },
+      {
+        "id": "t2",
+        "text": "I bet. You must be exhausted.",
+        "translationPt": "Imagino. Você deve estar exausto.",
+        "goalPt": "Concorde e diga que está sentindo o efeito do fuso horário (jet lag).",
+        "hint": "Yes, I have...",
+        "answers": [
+          "Yes, I have some jet lag",
+          "Yes, I have a little jet lag",
+          "Yes, I have jet lag",
+          "I have some jet lag",
+          "I have a little jet lag",
+          "I have jet lag",
+          "Yes, I'm really jet-lagged",
+          "Yes, I'm a little jet-lagged",
+          "Yes, I'm pretty jet-lagged",
+          "Yes, I'm jet-lagged",
+          "I'm really jet-lagged",
+          "I'm a little jet-lagged",
+          "I'm pretty jet-lagged",
+          "I'm jet-lagged",
+          "Yeah, I have terrible jet lag",
+          "Yeah, I have bad jet lag",
+          "Yeah, I have jet lag",
+          "I have terrible jet lag",
+          "I have bad jet lag",
+          "I am. It's the jet lag",
+          "Yes, I'm feeling the jet lag",
+          "I'm feeling the jet lag"
+        ],
+        "feedbackPt": "\"Jet-lagged\" é o adjetivo; \"jet lag\" é o nome do efeito."
+      },
+      {
+        "id": "t3",
+        "text": "Let me show you the guest room. Would you like a shower first?",
+        "translationPt": "Vou te mostrar o quarto. Quer tomar um banho antes?",
+        "goalPt": "Diga que sim, que adoraria tomar um banho.",
+        "hint": "Yes, I'd love...",
+        "answers": [
+          "Yes, I'd love to",
+          "Yes, I'd love one",
+          "Yes, I'd love a shower",
+          "I'd love to",
+          "I'd love one",
+          "I'd love a shower",
+          "Yes, I would love to",
+          "Yes, I would love one",
+          "Yes, I would love a shower",
+          "I would love to",
+          "I would love one",
+          "I would love a shower",
+          "Yes, please. I'd love to",
+          "Yes, please. I'd love one",
+          "Yes, please. I'd love a shower",
+          "Yes, that would be great",
+          "Yes, that would be amazing",
+          "That would be great",
+          "That would be amazing",
+          "Yes, please"
+        ],
+        "feedbackPt": "\"Yes, please\" já basta, mas \"I'd love one\" é mais caloroso."
+      },
+      {
+        "id": "t4",
+        "text": "Great. Here you go. Anything else you need?",
+        "translationPt": "Ótimo. Aqui está. Precisa de mais alguma coisa?",
+        "goalPt": "Peça uma toalha.",
+        "hint": "Could I have...",
+        "answers": [
+          "Could I have a towel, please",
+          "Could I have a towel",
+          "Could I get a towel, please",
+          "Could I get a towel",
+          "Could I borrow a towel, please",
+          "Could I borrow a towel",
+          "Can I have a towel, please",
+          "Can I have a towel",
+          "Can I get a towel, please",
+          "Can I get a towel",
+          "Can I borrow a towel, please",
+          "Can I borrow a towel",
+          "May I have a towel, please",
+          "May I have a towel",
+          "May I borrow a towel, please",
+          "May I borrow a towel",
+          "Just a towel, please",
+          "Just a towel"
+        ],
+        "feedbackPt": "\"Could I get...?\" é o pedido casual e educado."
+      },
+      {
+        "id": "t5",
+        "text": "Of course. And please, make yourself at home.",
+        "translationPt": "Claro. E, por favor, sinta-se em casa.",
+        "goalPt": "Agradeça por ela receber você.",
+        "hint": "Thank you for...",
+        "answers": [
+          "Thank you for having me",
+          "Thanks for having me",
+          "Thank you so much for having me",
+          "Thanks so much for having me",
+          "Thank you for welcoming me",
+          "Thank you for hosting me"
+        ],
+        "feedbackPt": "\"Thank you for having me\" é a frase clássica de hóspede."
+      }
+    ]
+  }
+}

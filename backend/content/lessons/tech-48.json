@@ -1,0 +1,259 @@
+{
+  "id": "tech-48",
+  "trackId": "tech",
+  "order": 48,
+  "title": "Negotiating an offer",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "offer",
+      "meaningPt": "proposta de emprego",
+      "emoji": "💌",
+      "imageQuery": "envelope with a heart seal",
+      "example": "I got the offer this morning."
+    },
+    {
+      "id": "v2",
+      "term": "salary",
+      "meaningPt": "salário",
+      "emoji": "💵",
+      "imageQuery": "dollar bills",
+      "example": "The salary is a bit low."
+    },
+    {
+      "id": "v3",
+      "term": "benefits",
+      "meaningPt": "benefícios",
+      "emoji": "🏥",
+      "imageQuery": "hospital building sign",
+      "example": "What benefits are included?"
+    },
+    {
+      "id": "v4",
+      "term": "negotiate",
+      "meaningPt": "negociar",
+      "emoji": "🤝",
+      "imageQuery": "business handshake",
+      "example": "It's normal to negotiate."
+    },
+    {
+      "id": "v5",
+      "term": "flexible",
+      "meaningPt": "flexível",
+      "emoji": "🤸",
+      "imageQuery": "gymnast stretching",
+      "example": "Are the hours flexible?"
+    },
+    {
+      "id": "v6",
+      "term": "think it over",
+      "meaningPt": "pensar com calma",
+      "emoji": "💭",
+      "imageQuery": "person looking out of a window",
+      "example": "Can I think it over?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Helen",
+    "characterEmoji": "👩🏼‍🦳",
+    "settingPt": "A Helen, do recrutamento, liga com uma proposta.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good news: we'd like to make you an offer. Are you excited?",
+        "translationPt": "Boa notícia: queremos fazer uma proposta. Animado?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Very! I am very exciting.",
+            "correct": false,
+            "feedbackPt": "\"Exciting\" é empolgante; você está \"excited\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Very! Thank you so much. Can you tell me the details?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Agradece antes de avaliar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "How much? Just the money.",
+            "correct": false,
+            "feedbackPt": "Seco demais para começar a conversa.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. It's the figure we discussed, plus health insurance.",
+        "translationPt": "Claro. É o valor que conversamos, mais plano de saúde.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Thanks. Is there any room to negotiate the salary?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Any room to\" é o jeito educado de negociar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I want the double or nothing.",
+            "correct": false,
+            "feedbackPt": "Exigência brusca fecha portas.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Thanks. Is there a room for negotiate?",
+            "correct": false,
+            "feedbackPt": "\"Room to negotiate\", sem \"for\" e sem \"a\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "There may be a little. What else matters to you?",
+        "translationPt": "Pode haver um pouco. O que mais importa para você?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Flexible schedules and to have budget of learn.",
+            "correct": false,
+            "feedbackPt": "O certo é \"a budget for learning\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "What matters is the matter.",
+            "correct": false,
+            "feedbackPt": "Não diz nada sobre o que você quer.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Flexible hours and a budget for learning.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Coisas concretas também entram.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Noted. When can you let us know?",
+        "translationPt": "Anotado. Quando pode nos responder?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Could I think it over until Monday?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Pede prazo com educação.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "You'll know when I know, don't call me.",
+            "correct": false,
+            "feedbackPt": "Grosseiro numa negociação.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I will think it over since Monday.",
+            "correct": false,
+            "feedbackPt": "\"Since\" é desde; o certo é \"until\" ou \"by\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "think it over",
+        "salary",
+        "negotiate",
+        "flexible"
+      ],
+      "answer": "flexible"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v1",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The ___ is a bit low. (salário)",
+      "options": [
+        "salary",
+        "offer",
+        "flexible",
+        "think it over"
+      ],
+      "answer": "salary"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "salary",
+        "think it over",
+        "offer",
+        "flexible"
+      ],
+      "answer": "think it over"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v3",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I got the ___ this morning. (proposta de emprego)",
+      "options": [
+        "benefits",
+        "think it over",
+        "offer",
+        "negotiate"
+      ],
+      "answer": "offer"
+    }
+  ]
+}

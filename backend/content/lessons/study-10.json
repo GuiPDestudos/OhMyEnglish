@@ -1,0 +1,164 @@
+{
+  "id": "study-10",
+  "trackId": "study",
+  "order": 10,
+  "title": "Talk: Finding your way",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "front desk",
+      "meaningPt": "recepção, balcão de atendimento",
+      "emoji": "🛎️",
+      "imageQuery": "reception desk with a service bell",
+      "example": "Ask at the front desk."
+    },
+    {
+      "id": "v2",
+      "term": "bulletin board",
+      "meaningPt": "mural de avisos",
+      "emoji": "📌",
+      "imageQuery": "cork board with pinned notes and flyers",
+      "example": "I saw it on the bulletin board."
+    },
+    {
+      "id": "v3",
+      "term": "shortcut",
+      "meaningPt": "atalho",
+      "emoji": "✂️",
+      "imageQuery": "narrow path crossing a lawn",
+      "example": "Let's take a shortcut."
+    },
+    {
+      "id": "v4",
+      "term": "across from",
+      "meaningPt": "em frente a, do outro lado de",
+      "emoji": "↔️",
+      "imageQuery": "two buildings facing each other across a street",
+      "example": "The bank is across from the gym."
+    },
+    {
+      "id": "v5",
+      "term": "next to",
+      "meaningPt": "ao lado de",
+      "emoji": "🪑",
+      "imageQuery": "chair placed beside a table",
+      "example": "Sit next to me."
+    },
+    {
+      "id": "v6",
+      "term": "bike rack",
+      "meaningPt": "bicicletário",
+      "emoji": "🚲",
+      "imageQuery": "bicycles parked at a rack",
+      "example": "Leave it at the bike rack."
+    }
+  ],
+  "conversation": {
+    "characterName": "Nina",
+    "characterEmoji": "👩‍🎓",
+    "settingPt": "Uma aluna nova pede informações a você no campus.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Excuse me, do you know where the library is?",
+        "translationPt": "Com licença, você sabe onde fica a biblioteca?",
+        "goalPt": "Diga que sim: ela fica ao lado do ginásio (gym).",
+        "hint": "Yes, it's...",
+        "answers": [
+          "Yes, it's next to the gym",
+          "It's next to the gym",
+          "Yes, the library is next to the gym",
+          "The library is next to the gym",
+          "Sure, it's right next to the gym",
+          "It's right next to the gym",
+          "Yes, I do. It's next to the gym",
+          "Yeah, next to the gym",
+          "Next to the gym"
+        ],
+        "feedbackPt": "\"Next to\" é \"ao lado de\"; \"right\" reforça que é coladinho."
+      },
+      {
+        "id": "t2",
+        "text": "Thanks! And where can I get a student ID?",
+        "translationPt": "Valeu! E onde eu pego a carteirinha?",
+        "goalPt": "Diga para ela pegar na recepção (front desk).",
+        "hint": "You can get it...",
+        "answers": [
+          "You can get it at the front desk",
+          "At the front desk",
+          "Just go to the front desk",
+          "Go to the front desk",
+          "Just ask at the front desk",
+          "Ask at the front desk",
+          "You can get one at the front desk"
+        ],
+        "feedbackPt": "Com lugar de atendimento, use \"at\"."
+      },
+      {
+        "id": "t3",
+        "text": "Great. Is it far from here?",
+        "translationPt": "Ótimo. É longe daqui?",
+        "goalPt": "Diga que não: fica logo virando a esquina.",
+        "hint": "No, it's just...",
+        "answers": [
+          "No, it's just around the corner",
+          "No, it's right around the corner",
+          "No, it's around the corner",
+          "No, it isn't. It's just around the corner",
+          "No, it isn't. It's around the corner",
+          "No, it's not. It's just around the corner",
+          "No, it's not. It's around the corner",
+          "No, just around the corner",
+          "Just around the corner"
+        ],
+        "feedbackPt": "\"Just around the corner\" quer dizer bem pertinho."
+      },
+      {
+        "id": "t4",
+        "text": "Nice. I came by bike. Where can I leave it?",
+        "translationPt": "Legal. Vim de bicicleta. Onde posso deixar?",
+        "goalPt": "Diga que ela pode deixar no bicicletário.",
+        "hint": "You can leave it...",
+        "answers": [
+          "You can leave it at the bike rack",
+          "You can leave it in the bike rack",
+          "You can leave it on the bike rack",
+          "Just leave it at the bike rack",
+          "Just leave it in the bike rack",
+          "Just leave it on the bike rack",
+          "Leave it at the bike rack",
+          "Leave it in the bike rack",
+          "Leave it on the bike rack",
+          "There's a bike rack over there",
+          "There's a bike rack right there",
+          "There's a bike rack",
+          "There is a bike rack over there",
+          "There is a bike rack right there",
+          "There is a bike rack",
+          "At the bike rack"
+        ],
+        "feedbackPt": "\"Leave it\" é \"deixe-a\"; bicicleta vira \"it\"."
+      },
+      {
+        "id": "t5",
+        "text": "You're so helpful. Thank you!",
+        "translationPt": "Você ajudou muito. Obrigada!",
+        "goalPt": "Responda que de nada e deseje boa sorte.",
+        "hint": "You're welcome...",
+        "answers": [
+          "You're welcome. Good luck",
+          "Good luck",
+          "You're welcome, and good luck",
+          "No problem. Good luck",
+          "Sure, no problem, good luck",
+          "No problem, good luck",
+          "Anytime. Good luck"
+        ],
+        "feedbackPt": "\"No problem\" e \"anytime\" são jeitos informais de dizer \"de nada\"."
+      }
+    ]
+  }
+}

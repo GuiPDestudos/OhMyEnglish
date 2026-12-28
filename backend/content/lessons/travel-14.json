@@ -1,0 +1,259 @@
+{
+  "id": "travel-14",
+  "trackId": "travel",
+  "order": 14,
+  "title": "Getting a ride",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "ride",
+      "meaningPt": "corrida, carona",
+      "emoji": "🚕",
+      "imageQuery": "yellow taxi on a city street",
+      "example": "How much is the ride?"
+    },
+    {
+      "id": "v2",
+      "term": "driver",
+      "meaningPt": "motorista",
+      "emoji": "🧑‍✈️",
+      "imageQuery": "taxi driver behind the wheel",
+      "example": "The driver is very friendly."
+    },
+    {
+      "id": "v3",
+      "term": "trunk",
+      "meaningPt": "porta-malas",
+      "emoji": "🚗",
+      "imageQuery": "open car trunk with luggage",
+      "example": "Put it in the trunk."
+    },
+    {
+      "id": "v4",
+      "term": "traffic",
+      "meaningPt": "trânsito",
+      "emoji": "🚦",
+      "imageQuery": "heavy traffic jam in a city",
+      "example": "Traffic is bad today."
+    },
+    {
+      "id": "v5",
+      "term": "drop off",
+      "meaningPt": "deixar (alguém) em um lugar",
+      "emoji": "📍",
+      "imageQuery": "passenger getting out of a car at a building",
+      "example": "You can drop off my friend first."
+    },
+    {
+      "id": "v6",
+      "term": "shortcut",
+      "meaningPt": "atalho",
+      "emoji": "↪️",
+      "imageQuery": "narrow side street used by a car",
+      "example": "Do you know a shortcut?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Luis",
+    "characterEmoji": "👨",
+    "settingPt": "O motorista do aplicativo acabou de chegar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! Ride for Ana?",
+        "translationPt": "Oi! Corrida para Ana?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yep, open your mouth, please.",
+            "correct": false,
+            "feedbackPt": "O pedido é sobre o porta-malas (\"trunk\").",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yep, that's me. Can you open the trunk?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Confirma e já resolve a mala.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, it's I am.",
+            "correct": false,
+            "feedbackPt": "Diga \"that's me\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure thing. So, going to the Park Hotel?",
+        "translationPt": "Claro. Então, vamos para o Park Hotel?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Right. How much time delays the race?",
+            "correct": false,
+            "feedbackPt": "\"Race\" é corrida esportiva: aqui é \"ride\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Right. How long is the ride?",
+            "correct": true,
+            "feedbackPt": "Boa! Pergunta o tempo da corrida.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Right. How old is the hotel?",
+            "correct": false,
+            "feedbackPt": "Não era a dúvida: a conversa é sobre o trajeto.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "About twenty minutes, but traffic is pretty bad.",
+        "translationPt": "Uns vinte minutos, mas o trânsito está bem ruim.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No rush. Take whatever way is best.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"No rush\" quer dizer sem pressa.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No hurry up. Take the better.",
+            "correct": false,
+            "feedbackPt": "\"No hurry up\" não existe; é \"no rush\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Then drive over the cars.",
+            "correct": false,
+            "feedbackPt": "Não dá para passar por cima dos carros!",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Cool, I know a shortcut. Want me to drop you off at the front door?",
+        "translationPt": "Beleza, conheço um atalho. Quer que eu te deixe na porta da frente?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, drop me.",
+            "correct": false,
+            "feedbackPt": "Soa como \"me derrube\". O verbo é \"drop me off\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "That'd be great, thanks.",
+            "correct": true,
+            "feedbackPt": "Natural! \"That'd be great\" aceita com simpatia.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Great would be that, I thank.",
+            "correct": false,
+            "feedbackPt": "Ordem das palavras embaralhada.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "ride",
+        "traffic",
+        "trunk",
+        "shortcut"
+      ],
+      "answer": "shortcut"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v5",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "You can ___ my friend first. (deixar (alguém) em um lugar)",
+      "options": [
+        "trunk",
+        "drop off",
+        "ride",
+        "traffic"
+      ],
+      "answer": "drop off"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "drop off",
+        "driver",
+        "trunk",
+        "traffic"
+      ],
+      "answer": "traffic"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v4",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Put it in the ___. (porta-malas)",
+      "options": [
+        "traffic",
+        "driver",
+        "shortcut",
+        "trunk"
+      ],
+      "answer": "trunk"
+    }
+  ]
+}

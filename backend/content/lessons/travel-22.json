@@ -1,0 +1,259 @@
+{
+  "id": "travel-22",
+  "trackId": "travel",
+  "order": 22,
+  "title": "Food allergies",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "allergic",
+      "meaningPt": "alérgico",
+      "emoji": "🤧",
+      "imageQuery": "person sneezing at a table",
+      "example": "I'm allergic to shrimp."
+    },
+    {
+      "id": "v2",
+      "term": "peanuts",
+      "meaningPt": "amendoim",
+      "emoji": "🥜",
+      "imageQuery": "bowl of peanuts",
+      "example": "Does this have peanuts?"
+    },
+    {
+      "id": "v3",
+      "term": "dairy",
+      "meaningPt": "laticínios",
+      "emoji": "🥛",
+      "imageQuery": "milk, cheese and yogurt on a table",
+      "example": "I can't eat dairy."
+    },
+    {
+      "id": "v4",
+      "term": "gluten-free",
+      "meaningPt": "sem glúten",
+      "emoji": "🌾",
+      "imageQuery": "bread with a gluten free label",
+      "example": "Do you have gluten-free bread?"
+    },
+    {
+      "id": "v5",
+      "term": "ingredients",
+      "meaningPt": "ingredientes",
+      "emoji": "🥗",
+      "imageQuery": "fresh cooking ingredients on a counter",
+      "example": "What are the ingredients?"
+    },
+    {
+      "id": "v6",
+      "term": "instead",
+      "meaningPt": "no lugar, em vez disso",
+      "emoji": "🔄",
+      "imageQuery": "two plates being swapped on a table",
+      "example": "Can I have rice instead?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Diego",
+    "characterEmoji": "👨‍🍳",
+    "settingPt": "No restaurante, você avisa o garçom sobre sua alergia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey folks! Any allergies I should know about?",
+        "translationPt": "E aí, pessoal! Alguma alergia que eu deva saber?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I love peanuts a lot.",
+            "correct": false,
+            "feedbackPt": "Gostar não é alergia, e o aviso fica perigoso.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, I'm allergic to peanuts.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Allergic to\" é a estrutura certa.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I have allergy with peanut.",
+            "correct": false,
+            "feedbackPt": "O natural é \"I'm allergic to peanuts\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Good to know. The Thai salad has a peanut sauce.",
+        "translationPt": "Bom saber. A salada tailandesa leva molho de amendoim.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Great, bring it with extra sauce.",
+            "correct": false,
+            "feedbackPt": "Com alergia a amendoim isso seria um perigo.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Can you change the sauce by other?",
+            "correct": false,
+            "feedbackPt": "\"By other\" é tradução literal: use \"instead\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Can I get a different dressing instead?",
+            "correct": true,
+            "feedbackPt": "Boa! Pedir a troca com \"instead\" é muito natural.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Absolutely, we've got a lemon one. Anything else off the table?",
+        "translationPt": "Com certeza, temos um de limão. Mais alguma restrição?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I avoid of the milks.",
+            "correct": false,
+            "feedbackPt": "\"Avoid\" não leva \"of\", e \"milk\" não vai no plural aqui.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, the table is off.",
+            "correct": false,
+            "feedbackPt": "\"Off the table\" quer dizer fora do cardápio para você.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I try to avoid dairy, too.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"I try to avoid\" é uma forma suave de avisar.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "No worries. The chef can make the whole thing without it.",
+        "translationPt": "Sem problema. O chef faz o prato todo sem isso.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Awesome. Can you check the ingredients two times double?",
+            "correct": false,
+            "feedbackPt": "\"Double-check\" já quer dizer conferir de novo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Awesome. Could you double-check the ingredients?",
+            "correct": true,
+            "feedbackPt": "Natural! Pedir para conferir é esperto e educado.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome. I will cook it at home.",
+            "correct": false,
+            "feedbackPt": "Você está no restaurante: a cozinha é deles.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "instead",
+        "gluten-free",
+        "dairy",
+        "peanuts"
+      ],
+      "answer": "instead"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v3",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Does this have ___? (amendoim)",
+      "options": [
+        "ingredients",
+        "dairy",
+        "peanuts",
+        "allergic"
+      ],
+      "answer": "peanuts"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "peanuts",
+        "ingredients",
+        "dairy",
+        "instead"
+      ],
+      "answer": "ingredients"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Do you have ___ bread? (sem glúten)",
+      "options": [
+        "gluten-free",
+        "ingredients",
+        "peanuts",
+        "dairy"
+      ],
+      "answer": "gluten-free"
+    }
+  ]
+}

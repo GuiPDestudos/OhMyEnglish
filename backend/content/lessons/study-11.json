@@ -1,0 +1,259 @@
+{
+  "id": "study-11",
+  "trackId": "study",
+  "order": 11,
+  "title": "Taking notes",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "notes",
+      "meaningPt": "anotações",
+      "emoji": "📝",
+      "imageQuery": "open notebook with handwritten class notes",
+      "example": "Can I see your notes?"
+    },
+    {
+      "id": "v2",
+      "term": "highlighter",
+      "meaningPt": "marca-texto",
+      "emoji": "🖍️",
+      "imageQuery": "yellow highlighter marking a page",
+      "example": "Do you have a highlighter?"
+    },
+    {
+      "id": "v3",
+      "term": "jot down",
+      "meaningPt": "anotar rapidinho",
+      "emoji": "✏️",
+      "imageQuery": "hand writing quickly on a small notepad",
+      "example": "Let me jot down the page number."
+    },
+    {
+      "id": "v4",
+      "term": "whiteboard",
+      "meaningPt": "quadro branco",
+      "emoji": "⬜",
+      "imageQuery": "teacher writing on a whiteboard",
+      "example": "Look at the whiteboard."
+    },
+    {
+      "id": "v5",
+      "term": "keep up",
+      "meaningPt": "acompanhar o ritmo",
+      "emoji": "🏃",
+      "imageQuery": "runner trying to stay with a group",
+      "example": "I can't keep up with him."
+    },
+    {
+      "id": "v6",
+      "term": "recap",
+      "meaningPt": "resumo do que foi visto",
+      "emoji": "🔁",
+      "imageQuery": "teacher summarizing points at the end of class",
+      "example": "Let's do a quick recap."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ben",
+    "characterEmoji": "🧑‍💻",
+    "settingPt": "Depois de uma aula em que o professor falou rápido demais.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Wow, he talks fast. Did you get all that?",
+        "translationPt": "Nossa, ele fala rápido. Você pegou tudo?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not really. I didn't can follow.",
+            "correct": false,
+            "feedbackPt": "\"Didn't can\" não existe; use \"couldn't\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Not really. I couldn't keep up.",
+            "correct": true,
+            "feedbackPt": "\"I couldn't keep up\" é exatamente \"não consegui acompanhar\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I got it at the store.",
+            "correct": false,
+            "feedbackPt": "\"Did you get that?\" é \"você entendeu?\", não \"onde comprou?\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Me neither. But I took some notes. Want to see them?",
+        "translationPt": "Nem eu. Mas fiz umas anotações. Quer ver?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, please! Can I take a picture?",
+            "correct": true,
+            "feedbackPt": "Ótimo pedido: \"Can I...?\" resolve quase tudo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, I don't read music.",
+            "correct": false,
+            "feedbackPt": "\"Notes\" aqui são anotações de aula, não notas musicais.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, please! Can I pull a photo?",
+            "correct": false,
+            "feedbackPt": "Tirar foto é \"take a picture\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure. I used a highlighter on the important stuff.",
+        "translationPt": "Claro. Passei marca-texto no que é importante.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Smart. That makes it easy to find.",
+            "correct": true,
+            "feedbackPt": "\"Smart\" é um elogio rápido e muito usado.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Smart. That makes easy find.",
+            "correct": false,
+            "feedbackPt": "Faltaram \"it\" e \"to\": \"makes it easy to find\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Turn off the light, please.",
+            "correct": false,
+            "feedbackPt": "\"Highlighter\" é marca-texto, não uma lâmpada.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "He'll do a recap on Friday, too.",
+        "translationPt": "Ele também vai fazer um resumão na sexta.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Friday? I never met her.",
+            "correct": false,
+            "feedbackPt": "Sexta é um dia, não uma pessoa.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Good, I really need it.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Simples e sincero.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Good, I really precise it.",
+            "correct": false,
+            "feedbackPt": "\"Precise\" é preciso, exato; \"precisar\" é \"need\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "keep up",
+        "recap",
+        "notes",
+        "jot down"
+      ],
+      "answer": "keep up"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v3",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Do you have a ___? (marca-texto)",
+      "options": [
+        "jot down",
+        "notes",
+        "highlighter",
+        "recap"
+      ],
+      "answer": "highlighter"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "whiteboard",
+        "keep up",
+        "highlighter",
+        "recap"
+      ],
+      "answer": "whiteboard"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v6",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Can I see your ___? (anotações)",
+      "options": [
+        "keep up",
+        "notes",
+        "highlighter",
+        "recap"
+      ],
+      "answer": "notes"
+    }
+  ]
+}

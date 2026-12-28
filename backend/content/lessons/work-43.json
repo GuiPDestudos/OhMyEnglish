@@ -1,0 +1,259 @@
+{
+  "id": "work-43",
+  "trackId": "work",
+  "order": 43,
+  "title": "Asking for a raise",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "raise",
+      "meaningPt": "aumento de salário",
+      "emoji": "📈",
+      "imageQuery": "arrow chart going up over coins",
+      "example": "I'd like to ask for a raise."
+    },
+    {
+      "id": "v2",
+      "term": "pull my weight",
+      "meaningPt": "fazer a minha parte",
+      "emoji": "🏋️",
+      "imageQuery": "person pulling a heavy rope",
+      "example": "I always pull my weight."
+    },
+    {
+      "id": "v3",
+      "term": "track record",
+      "meaningPt": "histórico de resultados",
+      "emoji": "🏅",
+      "imageQuery": "medal hanging on a wall",
+      "example": "I have a strong track record."
+    },
+    {
+      "id": "v4",
+      "term": "market rate",
+      "meaningPt": "valor praticado no mercado",
+      "emoji": "🏪",
+      "imageQuery": "price tags at a market stall",
+      "example": "My pay is below the market rate."
+    },
+    {
+      "id": "v5",
+      "term": "on the table",
+      "meaningPt": "em negociação, como opção",
+      "emoji": "🪑",
+      "imageQuery": "chair pulled up to a meeting table",
+      "example": "What options are on the table?"
+    },
+    {
+      "id": "v6",
+      "term": "revisit",
+      "meaningPt": "voltar a avaliar",
+      "emoji": "🔁",
+      "imageQuery": "repeat symbol on a screen",
+      "example": "Can we revisit this in June?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sandra",
+    "characterEmoji": "👩🏿‍💼",
+    "settingPt": "Você marcou uma conversa com a sua chefe, Sandra, para falar de salário.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You wanted to talk? I've got a few minutes.",
+        "translationPt": "Você queria conversar? Tenho alguns minutos.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I want to talk about to rise my money.",
+            "correct": false,
+            "feedbackPt": "Aumento é \"a raise\"; \"to rise\" não funciona aqui.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, thanks. I'd like to talk about a raise.",
+            "correct": true,
+            "feedbackPt": "Vai ao ponto com educação.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "No, forget it, sorry, bye.",
+            "correct": false,
+            "feedbackPt": "Recuar na hora joga fora a conversa que você pediu.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Okay. Make your case. Why now?",
+        "translationPt": "Certo. Apresente seus argumentos. Por que agora?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Because my rent is high and I want to buy a TV.",
+            "correct": false,
+            "feedbackPt": "Gastos pessoais não são argumento de desempenho.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I've taken on two new accounts and hit every target.",
+            "correct": true,
+            "feedbackPt": "Usa resultados concretos como argumento.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I pull my weight in the gym.",
+            "correct": false,
+            "feedbackPt": "\"Pull my weight\" é fazer sua parte no trabalho.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "You do have a solid track record. But budgets are tight.",
+        "translationPt": "Você tem um bom histórico. Mas o orçamento está apertado.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I understand, my market is very cheap.",
+            "correct": false,
+            "feedbackPt": "\"Market rate\" é a média paga pela função, não o mercado barato.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Then I will not work anymore, never.",
+            "correct": false,
+            "feedbackPt": "Ameaça exagerada encerra qualquer negociação.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I understand, but my pay is below the market rate.",
+            "correct": true,
+            "feedbackPt": "Acolhe a restrição e mantém o argumento.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I can't promise anything today. Would extra vacation days help?",
+        "translationPt": "Não posso prometer nada hoje. Dias extras de férias ajudariam?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "That helps, but can we revisit salary in three months?",
+            "correct": true,
+            "feedbackPt": "Aceita o benefício sem abrir mão do pedido.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Extra days don't help me nothing.",
+            "correct": false,
+            "feedbackPt": "Há dupla negativa; e a recusa seca fecha a porta.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I will visit again the salary.",
+            "correct": false,
+            "feedbackPt": "\"Revisit\" é voltar a discutir, não visitar.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "raise",
+        "revisit",
+        "on the table",
+        "track record"
+      ],
+      "answer": "revisit"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v2",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I have a strong ___. (histórico de resultados)",
+      "options": [
+        "raise",
+        "revisit",
+        "market rate",
+        "track record"
+      ],
+      "answer": "track record"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "on the table",
+        "pull my weight",
+        "track record",
+        "revisit"
+      ],
+      "answer": "on the table"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v5",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "My pay is below the ___. (valor praticado no mercado)",
+      "options": [
+        "revisit",
+        "on the table",
+        "pull my weight",
+        "market rate"
+      ],
+      "answer": "market rate"
+    }
+  ]
+}

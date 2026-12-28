@@ -1,0 +1,1 @@
+missing = textos de words com ok=false. skipDetail: não comparar missing/extras (alinhamento ambíguo).

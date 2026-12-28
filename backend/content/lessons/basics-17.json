@@ -1,0 +1,259 @@
+{
+  "id": "basics-17",
+  "trackId": "basics",
+  "order": 17,
+  "title": "Pet sitting",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "feed",
+      "meaningPt": "dar comida",
+      "emoji": "🥣",
+      "imageQuery": "person filling a cat bowl",
+      "example": "Please feed her twice a day."
+    },
+    {
+      "id": "v2",
+      "term": "litter box",
+      "meaningPt": "caixa de areia",
+      "emoji": "📥",
+      "imageQuery": "cat litter box indoors",
+      "example": "The litter box is in the bathroom."
+    },
+    {
+      "id": "v3",
+      "term": "treats",
+      "meaningPt": "petiscos",
+      "emoji": "🐟",
+      "imageQuery": "hand giving cat treats",
+      "example": "She only gets two treats."
+    },
+    {
+      "id": "v4",
+      "term": "hide",
+      "meaningPt": "se esconder",
+      "emoji": "🫣",
+      "imageQuery": "cat hiding under a bed",
+      "example": "Cats love to hide in boxes."
+    },
+    {
+      "id": "v5",
+      "term": "scratch",
+      "meaningPt": "arranhar",
+      "emoji": "🐾",
+      "imageQuery": "cat scratching a post",
+      "example": "She might scratch the couch."
+    },
+    {
+      "id": "v6",
+      "term": "vet",
+      "meaningPt": "veterinário",
+      "emoji": "🩺",
+      "imageQuery": "veterinarian examining a cat",
+      "example": "The vet is two blocks away."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Megan",
+    "characterEmoji": "👩‍🦳",
+    "settingPt": "A Megan vai viajar e você vai cuidar da gata dela.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So, can you feed Luna while I'm away?",
+        "translationPt": "Então, pode dar comida pra Luna enquanto eu estiver fora?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Of course! How often?",
+            "correct": true,
+            "feedbackPt": "Isso! \"How often\" pergunta a frequência.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Of course! How many times for day?",
+            "correct": false,
+            "feedbackPt": "A expressão é \"times a day\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Of course! I already ate.",
+            "correct": false,
+            "feedbackPt": "Quem precisa comer é a gata.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Twice a day. And no extra treats!",
+        "translationPt": "Duas vezes por dia. E nada de petisco extra!",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I got it the treats.",
+            "correct": false,
+            "feedbackPt": "\"Got it\" já tem o objeto; não repita.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Got it. I'll treat her extra.",
+            "correct": false,
+            "feedbackPt": "Ela pediu justamente sem petisco extra.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Got it. I'll follow your rules.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Got it\" é \"entendi\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "If she hides under the bed, don't panic.",
+        "translationPt": "Se ela se esconder embaixo da cama, não se desespere.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Okay, I'll hidden with her.",
+            "correct": false,
+            "feedbackPt": "Depois de \"I'll\" o verbo fica na forma base.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Okay, I'll just give her space.",
+            "correct": true,
+            "feedbackPt": "Muito bom! \"Give space\" é deixar quieta.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Okay, I'll panic then.",
+            "correct": false,
+            "feedbackPt": "Ela pediu exatamente o contrário.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Oh, and the vet's number is on the fridge.",
+        "translationPt": "Ah, e o número do veterinário está na geladeira.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Perfect. Enjoy your trip!",
+            "correct": true,
+            "feedbackPt": "Ótimo! Fecha a conversa desejando boa viagem.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Perfect, the fridge is a vet.",
+            "correct": false,
+            "feedbackPt": "O número está na geladeira; ela não é veterinária.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Perfect. Good voyage for you!",
+            "correct": false,
+            "feedbackPt": "\"Voyage\" soa antigo; use \"have a good trip\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "vet",
+        "litter box",
+        "treats",
+        "scratch"
+      ],
+      "answer": "vet"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v4",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "She only gets two ___. (petiscos)",
+      "options": [
+        "treats",
+        "litter box",
+        "hide",
+        "feed"
+      ],
+      "answer": "treats"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "vet",
+        "litter box",
+        "feed",
+        "hide"
+      ],
+      "answer": "feed"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The ___ is in the bathroom. (caixa de areia)",
+      "options": [
+        "scratch",
+        "litter box",
+        "treats",
+        "vet"
+      ],
+      "answer": "litter box"
+    }
+  ]
+}

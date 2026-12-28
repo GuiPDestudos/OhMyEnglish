@@ -1,0 +1,259 @@
+{
+  "id": "study-14",
+  "trackId": "study",
+  "order": 14,
+  "title": "Running late",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "running late",
+      "meaningPt": "atrasado, chegando tarde",
+      "emoji": "🏃‍♂️",
+      "imageQuery": "young man running with a backpack",
+      "example": "I'm running late again."
+    },
+    {
+      "id": "v2",
+      "term": "overslept",
+      "meaningPt": "dormi demais, perdi a hora",
+      "emoji": "😴",
+      "imageQuery": "person asleep while the sun shines through the window",
+      "example": "Sorry, I overslept."
+    },
+    {
+      "id": "v3",
+      "term": "sneak in",
+      "meaningPt": "entrar de fininho",
+      "emoji": "🤫",
+      "imageQuery": "student quietly opening a classroom door",
+      "example": "Try to sneak in through the back."
+    },
+    {
+      "id": "v4",
+      "term": "traffic",
+      "meaningPt": "trânsito",
+      "emoji": "🚗",
+      "imageQuery": "cars stuck in a traffic jam",
+      "example": "The traffic was awful."
+    },
+    {
+      "id": "v5",
+      "term": "alarm",
+      "meaningPt": "despertador",
+      "emoji": "⏰",
+      "imageQuery": "ringing alarm clock on a nightstand",
+      "example": "My alarm didn't go off."
+    },
+    {
+      "id": "v6",
+      "term": "miss out",
+      "meaningPt": "perder (algo bom)",
+      "emoji": "😕",
+      "imageQuery": "person looking through a window at an event",
+      "example": "I don't want to miss out."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Zoe",
+    "characterEmoji": "👱‍♀️",
+    "settingPt": "Zoe liga para você pouco antes da aula.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, class starts in five minutes. Where are you?",
+        "translationPt": "Ei, a aula começa em cinco minutos. Cadê você?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm running late, so I'm jogging in the park.",
+            "correct": false,
+            "feedbackPt": "\"Running late\" é estar atrasado, não é fazer corrida.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm running late. I'm on the bus.",
+            "correct": true,
+            "feedbackPt": "Avisa o atraso e diz onde está. Completo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm late. I'm in the bus.",
+            "correct": false,
+            "feedbackPt": "Em ônibus se usa \"on the bus\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Did your alarm not go off again?",
+        "translationPt": "Seu despertador não tocou de novo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It did, but I overslept.",
+            "correct": true,
+            "feedbackPt": "\"It did, but...\" corrige a ideia sem enrolar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "It touched, but I slept more.",
+            "correct": false,
+            "feedbackPt": "Despertador \"goes off\"; \"touch\" é encostar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "The alarm company is very good.",
+            "correct": false,
+            "feedbackPt": "Ela fala do seu despertador de manhã.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay. I'll save you a seat in the back.",
+        "translationPt": "Tá. Vou guardar um lugar para você no fundo.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Please save money in the bank.",
+            "correct": false,
+            "feedbackPt": "\"Save a seat\" é guardar lugar, não poupar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "You're the best. I'll sneak in.",
+            "correct": true,
+            "feedbackPt": "\"You're the best\" é um agradecimento bem informal.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "You're the best. I'll enter of fine.",
+            "correct": false,
+            "feedbackPt": "\"De fininho\" não se traduz assim; diga \"sneak in\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Hurry up, you don't want to miss out. He's giving a surprise quiz!",
+        "translationPt": "Corre, você não vai querer perder. Ele vai dar um teste surpresa!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Great, I love my surprise party!",
+            "correct": false,
+            "feedbackPt": "Não é festa: é um teste surpresa.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "No way! I'm almost there.",
+            "correct": true,
+            "feedbackPt": "\"No way!\" expressa surpresa na hora.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "No way! I'm almost arrive.",
+            "correct": false,
+            "feedbackPt": "Diga \"I'm almost there\" ou \"I've almost arrived\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "miss out",
+        "traffic",
+        "alarm",
+        "overslept"
+      ],
+      "answer": "overslept"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The ___ was awful. (trânsito)",
+      "options": [
+        "overslept",
+        "alarm",
+        "traffic",
+        "running late"
+      ],
+      "answer": "traffic"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "miss out",
+        "traffic",
+        "running late",
+        "overslept"
+      ],
+      "answer": "running late"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v2",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "My ___ didn't go off. (despertador)",
+      "options": [
+        "alarm",
+        "overslept",
+        "miss out",
+        "running late"
+      ],
+      "answer": "alarm"
+    }
+  ]
+}

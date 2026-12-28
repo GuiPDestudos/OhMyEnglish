@@ -2,10 +2,14 @@ import type { Content } from "../content/loader.js";
 import type { Lesson } from "../content/schema.js";
 import type { Db } from "../db.js";
 
-/** Lição 1 sempre livre; lição N livre se a N-1 da mesma trilha tem pelo menos 1 estrela. */
+/**
+ * A primeira de cada unidade (1, 11, 21...) é sempre livre; a lição N livre se a N-1 da mesma trilha tem
+ * pelo menos 1 estrela.
+ */
 export function isUnlocked(lesson: Lesson, progress: Map<string, number>, content: Content): boolean {
-  if (lesson.order <= 1) return true;
-  const prev = content.lessonsByTrack.get(lesson.trackId)?.find((l) => l.order === lesson.order - 1);
+  if (lesson.order % 10 === 1) return true;
+  // A lista é ordenada e contígua (validado na carga): a anterior está no índice order - 2.
+  const prev = content.lessonsByTrack.get(lesson.trackId)?.[lesson.order - 2];
   if (!prev) return false;
   return (progress.get(prev.id) ?? 0) >= 1;
 }

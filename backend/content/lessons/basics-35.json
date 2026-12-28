@@ -1,0 +1,259 @@
+{
+  "id": "basics-35",
+  "trackId": "basics",
+  "order": 35,
+  "title": "Getting in shape",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in shape",
+      "meaningPt": "em forma",
+      "emoji": "💪",
+      "imageQuery": "fit person jogging in park",
+      "example": "I want to get back in shape."
+    },
+    {
+      "id": "v2",
+      "term": "sore",
+      "meaningPt": "dolorido (músculo)",
+      "emoji": "🤕",
+      "imageQuery": "person rubbing sore leg after workout",
+      "example": "My legs are still sore."
+    },
+    {
+      "id": "v3",
+      "term": "stretch",
+      "meaningPt": "alongar",
+      "emoji": "🤸",
+      "imageQuery": "athlete stretching before exercise",
+      "example": "Always stretch before you run."
+    },
+    {
+      "id": "v4",
+      "term": "out of breath",
+      "meaningPt": "sem fôlego",
+      "emoji": "😮‍💨",
+      "imageQuery": "runner bent over catching breath",
+      "example": "I get out of breath on the stairs."
+    },
+    {
+      "id": "v5",
+      "term": "skip",
+      "meaningPt": "faltar / pular",
+      "emoji": "⏭️",
+      "imageQuery": "empty treadmill in gym",
+      "example": "Try not to skip leg day."
+    },
+    {
+      "id": "v6",
+      "term": "healthy",
+      "meaningPt": "saudável",
+      "emoji": "🥗",
+      "imageQuery": "bowl of fresh salad and fruit",
+      "example": "I'm trying to eat healthy."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Coach Ray",
+    "characterEmoji": "🏃‍♂️",
+    "settingPt": "Você conversa com o instrutor da academia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Welcome! What brings you to the gym?",
+        "translationPt": "Bem-vindo! O que te traz à academia?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I wanna get back in shape.",
+            "correct": true,
+            "feedbackPt": "Isso! Objetivo claro e informal.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I want to stay in form again.",
+            "correct": false,
+            "feedbackPt": "Em forma é \"in shape\", não \"in form\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "My brings are in the bag.",
+            "correct": false,
+            "feedbackPt": "\"What brings you\" pergunta o motivo da visita.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Great goal. When did you last work out?",
+        "translationPt": "Ótima meta. Quando você treinou pela última vez?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Honestly? Since one year ago I did.",
+            "correct": false,
+            "feedbackPt": "Para passado encerrado basta \"a year ago\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Honestly? I work out in the last time.",
+            "correct": false,
+            "feedbackPt": "A frase não informa quando.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Honestly? Like a year ago.",
+            "correct": true,
+            "feedbackPt": "Sincero e natural! \"Like\" é \"tipo\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay, we'll start easy. Any pain anywhere?",
+        "translationPt": "Beleza, vamos começar leve. Sente alguma dor?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "My back is hurting of times.",
+            "correct": false,
+            "feedbackPt": "\"Às vezes\" é \"sometimes\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, anywhere is nice.",
+            "correct": false,
+            "feedbackPt": "Não responde onde dói.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "My back gets sore sometimes.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Informação útil para o treino.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Good to know. Always stretch first, okay?",
+        "translationPt": "Bom saber. Sempre alongue antes, tá?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay, I never stretch first, deal.",
+            "correct": false,
+            "feedbackPt": "Concorda e nega na mesma frase.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure thing. Show me how?",
+            "correct": true,
+            "feedbackPt": "Muito bom! Aceita e pede demonstração.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure. I will enlarge myself.",
+            "correct": false,
+            "feedbackPt": "\"Enlarge\" é aumentar; alongar é \"stretch\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sore",
+        "in shape",
+        "skip",
+        "stretch"
+      ],
+      "answer": "skip"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v3",
+        "v6"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I'm trying to eat ___. (saudável)",
+      "options": [
+        "healthy",
+        "stretch",
+        "out of breath",
+        "skip"
+      ],
+      "answer": "healthy"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "in shape",
+        "sore",
+        "stretch",
+        "healthy"
+      ],
+      "answer": "in shape"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v1",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Always ___ before you run. (alongar)",
+      "options": [
+        "sore",
+        "in shape",
+        "stretch",
+        "skip"
+      ],
+      "answer": "stretch"
+    }
+  ]
+}

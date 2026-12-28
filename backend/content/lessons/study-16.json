@@ -1,0 +1,259 @@
+{
+  "id": "study-16",
+  "trackId": "study",
+  "order": 16,
+  "title": "Missing class",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "absence",
+      "meaningPt": "falta",
+      "emoji": "🚫",
+      "imageQuery": "empty desk in a classroom",
+      "example": "This is my second absence."
+    },
+    {
+      "id": "v2",
+      "term": "sick note",
+      "meaningPt": "atestado médico",
+      "emoji": "🩺",
+      "imageQuery": "doctor writing a medical note",
+      "example": "I have a sick note from the doctor."
+    },
+    {
+      "id": "v3",
+      "term": "attendance",
+      "meaningPt": "presença, chamada",
+      "emoji": "🙋",
+      "imageQuery": "students raising hands during roll call",
+      "example": "Attendance is part of the grade."
+    },
+    {
+      "id": "v4",
+      "term": "skip class",
+      "meaningPt": "matar aula",
+      "emoji": "🛹",
+      "imageQuery": "teenager skateboarding during the day",
+      "example": "I never skip class."
+    },
+    {
+      "id": "v5",
+      "term": "drop by",
+      "meaningPt": "dar uma passada",
+      "emoji": "👋",
+      "imageQuery": "person knocking on an office door",
+      "example": "Drop by after lunch."
+    },
+    {
+      "id": "v6",
+      "term": "fill me in",
+      "meaningPt": "me conta o que perdi",
+      "emoji": "🗣️",
+      "imageQuery": "friend explaining something to another",
+      "example": "Can you fill me in later?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ms. Carter",
+    "characterEmoji": "👩🏿‍🏫",
+    "settingPt": "Você volta à aula depois de ficar doente.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Welcome back! You missed two classes. Is everything okay?",
+        "translationPt": "Bem-vindo de volta! Você perdeu duas aulas. Está tudo bem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I was with flu, but now I'm more good.",
+            "correct": false,
+            "feedbackPt": "O certo é \"had the flu\" e \"better\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I had the flu, but I'm better now.",
+            "correct": true,
+            "feedbackPt": "\"Had the flu\" é o jeito certo de dizer que pegou gripe.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I lost two classes on the bus.",
+            "correct": false,
+            "feedbackPt": "Perder aula é \"miss\", não \"lose\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Glad to hear it. Do you have a sick note?",
+        "translationPt": "Que bom. Você tem atestado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, here it is.",
+            "correct": true,
+            "feedbackPt": "Curto e certeiro para entregar um documento.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, here is it.",
+            "correct": false,
+            "feedbackPt": "Com pronome a ordem é \"here it is\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I write music notes when I'm sick.",
+            "correct": false,
+            "feedbackPt": "\"Sick note\" é atestado médico.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Good. I'll fix your attendance. Ask a classmate to share their notes.",
+        "translationPt": "Ótimo. Vou arrumar sua presença. Peça as anotações a um colega.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Ana's notes? I never skip lunch.",
+            "correct": false,
+            "feedbackPt": "Falar de almoço não responde ao combinado.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I will. Ana said she'd fill me in.",
+            "correct": true,
+            "feedbackPt": "\"Fill me in\" é \"me atualizar\". Excelente.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I will. Ana said she'd fulfill me.",
+            "correct": false,
+            "feedbackPt": "\"Fulfill\" é cumprir ou realizar; aqui é \"fill me in\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Great. Drop by my office if you have questions.",
+        "translationPt": "Ótimo. Passe na minha sala se tiver dúvidas.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks, I really appreciate it.",
+            "correct": true,
+            "feedbackPt": "\"I appreciate it\" é um obrigado caprichado e natural.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks, I will drop your office.",
+            "correct": false,
+            "feedbackPt": "\"Drop your office\" seria derrubar a sala; diga \"drop by\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "No, I don't drop things.",
+            "correct": false,
+            "feedbackPt": "\"Drop by\" é dar uma passada, não deixar cair.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "skip class",
+        "sick note",
+        "attendance",
+        "fill me in"
+      ],
+      "answer": "fill me in"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v5",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "___ after lunch. (dar uma passada)",
+      "options": [
+        "absence",
+        "skip class",
+        "drop by",
+        "attendance"
+      ],
+      "answer": "drop by"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "skip class",
+        "drop by",
+        "sick note",
+        "attendance"
+      ],
+      "answer": "skip class"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v6",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "___ is part of the grade. (presença, chamada)",
+      "options": [
+        "skip class",
+        "attendance",
+        "sick note",
+        "fill me in"
+      ],
+      "answer": "attendance"
+    }
+  ]
+}

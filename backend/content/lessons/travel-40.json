@@ -1,0 +1,176 @@
+{
+  "id": "travel-40",
+  "trackId": "travel",
+  "order": 40,
+  "title": "Talk: At the clinic",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "nurse",
+      "meaningPt": "enfermeiro(a)",
+      "emoji": "👩‍⚕️",
+      "imageQuery": "nurse in scrubs smiling",
+      "example": "The nurse will see you."
+    },
+    {
+      "id": "v2",
+      "term": "headache",
+      "meaningPt": "dor de cabeça",
+      "emoji": "🤕",
+      "imageQuery": "person holding forehead in pain",
+      "example": "I have a headache."
+    },
+    {
+      "id": "v3",
+      "term": "stomachache",
+      "meaningPt": "dor de barriga",
+      "emoji": "🤢",
+      "imageQuery": "person holding their stomach",
+      "example": "I've had a stomachache all day."
+    },
+    {
+      "id": "v4",
+      "term": "medicine",
+      "meaningPt": "remédio",
+      "emoji": "🧪",
+      "imageQuery": "bottle of syrup and pills",
+      "example": "Take this medicine."
+    },
+    {
+      "id": "v5",
+      "term": "symptoms",
+      "meaningPt": "sintomas",
+      "emoji": "🩺",
+      "imageQuery": "stethoscope on a medical chart",
+      "example": "What are your symptoms?"
+    },
+    {
+      "id": "v6",
+      "term": "feel better",
+      "meaningPt": "melhorar",
+      "emoji": "🙂",
+      "imageQuery": "smiling person recovering in bed",
+      "example": "I hope you feel better."
+    }
+  ],
+  "conversation": {
+    "characterName": "Nurse Amy",
+    "characterEmoji": "👩‍⚕️",
+    "settingPt": "Na triagem de uma clínica, a enfermeira faz perguntas.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi there. What brings you in today?",
+        "translationPt": "Olá. O que te traz aqui hoje?",
+        "goalPt": "Diga que está com dor de barriga.",
+        "hint": "I have a...",
+        "answers": [
+          "I have a stomachache",
+          "I've got a stomachache",
+          "My stomach hurts",
+          "My stomach is hurting",
+          "I've had a stomachache"
+        ],
+        "feedbackPt": "\"My stomach hurts\" é igualmente natural."
+      },
+      {
+        "id": "t2",
+        "text": "Sorry to hear that. When did it start?",
+        "translationPt": "Que chato. Quando começou?",
+        "goalPt": "Diga que começou ontem à noite.",
+        "hint": "It started...",
+        "answers": [
+          "It started last night",
+          "Last night",
+          "It began last night",
+          "Since last night",
+          "I've had it since last night",
+          "It started yesterday evening"
+        ],
+        "feedbackPt": "\"Last night\" é \"ontem à noite\"."
+      },
+      {
+        "id": "t3",
+        "text": "Any other symptoms? Fever, headache?",
+        "translationPt": "Algum outro sintoma? Febre, dor de cabeça?",
+        "goalPt": "Diga que só dor de cabeça, sem febre.",
+        "hint": "Just a...",
+        "answers": [
+          "Just a headache, no fever",
+          "Just a headache",
+          "Just a headache, but no fever",
+          "I have a headache, but no fever",
+          "I've got a headache, but no fever",
+          "No fever, just a headache",
+          "Only a headache, no fever",
+          "Only a headache"
+        ],
+        "feedbackPt": "\"No fever, just a headache\" resume tudo."
+      },
+      {
+        "id": "t4",
+        "text": "Okay. Are you taking any medicine right now?",
+        "translationPt": "Certo. Está tomando algum remédio agora?",
+        "goalPt": "Diga que não está tomando nada.",
+        "hint": "No, I'm not...",
+        "answers": [
+          "No, I'm not",
+          "No, I'm not taking anything",
+          "I'm not taking anything",
+          "No, I'm not taking any medicine",
+          "I'm not taking any medicine",
+          "No, nothing",
+          "Nothing",
+          "No, not right now",
+          "Not right now"
+        ],
+        "feedbackPt": "\"Not right now\" é uma ótima resposta curta."
+      },
+      {
+        "id": "t5",
+        "text": "Alright, the doctor will be with you soon. Hope you feel better!",
+        "translationPt": "Certo, o médico já vem. Melhoras!",
+        "goalPt": "Agradeça e diga que ela é muito gentil.",
+        "hint": "Thank you, you're...",
+        "answers": [
+          "Thank you. You're so kind",
+          "Thank you. You're so nice",
+          "Thank you. You're very kind",
+          "Thank you. You're very nice",
+          "Thanks. You're so kind",
+          "Thanks. You're so nice",
+          "Thanks. You're very kind",
+          "Thanks. You're very nice",
+          "Thank you. That's so kind of you",
+          "Thank you. That's so nice of you",
+          "Thank you. That's very kind of you",
+          "Thank you. That's very nice of you",
+          "Thanks. That's so kind of you",
+          "Thanks. That's so nice of you",
+          "Thanks. That's very kind of you",
+          "Thanks. That's very nice of you",
+          "Aw, thank you, you're so kind",
+          "Aw, thank you, you're very kind",
+          "Aw, thank you you're so kind",
+          "Aw, thank you you're very kind",
+          "Thank you, you're so kind",
+          "Thank you, you're very kind",
+          "Thank you you're so kind",
+          "Thank you you're very kind",
+          "Aw, thanks, you're really kind",
+          "Aw, thanks, you're really nice",
+          "Aw, thanks you're really kind",
+          "Aw, thanks you're really nice",
+          "Thanks, you're really kind",
+          "Thanks, you're really nice",
+          "Thanks you're really kind",
+          "Thanks you're really nice"
+        ],
+        "feedbackPt": "\"You're so kind\" é um agradecimento caloroso."
+      }
+    ]
+  }
+}

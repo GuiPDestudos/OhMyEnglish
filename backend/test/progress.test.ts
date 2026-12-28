@@ -16,11 +16,18 @@ afterEach(async () => {
   await app.close();
 });
 
+const total = (trackId: string) => app.content.lessonsByTrack.get(trackId)!.length;
 const auth = (t = token) => ({ authorization: `Bearer ${t}` });
+
+function standard(lessonId: string) {
+  const lesson = app.content.lessons.get(lessonId)!;
+  if (lesson.kind !== "standard") throw new Error(`${lessonId} não é standard`);
+  return lesson;
+}
 
 /** Respostas certas com `wrong` questões erradas no fim. */
 function answersFor(lessonId: string, wrong = 0): Record<string, string> {
-  const lesson = app.content.lessons.get(lessonId)!;
+  const lesson = standard(lessonId);
   const out: Record<string, string> = {};
   lesson.quiz.forEach((q, i) => {
     out[q.id] = i >= lesson.quiz.length - wrong ? "__errado__" : q.answer;
@@ -41,7 +48,7 @@ describe("POST /lessons/:id/complete", () => {
     const res = await complete("basics-01", answersFor("basics-01"));
     expect(res.statusCode).toBe(200);
     expect(res.json().result).toEqual({
-      correct: 5, total: 5, stars: 3, xpEarned: 65, totalXp: 65, streak: 1, unlockedLessonId: "basics-02",
+      correct: 5, total: 5, stars: 3, xpEarned: 65, totalXp: 65, streak: 1, unlockedLessonId: "basics-02", dailyXp: 65, dailyGoal: 100,
     });
   });
 
@@ -117,7 +124,7 @@ describe("POST /lessons/:id/complete", () => {
   });
 
   it("respostas a questões inexistentes são ignoradas e questão sem resposta conta errada", async () => {
-    const lesson = app.content.lessons.get("basics-01")!;
+    const lesson = standard("basics-01");
     const answers: Record<string, string> = { q99: "hey", __proto__x: "y" };
     for (const q of lesson.quiz.slice(0, 4)) answers[q.id] = q.answer; // q5 sem resposta
     const res = await complete("basics-01", answers);
@@ -136,7 +143,7 @@ describe("POST /lessons/:id/complete", () => {
   });
 
   it("resposta correta no id errado de questão não pontua", async () => {
-    const lesson = app.content.lessons.get("basics-01")!;
+    const lesson = standard("basics-01");
     const answers = Object.fromEntries(lesson.quiz.map((q) => [q.id, lesson.quiz[0]!.answer]));
     const res = await complete("basics-01", answers);
     expect(res.json().result.correct).toBeLessThanOrEqual(2);
@@ -192,7 +199,7 @@ describe("GET /me/progress", () => {
     const b = res.json();
     expect(b).toMatchObject({ xp: 0, streak: 0, lessonsCompleted: 0 });
     expect(b.tracks).toHaveLength(5);
-    expect(b.tracks[0]).toEqual({ trackId: "basics", completed: 0, total: 2 });
+    expect(b.tracks[0]).toEqual({ trackId: "basics", completed: 0, total: total("basics") });
   });
 
   it("reflete xp, lessonsCompleted (bestStars>=1) e progresso por trilha", async () => {
@@ -202,8 +209,8 @@ describe("GET /me/progress", () => {
     expect(b.xp).toBe(65);
     expect(b.streak).toBe(1);
     expect(b.lessonsCompleted).toBe(1);
-    expect(b.tracks.find((t: { trackId: string }) => t.trackId === "basics")).toEqual({ trackId: "basics", completed: 1, total: 2 });
-    expect(b.tracks.find((t: { trackId: string }) => t.trackId === "tech")).toEqual({ trackId: "tech", completed: 0, total: 2 });
+    expect(b.tracks.find((t: { trackId: string }) => t.trackId === "basics")).toEqual({ trackId: "basics", completed: 1, total: total("basics") });
+    expect(b.tracks.find((t: { trackId: string }) => t.trackId === "tech")).toEqual({ trackId: "tech", completed: 0, total: total("tech") });
   });
 
   it("e GET /me mostra o mesmo xp/streak", async () => {

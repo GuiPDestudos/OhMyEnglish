@@ -1,0 +1,259 @@
+{
+  "id": "tech-28",
+  "trackId": "tech",
+  "order": 28,
+  "title": "Too many alerts",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "alert",
+      "meaningPt": "alerta automático",
+      "emoji": "⏰",
+      "imageQuery": "ringing red alarm clock",
+      "example": "I got an alert at midnight."
+    },
+    {
+      "id": "v2",
+      "term": "false alarm",
+      "meaningPt": "alarme falso",
+      "emoji": "🤡",
+      "imageQuery": "clown with a surprised face",
+      "example": "It was just a false alarm."
+    },
+    {
+      "id": "v3",
+      "term": "noisy",
+      "meaningPt": "barulhento, que dispara demais",
+      "emoji": "📣",
+      "imageQuery": "loud megaphone",
+      "example": "This monitor is too noisy."
+    },
+    {
+      "id": "v4",
+      "term": "threshold",
+      "meaningPt": "limite que dispara o aviso",
+      "emoji": "🚪",
+      "imageQuery": "doorway step of a house",
+      "example": "Let's raise the threshold."
+    },
+    {
+      "id": "v5",
+      "term": "dashboard",
+      "meaningPt": "painel com gráficos",
+      "emoji": "🎛️",
+      "imageQuery": "control panel with many gauges",
+      "example": "The dashboard looks normal."
+    },
+    {
+      "id": "v6",
+      "term": "spike",
+      "meaningPt": "pico repentino",
+      "emoji": "⛰️",
+      "imageQuery": "sharp mountain peak",
+      "example": "There was a spike in traffic."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Nadia",
+    "characterEmoji": "🧕",
+    "settingPt": "A Nadia está cansada de receber avisos sem motivo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "My phone buzzed ten times last night. Did yours?",
+        "translationPt": "Meu celular vibrou dez vezes ontem à noite. O seu também?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, mine did ten buzz.",
+            "correct": false,
+            "feedbackPt": "Frase quebrada: \"mine did too\" resolveria.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, and every single one was a false alarm.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Concorda e traz o fato.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "My phone is blue and new.",
+            "correct": false,
+            "feedbackPt": "Não diz se ele também tocou.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Same here. What's triggering all of them?",
+        "translationPt": "Aqui também. O que está disparando todos?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "The disk monitor. It's way too noisy.",
+            "correct": true,
+            "feedbackPt": "Isso! Aponta a origem com clareza.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "My neighbor's dog, probably.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre os alertas do sistema.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "The disk monitor. It's very noise.",
+            "correct": false,
+            "feedbackPt": "\"Noise\" é substantivo; o adjetivo é \"noisy\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Right. Should we just turn it off?",
+        "translationPt": "Pois é. Desligamos de vez?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'd rather to raise the threshold.",
+            "correct": false,
+            "feedbackPt": "Depois de \"I'd rather\" não se usa \"to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Turn off everything, alerts are useless.",
+            "correct": false,
+            "feedbackPt": "Sem alertas, um problema real passaria despercebido.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'd rather raise the threshold than turn it off.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Ajustar é mais seguro que desligar.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Fair. What number would you pick?",
+        "translationPt": "Justo. Que número você escolheria?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I pick my favorite number, seven.",
+            "correct": false,
+            "feedbackPt": "O limite precisa vir dos dados, não do gosto.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Let's look at the dashboard and see the normal spikes.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Escolher o limite com base nos dados.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Let's see the normals spikes.",
+            "correct": false,
+            "feedbackPt": "Adjetivo não vai para o plural: \"normal spikes\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "false alarm",
+        "spike",
+        "alert",
+        "dashboard"
+      ],
+      "answer": "dashboard"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v2",
+        "v5"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "It was just a ___. (alarme falso)",
+      "options": [
+        "spike",
+        "noisy",
+        "false alarm",
+        "threshold"
+      ],
+      "answer": "false alarm"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "false alarm",
+        "threshold",
+        "dashboard",
+        "spike"
+      ],
+      "answer": "threshold"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "There was a ___ in traffic. (pico repentino)",
+      "options": [
+        "noisy",
+        "dashboard",
+        "spike",
+        "alert"
+      ],
+      "answer": "spike"
+    }
+  ]
+}

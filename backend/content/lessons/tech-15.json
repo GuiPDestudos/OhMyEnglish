@@ -1,0 +1,259 @@
+{
+  "id": "tech-15",
+  "trackId": "tech",
+  "order": 15,
+  "title": "Refactoring old code",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "refactor",
+      "meaningPt": "reorganizar o código sem mudar o que faz",
+      "emoji": "♻️",
+      "imageQuery": "recycling symbol on a bin",
+      "example": "I want to refactor this module."
+    },
+    {
+      "id": "v2",
+      "term": "legacy code",
+      "meaningPt": "código antigo herdado",
+      "emoji": "🏚️",
+      "imageQuery": "old abandoned wooden house",
+      "example": "Nobody likes to touch the legacy code."
+    },
+    {
+      "id": "v3",
+      "term": "spaghetti",
+      "meaningPt": "código todo embolado",
+      "emoji": "🍝",
+      "imageQuery": "plate of spaghetti",
+      "example": "This class is pure spaghetti."
+    },
+    {
+      "id": "v4",
+      "term": "duplicate",
+      "meaningPt": "repetido, duplicado",
+      "emoji": "👯",
+      "imageQuery": "identical twins standing together",
+      "example": "There's a lot of duplicate logic here."
+    },
+    {
+      "id": "v5",
+      "term": "tech debt",
+      "meaningPt": "dívida técnica",
+      "emoji": "💳",
+      "imageQuery": "credit card and unpaid bills",
+      "example": "We keep adding tech debt."
+    },
+    {
+      "id": "v6",
+      "term": "behavior",
+      "meaningPt": "comportamento",
+      "emoji": "🐕",
+      "imageQuery": "dog obeying a command",
+      "example": "The behavior should stay the same."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sofia",
+    "characterEmoji": "👩‍💻",
+    "settingPt": "A Sofia mostra um arquivo antigo que ninguém quer tocar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Look at this file. It's two thousand lines. What do you think?",
+        "translationPt": "Olha esse arquivo. São duas mil linhas. O que acha?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Wow, I love to eat spaghetti.",
+            "correct": false,
+            "feedbackPt": "Ela mostra um código, e \"spaghetti\" aqui não é comida.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I think yes.",
+            "correct": false,
+            "feedbackPt": "\"What do you think\" pede opinião, não sim.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Wow, that's some serious spaghetti.",
+            "correct": true,
+            "feedbackPt": "Divertido e natural para código bagunçado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Right? I want to refactor it. Where would you start?",
+        "translationPt": "Né? Quero refatorar. Por onde você começaria?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'd delete the whole file first.",
+            "correct": false,
+            "feedbackPt": "Apagar código em uso quebraria o sistema.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I would start for the beginning of nothing.",
+            "correct": false,
+            "feedbackPt": "\"Start for\" está errado, e a frase não diz nada.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I'd write some tests first, just to be safe.",
+            "correct": true,
+            "feedbackPt": "Muito bom! Testes antes de mexer é a regra de ouro.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Smart. There's also a lot of duplicate code.",
+        "translationPt": "Esperto. Também tem muito código repetido.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "We can move it into one shared function.",
+            "correct": true,
+            "feedbackPt": "Isso! Juntar a repetição num só lugar.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "We can duplicate it more.",
+            "correct": false,
+            "feedbackPt": "Isso aumentaria o problema que ela apontou.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "We can to move it for a function.",
+            "correct": false,
+            "feedbackPt": "Depois de \"can\" não há \"to\", e o certo é \"into\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "And the users? Will they notice anything?",
+        "translationPt": "E os usuários? Vão perceber algo?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "They shouldn't. The comportment is equal.",
+            "correct": false,
+            "feedbackPt": "\"Comportment\" soa antiquado; diga \"behavior\" e \"the same\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "They shouldn't. The behavior stays exactly the same.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Essa é a definição de refatorar.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, everything will be different for them.",
+            "correct": false,
+            "feedbackPt": "Refatorar não muda o que o usuário vê.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "tech debt",
+        "spaghetti",
+        "legacy code",
+        "behavior"
+      ],
+      "answer": "legacy code"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v2",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "We keep adding ___. (dívida técnica)",
+      "options": [
+        "refactor",
+        "behavior",
+        "legacy code",
+        "tech debt"
+      ],
+      "answer": "tech debt"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "behavior",
+        "spaghetti",
+        "duplicate",
+        "tech debt"
+      ],
+      "answer": "duplicate"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v5",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "The ___ should stay the same. (comportamento)",
+      "options": [
+        "duplicate",
+        "tech debt",
+        "spaghetti",
+        "behavior"
+      ],
+      "answer": "behavior"
+    }
+  ]
+}

@@ -1,0 +1,1264 @@
+[
+{
+ "order": 11,
+ "title": "Running late",
+ "level": 1,
+ "vocab": [
+  [
+   "overslept",
+   "perdi a hora",
+   "😴",
+   "person waking up in panic",
+   "I totally overslept this morning."
+  ],
+  [
+   "alarm",
+   "despertador",
+   "⏰",
+   "ringing alarm clock on nightstand",
+   "My alarm didn't go off."
+  ],
+  [
+   "in a hurry",
+   "com pressa",
+   "🏃",
+   "person rushing out of the house",
+   "I can't talk, I'm in a hurry."
+  ],
+  [
+   "skip breakfast",
+   "pular o café da manhã",
+   "🥐",
+   "person leaving untouched breakfast",
+   "I usually skip breakfast on weekdays."
+  ],
+  [
+   "keys",
+   "chaves",
+   "🔑",
+   "bunch of house keys",
+   "Have you seen my keys?"
+  ],
+  [
+   "grab",
+   "pegar rapidinho",
+   "🫳",
+   "hand grabbing a banana",
+   "Let me grab my jacket."
+  ]
+ ],
+ "scene": [
+  "Leo",
+  "👱",
+  "Seu colega de casa te vê correndo de manhã."
+ ],
+ "turns": [
+  {
+   "text": "Whoa, why are you running around?",
+   "pt": "Nossa, por que você está correndo pra todo lado?",
+   "ok": [
+    "I overslept! I'm in a hurry.",
+    "Isso! Motivo e urgência em duas frases curtas."
+   ],
+   "bad": [
+    [
+     "I slept over!",
+     "\"Sleep over\" é dormir na casa de alguém; perder a hora é \"oversleep\"."
+    ],
+    [
+     "I am with hurry.",
+     "Pressa em inglês é \"in a hurry\"."
+    ]
+   ]
+  },
+  {
+   "text": "Didn't your alarm go off?",
+   "pt": "Seu despertador não tocou?",
+   "ok": [
+    "Nope, I forgot to set it.",
+    "Perfeito! \"Set the alarm\" é programar o despertador."
+   ],
+   "bad": [
+    [
+     "Nope, it didn't played.",
+     "Depois de \"didn't\" não vai passado, e alarme não \"play\"."
+    ],
+    [
+     "Yes, I am alarmed.",
+     "\"Alarmed\" é assustado; a pergunta é sobre o despertador."
+    ]
+   ]
+  },
+  {
+   "text": "Want some eggs before you go?",
+   "pt": "Quer uns ovos antes de sair?",
+   "ok": [
+    "No time. I'll just grab a banana.",
+    "Ótimo! \"Grab\" é pegar algo rapidinho."
+   ],
+   "bad": [
+    [
+     "No, thank you, I shall dine later.",
+     "Dramático e formal demais para a cozinha de casa."
+    ],
+    [
+     "No, I have not time.",
+     "O certo é \"I don't have time\" ou só \"no time\"."
+    ]
+   ]
+  },
+  {
+   "text": "Okay. Uh, aren't you forgetting something?",
+   "pt": "Tá bom. Ué, não está esquecendo nada?",
+   "ok": [
+    "Oh no, my keys! Where are they?",
+    "Natural! Chave é plural quando é o molho: \"they\"."
+   ],
+   "bad": [
+    [
+     "Oh, my key's where is?",
+     "Em pergunta o \"where\" vem na frente: \"where are my keys?\"."
+    ],
+    [
+     "No, I never forget to eat.",
+     "Ele fala de algo que você vai levar, e você ainda está atrasado."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 12,
+ "title": "Who's doing the dishes?",
+ "level": 1,
+ "vocab": [
+  [
+   "chores",
+   "tarefas de casa",
+   "🧹",
+   "people cleaning a house together",
+   "We need to split the chores."
+  ],
+  [
+   "do the dishes",
+   "lavar a louça",
+   "🍽️",
+   "hands washing plates in sink",
+   "I'll do the dishes tonight."
+  ],
+  [
+   "laundry",
+   "roupa para lavar",
+   "🧺",
+   "basket full of dirty clothes",
+   "My laundry is piling up."
+  ],
+  [
+   "take out the trash",
+   "levar o lixo pra fora",
+   "🗑️",
+   "person carrying a garbage bag",
+   "Don't forget to take out the trash."
+  ],
+  [
+   "mess",
+   "bagunça",
+   "🌪️",
+   "very messy living room",
+   "The living room is a mess."
+  ],
+  [
+   "vacuum",
+   "passar aspirador",
+   "🌀",
+   "person vacuuming a carpet",
+   "I can vacuum on Saturdays."
+  ]
+ ],
+ "scene": [
+  "Carmen",
+  "👩🏻",
+  "Sua colega de casa quer dividir as tarefas."
+ ],
+ "turns": [
+  {
+   "text": "Dude, this kitchen is a mess.",
+   "pt": "Cara, essa cozinha está uma bagunça.",
+   "ok": [
+    "Yeah, sorry. I'll do the dishes.",
+    "Isso! Reconhece e já se oferece."
+   ],
+   "bad": [
+    [
+     "Yeah, sorry. I'll make the dishes.",
+     "\"Make the dishes\" seria cozinhar pratos; lavar é \"do the dishes\"."
+    ],
+    [
+     "Thank you, I love it too.",
+     "Ela está reclamando, não elogiando."
+    ]
+   ]
+  },
+  {
+   "text": "Cool. Can we split the chores, though?",
+   "pt": "Beleza. Mas podemos dividir as tarefas?",
+   "ok": [
+    "Sure. What do you hate the most?",
+    "Boa! Perguntar o que a pessoa odeia ajuda a negociar."
+   ],
+   "bad": [
+    [
+     "Sure, let's divide the homeworks.",
+     "\"Homework\" é lição de casa e não tem plural."
+    ],
+    [
+     "No worries, the kitchen is big.",
+     "Isso ignora o pedido de dividir as tarefas."
+    ]
+   ]
+  },
+  {
+   "text": "Honestly? I can't stand doing laundry.",
+   "pt": "Sinceramente? Não suporto lavar roupa.",
+   "ok": [
+    "Then I'll do it, and you vacuum.",
+    "Ótimo! Proposta de troca clara."
+   ],
+   "bad": [
+    [
+     "Then I wash, and you pass the vacuum.",
+     "\"Pass the vacuum\" é entregar o aspirador; o verbo é \"vacuum\"."
+    ],
+    [
+     "I also can't stand you.",
+     "Ofensivo: \"can't stand you\" é não suportar a pessoa."
+    ]
+   ]
+  },
+  {
+   "text": "Deal. And the trash?",
+   "pt": "Fechado. E o lixo?",
+   "ok": [
+    "We can take turns taking it out.",
+    "Natural! \"Take turns\" é revezar."
+   ],
+   "bad": [
+    [
+     "We can turn the trash.",
+     "Isso é virar o lixo; revezar é \"take turns\"."
+    ],
+    [
+     "The trash is very good, thanks.",
+     "A pergunta é quem leva o lixo, não se ele é bom."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 13,
+ "title": "Crazy weather",
+ "level": 1,
+ "vocab": [
+  [
+   "pouring",
+   "chovendo muito",
+   "🌧️",
+   "heavy rain on a street",
+   "It's pouring out there right now."
+  ],
+  [
+   "freezing",
+   "um gelo / muito frio",
+   "🥶",
+   "person shivering in winter coat",
+   "I'm freezing without my jacket."
+  ],
+  [
+   "chilly",
+   "friozinho",
+   "🍃",
+   "person wearing sweater on windy day",
+   "It gets chilly after sunset."
+  ],
+  [
+   "muggy",
+   "abafado",
+   "🥵",
+   "sweating person on humid day",
+   "It's so muggy this afternoon."
+  ],
+  [
+   "forecast",
+   "previsão do tempo",
+   "📺",
+   "weather forecast on television",
+   "The forecast says sunshine tomorrow."
+  ],
+  [
+   "umbrella",
+   "guarda-chuva",
+   "☂️",
+   "colorful open umbrella",
+   "Take an umbrella with you."
+  ]
+ ],
+ "scene": [
+  "Mr. Ellis",
+  "👴",
+  "No portão, o vizinho comenta o tempo."
+ ],
+ "turns": [
+  {
+   "text": "Some weather we're having, huh?",
+   "pt": "Que tempo, hein?",
+   "ok": [
+    "I know, it's pouring!",
+    "Isso! Concordar é a regra no papo sobre o tempo."
+   ],
+   "bad": [
+    [
+     "I know, is raining very much strong.",
+     "Falta o \"it\" e a ordem está errada: \"it's pouring\"."
+    ],
+    [
+     "Yes, we have weather.",
+     "Não acrescenta nada e soa estranho."
+    ]
+   ]
+  },
+  {
+   "text": "This morning it was so muggy.",
+   "pt": "De manhã estava tão abafado.",
+   "ok": [
+    "Right? And now it's chilly.",
+    "Boa! \"Right?\" funciona como \"né?\"."
+   ],
+   "bad": [
+    [
+     "Right? And now is making cold.",
+     "Frio não se \"faz\" em inglês: \"it's cold\"."
+    ],
+    [
+     "Right? I am a muggy person.",
+     "\"Muggy\" descreve o clima, não uma pessoa."
+    ]
+   ]
+  },
+  {
+   "text": "Did you catch the forecast?",
+   "pt": "Você viu a previsão?",
+   "ok": [
+    "Yeah, more rain all week.",
+    "Perfeito! Curto e informativo."
+   ],
+   "bad": [
+    [
+     "No, I didn't caught any fish.",
+     "\"Catch\" aqui é ver ou ouvir, e não se usa \"caught\" após \"didn't\"."
+    ],
+    [
+     "Yes, the forecast will rain.",
+     "A previsão não chove: diga \"it says rain\"."
+    ]
+   ]
+  },
+  {
+   "text": "Well, you'd better take an umbrella.",
+   "pt": "Bom, é melhor levar um guarda-chuva.",
+   "ok": [
+    "Good call. I almost forgot it.",
+    "Natural! \"Good call\" é \"boa ideia\"."
+   ],
+   "bad": [
+    [
+     "Good call. I will telephone you.",
+     "\"Good call\" é elogio ao conselho, não ligação."
+    ],
+    [
+     "No, the umbrella takes me.",
+     "Não faz sentido: quem leva é você."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 14,
+ "title": "Can I borrow that?",
+ "level": 1,
+ "vocab": [
+  [
+   "borrow",
+   "pegar emprestado",
+   "🤲",
+   "person receiving a borrowed item",
+   "Can I borrow your pen?"
+  ],
+  [
+   "lend",
+   "emprestar",
+   "🫴",
+   "neighbor handing over an object",
+   "Could you lend me a few chairs?"
+  ],
+  [
+   "ladder",
+   "escada de mão",
+   "🪜",
+   "metal ladder against a wall",
+   "I need a ladder for the lamp."
+  ],
+  [
+   "just moved in",
+   "acabei de me mudar",
+   "📦",
+   "moving boxes in empty room",
+   "We just moved in last week."
+  ],
+  [
+   "next door",
+   "na casa ao lado",
+   "🏠",
+   "two neighboring house doors",
+   "The family next door is lovely."
+  ],
+  [
+   "give back",
+   "devolver",
+   "↩",
+   "person returning a borrowed tool",
+   "I'll give back the drill tonight."
+  ]
+ ],
+ "scene": [
+  "Sofia",
+  "👩‍🦱",
+  "Sua nova vizinha bate na porta."
+ ],
+ "turns": [
+  {
+   "text": "Hi! I'm Sofia, I just moved in next door.",
+   "pt": "Oi! Sou a Sofia, acabei de me mudar pra casa ao lado.",
+   "ok": [
+    "Oh, welcome to the building!",
+    "Isso! \"Welcome to...\" é uma ótima recepção."
+   ],
+   "bad": [
+    [
+     "Oh, you're welcome!",
+     "\"You're welcome\" é \"de nada\", não \"bem-vinda\"."
+    ],
+    [
+     "Oh, I'm sorry to hear that.",
+     "Mudança não é má notícia."
+    ]
+   ]
+  },
+  {
+   "text": "Thanks. Could I borrow a ladder?",
+   "pt": "Obrigada. Posso pegar uma escada emprestada?",
+   "ok": [
+    "Sure, I have one in the closet.",
+    "Perfeito! \"One\" substitui \"ladder\"."
+   ],
+   "bad": [
+    [
+     "Sure, I can borrow you one.",
+     "Quem empresta usa \"lend\"; \"borrow\" é pegar."
+    ],
+    [
+     "Sure, the stairs are over there.",
+     "\"Stairs\" é escada fixa; ela quer a \"ladder\"."
+    ]
+   ]
+  },
+  {
+   "text": "Awesome. I'll give it back tonight.",
+   "pt": "Ótimo. Devolvo hoje à noite.",
+   "ok": [
+    "No rush. Keep it as long as you need.",
+    "Gentil! \"No rush\" quer dizer sem pressa."
+   ],
+   "bad": [
+    [
+     "No rush. You can devolve it Monday.",
+     "Falso amigo: devolver é \"give back\" ou \"return\"."
+    ],
+    [
+     "No, give me back now.",
+     "Contraditório e grosseiro depois de emprestar."
+    ]
+   ]
+  },
+  {
+   "text": "You're a lifesaver. Need anything from me?",
+   "pt": "Você salvou meu dia. Precisa de algo de mim?",
+   "ok": [
+    "Just some coffee one of these days.",
+    "Charmoso! Transforma o favor num convite."
+   ],
+   "bad": [
+    [
+     "Yes, I need of your money.",
+     "\"Need\" não leva \"of\", e o pedido é estranho."
+    ],
+    [
+     "I save lives on Mondays.",
+     "\"Lifesaver\" é figurado; ela só está agradecendo."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 15,
+ "title": "Rough night",
+ "level": 1,
+ "vocab": [
+  [
+   "sleepy",
+   "com sono",
+   "🥱",
+   "person yawning at desk",
+   "I get sleepy after lunch."
+  ],
+  [
+   "stayed up",
+   "fiquei acordado até tarde",
+   "🌙",
+   "person awake late with phone",
+   "I stayed up way too late."
+  ],
+  [
+   "nap",
+   "cochilo",
+   "🛋️",
+   "person napping on a couch",
+   "A short nap always helps."
+  ],
+  [
+   "snore",
+   "roncar",
+   "🔈",
+   "man sleeping with open mouth",
+   "Some people snore really badly."
+  ],
+  [
+   "tossing and turning",
+   "rolando na cama",
+   "🔄",
+   "restless person in bed",
+   "I was tossing and turning all night."
+  ],
+  [
+   "wide awake",
+   "totalmente desperto",
+   "👀",
+   "person with wide open eyes at night",
+   "At three I was still wide awake."
+  ]
+ ],
+ "scene": [
+  "Dana",
+  "👩🏿",
+  "No trabalho, a Dana nota sua cara de sono."
+ ],
+ "turns": [
+  {
+   "text": "You look sleepy. Rough night?",
+   "pt": "Você está com cara de sono. Noite difícil?",
+   "ok": [
+    "Yeah, I stayed up way too late.",
+    "Isso! \"Stay up\" é não ir dormir."
+   ],
+   "bad": [
+    [
+     "Yeah, I am with sleep.",
+     "\"Com sono\" é \"I'm sleepy\"."
+    ],
+    [
+     "Yeah, I woke up too late to sleep.",
+     "A frase se contradiz e não explica o sono."
+    ]
+   ]
+  },
+  {
+   "text": "What kept you up?",
+   "pt": "O que te deixou acordado?",
+   "ok": [
+    "My roommate snores like crazy.",
+    "Perfeito! \"Like crazy\" é muito, demais."
+   ],
+   "bad": [
+    [
+     "Because the coffee yesterday I drank it.",
+     "Ordem de português: \"I drank coffee\"."
+    ],
+    [
+     "Up is where my bedroom is.",
+     "\"Kept you up\" é o que impediu você de dormir."
+    ]
+   ]
+  },
+  {
+   "text": "Oh no. Did you get any sleep at all?",
+   "pt": "Ah, não. Você dormiu alguma coisa?",
+   "ok": [
+    "Barely. I was tossing and turning.",
+    "Ótimo! \"Barely\" é quase nada."
+   ],
+   "bad": [
+    [
+     "Yes, I slept nothing.",
+     "\"Yes\" não combina com \"nothing\", e seria \"I didn't sleep at all\"."
+    ],
+    [
+     "I got a lot of dream.",
+     "Não se diz assim, e você está cansado."
+    ]
+   ]
+  },
+  {
+   "text": "You should take a nap at lunch.",
+   "pt": "Você devia tirar um cochilo no almoço.",
+   "ok": [
+    "Good idea. I really need one.",
+    "Natural! \"One\" retoma \"nap\"."
+   ],
+   "bad": [
+    [
+     "Good idea. I will make a nap.",
+     "Cochilo se \"take\", não se \"make\"."
+    ],
+    [
+     "No, I'm wide awake asleep.",
+     "Frase sem sentido: ou se está acordado ou dormindo."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 16,
+ "title": "The leaky faucet",
+ "level": 1,
+ "vocab": [
+  [
+   "faucet",
+   "torneira",
+   "🚰",
+   "kitchen faucet with water drop",
+   "The faucet won't stop running."
+  ],
+  [
+   "leak",
+   "vazamento",
+   "💧",
+   "water leaking from a pipe",
+   "There's a leak under the sink."
+  ],
+  [
+   "sink",
+   "pia",
+   "🫧",
+   "kitchen sink full of water",
+   "Don't leave food in the sink."
+  ],
+  [
+   "fix",
+   "consertar",
+   "🔧",
+   "wrench fixing a pipe",
+   "Can you fix it today?"
+  ],
+  [
+   "clogged",
+   "entupido",
+   "🚫",
+   "clogged drain with standing water",
+   "The shower drain is clogged."
+  ],
+  [
+   "dripping",
+   "pingando",
+   "💦",
+   "water drops falling from tap",
+   "I can hear something dripping."
+  ]
+ ],
+ "scene": [
+  "Frank",
+  "👨‍🔧",
+  "O encanador chega para ver a pia."
+ ],
+ "turns": [
+  {
+   "text": "Plumber here! What seems to be the problem?",
+   "pt": "Encanador chegando! Qual é o problema?",
+   "ok": [
+    "The kitchen faucet keeps dripping.",
+    "Isso! \"Keeps + -ing\" indica algo que não para."
+   ],
+   "bad": [
+    [
+     "The kitchen's torch is dripping.",
+     "\"Torch\" é tocha; torneira é \"faucet\"."
+    ],
+    [
+     "The faucet is keeping to drip.",
+     "A estrutura é \"keeps dripping\"."
+    ]
+   ]
+  },
+  {
+   "text": "How long has it been like that?",
+   "pt": "Faz quanto tempo que está assim?",
+   "ok": [
+    "Since last weekend.",
+    "Perfeito! \"Since\" marca o começo."
+   ],
+   "bad": [
+    [
+     "Since two days.",
+     "Duração pede \"for two days\"."
+    ],
+    [
+     "It is very long, the faucet.",
+     "A pergunta é sobre tempo, não tamanho."
+    ]
+   ]
+  },
+  {
+   "text": "Any leak under the sink?",
+   "pt": "Algum vazamento embaixo da pia?",
+   "ok": [
+    "Yeah, there's a little water there.",
+    "Ótimo! \"There's\" diz que existe algo."
+   ],
+   "bad": [
+    [
+     "Yeah, has a little water there.",
+     "Haver é \"there is\", não \"has\"."
+    ],
+    [
+     "Yes, I like water very much.",
+     "Ele quer um diagnóstico, não sua preferência."
+    ]
+   ]
+  },
+  {
+   "text": "All right, I can fix it in an hour.",
+   "pt": "Certo, consigo consertar em uma hora.",
+   "ok": [
+    "Great. How much will it cost?",
+    "Natural! Perguntar o preço antes é essencial."
+   ],
+   "bad": [
+    [
+     "Great. How much will it coast?",
+     "\"Coast\" é litoral; custar é \"cost\"."
+    ],
+    [
+     "Great. How many is the price?",
+     "Preço usa \"how much\", não \"how many\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 17,
+ "title": "Pet sitting",
+ "level": 1,
+ "vocab": [
+  [
+   "feed",
+   "dar comida",
+   "🥣",
+   "person filling a cat bowl",
+   "Please feed her twice a day."
+  ],
+  [
+   "litter box",
+   "caixa de areia",
+   "📥",
+   "cat litter box indoors",
+   "The litter box is in the bathroom."
+  ],
+  [
+   "treats",
+   "petiscos",
+   "🐟",
+   "hand giving cat treats",
+   "She only gets two treats."
+  ],
+  [
+   "hide",
+   "se esconder",
+   "🫣",
+   "cat hiding under a bed",
+   "Cats love to hide in boxes."
+  ],
+  [
+   "scratch",
+   "arranhar",
+   "🐾",
+   "cat scratching a post",
+   "She might scratch the couch."
+  ],
+  [
+   "vet",
+   "veterinário",
+   "🩺",
+   "veterinarian examining a cat",
+   "The vet is two blocks away."
+  ]
+ ],
+ "scene": [
+  "Megan",
+  "👩‍🦳",
+  "A Megan vai viajar e você vai cuidar da gata dela."
+ ],
+ "turns": [
+  {
+   "text": "So, can you feed Luna while I'm away?",
+   "pt": "Então, pode dar comida pra Luna enquanto eu estiver fora?",
+   "ok": [
+    "Of course! How often?",
+    "Isso! \"How often\" pergunta a frequência."
+   ],
+   "bad": [
+    [
+     "Of course! How many times for day?",
+     "A expressão é \"times a day\"."
+    ],
+    [
+     "Of course! I already ate.",
+     "Quem precisa comer é a gata."
+    ]
+   ]
+  },
+  {
+   "text": "Twice a day. And no extra treats!",
+   "pt": "Duas vezes por dia. E nada de petisco extra!",
+   "ok": [
+    "Got it. I'll follow your rules.",
+    "Perfeito! \"Got it\" é \"entendi\"."
+   ],
+   "bad": [
+    [
+     "Got it. I'll treat her extra.",
+     "Ela pediu justamente sem petisco extra."
+    ],
+    [
+     "I got it the treats.",
+     "\"Got it\" já tem o objeto; não repita."
+    ]
+   ]
+  },
+  {
+   "text": "If she hides under the bed, don't panic.",
+   "pt": "Se ela se esconder embaixo da cama, não se desespere.",
+   "ok": [
+    "Okay, I'll just give her space.",
+    "Muito bom! \"Give space\" é deixar quieta."
+   ],
+   "bad": [
+    [
+     "Okay, I'll hidden with her.",
+     "Depois de \"I'll\" o verbo fica na forma base."
+    ],
+    [
+     "Okay, I'll panic then.",
+     "Ela pediu exatamente o contrário."
+    ]
+   ]
+  },
+  {
+   "text": "Oh, and the vet's number is on the fridge.",
+   "pt": "Ah, e o número do veterinário está na geladeira.",
+   "ok": [
+    "Perfect. Enjoy your trip!",
+    "Ótimo! Fecha a conversa desejando boa viagem."
+   ],
+   "bad": [
+    [
+     "Perfect. Good voyage for you!",
+     "\"Voyage\" soa antigo; use \"have a good trip\"."
+    ],
+    [
+     "Perfect, the fridge is a vet.",
+     "O número está na geladeira; ela não é veterinária."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 18,
+ "title": "Lights out",
+ "level": 1,
+ "vocab": [
+  [
+   "power",
+   "energia elétrica",
+   "⚡",
+   "dark street during a blackout",
+   "The power has been out for hours."
+  ],
+  [
+   "flashlight",
+   "lanterna",
+   "🔦",
+   "flashlight beam in dark hallway",
+   "I keep a flashlight by the bed."
+  ],
+  [
+   "candle",
+   "vela",
+   "🕯️",
+   "lit candle on a table",
+   "We lit a candle in the kitchen."
+  ],
+  [
+   "charge",
+   "carregar (bateria)",
+   "🔌",
+   "phone plugged into charger",
+   "I need to charge my laptop."
+  ],
+  [
+   "fridge",
+   "geladeira",
+   "🧊",
+   "open refrigerator with food",
+   "The milk is in the fridge."
+  ],
+  [
+   "landlord",
+   "proprietário do imóvel",
+   "🧑‍💼",
+   "person handing apartment keys",
+   "Our landlord replies really fast."
+  ]
+ ],
+ "scene": [
+  "Andre",
+  "👨🏾",
+  "A luz do prédio acabou e você encontra o André no corredor."
+ ],
+ "turns": [
+  {
+   "text": "Hey, is your power out too?",
+   "pt": "Ei, sua luz também acabou?",
+   "ok": [
+    "Yeah, the whole place went dark.",
+    "Isso! \"Go dark\" é ficar sem luz."
+   ],
+   "bad": [
+    [
+     "Yeah, my energy is out too.",
+     "\"My energy\" é sua disposição; luz é \"power\"."
+    ],
+    [
+     "Yeah, I turned off the sun.",
+     "Não faz sentido numa falta de luz."
+    ]
+   ]
+  },
+  {
+   "text": "Do you have a flashlight I can use?",
+   "pt": "Você tem uma lanterna que eu possa usar?",
+   "ok": [
+    "Just a candle, but take it.",
+    "Natural! Oferece o que tem."
+   ],
+   "bad": [
+    [
+     "Just a sail, but take it.",
+     "Vela de cera é \"candle\"; \"sail\" é vela de barco."
+    ],
+    [
+     "Yes, I can use it.",
+     "Ele pediu para usar; responder que você usa não ajuda."
+    ]
+   ]
+  },
+  {
+   "text": "I'm worried about the food in my fridge.",
+   "pt": "Estou preocupado com a comida na geladeira.",
+   "ok": [
+    "Just keep the door closed.",
+    "Ótimo conselho! Porta fechada conserva o frio."
+   ],
+   "bad": [
+    [
+     "Just keep closed it the door.",
+     "Ordem errada: \"keep the door closed\"."
+    ],
+    [
+     "Don't worry, the fridge isn't hungry.",
+     "A preocupação é a comida estragar."
+    ]
+   ]
+  },
+  {
+   "text": "Should we text the landlord?",
+   "pt": "Será que a gente manda mensagem pro proprietário?",
+   "ok": [
+    "Yeah, I'll do it before my phone dies.",
+    "Perfeito! Aceita e mostra urgência."
+   ],
+   "bad": [
+    [
+     "Yeah, I'll do it before my phone is dead tomorrow yesterday.",
+     "Tempos misturados deixam a frase sem sentido."
+    ],
+    [
+     "Yeah, I will send a text for the landlady of food.",
+     "Mistura assuntos: a comida não tem proprietária."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 19,
+ "title": "Talk: Your daily routine",
+ "level": 1,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "wake up",
+   "acordar",
+   "🌅",
+   "person stretching in bed at sunrise",
+   "I wake up pretty early."
+  ],
+  [
+   "get ready",
+   "se arrumar",
+   "🪞",
+   "person getting ready in front of mirror",
+   "It takes me forever to get ready."
+  ],
+  [
+   "get home",
+   "chegar em casa",
+   "🏡",
+   "person unlocking front door at dusk",
+   "I usually get home late."
+  ],
+  [
+   "work out",
+   "malhar",
+   "🏋️",
+   "person lifting weights in gym",
+   "I work out twice a week."
+  ],
+  [
+   "chill",
+   "relaxar",
+   "🧘",
+   "person relaxing with a mug",
+   "On Sundays I just chill."
+  ],
+  [
+   "bedtime",
+   "hora de dormir",
+   "🛏️",
+   "made bed with night lamp",
+   "My bedtime changes every day."
+  ]
+ ],
+ "scene": [
+  "Kim",
+  "👩🏻‍💻",
+  "Uma nova colega quer saber como é a sua rotina."
+ ],
+ "turns": [
+  {
+   "text": "So, are you a morning person?",
+   "pt": "Então, você é uma pessoa matinal?",
+   "goalPt": "Diga que não e que você sempre perde a hora.",
+   "hint": "Not really. I always...",
+   "answers": [
+    "(No,) not really. I always oversleep",
+    "No, I'm not. I always oversleep",
+    "(No,) I always oversleep",
+    "Not at all. I always oversleep"
+   ],
+   "feedbackPt": "\"Not really\" é o \"não muito\" mais usado."
+  },
+  {
+   "text": "Ha! What do you do after you get up?",
+   "pt": "Ha! O que você faz depois de levantar?",
+   "goalPt": "Diga que toma café e se arruma para o trabalho.",
+   "hint": "I have coffee and...",
+   "answers": [
+    "I [have|drink|grab] (some) coffee and get ready for work",
+    "I [have|drink|grab] (a) coffee, then (I) get ready for work",
+    "I get ready for work and [have|drink|grab] (some) coffee"
+   ],
+   "feedbackPt": "\"Get ready for work\" resume banho, roupa e tudo mais."
+  },
+  {
+   "text": "And when do you get home?",
+   "pt": "E quando você chega em casa?",
+   "goalPt": "Diga que geralmente chega em casa à noite.",
+   "hint": "I usually...",
+   "answers": [
+    "I usually get (back) home (late) [at night|in the evening]",
+    "(Usually,) I get (back) home [at night|in the evening]",
+    "I usually get back [at night|in the evening]"
+   ],
+   "feedbackPt": "\"Get home\" não leva \"to\"."
+  },
+  {
+   "text": "Do you help out around the house?",
+   "pt": "Você ajuda em casa?",
+   "goalPt": "Diga que sim, que lava a louça e leva o lixo para fora.",
+   "hint": "Yeah, I do...",
+   "answers": [
+    "(Yeah,) I do the dishes and take out the [trash|garbage]",
+    "(Yes,) I do. I do the dishes and take out the [trash|garbage]",
+    "(Yeah,) I do the dishes and take the [trash|garbage] out"
+   ],
+   "feedbackPt": "\"Do the dishes\" e \"take out the trash\" são expressões fixas."
+  },
+  {
+   "text": "Nice. And how do you chill at night?",
+   "pt": "Legal. E como você relaxa à noite?",
+   "goalPt": "Diga que assiste a uma série e vai para a cama cedo.",
+   "hint": "I watch...",
+   "answers": [
+    "I [watch|usually watch] [a show|a series|some shows] and go to bed early",
+    "I [watch|usually watch] [a show|a series], then (I) go to bed early",
+    "I just watch a [show|series] and go to [bed|sleep] early"
+   ],
+   "feedbackPt": "\"Go to bed early\" não leva artigo."
+  }
+ ]
+},
+{
+ "order": 20,
+ "title": "Talk: Something's broken",
+ "level": 1,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "broken",
+   "quebrado",
+   "💔",
+   "broken window handle",
+   "The window handle is broken."
+  ],
+  [
+   "shower",
+   "chuveiro",
+   "🚿",
+   "bathroom shower head running",
+   "The shower only runs cold."
+  ],
+  [
+   "hot water",
+   "água quente",
+   "♨️",
+   "steam from hot water in bathroom",
+   "There's no hot water today."
+  ],
+  [
+   "send someone",
+   "mandar alguém",
+   "👷",
+   "technician arriving with toolbox",
+   "Could you send someone this week?"
+  ],
+  [
+   "available",
+   "disponível",
+   "📅",
+   "calendar with a free day marked",
+   "I'm available all afternoon."
+  ],
+  [
+   "neighbor",
+   "vizinho",
+   "🧍",
+   "neighbor waving over a fence",
+   "My neighbor has the same issue."
+  ]
+ ],
+ "scene": [
+  "Mrs. Baker",
+  "👵🏼",
+  "Você liga para a dona do apartamento para falar de um problema."
+ ],
+ "turns": [
+  {
+   "text": "Hello, this is Mrs. Baker. Is everything okay?",
+   "pt": "Alô, aqui é a sra. Baker. Está tudo bem?",
+   "goalPt": "Cumprimente e diga que há um problema no banheiro.",
+   "hint": "Hi, there's a problem...",
+   "answers": [
+    "(Hi Mrs. Baker,) there's a problem (with something) in the bathroom",
+    "(Hi,) we have a problem in the bathroom",
+    "(Hi,) I have a problem in the bathroom",
+    "(Not really.) There's a problem with the bathroom"
+   ],
+   "feedbackPt": "\"There's a problem\" apresenta o assunto sem drama."
+  },
+  {
+   "text": "Oh dear. What's going on?",
+   "pt": "Ai, ai. O que está acontecendo?",
+   "goalPt": "Diga que o chuveiro está quebrado.",
+   "hint": "The shower...",
+   "answers": [
+    "The shower is broken",
+    "The shower's broken",
+    "The shower is not working",
+    "The shower doesn't work",
+    "The shower stopped working"
+   ],
+   "feedbackPt": "\"Broken\" e \"not working\" funcionam igualmente."
+  },
+  {
+   "text": "Do you have any hot water at all?",
+   "pt": "Você tem alguma água quente?",
+   "goalPt": "Diga que não, que não há água quente desde ontem.",
+   "hint": "No, there's been...",
+   "answers": [
+    "(No,) there's been no hot water since yesterday",
+    "No, we haven't had (any) hot water since yesterday",
+    "No, I haven't had (any) hot water since yesterday"
+   ],
+   "feedbackPt": "\"Since yesterday\" marca desde quando."
+  },
+  {
+   "text": "I'm so sorry. What should I do for you?",
+   "pt": "Sinto muito. O que posso fazer por você?",
+   "goalPt": "Pergunte se ela pode mandar alguém hoje.",
+   "hint": "Can you send...",
+   "answers": [
+    "[Can|Could|Would] you (please) send someone today",
+    "[Can|Could] you send somebody today, please",
+    "[Can|Could] you send someone over today"
+   ],
+   "feedbackPt": "\"Could you\" deixa o pedido ainda mais gentil."
+  },
+  {
+   "text": "I can send a guy at five. Will you be home?",
+   "pt": "Posso mandar um rapaz às cinco. Você vai estar em casa?",
+   "goalPt": "Diga que sim, que você vai estar em casa, e agradeça.",
+   "hint": "Yes, I'll be...",
+   "answers": [
+    "(Yes,) I'll be home. [Thank you|Thanks] (so much)",
+    "(Yes,) I will. [Thank you|Thanks] (so much)",
+    "(Yes,) I'll be (at) home. [Thank you|Thanks] (so much)"
+   ],
+   "feedbackPt": "\"I'll be home\" dispensa a preposição."
+  }
+ ]
+}
+]

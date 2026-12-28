@@ -1,0 +1,259 @@
+{
+  "id": "work-24",
+  "trackId": "work",
+  "order": 24,
+  "title": "Agreeing to disagree",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "I see your point",
+      "meaningPt": "entendo o seu ponto",
+      "emoji": "🤔",
+      "imageQuery": "person nodding thoughtfully",
+      "example": "I see your point, but I'm not sure."
+    },
+    {
+      "id": "v2",
+      "term": "not sold",
+      "meaningPt": "não convencido",
+      "emoji": "🏷️",
+      "imageQuery": "price tag on an unsold item",
+      "example": "I'm not sold on the new color."
+    },
+    {
+      "id": "v3",
+      "term": "pushback",
+      "meaningPt": "resistência, objeção",
+      "emoji": "✋",
+      "imageQuery": "open palm signaling stop",
+      "example": "We got some pushback from sales."
+    },
+    {
+      "id": "v4",
+      "term": "compromise",
+      "meaningPt": "meio-termo",
+      "emoji": "⚖️",
+      "imageQuery": "balanced scales",
+      "example": "Let's find a compromise."
+    },
+    {
+      "id": "v5",
+      "term": "trade-off",
+      "meaningPt": "troca entre vantagem e desvantagem",
+      "emoji": "🔃",
+      "imageQuery": "two arrows going opposite ways",
+      "example": "There's a trade-off between speed and quality."
+    },
+    {
+      "id": "v6",
+      "term": "give it a shot",
+      "meaningPt": "fazer uma tentativa",
+      "emoji": "🏀",
+      "imageQuery": "basketball player taking a shot",
+      "example": "Let's give it a shot."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Noah",
+    "characterEmoji": "🧑🏼‍💻",
+    "settingPt": "O Noah quer trocar a ferramenta da equipe e você tem dúvidas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I really think we should switch to the new tool next week.",
+        "translationPt": "Acho mesmo que devíamos mudar para a ferramenta nova semana que vem.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I see your point, but I'm not sold on the timing.",
+            "correct": true,
+            "feedbackPt": "Reconhece o argumento antes de discordar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm not agree with you.",
+            "correct": false,
+            "feedbackPt": "\"Agree\" é verbo: diga \"I don't agree\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I see a point on the wall.",
+            "correct": false,
+            "feedbackPt": "\"I see your point\" é sobre argumento, não um ponto visual.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Why not? It's way faster than what we use now.",
+        "translationPt": "Por que não? É muito mais rápida que a atual.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Because no.",
+            "correct": false,
+            "feedbackPt": "Discordar sem motivo não ajuda ninguém a decidir.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "True, but there's a trade-off: everyone has to learn it.",
+            "correct": true,
+            "feedbackPt": "Concorda em parte e mostra o custo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, it is a trade of money in the market.",
+            "correct": false,
+            "feedbackPt": "\"Trade-off\" é o que se ganha e se perde, não comércio.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Fair. But if we wait, we'll get pushback from the client.",
+        "translationPt": "Justo. Mas, se esperarmos, o cliente vai reclamar.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "How about a commitment of marriage?",
+            "correct": false,
+            "feedbackPt": "\"Compromise\" é meio-termo; compromisso de casamento não tem nada a ver.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "How about a compromise? One small project first.",
+            "correct": true,
+            "feedbackPt": "Propõe um caminho do meio, concreto.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "The client pushed my back.",
+            "correct": false,
+            "feedbackPt": "\"Pushback\" é objeção, não empurrão.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Hmm, I could live with that. Which project?",
+        "translationPt": "Hum, dá para aceitar. Qual projeto?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Let's give a shot of tequila.",
+            "correct": false,
+            "feedbackPt": "\"Give it a shot\" é tentar, não servir bebida.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I could die with the newsletter.",
+            "correct": false,
+            "feedbackPt": "Ele disse \"live with that\" no sentido de aceitar; sua resposta não faz sentido.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "The newsletter. Let's give it a shot.",
+            "correct": true,
+            "feedbackPt": "Escolhe algo de baixo risco e anima a tentativa.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "trade-off",
+        "I see your point",
+        "compromise",
+        "pushback"
+      ],
+      "answer": "trade-off"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v6",
+        "v1"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I'm ___ on the new color. (não convencido)",
+      "options": [
+        "not sold",
+        "I see your point",
+        "trade-off",
+        "compromise"
+      ],
+      "answer": "not sold"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "compromise",
+        "trade-off",
+        "pushback",
+        "give it a shot"
+      ],
+      "answer": "compromise"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v5",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "___, but I'm not sure. (entendo o seu ponto)",
+      "options": [
+        "trade-off",
+        "give it a shot",
+        "I see your point",
+        "compromise"
+      ],
+      "answer": "I see your point"
+    }
+  ]
+}

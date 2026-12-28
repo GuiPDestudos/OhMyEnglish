@@ -1,0 +1,179 @@
+{
+  "id": "basics-39",
+  "trackId": "basics",
+  "order": 39,
+  "title": "Talk: How are you, really?",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "exhausted",
+      "meaningPt": "exausto",
+      "emoji": "🪫",
+      "imageQuery": "exhausted person slumped on desk",
+      "example": "I'm completely exhausted."
+    },
+    {
+      "id": "v2",
+      "term": "deadline",
+      "meaningPt": "prazo final",
+      "emoji": "⌛",
+      "imageQuery": "calendar with deadline circled",
+      "example": "The deadline is Friday."
+    },
+    {
+      "id": "v3",
+      "term": "a break",
+      "meaningPt": "uma pausa",
+      "emoji": "☕",
+      "imageQuery": "person taking a coffee break",
+      "example": "You really need a break."
+    },
+    {
+      "id": "v4",
+      "term": "sounds rough",
+      "meaningPt": "parece difícil",
+      "emoji": "🌩️",
+      "imageQuery": "friend listening with concern",
+      "example": "Wow, that sounds rough."
+    },
+    {
+      "id": "v5",
+      "term": "walk",
+      "meaningPt": "caminhada",
+      "emoji": "🚶‍♀️",
+      "imageQuery": "person walking in a park",
+      "example": "Let's take a walk after dinner."
+    },
+    {
+      "id": "v6",
+      "term": "feel better",
+      "meaningPt": "melhorar / se sentir melhor",
+      "emoji": "🌤️",
+      "imageQuery": "relieved person smiling at window",
+      "example": "I hope you feel better soon."
+    }
+  ],
+  "conversation": {
+    "characterName": "Robin",
+    "characterEmoji": "🧑🏼",
+    "settingPt": "Um amigo liga para saber como você está.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey, you've been quiet. How are you doing?",
+        "translationPt": "Ei, você anda sumido. Como você está?",
+        "goalPt": "Diga que anda muito estressado ultimamente.",
+        "hint": "I've been...",
+        "answers": [
+          "I've been really stressed out lately",
+          "I've been really stressed lately",
+          "I've been very stressed out lately",
+          "I've been very stressed lately",
+          "I've been so stressed out lately",
+          "I've been so stressed lately",
+          "I've been pretty stressed out lately",
+          "I've been pretty stressed lately",
+          "Honestly, I've been really stressed out",
+          "Honestly, I've been really stressed",
+          "Honestly, I've been stressed out",
+          "Honestly, I've been stressed",
+          "I've been really stressed out",
+          "I've been really stressed",
+          "I've been stressed out",
+          "I've been stressed",
+          "I'm really stressed out lately",
+          "I'm really stressed lately",
+          "I'm very stressed out lately",
+          "I'm very stressed lately",
+          "I'm so stressed out lately",
+          "I'm so stressed lately",
+          "I'm pretty stressed out lately",
+          "I'm pretty stressed lately"
+        ],
+        "feedbackPt": "\"I've been\" mostra que dura há um tempo."
+      },
+      {
+        "id": "t2",
+        "text": "Oh no. What's going on?",
+        "translationPt": "Ah, não. O que está havendo?",
+        "goalPt": "Diga que tem muito trabalho e que não está dormindo bem.",
+        "hint": "I have a lot of...",
+        "answers": [
+          "I have too much work and I'm not sleeping well",
+          "I have so much work and I'm not sleeping well",
+          "I have a lot of work and I'm not sleeping well",
+          "Well, I have a lot of work, and I can't sleep well",
+          "I have a lot of work, and I can't sleep well"
+        ],
+        "feedbackPt": "\"A lot of work\" não tem plural."
+      },
+      {
+        "id": "t3",
+        "text": "That sounds rough. Is there anything I can do?",
+        "translationPt": "Parece puxado. Posso fazer alguma coisa?",
+        "goalPt": "Diga que você só precisa desabafar um pouco.",
+        "hint": "I just need...",
+        "answers": [
+          "I just need to vent a little",
+          "I just need to vent a bit",
+          "I just need to vent for a minute",
+          "I just need to vent",
+          "I only need to vent",
+          "Just listen. I need to vent a little",
+          "Just listen. I need to vent a bit",
+          "I need to vent a little",
+          "I need to vent a bit"
+        ],
+        "feedbackPt": "\"Vent\" é o verbo para desabafar."
+      },
+      {
+        "id": "t4",
+        "text": "Of course. My advice? Take a break this weekend.",
+        "translationPt": "Claro. Meu conselho? Descanse neste fim de semana.",
+        "goalPt": "Concorde e diga que acha que ele tem razão.",
+        "hint": "You're right...",
+        "answers": [
+          "Yeah, you're probably right",
+          "Yeah, you're right",
+          "You're probably right",
+          "You're right",
+          "Yeah, I think you're right",
+          "I think you're right",
+          "You're right. I think so too",
+          "You're right. I think so",
+          "I think so too",
+          "I think so",
+          "Yeah, that's probably a good idea",
+          "Yeah, that's a good idea",
+          "That's probably a good idea",
+          "That's a good idea"
+        ],
+        "feedbackPt": "\"You're right\" concorda de forma direta."
+      },
+      {
+        "id": "t5",
+        "text": "Good. Wanna take a walk tomorrow?",
+        "translationPt": "Boa. Quer dar uma caminhada amanhã?",
+        "goalPt": "Aceite e diga que isso vai te animar.",
+        "hint": "Sure, that would...",
+        "answers": [
+          "Sure, that would cheer me up",
+          "Sure, that will cheer me up",
+          "Yes, that would cheer me up",
+          "Yes, that will cheer me up",
+          "Yeah, that would cheer me up",
+          "Yeah, that will cheer me up",
+          "Sure. That'd cheer me up",
+          "Yes. That'd cheer me up",
+          "Yeah. That'd cheer me up",
+          "I'd love to. That would cheer me up",
+          "I'd love to. That will cheer me up"
+        ],
+        "feedbackPt": "\"Cheer me up\" é \"me animar\"."
+      }
+    ]
+  }
+}

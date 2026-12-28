@@ -1,0 +1,259 @@
+{
+  "id": "study-08",
+  "trackId": "study",
+  "order": 8,
+  "title": "Laundry night",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "laundry room",
+      "meaningPt": "lavanderia do prédio",
+      "emoji": "🧺",
+      "imageQuery": "laundry room with several machines",
+      "example": "The laundry room is in the basement."
+    },
+    {
+      "id": "v2",
+      "term": "detergent",
+      "meaningPt": "sabão para roupa",
+      "emoji": "🧴",
+      "imageQuery": "bottle of laundry detergent",
+      "example": "Can I borrow some detergent?"
+    },
+    {
+      "id": "v3",
+      "term": "dryer",
+      "meaningPt": "secadora",
+      "emoji": "🌀",
+      "imageQuery": "person loading clothes into a tumble dryer",
+      "example": "The dryer takes forever."
+    },
+    {
+      "id": "v4",
+      "term": "washer",
+      "meaningPt": "máquina de lavar",
+      "emoji": "🫧",
+      "imageQuery": "front loading washing machine full of suds",
+      "example": "This washer is broken."
+    },
+    {
+      "id": "v5",
+      "term": "quarters",
+      "meaningPt": "moedas de 25 centavos",
+      "emoji": "🪙",
+      "imageQuery": "stack of American quarter coins",
+      "example": "I'm out of quarters."
+    },
+    {
+      "id": "v6",
+      "term": "fold",
+      "meaningPt": "dobrar (roupa)",
+      "emoji": "👕",
+      "imageQuery": "hands folding a clean shirt",
+      "example": "I hate to fold clothes."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Priya",
+    "characterEmoji": "👩‍🦱",
+    "settingPt": "Na lavanderia do alojamento, numa noite de domingo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, are you using this washer?",
+        "translationPt": "Oi, você está usando esta máquina?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "No, go ahead. It's all yours.",
+            "correct": true,
+            "feedbackPt": "\"It's all yours\" é \"fique à vontade\". Muito natural.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I'm washing my car.",
+            "correct": false,
+            "feedbackPt": "Vocês estão na lavanderia e ela quer saber se a máquina está livre.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "No, I'm not use.",
+            "correct": false,
+            "feedbackPt": "Depois de \"I'm not\" vem \"using\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Thanks! Oh no, I forgot my detergent.",
+        "translationPt": "Valeu! Ah não, esqueci o sabão.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "You can lend mine.",
+            "correct": false,
+            "feedbackPt": "\"Lend\" é emprestar; quem pega usa \"borrow\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Congratulations!",
+            "correct": false,
+            "feedbackPt": "Ela esqueceu o sabão, não há o que comemorar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "You can borrow mine.",
+            "correct": true,
+            "feedbackPt": "Gentil e certo: \"borrow\" é pegar emprestado.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "You're a lifesaver. By the way, how long does the dryer take?",
+        "translationPt": "Você me salvou. Aliás, quanto tempo a secadora leva?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It delays one hour.",
+            "correct": false,
+            "feedbackPt": "\"Delay\" é atrasar; duração é com \"take\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "About an hour, more or less.",
+            "correct": true,
+            "feedbackPt": "\"Takes\" pergunta duração, e você respondeu com o tempo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "It takes two quarters.",
+            "correct": false,
+            "feedbackPt": "Ela perguntou o tempo (\"how long\"), não o preço.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Cool. I'll fold my stuff later. See you around!",
+        "translationPt": "Beleza. Depois eu dobro minhas coisas. A gente se vê!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "See you! Have a good night.",
+            "correct": true,
+            "feedbackPt": "Despedida completa e simpática.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "See you! Good evening to meet.",
+            "correct": false,
+            "feedbackPt": "A frase não existe; diga \"Have a good night\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'm around 70 kilos.",
+            "correct": false,
+            "feedbackPt": "\"See you around\" é despedida, não fala de peso.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "dryer",
+        "fold",
+        "washer",
+        "quarters"
+      ],
+      "answer": "quarters"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v2",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Can I borrow some ___? (sabão para roupa)",
+      "options": [
+        "detergent",
+        "washer",
+        "fold",
+        "laundry room"
+      ],
+      "answer": "detergent"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "washer",
+        "quarters",
+        "detergent",
+        "laundry room"
+      ],
+      "answer": "washer"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v2",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "The ___ takes forever. (secadora)",
+      "options": [
+        "detergent",
+        "washer",
+        "laundry room",
+        "dryer"
+      ],
+      "answer": "dryer"
+    }
+  ]
+}

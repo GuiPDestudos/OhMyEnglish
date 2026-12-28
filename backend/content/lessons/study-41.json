@@ -1,0 +1,259 @@
+{
+  "id": "study-41",
+  "trackId": "study",
+  "order": 41,
+  "title": "Chasing a scholarship",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "scholarship",
+      "meaningPt": "bolsa de estudos",
+      "emoji": "🏅",
+      "imageQuery": "student receiving an award medal",
+      "example": "I got a scholarship to study in Canada."
+    },
+    {
+      "id": "v2",
+      "term": "apply for",
+      "meaningPt": "candidatar-se a",
+      "emoji": "📮",
+      "imageQuery": "person mailing an application envelope",
+      "example": "You should apply for it."
+    },
+    {
+      "id": "v3",
+      "term": "eligible",
+      "meaningPt": "apto, que pode concorrer",
+      "emoji": "✔️",
+      "imageQuery": "checklist of requirements all approved",
+      "example": "Am I eligible?"
+    },
+    {
+      "id": "v4",
+      "term": "tuition",
+      "meaningPt": "mensalidade do curso",
+      "emoji": "💰",
+      "imageQuery": "money bag next to a graduation cap",
+      "example": "Tuition is really expensive there."
+    },
+    {
+      "id": "v5",
+      "term": "personal statement",
+      "meaningPt": "carta de motivação",
+      "emoji": "🪞",
+      "imageQuery": "person writing about themselves in a journal",
+      "example": "My personal statement needs work."
+    },
+    {
+      "id": "v6",
+      "term": "full ride",
+      "meaningPt": "bolsa integral com tudo pago",
+      "emoji": "🎟️",
+      "imageQuery": "golden ticket in a hand",
+      "example": "She got a full ride."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ms. Bennett",
+    "characterEmoji": "👩‍💻",
+    "settingPt": "Você conversa com a consultora de intercâmbio sobre bolsas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So you're thinking about studying abroad. What's holding you back?",
+        "translationPt": "Então você pensa em estudar fora. O que está te segurando?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Mostly the money. Tuition is crazy expensive.",
+            "correct": true,
+            "feedbackPt": "\"Crazy expensive\" é \"caro demais\" no inglês falado.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm holding my backpack.",
+            "correct": false,
+            "feedbackPt": "\"Holding you back\" é o que te impede, não o que você segura.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Mostly the money. The tuition is very expensive price.",
+            "correct": false,
+            "feedbackPt": "\"Expensive\" não acompanha \"price\"; preço é \"high\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "There's a scholarship you could apply for. It covers half the cost.",
+        "translationPt": "Tem uma bolsa a que você pode concorrer. Cobre metade do custo.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Really? Do you think I'm eligible?",
+            "correct": true,
+            "feedbackPt": "Pergunta essencial antes de se animar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Really? Do you think I can apply me?",
+            "correct": false,
+            "feedbackPt": "\"Apply\" não é reflexivo aqui: \"apply for it\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Really? I already have a ship.",
+            "correct": false,
+            "feedbackPt": "\"Scholarship\" é bolsa de estudos, nada de navio.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "With your grades, definitely. You'll need a personal statement.",
+        "translationPt": "Com as suas notas, com certeza. Você vai precisar de uma carta de motivação.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Could you look after a draft when it's ready?",
+            "correct": false,
+            "feedbackPt": "\"Look after\" é cuidar de; revisar é \"look over\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I don't make statements to the police.",
+            "correct": false,
+            "feedbackPt": "É um texto de candidatura, não um depoimento.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Could you look over a draft when it's ready?",
+            "correct": true,
+            "feedbackPt": "\"Look over\" é dar uma olhada crítica.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Of course. The closing date is the end of March, so don't put it off.",
+        "translationPt": "Claro. O prazo termina no fim de março, então não deixe para depois.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I won't. I'll begin to the weekend.",
+            "correct": false,
+            "feedbackPt": "O certo é \"start this weekend\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I won't. I'll get started this weekend.",
+            "correct": true,
+            "feedbackPt": "\"Get started\" é \"começar logo\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I won't. I'll put it off right away.",
+            "correct": false,
+            "feedbackPt": "\"Put off\" é adiar, o contrário do que ela pediu.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "apply for",
+        "personal statement",
+        "scholarship",
+        "eligible"
+      ],
+      "answer": "personal statement"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v5",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "You should ___ it. (candidatar-se a)",
+      "options": [
+        "scholarship",
+        "apply for",
+        "eligible",
+        "personal statement"
+      ],
+      "answer": "apply for"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "full ride",
+        "tuition",
+        "scholarship",
+        "eligible"
+      ],
+      "answer": "full ride"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v6",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I got a ___ to study in Canada. (bolsa de estudos)",
+      "options": [
+        "tuition",
+        "personal statement",
+        "apply for",
+        "scholarship"
+      ],
+      "answer": "scholarship"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "work-13",
+  "trackId": "work",
+  "order": 13,
+  "title": "Writing a quick email",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "subject line",
+      "meaningPt": "assunto do e-mail",
+      "emoji": "🔤",
+      "imageQuery": "email subject field on a screen",
+      "example": "Put the date in the subject line."
+    },
+    {
+      "id": "v2",
+      "term": "attachment",
+      "meaningPt": "anexo",
+      "emoji": "📎",
+      "imageQuery": "paperclip icon on an email",
+      "example": "The attachment is too big."
+    },
+    {
+      "id": "v3",
+      "term": "reply all",
+      "meaningPt": "responder a todos",
+      "emoji": "📬",
+      "imageQuery": "email reply buttons on a screen",
+      "example": "Don't hit reply all."
+    },
+    {
+      "id": "v4",
+      "term": "loop in",
+      "meaningPt": "incluir na conversa",
+      "emoji": "➿",
+      "imageQuery": "adding a person to an email thread",
+      "example": "Can you loop in the designer?"
+    },
+    {
+      "id": "v5",
+      "term": "draft",
+      "meaningPt": "rascunho",
+      "emoji": "📝",
+      "imageQuery": "handwritten draft with corrections",
+      "example": "I wrote a first draft."
+    },
+    {
+      "id": "v6",
+      "term": "typo",
+      "meaningPt": "erro de digitação",
+      "emoji": "🔎",
+      "imageQuery": "magnifying glass over a printed text",
+      "example": "There's a typo in the title."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Aisha",
+    "characterEmoji": "🧕",
+    "settingPt": "A Aisha revisa com você um e-mail antes do envio.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I read your draft. Looks good! Mind if I point out a typo?",
+        "translationPt": "Li o seu rascunho. Está bom! Posso apontar um erro de digitação?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I mind, point it.",
+            "correct": false,
+            "feedbackPt": "\"Yes, I mind\" significa que você se incomoda, o oposto do que quer.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "What type do you want?",
+            "correct": false,
+            "feedbackPt": "\"Typo\" é erro de digitação, não \"type\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Please do. Where is it?",
+            "correct": true,
+            "feedbackPt": "\"Please do\" autoriza com educação.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Second line. Also, the subject line is kind of vague.",
+        "translationPt": "Segunda linha. E o assunto está meio vago.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Fair point. How about \"Budget update for May\"?",
+            "correct": true,
+            "feedbackPt": "Aceitou a crítica e já trouxe uma sugestão.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "It is wave because I wrote fast.",
+            "correct": false,
+            "feedbackPt": "\"Wave\" é onda; vago é \"vague\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "The subject is mathematics.",
+            "correct": false,
+            "feedbackPt": "\"Subject line\" é o assunto do e-mail, não a matéria escolar.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Much better. Don't forget the attachment this time!",
+        "translationPt": "Bem melhor. Não esquece o anexo desta vez!",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Ha, I just added it.",
+            "correct": true,
+            "feedbackPt": "Leve e direto, do jeito que se fala entre colegas.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "The attachment is very affectionate.",
+            "correct": false,
+            "feedbackPt": "Aqui \"attachment\" é o arquivo anexado, não apego.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I will not forget to attach me.",
+            "correct": false,
+            "feedbackPt": "Anexa-se o arquivo, não você mesmo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Should we loop in anyone else?",
+        "translationPt": "Devemos incluir mais alguém?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yeah, let me copy our manager.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Copy\" é colocar alguém em cópia.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, anyone should not.",
+            "correct": false,
+            "feedbackPt": "Resposta quebrada; diga \"No, I think we're good\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, let's make a loop of people.",
+            "correct": false,
+            "feedbackPt": "\"Loop in\" é incluir alguém, não formar uma roda.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "reply all",
+        "draft",
+        "subject line",
+        "loop in"
+      ],
+      "answer": "subject line"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v3",
+        "v5"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I wrote a first ___. (rascunho)",
+      "options": [
+        "attachment",
+        "subject line",
+        "loop in",
+        "draft"
+      ],
+      "answer": "draft"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "draft",
+        "loop in",
+        "typo",
+        "reply all"
+      ],
+      "answer": "typo"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The ___ is too big. (anexo)",
+      "options": [
+        "attachment",
+        "typo",
+        "draft",
+        "subject line"
+      ],
+      "answer": "attachment"
+    }
+  ]
+}

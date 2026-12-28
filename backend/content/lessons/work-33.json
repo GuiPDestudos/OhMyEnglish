@@ -1,0 +1,259 @@
+{
+  "id": "work-33",
+  "trackId": "work",
+  "order": 33,
+  "title": "Talking numbers",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "quote",
+      "meaningPt": "orçamento (preço proposto)",
+      "emoji": "🧮",
+      "imageQuery": "calculator next to a price estimate",
+      "example": "Can you send me a quote?"
+    },
+    {
+      "id": "v2",
+      "term": "discount",
+      "meaningPt": "desconto",
+      "emoji": "🔻",
+      "imageQuery": "red downward triangle on a sale sign",
+      "example": "Is there a discount for larger orders?"
+    },
+    {
+      "id": "v3",
+      "term": "out of our range",
+      "meaningPt": "acima do que podemos pagar",
+      "emoji": "💸",
+      "imageQuery": "money flying away",
+      "example": "That price is out of our range."
+    },
+    {
+      "id": "v4",
+      "term": "meet halfway",
+      "meaningPt": "ceder um pouco cada um",
+      "emoji": "🌉",
+      "imageQuery": "bridge connecting two sides",
+      "example": "Let's meet halfway."
+    },
+    {
+      "id": "v5",
+      "term": "throw in",
+      "meaningPt": "incluir de brinde",
+      "emoji": "🎁",
+      "imageQuery": "small free gift added to a shopping bag",
+      "example": "We can throw in free training."
+    },
+    {
+      "id": "v6",
+      "term": "deal",
+      "meaningPt": "acordo, negócio",
+      "emoji": "🤝",
+      "imageQuery": "business handshake over a table",
+      "example": "We have a deal."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ryan",
+    "characterEmoji": "🧔🏻‍♂️",
+    "settingPt": "O Ryan, comprador de uma empresa, discute o preço do serviço.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I looked at your quote. It's a bit out of our range.",
+        "translationPt": "Vi o seu orçamento. Está um pouco acima do que podemos.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Your range is very small, sorry for you.",
+            "correct": false,
+            "feedbackPt": "Ofende o cliente e trava a negociação.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm listening you. Which number is thinking you?",
+            "correct": false,
+            "feedbackPt": "A ordem correta é \"What number were you thinking of?\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I hear you. What number were you thinking of?",
+            "correct": true,
+            "feedbackPt": "Acolhe a objeção e descobre a expectativa.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Could you give us a twenty percent discount?",
+        "translationPt": "Vocês conseguem dar vinte por cento de desconto?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Twenty is tough. Could we meet halfway at ten?",
+            "correct": true,
+            "feedbackPt": "Contraproposta educada e específica.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, I can give you a discount of twenty years.",
+            "correct": false,
+            "feedbackPt": "O pedido foi por cento, não anos.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Let's meet in the middle of the street.",
+            "correct": false,
+            "feedbackPt": "\"Meet halfway\" é ceder dos dois lados, não um encontro.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ten is okay, if you include support for a year.",
+        "translationPt": "Dez está ok, se incluir suporte por um ano.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I can't to include nothing.",
+            "correct": false,
+            "feedbackPt": "\"Can't\" não leva \"to\" e há dupla negativa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I can throw the support in the trash.",
+            "correct": false,
+            "feedbackPt": "\"Throw in\" é incluir de brinde, não jogar fora.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Six months of support is something I can throw in.",
+            "correct": true,
+            "feedbackPt": "Cede com limite claro.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Ten percent plus six months. All right, you've got a deal.",
+        "translationPt": "Dez por cento mais seis meses. Certo, negócio fechado.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Excellent, we have a date!",
+            "correct": false,
+            "feedbackPt": "\"Deal\" é acordo; \"date\" é encontro romântico.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Excellent! I'll send the updated quote today.",
+            "correct": true,
+            "feedbackPt": "Fecha confirmando o próximo passo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I will send you the updated coat.",
+            "correct": false,
+            "feedbackPt": "Orçamento é \"quote\"; \"coat\" é casaco.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "meet halfway",
+        "out of our range",
+        "discount",
+        "throw in"
+      ],
+      "answer": "meet halfway"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Can you send me a ___? (orçamento (preço proposto))",
+      "options": [
+        "throw in",
+        "meet halfway",
+        "out of our range",
+        "quote"
+      ],
+      "answer": "quote"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "out of our range",
+        "deal",
+        "quote",
+        "meet halfway"
+      ],
+      "answer": "deal"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v1"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Is there a ___ for larger orders? (desconto)",
+      "options": [
+        "deal",
+        "meet halfway",
+        "discount",
+        "quote"
+      ],
+      "answer": "discount"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "basics-21",
+  "trackId": "basics",
+  "order": 21,
+  "title": "Where's the peanut butter?",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "aisle",
+      "meaningPt": "corredor (de loja)",
+      "emoji": "🛤️",
+      "imageQuery": "supermarket aisle with shelves",
+      "example": "Cereal is in aisle five."
+    },
+    {
+      "id": "v2",
+      "term": "shelf",
+      "meaningPt": "prateleira",
+      "emoji": "📚",
+      "imageQuery": "store shelf full of jars",
+      "example": "It's on the bottom shelf."
+    },
+    {
+      "id": "v3",
+      "term": "jar",
+      "meaningPt": "pote de vidro",
+      "emoji": "🫙",
+      "imageQuery": "glass jar with spread",
+      "example": "I bought a jar of jam."
+    },
+    {
+      "id": "v4",
+      "term": "out of stock",
+      "meaningPt": "em falta no estoque",
+      "emoji": "🕳️",
+      "imageQuery": "empty supermarket shelf",
+      "example": "The oat milk is out of stock."
+    },
+    {
+      "id": "v5",
+      "term": "on sale",
+      "meaningPt": "em promoção",
+      "emoji": "🏷️",
+      "imageQuery": "red discount sign in store",
+      "example": "Strawberries are on sale today."
+    },
+    {
+      "id": "v6",
+      "term": "cart",
+      "meaningPt": "carrinho de compras",
+      "emoji": "🛒",
+      "imageQuery": "shopping cart in supermarket",
+      "example": "Could you push the cart?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Gary",
+    "characterEmoji": "🧑‍🦲",
+    "settingPt": "No mercado, um funcionário te vê procurando algo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there! Need help finding anything?",
+        "translationPt": "Oi! Precisa de ajuda para achar alguma coisa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I'm looking peanut butter.",
+            "correct": false,
+            "feedbackPt": "Falta o \"for\": \"looking for\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, where is finding the peanut butter?",
+            "correct": false,
+            "feedbackPt": "A estrutura não existe: \"where can I find\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, where can I find the peanut butter?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Where can I find...\" é a pergunta perfeita.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Aisle seven, on the top shelf.",
+        "translationPt": "Corredor sete, na prateleira de cima.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Cool, I'll look in the hall.",
+            "correct": false,
+            "feedbackPt": "No mercado o corredor é \"aisle\", não \"hall\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Cool. Do you have the gentle kind?",
+            "correct": false,
+            "feedbackPt": "\"Kind\" como adjetivo é gentil; aqui \"gentle kind\" não diz nada.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Cool. Do you have the crunchy kind?",
+            "correct": true,
+            "feedbackPt": "Boa! \"Kind\" aqui é o tipo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sorry, crunchy is out of stock right now.",
+        "translationPt": "Desculpa, o crocante está em falta agora.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No problem. When will it have again?",
+            "correct": false,
+            "feedbackPt": "Tradução de \"vai ter\": diga \"when will you get more\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Great, I'll take two of it, then.",
+            "correct": false,
+            "feedbackPt": "Está em falta, então não dá para levar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No problem. When will you get more?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Pergunta direta sobre reposição.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Friday. The smooth one's on sale, though.",
+        "translationPt": "Sexta. Mas o cremoso está em promoção.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Nice, I'll grab a pot of that.",
+            "correct": false,
+            "feedbackPt": "\"Pot\" é panela; pote de vidro é \"jar\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Nice, I'm on sale too.",
+            "correct": false,
+            "feedbackPt": "Quem está em promoção é o produto.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Nice, I'll grab a jar of that.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Grab\" combina com compra rápida.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "aisle",
+        "out of stock",
+        "shelf",
+        "cart"
+      ],
+      "answer": "out of stock"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v4",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Strawberries are ___ today. (em promoção)",
+      "options": [
+        "cart",
+        "on sale",
+        "out of stock",
+        "aisle"
+      ],
+      "answer": "on sale"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "aisle",
+        "on sale",
+        "cart",
+        "out of stock"
+      ],
+      "answer": "aisle"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v2",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I bought a ___ of jam. (pote de vidro)",
+      "options": [
+        "jar",
+        "on sale",
+        "cart",
+        "aisle"
+      ],
+      "answer": "jar"
+    }
+  ]
+}

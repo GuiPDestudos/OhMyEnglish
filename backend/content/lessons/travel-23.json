@@ -1,0 +1,259 @@
+{
+  "id": "travel-23",
+  "trackId": "travel",
+  "order": 23,
+  "title": "Coffee shop run",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "for here",
+      "meaningPt": "para comer aqui",
+      "emoji": "🪑",
+      "imageQuery": "coffee cup on a table inside a cafe",
+      "example": "Is that for here?"
+    },
+    {
+      "id": "v2",
+      "term": "oat milk",
+      "meaningPt": "leite de aveia",
+      "emoji": "🌾",
+      "imageQuery": "carton of oat milk next to coffee",
+      "example": "Can I get oat milk?"
+    },
+    {
+      "id": "v3",
+      "term": "size",
+      "meaningPt": "tamanho",
+      "emoji": "📏",
+      "imageQuery": "three coffee cups of different sizes",
+      "example": "What size do you want?"
+    },
+    {
+      "id": "v4",
+      "term": "pastry",
+      "meaningPt": "doce de padaria (massa)",
+      "emoji": "🥐",
+      "imageQuery": "croissants in a bakery display",
+      "example": "I'll grab a pastry too."
+    },
+    {
+      "id": "v5",
+      "term": "sweetener",
+      "meaningPt": "adoçante",
+      "emoji": "🍬",
+      "imageQuery": "sweetener packets on a cafe counter",
+      "example": "Do you have any sweetener?"
+    },
+    {
+      "id": "v6",
+      "term": "tap your card",
+      "meaningPt": "aproximar o cartão",
+      "emoji": "📲",
+      "imageQuery": "card being tapped on a payment terminal",
+      "example": "Just tap your card here."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mia",
+    "characterEmoji": "🧑‍🍳",
+    "settingPt": "Na cafeteria, a barista te atende.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there! What can I get started for you?",
+        "translationPt": "Oi! O que vai ser?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I want one latte frozen with milk of oat.",
+            "correct": false,
+            "feedbackPt": "\"Iced\" é gelado, e a ordem certa é \"oat milk\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Get started your day, please.",
+            "correct": false,
+            "feedbackPt": "\"Get started\" aqui é começar o seu pedido.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Can I get an iced latte with oat milk?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Can I get...?\" é o jeito mais comum de pedir.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "You got it. What size?",
+        "translationPt": "Pode deixar. Qual tamanho?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Medium, and one pastry if stays.",
+            "correct": false,
+            "feedbackPt": "\"If there's any left\" é o certo para \"se sobrar\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Medium, please. And a pastry, if you've got any left.",
+            "correct": true,
+            "feedbackPt": "Boa! \"If you've got any left\" é bem de nativo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "My size is medium of body.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta o tamanho da bebida, não o seu.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "We've still got a couple of croissants. For here or to go?",
+        "translationPt": "Ainda temos uns croissants. Para aqui ou para viagem?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "To here.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"for here\", com \"for\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "For here, thanks.",
+            "correct": true,
+            "feedbackPt": "Curtinho e certo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, please.",
+            "correct": false,
+            "feedbackPt": "É uma pergunta com duas opções: escolha uma.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Cool. That's eight-fifty. Whenever you're ready.",
+        "translationPt": "Legal. São oito e cinquenta. Quando quiser.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Can I just tap my card?",
+            "correct": true,
+            "feedbackPt": "Natural! Pagar por aproximação é \"tap\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'm not ready for life yet.",
+            "correct": false,
+            "feedbackPt": "\"Whenever you're ready\" é sobre pagar.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Can I pass my card by approach?",
+            "correct": false,
+            "feedbackPt": "\"Aproximação\" não vira \"approach\" aqui: use \"tap\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "oat milk",
+        "for here",
+        "size",
+        "sweetener"
+      ],
+      "answer": "oat milk"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v1",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Is that ___? (para comer aqui)",
+      "options": [
+        "sweetener",
+        "for here",
+        "tap your card",
+        "pastry"
+      ],
+      "answer": "for here"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pastry",
+        "tap your card",
+        "sweetener",
+        "for here"
+      ],
+      "answer": "pastry"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v3",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "What ___ do you want? (tamanho)",
+      "options": [
+        "sweetener",
+        "for here",
+        "oat milk",
+        "size"
+      ],
+      "answer": "size"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "study-30",
+  "trackId": "study",
+  "order": 30,
+  "title": "Talk: How did it go?",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "tough",
+      "meaningPt": "puxado, difícil",
+      "emoji": "🪨",
+      "imageQuery": "climber struggling on a large rock",
+      "example": "It was a tough test."
+    },
+    {
+      "id": "v2",
+      "term": "tricky",
+      "meaningPt": "cheio de pegadinhas",
+      "emoji": "🪤",
+      "imageQuery": "mousetrap with a piece of cheese",
+      "example": "Number eight was tricky."
+    },
+    {
+      "id": "v3",
+      "term": "nail it",
+      "meaningPt": "arrasar, acertar em cheio",
+      "emoji": "🔨",
+      "imageQuery": "hammer hitting a nail",
+      "example": "I knew you would nail it."
+    },
+    {
+      "id": "v4",
+      "term": "run out of time",
+      "meaningPt": "ficar sem tempo",
+      "emoji": "⌛",
+      "imageQuery": "hourglass with almost no sand left",
+      "example": "I always run out of time."
+    },
+    {
+      "id": "v5",
+      "term": "celebrate",
+      "meaningPt": "comemorar",
+      "emoji": "🎉",
+      "imageQuery": "friends celebrating with confetti",
+      "example": "Let's celebrate tonight."
+    },
+    {
+      "id": "v6",
+      "term": "relieved",
+      "meaningPt": "aliviado",
+      "emoji": "😌",
+      "imageQuery": "person sighing with relief",
+      "example": "I'm so relieved it's over."
+    }
+  ],
+  "conversation": {
+    "characterName": "Lily",
+    "characterEmoji": "👧🏽",
+    "settingPt": "Na saída da sala, depois da prova.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "We're done! How did it go?",
+        "translationPt": "Acabou! Como foi?",
+        "goalPt": "Diga que foi difícil (tough).",
+        "hint": "It was...",
+        "answers": [
+          "It was really tough",
+          "It was pretty tough",
+          "It was tough",
+          "It was really hard",
+          "It was pretty hard",
+          "It was hard",
+          "Honestly, it was tough",
+          "Pretty tough",
+          "It was a tough one"
+        ],
+        "feedbackPt": "\"Pretty\" aqui quer dizer \"bem\", como em \"bem difícil\"."
+      },
+      {
+        "id": "t2",
+        "text": "Right? Did you finish everything?",
+        "translationPt": "Né? Você terminou tudo?",
+        "goalPt": "Diga que não, que você ficou sem tempo.",
+        "hint": "No, I ran...",
+        "answers": [
+          "No, I ran out of time",
+          "No, I didn't. I ran out of time",
+          "No, I didn't finish. I ran out of time",
+          "I didn't finish. I ran out of time",
+          "No, I didn't have enough time",
+          "No, I didn't have time",
+          "I didn't have enough time",
+          "I didn't have time"
+        ],
+        "feedbackPt": "\"Run out of\" é ficar sem alguma coisa."
+      },
+      {
+        "id": "t3",
+        "text": "Aw, that stinks. What did you think of the last question?",
+        "translationPt": "Ah, que chato. O que achou da última questão?",
+        "goalPt": "Diga que ela era cheia de pegadinhas (tricky).",
+        "hint": "I thought it...",
+        "answers": [
+          "I thought it was really tricky",
+          "I thought it was super tricky",
+          "I thought it was pretty tricky",
+          "I thought it was tricky",
+          "It was really tricky",
+          "It was super tricky",
+          "It was pretty tricky",
+          "It was tricky",
+          "I think it was a tricky one",
+          "It was a tricky one"
+        ],
+        "feedbackPt": "\"Tricky\" é a palavra certa para pegadinha."
+      },
+      {
+        "id": "t4",
+        "text": "Totally. Do you think you passed?",
+        "translationPt": "Total. Acha que passou?",
+        "goalPt": "Diga que você acha que sim.",
+        "hint": "I think...",
+        "answers": [
+          "I think so",
+          "Yes, I think so",
+          "Yeah, I think I passed",
+          "I think I passed",
+          "I think I did",
+          "I hope so. I think I did"
+        ],
+        "feedbackPt": "\"I think so\" é \"acho que sim\"; \"I think yes\" não se usa."
+      },
+      {
+        "id": "t5",
+        "text": "Then we should celebrate. Pizza?",
+        "translationPt": "Então temos que comemorar. Pizza?",
+        "goalPt": "Aceite e diga que está muito aliviado porque acabou.",
+        "hint": "Yes! I'm so...",
+        "answers": [
+          "Yes, I'm so relieved it's over",
+          "Yeah, I'm so relieved it's over",
+          "I'm so relieved it's over",
+          "Sure, I'm so relieved it's over",
+          "Sure, I'm really relieved it's over",
+          "Sure, I'm relieved it's over",
+          "Sounds good. I'm so relieved it's over",
+          "Sounds good. I'm really relieved it's over",
+          "Sounds good. I'm relieved it's over",
+          "Yes! I'm so relieved that it's over"
+        ],
+        "feedbackPt": "\"It's over\" é \"acabou\"."
+      }
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "study-20",
+  "trackId": "study",
+  "order": 20,
+  "title": "Talk: What did I miss?",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "handout",
+      "meaningPt": "folha distribuída em aula",
+      "emoji": "📃",
+      "imageQuery": "teacher passing out sheets of paper",
+      "example": "Did you get the handout?"
+    },
+    {
+      "id": "v2",
+      "term": "syllabus",
+      "meaningPt": "programa da disciplina",
+      "emoji": "📑",
+      "imageQuery": "course program document with a list of topics",
+      "example": "It's all in the syllabus."
+    },
+    {
+      "id": "v3",
+      "term": "reading",
+      "meaningPt": "leitura obrigatória",
+      "emoji": "📖",
+      "imageQuery": "student reading a book for class",
+      "example": "The reading is chapter two."
+    },
+    {
+      "id": "v4",
+      "term": "quiz",
+      "meaningPt": "teste curto",
+      "emoji": "❓",
+      "imageQuery": "students taking a short written test",
+      "example": "We have a quiz next class."
+    },
+    {
+      "id": "v5",
+      "term": "stomach bug",
+      "meaningPt": "virose no estômago",
+      "emoji": "🤢",
+      "imageQuery": "person feeling sick holding their stomach",
+      "example": "I caught a stomach bug."
+    },
+    {
+      "id": "v6",
+      "term": "borrow",
+      "meaningPt": "pegar emprestado",
+      "emoji": "🤲",
+      "imageQuery": "friend receiving a book from another",
+      "example": "Can I borrow your pen?"
+    }
+  ],
+  "conversation": {
+    "characterName": "Marcus",
+    "characterEmoji": "👨🏾",
+    "settingPt": "Você faltou e encontra um colega no corredor.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey! You weren't in class yesterday. What happened?",
+        "translationPt": "Ei! Você não foi à aula ontem. O que houve?",
+        "goalPt": "Diga que você estava doente.",
+        "hint": "I was...",
+        "answers": [
+          "I was sick",
+          "I was feeling really sick",
+          "I was feeling sick",
+          "I was really sick",
+          "Sorry, I was sick yesterday",
+          "Sorry, I was sick",
+          "I was sick yesterday",
+          "I got sick",
+          "I had a stomach bug"
+        ],
+        "feedbackPt": "\"I was sick\" é curto e resolve."
+      },
+      {
+        "id": "t2",
+        "text": "Oh no. Are you feeling better now?",
+        "translationPt": "Ah não. Já está melhor?",
+        "goalPt": "Diga que sim, que está bem melhor.",
+        "hint": "Yes, I'm...",
+        "answers": [
+          "Yes, I'm much better",
+          "Yes, I'm a lot better",
+          "Yes, I'm better",
+          "I'm much better",
+          "I'm a lot better",
+          "I'm better",
+          "Yes, I'm feeling much better",
+          "Yes, I'm feeling a lot better",
+          "Yes, I'm feeling better",
+          "I'm feeling much better",
+          "I'm feeling a lot better",
+          "I'm feeling better",
+          "Yes, much better",
+          "Much better",
+          "Yes, I am. I'm much better"
+        ],
+        "feedbackPt": "\"Much better\" é \"bem melhor\"; nunca \"more better\"."
+      },
+      {
+        "id": "t3",
+        "text": "Good. So, do you want to know what you missed?",
+        "translationPt": "Que bom. Então, quer saber o que perdeu?",
+        "goalPt": "Diga que sim, por favor, e peça para ele contar o que você perdeu (fill me in).",
+        "hint": "Yes, please. Can you...",
+        "answers": [
+          "Yes, please fill me in",
+          "Please fill me in",
+          "Yes, please. Can you fill me in",
+          "Yes, can you fill me in",
+          "Can you fill me in",
+          "Yes, could you fill me in",
+          "Could you fill me in",
+          "Yes, please. Fill me in"
+        ],
+        "feedbackPt": "\"Fill me in\" mostra inglês de verdade."
+      },
+      {
+        "id": "t4",
+        "text": "We got a handout, and there's a new reading.",
+        "translationPt": "Recebemos uma folha, e tem leitura nova.",
+        "goalPt": "Pergunte se você pode pegar as anotações dele emprestadas.",
+        "hint": "Can I borrow...",
+        "answers": [
+          "Can I borrow your notes",
+          "Could I borrow your notes",
+          "May I borrow your notes",
+          "Do you think I could borrow your notes",
+          "I could borrow your notes"
+        ],
+        "feedbackPt": "Quem recebe usa \"borrow\"; quem cede usa \"lend\"."
+      },
+      {
+        "id": "t5",
+        "text": "Sure, here you go. Don't forget the quiz on Monday!",
+        "translationPt": "Claro, toma. Não esqueça o teste na segunda!",
+        "goalPt": "Agradeça e diga que não vai esquecer.",
+        "hint": "Thanks, I...",
+        "answers": [
+          "Thanks, I won't forget",
+          "I won't forget",
+          "Thank you, I won't forget",
+          "Thanks a lot. I won't forget",
+          "Thanks a lot. I won't",
+          "Thanks, I won't",
+          "I won't",
+          "Thanks, I will not forget it",
+          "Thanks, I will not forget"
+        ],
+        "feedbackPt": "\"I won't\" sozinho já promete que não vai esquecer."
+      }
+    ]
+  }
+}

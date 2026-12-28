@@ -1,0 +1,259 @@
+{
+  "id": "study-21",
+  "trackId": "study",
+  "order": 21,
+  "title": "Making a study plan",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "review",
+      "meaningPt": "revisar",
+      "emoji": "🔍",
+      "imageQuery": "student looking over old class material",
+      "example": "I need to review unit four."
+    },
+    {
+      "id": "v2",
+      "term": "flashcards",
+      "meaningPt": "cartões de memorização",
+      "emoji": "🃏",
+      "imageQuery": "stack of study cards with words",
+      "example": "I made flashcards for the verbs."
+    },
+    {
+      "id": "v3",
+      "term": "practice questions",
+      "meaningPt": "exercícios de treino",
+      "emoji": "✍️",
+      "imageQuery": "worksheet with exercises being solved",
+      "example": "Do the practice questions first."
+    },
+    {
+      "id": "v4",
+      "term": "memorize",
+      "meaningPt": "decorar",
+      "emoji": "🧠",
+      "imageQuery": "student repeating facts with eyes closed",
+      "example": "I can't memorize all these dates."
+    },
+    {
+      "id": "v5",
+      "term": "break it down",
+      "meaningPt": "dividir em partes",
+      "emoji": "🧱",
+      "imageQuery": "wall of blocks separated into pieces",
+      "example": "It's easier if you break it down."
+    },
+    {
+      "id": "v6",
+      "term": "textbook",
+      "meaningPt": "livro didático",
+      "emoji": "📘",
+      "imageQuery": "thick school textbook on a desk",
+      "example": "The answer is in the textbook."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Hannah",
+    "characterEmoji": "👩‍🦳",
+    "settingPt": "Uma colega organizada te ajuda a planejar a semana de provas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The exam's in a week. Have you started studying?",
+        "translationPt": "A prova é daqui a uma semana. Já começou a estudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not really. I don't know where I start to.",
+            "correct": false,
+            "feedbackPt": "A estrutura correta é \"where to start\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Not really. I don't know where to start.",
+            "correct": true,
+            "feedbackPt": "Sincero e natural: \"where to start\" é \"por onde começar\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, the exam started a week.",
+            "correct": false,
+            "feedbackPt": "A prova ainda vai acontecer; a frase também não tem sentido.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Break it down. One chapter a day, then practice questions.",
+        "translationPt": "Divida em partes. Um capítulo por dia e depois exercícios.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sorry, I never break things.",
+            "correct": false,
+            "feedbackPt": "\"Break it down\" é dividir o estudo, não quebrar algo.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "That sounds possible of doing.",
+            "correct": false,
+            "feedbackPt": "Para isso existe \"doable\" ou \"possible\", sem \"of doing\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "That sounds doable. What about vocabulary?",
+            "correct": true,
+            "feedbackPt": "\"Doable\" é \"dá para fazer\". Ótima palavra.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I use flashcards. It's the best way to memorize words.",
+        "translationPt": "Eu uso cartões. É o melhor jeito de decorar palavras.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I don't play cards for money.",
+            "correct": false,
+            "feedbackPt": "\"Flashcards\" são para estudar, não para jogar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I should try that. Can you show me yours?",
+            "correct": true,
+            "feedbackPt": "\"I should try that\" acolhe bem a dica.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I should to try that.",
+            "correct": false,
+            "feedbackPt": "\"Should\" não aceita \"to\" depois.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Sure. And review a little every night, don't just cram.",
+        "translationPt": "Claro. E revise um pouco toda noite, não deixe tudo para a última hora.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Got it. No more ultimate-minute panic.",
+            "correct": false,
+            "feedbackPt": "\"Última hora\" é \"last minute\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'll review this restaurant tonight.",
+            "correct": false,
+            "feedbackPt": "O assunto é revisar a matéria.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Got it. No more last-minute panic.",
+            "correct": true,
+            "feedbackPt": "\"Last-minute\" descreve bem o desespero de véspera.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "review",
+        "memorize",
+        "textbook",
+        "break it down"
+      ],
+      "answer": "textbook"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v4",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I can't ___ all these dates. (decorar)",
+      "options": [
+        "textbook",
+        "memorize",
+        "break it down",
+        "practice questions"
+      ],
+      "answer": "memorize"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "break it down",
+        "review",
+        "memorize",
+        "practice questions"
+      ],
+      "answer": "practice questions"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v2",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "It's easier if you ___. (dividir em partes)",
+      "options": [
+        "memorize",
+        "break it down",
+        "flashcards",
+        "practice questions"
+      ],
+      "answer": "break it down"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "work-11",
+  "trackId": "work",
+  "order": 11,
+  "title": "Setting up a meeting",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "schedule",
+      "meaningPt": "marcar, agendar",
+      "emoji": "📅",
+      "imageQuery": "hand marking a date on a calendar",
+      "example": "Let's schedule a meeting."
+    },
+    {
+      "id": "v2",
+      "term": "available",
+      "meaningPt": "disponível",
+      "emoji": "✅",
+      "imageQuery": "person giving a ready sign at a desk",
+      "example": "I'm available after three."
+    },
+    {
+      "id": "v3",
+      "term": "invite",
+      "meaningPt": "convite",
+      "emoji": "💌",
+      "imageQuery": "calendar invitation on a laptop screen",
+      "example": "I'll send you an invite."
+    },
+    {
+      "id": "v4",
+      "term": "half an hour",
+      "meaningPt": "meia hora",
+      "emoji": "⏳",
+      "imageQuery": "hourglass on an office table",
+      "example": "We only need half an hour."
+    },
+    {
+      "id": "v5",
+      "term": "meeting room",
+      "meaningPt": "sala de reunião",
+      "emoji": "🏢",
+      "imageQuery": "empty meeting room with a long table",
+      "example": "The meeting room is booked."
+    },
+    {
+      "id": "v6",
+      "term": "works for me",
+      "meaningPt": "por mim está ótimo",
+      "emoji": "👍",
+      "imageQuery": "person smiling with thumbs up",
+      "example": "Thursday works for me."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Rachel",
+    "characterEmoji": "👩‍🏫",
+    "settingPt": "A Rachel quer marcar uma reunião sobre o projeto novo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, can we schedule a quick chat about the new project this week?",
+        "translationPt": "Oi, podemos marcar uma conversa rápida sobre o projeto novo esta semana?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure, we can mark a meeting.",
+            "correct": false,
+            "feedbackPt": "Marcar reunião é \"schedule\" ou \"set up\", não \"mark\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sure! When are you thinking?",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"When are you thinking?\" devolve a escolha do horário.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I think a lot.",
+            "correct": false,
+            "feedbackPt": "Ela quer um horário, não saber se você pensa.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "How about Wednesday at two? Are you available?",
+        "translationPt": "Que tal quarta às duas? Você está disponível?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm not disposable on Wednesday.",
+            "correct": false,
+            "feedbackPt": "\"Disposable\" é descartável; disponível é \"available\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Two is a good number for me.",
+            "correct": false,
+            "feedbackPt": "\"At two\" é o horário, não um número favorito.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Wednesday is tight. Does Thursday work?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Recusou e já propôs outra opção.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Thursday works for me. Half an hour is enough, right?",
+        "translationPt": "Quinta está ótimo para mim. Meia hora basta, né?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, that's plenty.",
+            "correct": true,
+            "feedbackPt": "\"That's plenty\" quer dizer que é mais que suficiente.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, a half of hour is enough.",
+            "correct": false,
+            "feedbackPt": "O certo é \"half an hour\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I have thirty years old.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre a duração da reunião, não sobre idade.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Great. I'll book the meeting room and send you an invite.",
+        "translationPt": "Ótimo. Vou reservar a sala e te mandar o convite.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thank you for inviting me to your party.",
+            "correct": false,
+            "feedbackPt": "O convite é de reunião, não de festa.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I stay waiting the invite.",
+            "correct": false,
+            "feedbackPt": "\"Stay waiting\" é tradução; diga \"I'll be waiting for it\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome, I'll look out for it.",
+            "correct": true,
+            "feedbackPt": "Isso! \"I'll look out for it\" é \"vou ficar de olho\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "half an hour",
+        "invite",
+        "works for me",
+        "schedule"
+      ],
+      "answer": "half an hour"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v2",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I'll send you an ___. (convite)",
+      "options": [
+        "works for me",
+        "half an hour",
+        "invite",
+        "schedule"
+      ],
+      "answer": "invite"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "meeting room",
+        "available",
+        "invite",
+        "works for me"
+      ],
+      "answer": "works for me"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v2",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I'm ___ after three. (disponível)",
+      "options": [
+        "available",
+        "invite",
+        "works for me",
+        "schedule"
+      ],
+      "answer": "available"
+    }
+  ]
+}

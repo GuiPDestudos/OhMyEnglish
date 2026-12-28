@@ -1,0 +1,259 @@
+{
+  "id": "tech-12",
+  "trackId": "tech",
+  "order": 12,
+  "title": "Explaining your pull request",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "pull request",
+      "meaningPt": "pedido para juntar seu código",
+      "emoji": "📥",
+      "imageQuery": "inbox tray receiving documents",
+      "example": "I opened a pull request this morning."
+    },
+    {
+      "id": "v2",
+      "term": "commit",
+      "meaningPt": "pacote de mudanças salvo",
+      "emoji": "💾",
+      "imageQuery": "old floppy disk",
+      "example": "Each commit should do one thing."
+    },
+    {
+      "id": "v3",
+      "term": "diff",
+      "meaningPt": "diferença entre as versões",
+      "emoji": "🆚",
+      "imageQuery": "two pages compared side by side",
+      "example": "The diff is only twenty lines."
+    },
+    {
+      "id": "v4",
+      "term": "description",
+      "meaningPt": "descrição",
+      "emoji": "🏷️",
+      "imageQuery": "price tag with handwritten notes",
+      "example": "Add a short description so people understand."
+    },
+    {
+      "id": "v5",
+      "term": "reviewer",
+      "meaningPt": "quem revisa",
+      "emoji": "🕵️",
+      "imageQuery": "detective examining a clue",
+      "example": "I added you as a reviewer."
+    },
+    {
+      "id": "v6",
+      "term": "draft",
+      "meaningPt": "rascunho",
+      "emoji": "🗒️",
+      "imageQuery": "rough sketch in a notepad",
+      "example": "Keep it as a draft until it's ready."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Hugo",
+    "characterEmoji": "👨‍🦱",
+    "settingPt": "O Hugo vai revisar sua pull request e tem perguntas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, you added me as a reviewer. What's this pull request about?",
+        "translationPt": "Ei, você me colocou como revisor. Do que é essa pull request?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "It's about of date.",
+            "correct": false,
+            "feedbackPt": "\"About of\" não existe, e a frase não explica a mudança.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "It's a request to pull the door.",
+            "correct": false,
+            "feedbackPt": "\"Pull request\" é pedido de revisão de código, não de puxar algo.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "It fixes the date bug on the profile page.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Uma frase com o que foi consertado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Nice. The diff looks big. Is all of it needed?",
+        "translationPt": "Legal. O diff parece grande. Precisa de tudo isso?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Bigger is always better.",
+            "correct": false,
+            "feedbackPt": "Em revisão de código, menor costuma ser melhor, e isso não responde.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, is all needed because yes.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito, e \"because yes\" não é motivo.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Most of it is tests. The real change is small.",
+            "correct": true,
+            "feedbackPt": "Boa! Você explica por que o tamanho não assusta.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Got it. Could you add more detail to the description?",
+        "translationPt": "Entendi. Pode colocar mais detalhes na descrição?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Sure, I'll add the steps to test it.",
+            "correct": true,
+            "feedbackPt": "Isso! Passos de teste ajudam muito quem revisa.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "The code speaks for itself, buddy.",
+            "correct": false,
+            "feedbackPt": "Soa como recusa e um pouco grosseiro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Sure, I will put more details in the describe.",
+            "correct": false,
+            "feedbackPt": "\"Describe\" é verbo; o substantivo é \"description\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Thanks. Is it ready to merge, or still a draft?",
+        "translationPt": "Valeu. Está pronta para o merge ou ainda é rascunho?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "It's ready. I just push the last commit yesterday.",
+            "correct": false,
+            "feedbackPt": "Com \"yesterday\" é passado: \"pushed\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "It's ready. I just pushed the last commit.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Resposta direta com a prova.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, it's ready or a draft.",
+            "correct": false,
+            "feedbackPt": "A pergunta pede escolher uma das duas opções.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "diff",
+        "description",
+        "reviewer",
+        "commit"
+      ],
+      "answer": "commit"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v1",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Add a short ___ so people understand. (descrição)",
+      "options": [
+        "description",
+        "diff",
+        "commit",
+        "pull request"
+      ],
+      "answer": "description"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "commit",
+        "diff",
+        "draft",
+        "reviewer"
+      ],
+      "answer": "draft"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v4",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "The ___ is only twenty lines. (diferença entre as versões)",
+      "options": [
+        "reviewer",
+        "diff",
+        "pull request",
+        "commit"
+      ],
+      "answer": "diff"
+    }
+  ]
+}

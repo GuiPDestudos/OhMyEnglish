@@ -215,7 +215,7 @@ describe("GET /images", () => {
     expect(r.json()).toEqual({ images: [] });
   });
 
-  it("resultado vazio com sucesso: Cache-Control no-store e cache de só 5 minutos", async () => {
+  it("resultado vazio com sucesso: Cache-Control no-store e cache de só 1 dia", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
       await setup(async () => okResponse({ batchcomplete: "" }));
@@ -224,7 +224,7 @@ describe("GET /images", () => {
       const b = await get("zzzz");
       expect(b.headers["cache-control"]).toBe("no-store");
       expect(fetchMock).toHaveBeenCalledTimes(1);
-      vi.setSystemTime(Date.now() + 5 * 60 * 1000 + 1000);
+      vi.setSystemTime(Date.now() + 24 * 3600 * 1000 + 1000);
       await get("zzzz");
       expect(fetchMock).toHaveBeenCalledTimes(2);
     } finally {

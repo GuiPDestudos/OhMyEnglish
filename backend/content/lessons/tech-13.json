@@ -1,0 +1,259 @@
+{
+  "id": "tech-13",
+  "trackId": "tech",
+  "order": 13,
+  "title": "Merge conflicts",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "merge conflict",
+      "meaningPt": "conflito ao juntar o código",
+      "emoji": "💥",
+      "imageQuery": "two toy cars crashing",
+      "example": "I got a merge conflict in two files."
+    },
+    {
+      "id": "v2",
+      "term": "branch",
+      "meaningPt": "ramo, linha separada de código",
+      "emoji": "🌿",
+      "imageQuery": "tree branch with green leaves",
+      "example": "I work on my own branch."
+    },
+    {
+      "id": "v3",
+      "term": "pull",
+      "meaningPt": "baixar as últimas mudanças",
+      "emoji": "⬇️",
+      "imageQuery": "hand pulling a rope",
+      "example": "Always pull before you start."
+    },
+    {
+      "id": "v4",
+      "term": "overwrite",
+      "meaningPt": "sobrescrever",
+      "emoji": "🖍️",
+      "imageQuery": "crayon scribbling over a drawing",
+      "example": "Don't overwrite my changes."
+    },
+    {
+      "id": "v5",
+      "term": "resolve",
+      "meaningPt": "resolver",
+      "emoji": "🧶",
+      "imageQuery": "untangling a ball of yarn",
+      "example": "I can resolve it in a few minutes."
+    },
+    {
+      "id": "v6",
+      "term": "rebase",
+      "meaningPt": "reaplicar seus commits sobre a base nova",
+      "emoji": "🪜",
+      "imageQuery": "ladder leaning against a wall",
+      "example": "Try to rebase your work on main."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Tina",
+    "characterEmoji": "👩‍🔧",
+    "settingPt": "Você e a Tina mexeram no mesmo arquivo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Uh oh. Did you get a merge conflict too?",
+        "translationPt": "Ih. Você também pegou um conflito de merge?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yep, in the config file. Were you editing it?",
+            "correct": true,
+            "feedbackPt": "Isso! Dizer o arquivo e perguntar já começa a resolver.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yep, I get it yesterday.",
+            "correct": false,
+            "feedbackPt": "\"Get\" no passado é \"got\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I got a conflict with my neighbor.",
+            "correct": false,
+            "feedbackPt": "O assunto é o conflito no código, não uma briga.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Yeah, I changed the port number. What did you change?",
+        "translationPt": "Sim, mudei o número da porta. O que você mudou?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I have adding a timeout.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I added\" ou \"I've added\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I changed of clothes.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta do arquivo, não da sua roupa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I added a timeout setting right below it.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Passado simples e específico.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay, so we need both. Can you resolve it?",
+        "translationPt": "Certo, então precisamos das duas. Você resolve?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Sure. I'll just overwrite your part.",
+            "correct": false,
+            "feedbackPt": "Isso apagaria o trabalho dela, e vocês precisam das duas mudanças.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Sure. I'll keep your port and my timeout.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Você deixou claro o que fica.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Sure, I'll resolute it.",
+            "correct": false,
+            "feedbackPt": "O verbo é \"resolve\"; \"resolute\" quer dizer decidido.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Thanks. Pull my branch first, so you have the latest.",
+        "translationPt": "Valeu. Baixe meu branch primeiro, para ter a versão mais nova.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Good idea. Pulling it now.",
+            "correct": true,
+            "feedbackPt": "Curto e natural, como num chat de time.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Good idea. I'll push your branch first.",
+            "correct": false,
+            "feedbackPt": "\"Pull\" baixa; \"push\" envia. Você faria o contrário.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I don't pull branches from trees.",
+            "correct": false,
+            "feedbackPt": "\"Branch\" aqui é o ramo do código.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "merge conflict",
+        "overwrite",
+        "rebase",
+        "pull"
+      ],
+      "answer": "merge conflict"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v1",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Try to ___ your work on main. (reaplicar seus commits sobre a base nova)",
+      "options": [
+        "overwrite",
+        "rebase",
+        "branch",
+        "merge conflict"
+      ],
+      "answer": "rebase"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pull",
+        "rebase",
+        "overwrite",
+        "branch"
+      ],
+      "answer": "pull"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v4",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I can ___ it in a few minutes. (resolver)",
+      "options": [
+        "merge conflict",
+        "rebase",
+        "overwrite",
+        "resolve"
+      ],
+      "answer": "resolve"
+    }
+  ]
+}

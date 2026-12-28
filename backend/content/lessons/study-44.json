@@ -1,0 +1,259 @@
+{
+  "id": "study-44",
+  "trackId": "study",
+  "order": 44,
+  "title": "Culture shock",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "culture shock",
+      "meaningPt": "choque cultural",
+      "emoji": "⚡",
+      "imageQuery": "surprised traveler on a busy foreign street",
+      "example": "The culture shock hit me in week two."
+    },
+    {
+      "id": "v2",
+      "term": "homesick",
+      "meaningPt": "com saudade de casa",
+      "emoji": "🥺",
+      "imageQuery": "young person looking sadly at a family photo",
+      "example": "I've been feeling homesick."
+    },
+    {
+      "id": "v3",
+      "term": "get used to",
+      "meaningPt": "acostumar-se com",
+      "emoji": "🐢",
+      "imageQuery": "turtle slowly moving forward",
+      "example": "You'll get used to the cold."
+    },
+    {
+      "id": "v4",
+      "term": "small talk",
+      "meaningPt": "conversa fiada, papo leve",
+      "emoji": "☕",
+      "imageQuery": "two people chatting over coffee",
+      "example": "I'm bad at small talk."
+    },
+    {
+      "id": "v5",
+      "term": "tipping",
+      "meaningPt": "dar gorjeta",
+      "emoji": "💵",
+      "imageQuery": "dollar bills left on a restaurant table",
+      "example": "Tipping confused me at first."
+    },
+    {
+      "id": "v6",
+      "term": "fit in",
+      "meaningPt": "se enturmar",
+      "emoji": "🧩",
+      "imageQuery": "puzzle piece being placed in its spot",
+      "example": "I just want to fit in."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Andre",
+    "characterEmoji": "🧑🏾‍🦱",
+    "settingPt": "Outro intercambista pergunta como você está se virando.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You've been here a month now. How are you holding up?",
+        "translationPt": "Já faz um mês que você está aqui. Como está aguentando?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm holding up the door for you.",
+            "correct": false,
+            "feedbackPt": "\"Holding up\" é \"aguentando, se virando\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Up and down. I've been kind of homesick.",
+            "correct": true,
+            "feedbackPt": "\"Up and down\" é \"com altos e baixos\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm with many homesick of my house.",
+            "correct": false,
+            "feedbackPt": "\"Homesick\" é adjetivo: \"I'm really homesick\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Totally normal. What's been the weirdest thing for you?",
+        "translationPt": "Totalmente normal. O que mais tem te estranhado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Probably you. You're very weird.",
+            "correct": false,
+            "feedbackPt": "Ofende quem só quis ajudar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Probably tipping. I never know how much to leave.",
+            "correct": true,
+            "feedbackPt": "Exemplo concreto e frase bem construída.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Probably the tips. I never know how much I let.",
+            "correct": false,
+            "feedbackPt": "Deixar gorjeta é \"leave\", não \"let\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ha, same here. It took me ages to get used to it. Are you making friends?",
+        "translationPt": "Ha, eu também. Demorei séculos para me acostumar. Está fazendo amigos?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Slowly. I'm still not great at small talk.",
+            "correct": true,
+            "feedbackPt": "Honesto: \"not great at\" é \"não sou muito bom em\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Slowly. I'm still not used to make small talk.",
+            "correct": false,
+            "feedbackPt": "Depois de \"used to\" (acostumado) vem \"making\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I make them in the kitchen.",
+            "correct": false,
+            "feedbackPt": "Amigos não se preparam na cozinha.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Come to the international night on Friday. It really helps you fit in.",
+        "translationPt": "Vá à noite internacional na sexta. Ajuda muito a se enturmar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "No thanks, the shirt doesn't fit.",
+            "correct": false,
+            "feedbackPt": "\"Fit in\" é se enturmar, não tamanho de roupa.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'd like that. Count me in.",
+            "correct": true,
+            "feedbackPt": "Aceita o convite do jeito mais natural.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'd like that. Count with me.",
+            "correct": false,
+            "feedbackPt": "\"Pode contar comigo\" é \"count me in\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "tipping",
+        "homesick",
+        "culture shock",
+        "get used to"
+      ],
+      "answer": "homesick"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v5",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I just want to ___. (se enturmar)",
+      "options": [
+        "tipping",
+        "culture shock",
+        "get used to",
+        "fit in"
+      ],
+      "answer": "fit in"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "homesick",
+        "small talk",
+        "culture shock",
+        "get used to"
+      ],
+      "answer": "get used to"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v1",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I'm bad at ___. (conversa fiada, papo leve)",
+      "options": [
+        "get used to",
+        "small talk",
+        "culture shock",
+        "homesick"
+      ],
+      "answer": "small talk"
+    }
+  ]
+}

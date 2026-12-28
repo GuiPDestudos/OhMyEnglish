@@ -1,0 +1,259 @@
+{
+  "id": "study-23",
+  "trackId": "study",
+  "order": 23,
+  "title": "Exam jitters",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "nervous",
+      "meaningPt": "nervoso, ansioso",
+      "emoji": "😬",
+      "imageQuery": "student biting nails before a test",
+      "example": "I'm so nervous about tomorrow."
+    },
+    {
+      "id": "v2",
+      "term": "freak out",
+      "meaningPt": "surtar",
+      "emoji": "😱",
+      "imageQuery": "person with hands on head in panic",
+      "example": "Please don't freak out."
+    },
+    {
+      "id": "v3",
+      "term": "blank out",
+      "meaningPt": "dar branco",
+      "emoji": "😶",
+      "imageQuery": "student staring at an empty sheet",
+      "example": "I always blank out in oral tests."
+    },
+    {
+      "id": "v4",
+      "term": "deep breath",
+      "meaningPt": "respiração funda",
+      "emoji": "🌬️",
+      "imageQuery": "woman breathing calmly with eyes closed",
+      "example": "Take a deep breath."
+    },
+    {
+      "id": "v5",
+      "term": "get some sleep",
+      "meaningPt": "dormir um pouco",
+      "emoji": "🛌",
+      "imageQuery": "person sleeping peacefully in bed",
+      "example": "Go home and get some sleep."
+    },
+    {
+      "id": "v6",
+      "term": "wing it",
+      "meaningPt": "ir no improviso",
+      "emoji": "🦅",
+      "imageQuery": "speaker talking without any notes",
+      "example": "I didn't study, so I'll wing it."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Grace",
+    "characterEmoji": "👩🏼",
+    "settingPt": "Na véspera da prova, sua amiga percebe sua ansiedade.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You're shaking. Are you okay?",
+        "translationPt": "Você está tremendo. Tudo bem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm so nervy of tomorrow's proof.",
+            "correct": false,
+            "feedbackPt": "\"Proof\" é comprovação; prova é \"test\" ou \"exam\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm so nervous with tomorrow.",
+            "correct": false,
+            "feedbackPt": "Com esse sentido o certo é \"nervous about\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm so nervous about tomorrow.",
+            "correct": true,
+            "feedbackPt": "\"Nervous about\" é a preposição certa.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Take a deep breath. You've studied a lot.",
+        "translationPt": "Respire fundo. Você estudou muito.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I know, but what if I blank out?",
+            "correct": true,
+            "feedbackPt": "\"What if...?\" expressa bem a preocupação.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I know, but what if I give white?",
+            "correct": false,
+            "feedbackPt": "\"Dar branco\" não se traduz ao pé da letra: \"blank out\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I don't breathe on weekdays.",
+            "correct": false,
+            "feedbackPt": "Não responde ao apoio e não faz sentido.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "If that happens, skip the question and come back to it.",
+        "translationPt": "Se acontecer, pule a questão e volte nela depois.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Okay, that actually helps me to the answer of no.",
+            "correct": false,
+            "feedbackPt": "Frase embolada que não diz se a dica ajudou.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Okay, that actually helps.",
+            "correct": true,
+            "feedbackPt": "\"Actually\" aqui é \"na verdade, até\". Muito bem.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Okay, currently it's help.",
+            "correct": false,
+            "feedbackPt": "\"Actually\" não é \"atualmente\", e falta o verbo certo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Now stop studying and get some sleep.",
+        "translationPt": "Agora pare de estudar e vá dormir um pouco.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "You're right. I'll head the ball.",
+            "correct": false,
+            "feedbackPt": "\"Head to\" é ir em direção a, nada de cabecear.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "You're right. I'll go to sleeping.",
+            "correct": false,
+            "feedbackPt": "Diga \"go to sleep\" ou \"go to bed\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "You're right. I'll head to bed.",
+            "correct": true,
+            "feedbackPt": "\"Head to bed\" é \"ir para a cama\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "freak out",
+        "deep breath",
+        "blank out",
+        "nervous"
+      ],
+      "answer": "nervous"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v2",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Go home and ___. (dormir um pouco)",
+      "options": [
+        "wing it",
+        "deep breath",
+        "freak out",
+        "get some sleep"
+      ],
+      "answer": "get some sleep"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "freak out",
+        "wing it",
+        "get some sleep",
+        "deep breath"
+      ],
+      "answer": "deep breath"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v5",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I always ___ in oral tests. (dar branco)",
+      "options": [
+        "get some sleep",
+        "nervous",
+        "blank out",
+        "deep breath"
+      ],
+      "answer": "blank out"
+    }
+  ]
+}

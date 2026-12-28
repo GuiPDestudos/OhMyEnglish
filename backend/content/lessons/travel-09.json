@@ -1,0 +1,172 @@
+{
+  "id": "travel-09",
+  "trackId": "travel",
+  "order": 9,
+  "title": "Talk: At immigration",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "officer",
+      "meaningPt": "agente, oficial",
+      "emoji": "👮",
+      "imageQuery": "immigration officer at a desk",
+      "example": "The officer asked me a question."
+    },
+    {
+      "id": "v2",
+      "term": "visit",
+      "meaningPt": "visitar",
+      "emoji": "🗽",
+      "imageQuery": "tourists visiting a famous monument",
+      "example": "I want to visit my aunt."
+    },
+    {
+      "id": "v3",
+      "term": "tourist",
+      "meaningPt": "turista",
+      "emoji": "📸",
+      "imageQuery": "tourist with a camera and a map",
+      "example": "I'm a tourist."
+    },
+    {
+      "id": "v4",
+      "term": "address",
+      "meaningPt": "endereço",
+      "emoji": "📍",
+      "imageQuery": "address written on a paper with a map pin",
+      "example": "What's the address of your hotel?"
+    },
+    {
+      "id": "v5",
+      "term": "stamp",
+      "meaningPt": "carimbo",
+      "emoji": "🔖",
+      "imageQuery": "passport stamp close up",
+      "example": "Look at the stamp in my passport."
+    },
+    {
+      "id": "v6",
+      "term": "form",
+      "meaningPt": "formulário",
+      "emoji": "📋",
+      "imageQuery": "person filling out a form on a clipboard",
+      "example": "Please fill out this form."
+    }
+  ],
+  "conversation": {
+    "characterName": "Officer Grant",
+    "characterEmoji": "👮",
+    "settingPt": "Você está no guichê da imigração e o agente faz algumas perguntas.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hello. Can I see your passport and your form, please?",
+        "translationPt": "Olá. Posso ver seu passaporte e o formulário, por favor?",
+        "goalPt": "Concorde e entregue o passaporte dizendo que aqui está.",
+        "hint": "Sure, here...",
+        "answers": [
+          "Sure, here you go",
+          "Here you go",
+          "Sure, here it is",
+          "Here it is",
+          "Sure, here's my passport",
+          "Here's my passport",
+          "Yes, of course, here you go",
+          "Yes, of course",
+          "Of course, here you go",
+          "Of course",
+          "Yes, you can",
+          "You can"
+        ],
+        "feedbackPt": "\"Here you go\" é o jeito mais natural de entregar algo."
+      },
+      {
+        "id": "t2",
+        "text": "Are you here on business, or are you a tourist?",
+        "translationPt": "Veio a trabalho ou como turista?",
+        "goalPt": "Diga que está de férias.",
+        "hint": "I'm here on...",
+        "answers": [
+          "I'm on vacation",
+          "On vacation",
+          "I'm here on vacation",
+          "I'm here for vacation",
+          "For vacation",
+          "Vacation, sir",
+          "Vacation",
+          "I'm just on vacation",
+          "Just on vacation"
+        ],
+        "feedbackPt": "\"On vacation\" é a expressão para estar de férias."
+      },
+      {
+        "id": "t3",
+        "text": "How long is your visit?",
+        "translationPt": "Quanto tempo dura a sua visita?",
+        "goalPt": "Diga que vai ficar dez dias.",
+        "hint": "For ten...",
+        "answers": [
+          "For ten days",
+          "Ten days",
+          "I'll be here for ten days",
+          "I'm staying for ten days",
+          "I'm staying ten days",
+          "I'll stay for ten days",
+          "I'll stay ten days",
+          "I'm going to stay for ten days",
+          "I'm going to stay ten days",
+          "Just ten days"
+        ],
+        "feedbackPt": "\"For ten days\" já responde bem."
+      },
+      {
+        "id": "t4",
+        "text": "Where are you staying? I need an address.",
+        "translationPt": "Onde você vai se hospedar? Preciso de um endereço.",
+        "goalPt": "Diga que vai ficar em um hotel no centro (downtown).",
+        "hint": "I'm staying at...",
+        "answers": [
+          "I'm staying at a hotel downtown",
+          "At a hotel downtown",
+          "I'm staying in a hotel downtown",
+          "In a hotel downtown",
+          "I'll be at a hotel downtown",
+          "I'll stay at a hotel downtown",
+          "I'll stay in a hotel downtown",
+          "At a downtown hotel",
+          "I'm staying at a downtown hotel"
+        ],
+        "feedbackPt": "\"Downtown\" não precisa de \"the\" nem de \"in\"."
+      },
+      {
+        "id": "t5",
+        "text": "Is this your first time here?",
+        "translationPt": "É a sua primeira vez aqui?",
+        "goalPt": "Diga que sim, é sua primeira vez.",
+        "hint": "Yes, it's...",
+        "answers": [
+          "Yes, it is",
+          "It is",
+          "Yes, it's my first time, sir",
+          "Yes, it's my first time",
+          "It's my first time, sir",
+          "It's my first time",
+          "Yes, it's my first time here",
+          "It's my first time here",
+          "Yes, this is my first time, sir",
+          "Yes, this is my first time",
+          "This is my first time, sir",
+          "This is my first time",
+          "Yes, this is my first time here",
+          "This is my first time here",
+          "Yes, my first time",
+          "My first time"
+        ],
+        "feedbackPt": "\"Yes, it is\" é a resposta curta certinha."
+      }
+    ]
+  }
+}

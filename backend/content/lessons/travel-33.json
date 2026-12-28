@@ -1,0 +1,259 @@
+{
+  "id": "travel-33",
+  "trackId": "travel",
+  "order": 33,
+  "title": "Seeing a doctor",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "sore throat",
+      "meaningPt": "dor de garganta",
+      "emoji": "🤒",
+      "imageQuery": "person holding their sore throat",
+      "example": "I have a sore throat."
+    },
+    {
+      "id": "v2",
+      "term": "fever",
+      "meaningPt": "febre",
+      "emoji": "🌡️",
+      "imageQuery": "digital thermometer showing high temperature",
+      "example": "Do you have a fever?"
+    },
+    {
+      "id": "v3",
+      "term": "dizzy",
+      "meaningPt": "tonto",
+      "emoji": "💫",
+      "imageQuery": "person holding head feeling dizzy",
+      "example": "I feel dizzy."
+    },
+    {
+      "id": "v4",
+      "term": "prescription",
+      "meaningPt": "receita médica",
+      "emoji": "📄",
+      "imageQuery": "doctor writing a prescription",
+      "example": "I need a prescription."
+    },
+    {
+      "id": "v5",
+      "term": "painkiller",
+      "meaningPt": "analgésico",
+      "emoji": "💊",
+      "imageQuery": "pain relief pills in a blister pack",
+      "example": "Take a painkiller."
+    },
+    {
+      "id": "v6",
+      "term": "travel insurance",
+      "meaningPt": "seguro-viagem",
+      "emoji": "🛡️",
+      "imageQuery": "travel insurance papers with a passport",
+      "example": "Do you take my travel insurance?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Dr. Patel",
+    "characterEmoji": "👨‍⚕️",
+    "settingPt": "Em uma clínica, o médico te atende.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Come on in. So, what's going on?",
+        "translationPt": "Pode entrar. Então, o que está acontecendo?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm going on vacation.",
+            "correct": false,
+            "feedbackPt": "\"What's going on?\" aqui quer saber o problema.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I've had a sore throat since yesterday.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"I've had... since\" mostra que continua.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I am with pain of throat since yesterday.",
+            "correct": false,
+            "feedbackPt": "O natural é \"I've had a sore throat\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I see. Any fever, or do you feel dizzy?",
+        "translationPt": "Entendi. Febre ou tontura?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "A little fever last night, but no dizziness.",
+            "correct": true,
+            "feedbackPt": "Boa! Responde as duas partes.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, I'm a big fever of soccer.",
+            "correct": false,
+            "feedbackPt": "\"Fever\" aqui é temperatura, não ser fã.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I had a little of fever, no tontine.",
+            "correct": false,
+            "feedbackPt": "\"A little fever\", sem \"of\"; tontura é \"dizziness\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Okay, it looks like a mild infection. Any allergies to medicine?",
+        "translationPt": "Certo, parece uma infecção leve. Alergia a algum remédio?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Not that I know of.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Que eu saiba, não\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Not that I know.",
+            "correct": false,
+            "feedbackPt": "Falta o \"of\": a expressão é \"not that I know of\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, I'm allergic to doctors.",
+            "correct": false,
+            "feedbackPt": "É uma informação médica séria, e isso não informa nada.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Good. I'll write you a prescription. Rest and drink plenty of water.",
+        "translationPt": "Ótimo. Vou te passar uma receita. Descanse e beba bastante água.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks. I'll write you a recipe too.",
+            "correct": false,
+            "feedbackPt": "\"Recipe\" é de cozinha, e quem receita é o médico.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks, doc. Do you take travel insurance?",
+            "correct": true,
+            "feedbackPt": "Natural! \"Doc\" é informal e simpático.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks. You accept my secure of travel?",
+            "correct": false,
+            "feedbackPt": "É \"travel insurance\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "travel insurance",
+        "dizzy",
+        "prescription",
+        "fever"
+      ],
+      "answer": "fever"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v6",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I have a ___. (dor de garganta)",
+      "options": [
+        "sore throat",
+        "travel insurance",
+        "prescription",
+        "dizzy"
+      ],
+      "answer": "sore throat"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "dizzy",
+        "painkiller",
+        "prescription",
+        "fever"
+      ],
+      "answer": "prescription"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v2",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Take a ___. (analgésico)",
+      "options": [
+        "dizzy",
+        "sore throat",
+        "fever",
+        "painkiller"
+      ],
+      "answer": "painkiller"
+    }
+  ]
+}

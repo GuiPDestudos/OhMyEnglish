@@ -1,0 +1,259 @@
+{
+  "id": "basics-45",
+  "trackId": "basics",
+  "order": 45,
+  "title": "Internet's down again",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "complain",
+      "meaningPt": "reclamar",
+      "emoji": "📣",
+      "imageQuery": "frustrated customer talking on phone",
+      "example": "I hate to complain, but it's slow."
+    },
+    {
+      "id": "v2",
+      "term": "keeps dropping",
+      "meaningPt": "fica caindo",
+      "emoji": "📉",
+      "imageQuery": "router with red light",
+      "example": "My connection keeps dropping."
+    },
+    {
+      "id": "v3",
+      "term": "fed up",
+      "meaningPt": "de saco cheio",
+      "emoji": "😤",
+      "imageQuery": "annoyed person crossing arms",
+      "example": "I'm really fed up with this."
+    },
+    {
+      "id": "v4",
+      "term": "bill",
+      "meaningPt": "conta / fatura",
+      "emoji": "🧾",
+      "imageQuery": "monthly bill on a table",
+      "example": "My bill went up this month."
+    },
+    {
+      "id": "v5",
+      "term": "supervisor",
+      "meaningPt": "supervisor",
+      "emoji": "🧑‍💼",
+      "imageQuery": "manager with headset at call center",
+      "example": "Can I talk to your supervisor?"
+    },
+    {
+      "id": "v6",
+      "term": "discount",
+      "meaningPt": "desconto",
+      "emoji": "🔖",
+      "imageQuery": "discount coupon in hand",
+      "example": "Could you give me a discount?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Priscilla",
+    "characterEmoji": "👩🏾‍💼",
+    "settingPt": "Você liga para reclamar do provedor de internet.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Thanks for calling. How may I help you?",
+        "translationPt": "Obrigada por ligar. Como posso ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "My internet is falling all day.",
+            "correct": false,
+            "feedbackPt": "Internet caindo é \"dropping\", não \"falling\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "My internet keeps dropping all day.",
+            "correct": true,
+            "feedbackPt": "Isso! Descreve o problema com clareza.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Help yourself, please.",
+            "correct": false,
+            "feedbackPt": "\"Help yourself\" é \"sirva-se\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I'm sorry. Have you tried restarting the router?",
+        "translationPt": "Sinto muito. Já tentou reiniciar o roteador?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, like five times. No luck.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"No luck\" é \"não adiantou\".",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, I have tried five time without luck any.",
+            "correct": false,
+            "feedbackPt": "O certo é \"five times, no luck\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No, the router restarted me.",
+            "correct": false,
+            "feedbackPt": "Inverte os papéis e não faz sentido.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I see. We can send a technician next week.",
+        "translationPt": "Entendo. Podemos mandar um técnico semana que vem.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Next week? I need for yesterday the more fast.",
+            "correct": false,
+            "feedbackPt": "Frase confusa: diga \"I need it sooner\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Perfect, take your time, I hate internet.",
+            "correct": false,
+            "feedbackPt": "Contradiz a reclamação.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Next week? I work from home, I need it sooner.",
+            "correct": true,
+            "feedbackPt": "Firme e educado, com motivo!",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I understand. I can offer a discount on your bill.",
+        "translationPt": "Entendo. Posso oferecer um desconto na fatura.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I appreciate it, but I still need it fixed.",
+            "correct": true,
+            "feedbackPt": "Muito bom! Agradece sem abrir mão.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I appreciate, but I need that you fix.",
+            "correct": false,
+            "feedbackPt": "Diga \"I need it fixed\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Great, so the internet is a discount now.",
+            "correct": false,
+            "feedbackPt": "Desconto não resolve nem define a internet.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "discount",
+        "bill",
+        "complain",
+        "keeps dropping"
+      ],
+      "answer": "discount"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v1",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Can I talk to your ___? (supervisor)",
+      "options": [
+        "supervisor",
+        "complain",
+        "bill",
+        "keeps dropping"
+      ],
+      "answer": "supervisor"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "discount",
+        "bill",
+        "keeps dropping",
+        "complain"
+      ],
+      "answer": "complain"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v5",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "My connection ___. (fica caindo)",
+      "options": [
+        "keeps dropping",
+        "fed up",
+        "complain",
+        "bill"
+      ],
+      "answer": "keeps dropping"
+    }
+  ]
+}

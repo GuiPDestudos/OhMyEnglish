@@ -1,0 +1,1266 @@
+[
+{
+ "order": 41,
+ "title": "Locked out",
+ "level": 3,
+ "vocab": [
+  [
+   "locked out",
+   "trancado do lado de fora",
+   "🔒",
+   "person standing outside locked door",
+   "I got locked out last night."
+  ],
+  [
+   "turns out",
+   "no fim das contas / acontece que",
+   "🔄",
+   "person discovering something surprising",
+   "Turns out the door was open."
+  ],
+  [
+   "freak out",
+   "surtar / entrar em pânico",
+   "😱",
+   "person panicking with hands on face",
+   "Don't freak out, it's fine."
+  ],
+  [
+   "locksmith",
+   "chaveiro (profissional)",
+   "🗝️",
+   "locksmith opening a door lock",
+   "The locksmith charged a fortune."
+  ],
+  [
+   "eventually",
+   "no fim / depois de um tempo",
+   "⏳",
+   "person finally relaxing after waiting",
+   "We eventually got home."
+  ],
+  [
+   "pocket",
+   "bolso",
+   "👖",
+   "hand reaching into jeans pocket",
+   "Check your back pocket."
+  ]
+ ],
+ "scene": [
+  "Hailey",
+  "👩🏼‍🦱",
+  "Você conta para a Hailey o perrengue de ontem."
+ ],
+ "turns": [
+  {
+   "text": "You look wiped out. Rough night?",
+   "pt": "Você está com cara de acabado. Noite difícil?",
+   "ok": [
+    "Oh yeah. I got locked out of my place.",
+    "Isso! \"Get locked out\" é ficar pra fora."
+   ],
+   "bad": [
+    [
+     "Oh yeah. I stayed locked for out of home.",
+     "Tradução literal de \"fiquei trancado fora\"."
+    ],
+    [
+     "Oh yeah, I locked the night.",
+     "Não se tranca a noite; a frase não faz sentido."
+    ]
+   ]
+  },
+  {
+   "text": "No way! What did you do?",
+   "pt": "Mentira! O que você fez?",
+   "ok": [
+    "At first, I totally freaked out.",
+    "Perfeito! \"At first\" organiza a história."
+   ],
+   "bad": [
+    [
+     "In the first, I freak out totally.",
+     "É \"at first\", e o passado é \"freaked\"."
+    ],
+    [
+     "I do nothing tomorrow.",
+     "A história é no passado."
+    ]
+   ]
+  },
+  {
+   "text": "I would too. Did you call a locksmith?",
+   "pt": "Eu também surtaria. Você chamou um chaveiro?",
+   "ok": [
+    "I was about to, but my neighbor showed up.",
+    "Ótimo! \"I was about to\" cria suspense."
+   ],
+   "bad": [
+    [
+     "I was almost calling, but appeared my neighbor.",
+     "O sujeito vem antes: \"my neighbor showed up\"."
+    ],
+    [
+     "No, I called a keychain.",
+     "\"Keychain\" é o objeto; o profissional é \"locksmith\"."
+    ]
+   ]
+  },
+  {
+   "text": "And? How'd you get in?",
+   "pt": "E aí? Como você entrou?",
+   "ok": [
+    "Turns out the keys were in my pocket!",
+    "Ótimo final! \"Turns out\" revela a surpresa."
+   ],
+   "bad": [
+    [
+     "Turns out the keys are in the pocket of I.",
+     "O certo é \"my pocket\", e no passado."
+    ],
+    [
+     "Yes, I got in by how.",
+     "Não responde como você entrou."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 42,
+ "title": "Movie night verdict",
+ "level": 3,
+ "vocab": [
+  [
+   "plot",
+   "enredo",
+   "🧶",
+   "film script pages on a desk",
+   "The plot made zero sense."
+  ],
+  [
+   "twist",
+   "reviravolta",
+   "🌀",
+   "shocked audience at cinema",
+   "I didn't see that twist coming."
+  ],
+  [
+   "acting",
+   "atuação",
+   "🎭",
+   "actors performing on stage",
+   "The acting was amazing."
+  ],
+  [
+   "overrated",
+   "superestimado",
+   "📉",
+   "person giving a mixed gesture",
+   "I think that show is overrated."
+  ],
+  [
+   "spoiler",
+   "spoiler / revelar o final",
+   "🤐",
+   "person covering friend's mouth",
+   "No spoiler, please!"
+  ],
+  [
+   "sequel",
+   "continuação",
+   "2️⃣",
+   "cinema poster wall with marquee",
+   "I'd totally watch a sequel."
+  ]
+ ],
+ "scene": [
+  "Derek",
+  "🧔🏾‍♂️",
+  "Vocês acabaram de sair do cinema."
+ ],
+ "turns": [
+  {
+   "text": "Okay, be honest. What did you think?",
+   "pt": "Tá, seja sincero. O que você achou?",
+   "ok": [
+    "I liked it, but the plot dragged a bit.",
+    "Isso! Opinião equilibrada; \"drag\" é arrastar."
+   ],
+   "bad": [
+    [
+     "I liked, but the plot was boring to me very.",
+     "\"Like\" pede objeto, e \"very\" não vai no fim."
+    ],
+    [
+     "I think yes.",
+     "Não diz opinião nenhuma."
+    ]
+   ]
+  },
+  {
+   "text": "Really? Even with that ending?",
+   "pt": "Sério? Mesmo com aquele final?",
+   "ok": [
+    "Okay, the twist was insane.",
+    "Perfeito! \"Insane\" é elogio aqui."
+   ],
+   "bad": [
+    [
+     "Okay, the turn was insane of good.",
+     "Reviravolta é \"twist\", e \"insane of good\" não existe."
+    ],
+    [
+     "The ending was at the start.",
+     "Não faz sentido sobre um final."
+    ]
+   ]
+  },
+  {
+   "text": "Right?! And the lead actress was incredible.",
+   "pt": "Né?! E a atriz principal foi incrível.",
+   "ok": [
+    "Totally. Her acting carried the movie.",
+    "Ótimo! \"Carry\" é segurar o filme."
+   ],
+   "bad": [
+    [
+     "Totally. Her actuation carried the movie.",
+     "Falso amigo: atuação é \"acting\"."
+    ],
+    [
+     "Totally disagree, I totally agree.",
+     "Contradição na mesma frase."
+    ]
+   ]
+  },
+  {
+   "text": "Think they'll make a sequel?",
+   "pt": "Será que vão fazer continuação?",
+   "ok": [
+    "Probably. I'd watch it for sure.",
+    "Natural! \"For sure\" reforça."
+   ],
+   "bad": [
+    [
+     "Probably. I would assist it for sure.",
+     "\"Assist\" é ajudar; assistir é \"watch\"."
+    ],
+    [
+     "They make yesterday, probably.",
+     "Futuro com \"yesterday\" não combina."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 43,
+ "title": "City or countryside?",
+ "level": 3,
+ "vocab": [
+  [
+   "overpriced",
+   "caro demais",
+   "💸",
+   "shocked person looking at price tag",
+   "City rent is totally overpriced."
+  ],
+  [
+   "peaceful",
+   "tranquilo",
+   "🕊️",
+   "quiet countryside field at sunrise",
+   "It's so peaceful out here."
+  ],
+  [
+   "traffic",
+   "trânsito",
+   "🚦",
+   "cars stuck in a traffic jam",
+   "The traffic drives me nuts."
+  ],
+  [
+   "I see your point",
+   "entendo seu ponto",
+   "👁️",
+   "two people listening during a debate",
+   "Okay, I see your point there."
+  ],
+  [
+   "not so sure",
+   "não tenho tanta certeza",
+   "🤔",
+   "person with doubtful expression",
+   "I'm not so sure about that."
+  ],
+  [
+   "depends",
+   "depende",
+   "🔀",
+   "fork in a dirt road",
+   "It depends on your job."
+  ]
+ ],
+ "scene": [
+  "Nora",
+  "👵🏽",
+  "Numa roda de conversa, a Nora puxa um debate."
+ ],
+ "turns": [
+  {
+   "text": "I say country life beats city life. Thoughts?",
+   "pt": "Eu digo que a vida no campo ganha da cidade. O que acha?",
+   "ok": [
+    "Hmm, I'm not so sure about that.",
+    "Isso! Discorda sem ser rude."
+   ],
+   "bad": [
+    [
+     "Hmm, I am not agree.",
+     "\"Agree\" é verbo: \"I don't agree\"."
+    ],
+    [
+     "You are wrong. Stop talking.",
+     "Agressivo demais para um debate amigável."
+    ]
+   ]
+  },
+  {
+   "text": "Come on! It's so peaceful out there.",
+   "pt": "Ah, vai! É tão tranquilo lá.",
+   "ok": [
+    "True, but it can get pretty boring.",
+    "Perfeito! Concede e contrapõe."
+   ],
+   "bad": [
+    [
+     "True, but it can stay very bored.",
+     "Lugar chato é \"boring\"; \"bored\" é quem sente."
+    ],
+    [
+     "True, but peace is a kind of bread.",
+     "Sem sentido no debate."
+    ]
+   ]
+  },
+  {
+   "text": "Well, in the city you waste hours in traffic.",
+   "pt": "Bom, na cidade você perde horas no trânsito.",
+   "ok": [
+    "I see your point. That part's awful.",
+    "Ótimo! Reconhece o argumento."
+   ],
+   "bad": [
+    [
+     "I see your point of view is in the car.",
+     "Confunde a expressão: basta \"I see your point\"."
+    ],
+    [
+     "No, I love to lose my hours in the transit.",
+     "\"Transit\" é transporte; trânsito é \"traffic\"."
+    ]
+   ]
+  },
+  {
+   "text": "So which one would you pick?",
+   "pt": "Então qual você escolheria?",
+   "ok": [
+    "Depends. With remote work, the country.",
+    "Muito bom! \"Depends\" abre a condição."
+   ],
+   "bad": [
+    [
+     "Depend of the work.",
+     "É \"it depends on\"."
+    ],
+    [
+     "I would pick which one, yes.",
+     "Não escolhe nenhuma das opções."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 44,
+ "title": "Too much scrolling",
+ "level": 3,
+ "vocab": [
+  [
+   "scroll",
+   "rolar a tela",
+   "📜",
+   "thumb scrolling on smartphone",
+   "I scroll for hours at night."
+  ],
+  [
+   "post",
+   "publicar / publicação",
+   "📸",
+   "person taking photo to share",
+   "She didn't post anything today."
+  ],
+  [
+   "go viral",
+   "viralizar",
+   "🚀",
+   "phone with many notifications",
+   "Cat videos always go viral."
+  ],
+  [
+   "followers",
+   "seguidores",
+   "👥",
+   "crowd of avatars on a screen",
+   "He has thousands of followers."
+  ],
+  [
+   "log off",
+   "sair / desconectar",
+   "🔌",
+   "person closing a laptop",
+   "I'm gonna log off early."
+  ],
+  [
+   "fake",
+   "falso",
+   "🤥",
+   "magnifying glass over a news article",
+   "That story is totally fake."
+  ]
+ ],
+ "scene": [
+  "Tyler",
+  "👨‍🎤",
+  "Seu amigo quer diminuir o tempo de tela."
+ ],
+ "turns": [
+  {
+   "text": "Man, I've got to stop scrolling all night.",
+   "pt": "Cara, preciso parar de ficar rolando a tela a noite toda.",
+   "ok": [
+    "Same. I lose track of time.",
+    "Isso! \"Same\" mostra que acontece com você também."
+   ],
+   "bad": [
+    [
+     "Same. I lose the notion of hour.",
+     "Perder a noção do tempo é \"lose track of time\"."
+    ],
+    [
+     "Same. I scroll the floor too.",
+     "\"Scroll\" é a tela, não o chão."
+    ]
+   ]
+  },
+  {
+   "text": "Right? Yesterday I saw a dog video for an hour.",
+   "pt": "Né? Ontem vi vídeos de cachorro por uma hora.",
+   "ok": [
+    "Ha! Was it the one that went viral?",
+    "Perfeito! Pergunta que mantém o papo."
+   ],
+   "bad": [
+    [
+     "Ha! Was that the one that stayed viral virus?",
+     "Viralizar é \"go viral\"."
+    ],
+    [
+     "Ha! Did the dog see you for an hour?",
+     "Inverte quem viu quem sem sentido."
+    ]
+   ]
+  },
+  {
+   "text": "Probably. Half of that is fake, just to get followers.",
+   "pt": "Provavelmente. Metade é falso, só pra ganhar seguidores.",
+   "ok": [
+    "Yeah, you can't believe everything online.",
+    "Ótimo comentário!"
+   ],
+   "bad": [
+    [
+     "Yeah, you can't believe in all what is in the internet.",
+     "É \"believe everything\", e \"on the internet\"."
+    ],
+    [
+     "Yeah, fake is my favorite food.",
+     "Não tem relação com o assunto."
+    ]
+   ]
+  },
+  {
+   "text": "I'm thinking about deleting the app.",
+   "pt": "Estou pensando em apagar o aplicativo.",
+   "ok": [
+    "Good for you. Try logging off at ten first.",
+    "Natural! Apoia e sugere um passo."
+   ],
+   "bad": [
+    [
+     "Good for you. Try to logging off.",
+     "Use \"try logging off\" ou \"try to log off\"."
+    ],
+    [
+     "Good for you. Delete me too.",
+     "Quem será apagado é o app, não você."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 45,
+ "title": "Internet's down again",
+ "level": 3,
+ "vocab": [
+  [
+   "complain",
+   "reclamar",
+   "📣",
+   "frustrated customer talking on phone",
+   "I hate to complain, but it's slow."
+  ],
+  [
+   "keeps dropping",
+   "fica caindo",
+   "📉",
+   "router with red light",
+   "My connection keeps dropping."
+  ],
+  [
+   "fed up",
+   "de saco cheio",
+   "😤",
+   "annoyed person crossing arms",
+   "I'm really fed up with this."
+  ],
+  [
+   "bill",
+   "conta / fatura",
+   "🧾",
+   "monthly bill on a table",
+   "My bill went up this month."
+  ],
+  [
+   "supervisor",
+   "supervisor",
+   "🧑‍💼",
+   "manager with headset at call center",
+   "Can I talk to your supervisor?"
+  ],
+  [
+   "discount",
+   "desconto",
+   "🔖",
+   "discount coupon in hand",
+   "Could you give me a discount?"
+  ]
+ ],
+ "scene": [
+  "Priscilla",
+  "👩🏾‍💼",
+  "Você liga para reclamar do provedor de internet."
+ ],
+ "turns": [
+  {
+   "text": "Thanks for calling. How may I help you?",
+   "pt": "Obrigada por ligar. Como posso ajudar?",
+   "ok": [
+    "My internet keeps dropping all day.",
+    "Isso! Descreve o problema com clareza."
+   ],
+   "bad": [
+    [
+     "My internet is falling all day.",
+     "Internet caindo é \"dropping\", não \"falling\"."
+    ],
+    [
+     "Help yourself, please.",
+     "\"Help yourself\" é \"sirva-se\"."
+    ]
+   ]
+  },
+  {
+   "text": "I'm sorry. Have you tried restarting the router?",
+   "pt": "Sinto muito. Já tentou reiniciar o roteador?",
+   "ok": [
+    "Yes, like five times. No luck.",
+    "Perfeito! \"No luck\" é \"não adiantou\"."
+   ],
+   "bad": [
+    [
+     "Yes, I have tried five time without luck any.",
+     "O certo é \"five times, no luck\"."
+    ],
+    [
+     "No, the router restarted me.",
+     "Inverte os papéis e não faz sentido."
+    ]
+   ]
+  },
+  {
+   "text": "I see. We can send a technician next week.",
+   "pt": "Entendo. Podemos mandar um técnico semana que vem.",
+   "ok": [
+    "Next week? I work from home, I need it sooner.",
+    "Firme e educado, com motivo!"
+   ],
+   "bad": [
+    [
+     "Next week? I need for yesterday the more fast.",
+     "Frase confusa: diga \"I need it sooner\"."
+    ],
+    [
+     "Perfect, take your time, I hate internet.",
+     "Contradiz a reclamação."
+    ]
+   ]
+  },
+  {
+   "text": "I understand. I can offer a discount on your bill.",
+   "pt": "Entendo. Posso oferecer um desconto na fatura.",
+   "ok": [
+    "I appreciate it, but I still need it fixed.",
+    "Muito bom! Agradece sem abrir mão."
+   ],
+   "bad": [
+    [
+     "I appreciate, but I need that you fix.",
+     "Diga \"I need it fixed\"."
+    ],
+    [
+     "Great, so the internet is a discount now.",
+     "Desconto não resolve nem define a internet."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 46,
+ "title": "When we were kids",
+ "level": 3,
+ "vocab": [
+  [
+   "used to",
+   "costumava",
+   "🕰️",
+   "old black and white family photo",
+   "We used to walk to school."
+  ],
+  [
+   "back then",
+   "naquela época",
+   "📻",
+   "vintage radio in living room",
+   "Life was slower back then."
+  ],
+  [
+   "miss",
+   "sentir saudade",
+   "🥹",
+   "person looking at old photo wistfully",
+   "I miss those summers."
+  ],
+  [
+   "remind",
+   "lembrar (alguém de algo)",
+   "🔔",
+   "string tied around a finger",
+   "Old songs remind me of home."
+  ],
+  [
+   "childhood",
+   "infância",
+   "🧸",
+   "teddy bear and old toys",
+   "She had a happy childhood."
+  ],
+  [
+   "climb",
+   "subir / escalar",
+   "🌳",
+   "child climbing a tree",
+   "We would climb every tree."
+  ]
+ ],
+ "scene": [
+  "Grandpa Lou",
+  "👴🏽",
+  "O avô de um amigo começa a lembrar do passado."
+ ],
+ "turns": [
+  {
+   "text": "When I was your age, we didn't have phones.",
+   "pt": "Na sua idade, a gente não tinha telefone.",
+   "ok": [
+    "Really? What did you do for fun back then?",
+    "Isso! Demonstra interesse pela história."
+   ],
+   "bad": [
+    [
+     "Really? What did you used to did?",
+     "Depois de \"did\" vem \"use to do\"."
+    ],
+    [
+     "Really? Call me later.",
+     "Não combina: ele está contando uma lembrança."
+    ]
+   ]
+  },
+  {
+   "text": "Oh, we used to climb trees all day.",
+   "pt": "Ah, a gente subia em árvore o dia inteiro.",
+   "ok": [
+    "That sounds fun! Did you ever fall?",
+    "Ótimo! Pergunta que puxa mais história."
+   ],
+   "bad": [
+    [
+     "That sounds fun! Did you ever fell?",
+     "Depois de \"did\", o verbo é \"fall\"."
+    ],
+    [
+     "That sounds fun. I am a tree.",
+     "Não faz sentido."
+    ]
+   ]
+  },
+  {
+   "text": "Once! Broke my arm. My mom was furious.",
+   "pt": "Uma vez! Quebrei o braço. Minha mãe ficou furiosa.",
+   "ok": [
+    "Ouch! I bet she freaked out.",
+    "Perfeito! \"I bet\" é \"aposto\"."
+   ],
+   "bad": [
+    [
+     "Ouch! I bet she was staying nervous.",
+     "Ficar brava não é \"stay nervous\"."
+    ],
+    [
+     "Congratulations to your arm!",
+     "Quebrar o braço não é motivo de parabéns."
+    ]
+   ]
+  },
+  {
+   "text": "She sure did. Gosh, I miss those days.",
+   "pt": "Se ficou. Nossa, que saudade daquele tempo.",
+   "ok": [
+    "It reminds me of my own childhood.",
+    "Lindo! \"Remind me of\" é \"me lembra\"."
+   ],
+   "bad": [
+    [
+     "It remembers me my childhood.",
+     "\"Lembrar alguém\" é \"remind\", com \"of\"."
+    ],
+    [
+     "I don't miss the bus today.",
+     "Aqui \"miss\" é saudade, não perder o ônibus."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 47,
+ "title": "Slang check",
+ "level": 3,
+ "vocab": [
+  [
+   "lit",
+   "muito animado / irado",
+   "🔥",
+   "energetic party with lights",
+   "The party last night was lit."
+  ],
+  [
+   "no cap",
+   "sem mentira",
+   "🧢",
+   "person with serious honest face",
+   "That was the best meal, no cap."
+  ],
+  [
+   "salty",
+   "ressentido / bolado",
+   "🧂",
+   "grumpy person with arms crossed",
+   "He's still salty about losing."
+  ],
+  [
+   "ghost",
+   "sumir sem responder",
+   "👻",
+   "phone screen with unanswered messages",
+   "Please don't ghost me."
+  ],
+  [
+   "lowkey",
+   "meio que / discretamente",
+   "🤫",
+   "person making a quiet gesture",
+   "I lowkey love this song."
+  ],
+  [
+   "slay",
+   "arrasar",
+   "💅",
+   "confident person striking a pose",
+   "You're gonna slay that interview."
+  ]
+ ],
+ "scene": [
+  "Jess",
+  "👩‍🎤",
+  "Sua amiga americana te testa nas gírias."
+ ],
+ "turns": [
+  {
+   "text": "So, how was Mia's party? Spill!",
+   "pt": "E aí, como foi a festa da Mia? Conta tudo!",
+   "ok": [
+    "It was lit! The DJ was amazing.",
+    "Isso! \"Lit\" é festa animada."
+   ],
+   "bad": [
+    [
+     "It was lighted! The DJ was amazing.",
+     "A gíria é \"lit\"; \"lighted\" é iluminado."
+    ],
+    [
+     "I spilled my drink on the invitation.",
+     "\"Spill!\" aqui é \"conta a fofoca\"."
+    ]
+   ]
+  },
+  {
+   "text": "No way. Did you talk to Ryan?",
+   "pt": "Não acredito. Você falou com o Ryan?",
+   "ok": [
+    "Nah, he ghosted me last week.",
+    "Perfeito! \"Ghost\" é sumir sem responder."
+   ],
+   "bad": [
+    [
+     "Nah, he made me a ghost.",
+     "A expressão é \"he ghosted me\"."
+    ],
+    [
+     "Yes, I'm afraid of ghosts.",
+     "A gíria não tem a ver com fantasmas."
+    ]
+   ]
+  },
+  {
+   "text": "Ouch. Are you salty about it?",
+   "pt": "Ai. Você ficou bolado com isso?",
+   "ok": [
+    "Lowkey, yeah. But I'll survive.",
+    "Muito bom! \"Lowkey\" suaviza a admissão."
+   ],
+   "bad": [
+    [
+     "Yes, I put too much salt.",
+     "\"Salty\" é ressentido, nada a ver com comida."
+    ],
+    [
+     "Low key is in the door.",
+     "\"Lowkey\" não é chave baixa."
+    ]
+   ]
+  },
+  {
+   "text": "You're better off. You looked amazing, no cap.",
+   "pt": "Melhor assim. Você estava incrível, sem mentira.",
+   "ok": [
+    "Aw, thanks! You totally slayed too.",
+    "Fofo! Devolve o elogio com gíria."
+   ],
+   "bad": [
+    [
+     "Aw, thanks. I don't use cap.",
+     "\"No cap\" significa \"sem mentira\", não boné."
+    ],
+    [
+     "Aw, thanks. You killed me too much.",
+     "Soa como acusação; o elogio é \"you slayed\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 48,
+ "title": "Figure of speech",
+ "level": 3,
+ "vocab": [
+  [
+   "piece of cake",
+   "moleza",
+   "🍰",
+   "person easily solving a puzzle",
+   "The test was a piece of cake."
+  ],
+  [
+   "break the ice",
+   "quebrar o gelo",
+   "🧊",
+   "people starting a conversation at event",
+   "A joke can break the ice."
+  ],
+  [
+   "under the weather",
+   "meio doente",
+   "🤒",
+   "person wrapped in blanket with thermometer",
+   "I'm feeling under the weather."
+  ],
+  [
+   "hit the books",
+   "estudar pra valer",
+   "📚",
+   "student studying with stacked books",
+   "I need to hit the books tonight."
+  ],
+  [
+   "once in a blue moon",
+   "muito raramente",
+   "🌕",
+   "bright full moon in night sky",
+   "He calls once in a blue moon."
+  ],
+  [
+   "spill the beans",
+   "contar o segredo",
+   "🫘",
+   "beans spilled from a jar",
+   "Come on, spill the beans!"
+  ]
+ ],
+ "scene": [
+  "Professor Kim",
+  "👨🏻‍🏫",
+  "Seu amigo professor usa várias expressões idiomáticas."
+ ],
+ "turns": [
+  {
+   "text": "How was your driving test? Tell me!",
+   "pt": "Como foi sua prova de direção? Conta!",
+   "ok": [
+    "Piece of cake! I passed.",
+    "Isso! \"Piece of cake\" é muito fácil."
+   ],
+   "bad": [
+    [
+     "Piece of pie of water! I passed.",
+     "A expressão é fixa: \"piece of cake\"."
+    ],
+    [
+     "I ate the test.",
+     "A expressão sobre bolo não é comer a prova."
+    ]
+   ]
+  },
+  {
+   "text": "Fantastic! And your new class?",
+   "pt": "Que ótimo! E a turma nova?",
+   "ok": [
+    "Good. A silly game broke the ice.",
+    "Perfeito! \"Break the ice\" no passado."
+   ],
+   "bad": [
+    [
+     "Good. A game broke the gel.",
+     "A expressão usa \"ice\"."
+    ],
+    [
+     "Good. We broke the window of ice.",
+     "Deforma a expressão e perde o sentido."
+    ]
+   ]
+  },
+  {
+   "text": "Nice. You look a bit pale, though.",
+   "pt": "Legal. Mas você está meio pálido.",
+   "ok": [
+    "Yeah, I'm a little under the weather.",
+    "Ótimo! É o mesmo que \"meio doente\"."
+   ],
+   "bad": [
+    [
+     "Yeah, I'm below the climate.",
+     "Não se traduz palavra por palavra."
+    ],
+    [
+     "Yeah, I love rainy weather.",
+     "A expressão fala de saúde, não de gosto."
+    ]
+   ]
+  },
+  {
+   "text": "Then rest. Don't hit the books tonight.",
+   "pt": "Então descanse. Nada de estudar pesado hoje.",
+   "ok": [
+    "Don't worry, that happens once in a blue moon.",
+    "Divertido! Brinca que quase nunca estuda."
+   ],
+   "bad": [
+    [
+     "Don't worry, I won't punch my books of blue.",
+     "Confunde \"hit the books\" com bater em livro."
+    ],
+    [
+     "Okay, I'll spill the books.",
+     "Mistura duas expressões."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 49,
+ "title": "Talk: Tell me what happened",
+ "level": 3,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "flat tire",
+   "pneu furado",
+   "🛞",
+   "car with a flat tire on roadside",
+   "We got a flat tire on the way."
+  ],
+  [
+   "tow truck",
+   "guincho",
+   "🚛",
+   "tow truck lifting a car",
+   "We waited ages for the tow truck."
+  ],
+  [
+   "stuck",
+   "preso / parado",
+   "🚧",
+   "car stuck on a muddy road",
+   "I was stuck for an hour."
+  ],
+  [
+   "luckily",
+   "por sorte",
+   "🍀",
+   "four leaf clover in hand",
+   "Luckily, nobody got hurt."
+  ],
+  [
+   "stranger",
+   "desconhecido",
+   "🕵️",
+   "unknown person offering help",
+   "A kind stranger helped us."
+  ],
+  [
+   "crazy day",
+   "dia maluco",
+   "🤪",
+   "chaotic messy desk with coffee spill",
+   "What a crazy day!"
+  ]
+ ],
+ "scene": [
+  "Alexis",
+  "🧑🏾‍🦱",
+  "Você chega atrasado e precisa contar o que houve."
+ ],
+ "turns": [
+  {
+   "text": "There you are! What happened to you?",
+   "pt": "Até que enfim! O que aconteceu com você?",
+   "goalPt": "Diga que o pneu do seu carro furou.",
+   "hint": "I got a...",
+   "answers": [
+    "I got a flat tire",
+    "I had a flat tire",
+    "My car got a flat tire",
+    "I got a flat (on the way)"
+   ],
+   "feedbackPt": "\"I got a flat\" já é entendido como pneu furado."
+  },
+  {
+   "text": "Oh no! Where were you when it happened?",
+   "pt": "Ah, não! Onde você estava quando aconteceu?",
+   "goalPt": "Diga que estava na rodovia, a caminho daqui.",
+   "hint": "I was on...",
+   "answers": [
+    "I was on the highway, on [the|my] way here",
+    "I was on the highway on [the|my] way over",
+    "(I was) on the highway"
+   ],
+   "feedbackPt": "\"On the way here\" é \"a caminho daqui\"."
+  },
+  {
+   "text": "So what did you do?",
+   "pt": "E o que você fez?",
+   "goalPt": "Diga que, por sorte, um desconhecido te ajudou.",
+   "hint": "Luckily, a...",
+   "answers": [
+    "Luckily, a stranger helped me",
+    "Luckily, a [kind|nice] stranger helped me (out)",
+    "A stranger helped me (out), luckily",
+    "Luckily, a stranger stopped [to help|and helped] me"
+   ],
+   "feedbackPt": "\"Luckily\" dá o tom de alívio da história."
+  },
+  {
+   "text": "Wow. How long were you stuck there?",
+   "pt": "Nossa. Quanto tempo você ficou parado lá?",
+   "goalPt": "Diga que ficou parado por uma hora.",
+   "hint": "I was stuck...",
+   "answers": [
+    "I was stuck (there) for [an|one|about an] hour",
+    "(For) [an|one|about an] hour",
+    "(About) an hour"
+   ],
+   "feedbackPt": "\"For an hour\" indica duração."
+  },
+  {
+   "text": "What a day! Are you okay now?",
+   "pt": "Que dia! Você está bem agora?",
+   "goalPt": "Diga que está bem, só muito cansado.",
+   "hint": "I'm fine, just...",
+   "answers": [
+    "(Yeah,) I'm [fine|okay|good], (I'm) just [really|so] tired",
+    "(Yeah,) I'm [fine|okay], just (really) exhausted",
+    "(Yes,) I'm [fine|okay|good]. Just (really) tired"
+   ],
+   "feedbackPt": "\"Just tired\" resume o estado sem drama."
+  }
+ ]
+},
+{
+ "order": 50,
+ "title": "Talk: What's your take?",
+ "level": 3,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "opinion",
+   "opinião",
+   "💭",
+   "person sharing thoughts in a group",
+   "In my opinion, that's true."
+  ],
+  [
+   "addicted",
+   "viciado",
+   "🧲",
+   "person glued to phone screen",
+   "I'm kind of addicted to it."
+  ],
+  [
+   "agree",
+   "concordar",
+   "🤝",
+   "two people shaking hands after talk",
+   "I totally agree with you."
+  ],
+  [
+   "useful",
+   "útil",
+   "🛠️",
+   "toolbox with organized tools",
+   "Maps are really useful."
+  ],
+  [
+   "waste of time",
+   "perda de tempo",
+   "⏱️",
+   "person bored staring at clock",
+   "That meeting was a waste of time."
+  ],
+  [
+   "balance",
+   "equilíbrio",
+   "⚖️",
+   "stacked balanced stones",
+   "It's all about balance."
+  ]
+ ],
+ "scene": [
+  "Sienna",
+  "👩🏼‍💼",
+  "Num grupo de conversa, a Sienna quer a sua opinião."
+ ],
+ "turns": [
+  {
+   "text": "Do you think people use their phones too much?",
+   "pt": "Você acha que as pessoas usam demais o celular?",
+   "goalPt": "Diga que sim, que você acha que usam.",
+   "hint": "Yeah, I think...",
+   "answers": [
+    "(Yeah,) I think [so|they do]",
+    "(Yes,) [definitely|totally|I do]",
+    "(Yes,) I think people use their phones too much",
+    "(Yeah,) they definitely do"
+   ],
+   "feedbackPt": "\"I think so\" é \"acho que sim\"."
+  },
+  {
+   "text": "Are you one of those people?",
+   "pt": "Você é uma dessas pessoas?",
+   "goalPt": "Admita que é um pouco viciado.",
+   "hint": "I'm kind of...",
+   "answers": [
+    "(Yeah,) I'm [kind of|sort of|a little|a bit] addicted",
+    "(Yes,) I am. I'm [kind of|a little|a bit] addicted",
+    "(Honestly,) I'm [a little|kind of] addicted (to it)"
+   ],
+   "feedbackPt": "\"Kind of\" suaviza a confissão."
+  },
+  {
+   "text": "Some say social media is a waste of time.",
+   "pt": "Há quem diga que rede social é perda de tempo.",
+   "goalPt": "Discorde: diga que às vezes pode ser útil.",
+   "hint": "I disagree. It can...",
+   "answers": [
+    "(I disagree.) It can be useful sometimes",
+    "(I disagree.) Sometimes it can be (really) useful",
+    "(I don't agree.) It can be useful sometimes",
+    "I'm not so sure. It can be useful sometimes"
+   ],
+   "feedbackPt": "Discordar e justificar é o jeito educado."
+  },
+  {
+   "text": "Fair. So what's the solution, in your opinion?",
+   "pt": "Justo. Qual é a solução, na sua opinião?",
+   "goalPt": "Diga que, na sua opinião, o importante é o equilíbrio.",
+   "hint": "I think it's all about...",
+   "answers": [
+    "(In my opinion,) it's all about balance",
+    "I think it's (all) about balance",
+    "(In my opinion,) the key is balance",
+    "I think the key is balance"
+   ],
+   "feedbackPt": "\"It's all about...\" resume a ideia principal."
+  },
+  {
+   "text": "I love that. Would you try a day with no phone?",
+   "pt": "Adorei. Você tentaria um dia sem celular?",
+   "goalPt": "Diga que sim, que tentaria, mas que seria difícil.",
+   "hint": "Sure, but it'd be...",
+   "answers": [
+    "(Sure,) I would, but it would be (really) hard",
+    "(Yeah,) I'd try it, but it'd be [really|pretty] hard",
+    "(Sure,) but it would be (really) hard",
+    "(Yes,) I would, but it'd be [pretty|really] [hard|difficult|tough]"
+   ],
+   "feedbackPt": "\"It'd\" é a forma falada de \"it would\"."
+  }
+ ]
+}
+]

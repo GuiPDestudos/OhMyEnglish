@@ -1,0 +1,259 @@
+{
+  "id": "travel-37",
+  "trackId": "travel",
+  "order": 37,
+  "title": "Caught in the rain",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "pouring",
+      "meaningPt": "chovendo muito",
+      "emoji": "🌧️",
+      "imageQuery": "heavy rain falling on a street",
+      "example": "It's pouring outside!"
+    },
+    {
+      "id": "v2",
+      "term": "soaked",
+      "meaningPt": "encharcado",
+      "emoji": "💦",
+      "imageQuery": "person completely wet from rain",
+      "example": "I'm totally soaked."
+    },
+    {
+      "id": "v3",
+      "term": "raincoat",
+      "meaningPt": "capa de chuva",
+      "emoji": "🧥",
+      "imageQuery": "yellow raincoat on a person",
+      "example": "Do you sell a raincoat?"
+    },
+    {
+      "id": "v4",
+      "term": "forecast",
+      "meaningPt": "previsão do tempo",
+      "emoji": "🌦️",
+      "imageQuery": "weather forecast on a phone screen",
+      "example": "Did you check the forecast?"
+    },
+    {
+      "id": "v5",
+      "term": "clear up",
+      "meaningPt": "o tempo abrir",
+      "emoji": "🌤️",
+      "imageQuery": "sun coming out after rain",
+      "example": "It should clear up soon."
+    },
+    {
+      "id": "v6",
+      "term": "puddle",
+      "meaningPt": "poça",
+      "emoji": "🫗",
+      "imageQuery": "water puddle on a sidewalk",
+      "example": "Watch out for that puddle."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Bella",
+    "characterEmoji": "👩‍🦱",
+    "settingPt": "Você se abriga numa lojinha durante um temporal.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Whoa, get in here! It's pouring out there.",
+        "translationPt": "Nossa, entra aqui! Está caindo o mundo lá fora.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Thanks, I'm not thirsty.",
+            "correct": false,
+            "feedbackPt": "\"Pouring\" é chuva forte, não servir bebida.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Thanks! I'm totally soaked.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Soaked\" é encharcado.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Thanks! I'm all wetted of rain.",
+            "correct": false,
+            "feedbackPt": "O natural é \"I'm soaked\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Didn't you check the forecast this morning?",
+        "translationPt": "Você não viu a previsão hoje de manhã?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, I didn't.",
+            "correct": false,
+            "feedbackPt": "\"Yes\" não combina com \"I didn't\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I did, but it spoke that will sun.",
+            "correct": false,
+            "feedbackPt": "Previsão \"says/said\", não \"speaks\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I did, but it said sunny all day!",
+            "correct": true,
+            "feedbackPt": "Boa! \"It said\" é \"dizia\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "That happens a lot here. Need a raincoat? We've got some in the back.",
+        "translationPt": "Isso acontece muito aqui. Precisa de capa? Temos algumas lá atrás.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, my back is fine.",
+            "correct": false,
+            "feedbackPt": "\"In the back\" é nos fundos da loja.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, please. How much are they?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceita e pergunta o preço.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes. How much costs them?",
+            "correct": false,
+            "feedbackPt": "A forma é \"How much are they?\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Ten bucks. Or just hang out, it should clear up soon.",
+        "translationPt": "Dez dólares. Ou fica por aí, deve abrir logo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll clear it up myself.",
+            "correct": false,
+            "feedbackPt": "Ninguém limpa o céu.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I will expect the rain finishes.",
+            "correct": false,
+            "feedbackPt": "\"Expect\" é prever; esperar é \"wait\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'll wait it out, if you don't mind.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Wait it out\" é esperar passar.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "forecast",
+        "soaked",
+        "raincoat",
+        "puddle"
+      ],
+      "answer": "puddle"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v6",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Do you sell a ___? (capa de chuva)",
+      "options": [
+        "puddle",
+        "raincoat",
+        "clear up",
+        "forecast"
+      ],
+      "answer": "raincoat"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "clear up",
+        "forecast",
+        "raincoat",
+        "puddle"
+      ],
+      "answer": "forecast"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v1",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "It's ___ outside! (chovendo muito)",
+      "options": [
+        "forecast",
+        "soaked",
+        "pouring",
+        "puddle"
+      ],
+      "answer": "pouring"
+    }
+  ]
+}

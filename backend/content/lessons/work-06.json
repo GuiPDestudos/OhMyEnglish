@@ -1,0 +1,259 @@
+{
+  "id": "work-06",
+  "trackId": "work",
+  "order": 6,
+  "title": "Coffee break",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "break room",
+      "meaningPt": "copa",
+      "emoji": "🛋️",
+      "imageQuery": "office break room with sofa and table",
+      "example": "The cookies are in the break room."
+    },
+    {
+      "id": "v2",
+      "term": "brew",
+      "meaningPt": "passar café",
+      "emoji": "♨️",
+      "imageQuery": "coffee dripping from a coffee maker",
+      "example": "I'll brew a fresh pot."
+    },
+    {
+      "id": "v3",
+      "term": "mug",
+      "meaningPt": "caneca",
+      "emoji": "☕",
+      "imageQuery": "ceramic coffee mug on a table",
+      "example": "That's my favorite mug."
+    },
+    {
+      "id": "v4",
+      "term": "creamer",
+      "meaningPt": "creme para café",
+      "emoji": "🥛",
+      "imageQuery": "small pitcher of coffee creamer",
+      "example": "Is there any creamer left?"
+    },
+    {
+      "id": "v5",
+      "term": "decaf",
+      "meaningPt": "café descafeinado",
+      "emoji": "😴",
+      "imageQuery": "bag of decaf coffee beans",
+      "example": "I only drink decaf after lunch."
+    },
+    {
+      "id": "v6",
+      "term": "refill",
+      "meaningPt": "encher de novo",
+      "emoji": "🔁",
+      "imageQuery": "pouring more coffee into a cup",
+      "example": "Do you need a refill?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Nina",
+    "characterEmoji": "👩‍🦰",
+    "settingPt": "A Nina está na copa, perto da cafeteira.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! I just brewed a fresh pot. Want some?",
+        "translationPt": "Oi! Acabei de passar café. Quer um pouco?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, please! I need it today.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceitou e ainda puxou assunto.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I'm not a pot.",
+            "correct": false,
+            "feedbackPt": "Ela ofereceu café; a resposta não se encaixa.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I want a some.",
+            "correct": false,
+            "feedbackPt": "\"A some\" não existe; diga \"I'd love some\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Regular or decaf?",
+        "translationPt": "Normal ou descafeinado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, or.",
+            "correct": false,
+            "feedbackPt": "Pergunta com \"or\" pede que você escolha uma opção.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Regular for me, thanks.",
+            "correct": true,
+            "feedbackPt": "Direto ao ponto, como se fala de verdade.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I prefer the normal one coffee.",
+            "correct": false,
+            "feedbackPt": "\"Normal one coffee\" não existe; o café comum é \"regular\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Here's a mug. There's creamer in the fridge if you want.",
+        "translationPt": "Aqui está uma caneca. Tem creme na geladeira se quiser.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "The fridge is very creative.",
+            "correct": false,
+            "feedbackPt": "\"Creamer\" é o creme do café, não tem a ver com \"creative\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I take it in the black.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"I take it black\", sem \"in the\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'm good, I take it black.",
+            "correct": true,
+            "feedbackPt": "Isso! \"I take it black\" é tomar café puro.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Nice. Come find me if you need a refill.",
+        "translationPt": "Boa. Me procura se precisar de mais.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I will to find you.",
+            "correct": false,
+            "feedbackPt": "Depois de \"will\" não se usa \"to\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, I didn't find you.",
+            "correct": false,
+            "feedbackPt": "Ela falou de mais tarde; você respondeu sobre o passado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Will do. Thanks, Nina!",
+            "correct": true,
+            "feedbackPt": "\"Will do\" é o \"pode deixar\" do dia a dia.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "decaf",
+        "creamer",
+        "break room",
+        "refill"
+      ],
+      "answer": "decaf"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v2",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Is there any ___ left? (creme para café)",
+      "options": [
+        "decaf",
+        "mug",
+        "break room",
+        "creamer"
+      ],
+      "answer": "creamer"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "refill",
+        "break room",
+        "mug",
+        "brew"
+      ],
+      "answer": "refill"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v2",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "That's my favorite ___. (caneca)",
+      "options": [
+        "break room",
+        "refill",
+        "mug",
+        "decaf"
+      ],
+      "answer": "mug"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "travel-47",
+  "trackId": "travel",
+  "order": 47,
+  "title": "Saying goodbye",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "head home",
+      "meaningPt": "voltar para casa",
+      "emoji": "🏠",
+      "imageQuery": "traveler with suitcase leaving a building",
+      "example": "I head home on Sunday."
+    },
+    {
+      "id": "v2",
+      "term": "miss you",
+      "meaningPt": "sentir sua falta",
+      "emoji": "🥺",
+      "imageQuery": "friends hugging goodbye",
+      "example": "We're going to miss you."
+    },
+    {
+      "id": "v3",
+      "term": "take care",
+      "meaningPt": "se cuida",
+      "emoji": "🤗",
+      "imageQuery": "person waving goodbye warmly",
+      "example": "Take care of yourself."
+    },
+    {
+      "id": "v4",
+      "term": "come visit",
+      "meaningPt": "vem visitar",
+      "emoji": "✈️",
+      "imageQuery": "friend welcoming another at a door",
+      "example": "You should come visit."
+    },
+    {
+      "id": "v5",
+      "term": "safe flight",
+      "meaningPt": "bom voo",
+      "emoji": "🛫",
+      "imageQuery": "airplane taking off at dusk",
+      "example": "Have a safe flight!"
+    },
+    {
+      "id": "v6",
+      "term": "had a blast",
+      "meaningPt": "me diverti muito",
+      "emoji": "🎉",
+      "imageQuery": "friends celebrating together",
+      "example": "I had a blast this week."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Emma",
+    "characterEmoji": "👩‍🦰",
+    "settingPt": "Sua amiga da viagem veio se despedir.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I can't believe you're leaving already. When do you head home?",
+        "translationPt": "Não acredito que você já vai. Quando volta para casa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I head home with my head.",
+            "correct": false,
+            "feedbackPt": "\"Head home\" é ir para casa.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Tonight. I wish I can stay more long.",
+            "correct": false,
+            "feedbackPt": "É \"wish I could\" e \"longer\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Tonight. I wish I could stay longer.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"I wish I could\" expressa vontade.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Me too. It's been so fun having you around.",
+        "translationPt": "Eu também. Foi muito divertido ter você por aqui.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Honestly, I had an explosion.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"had a blast\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, you did the travel for me.",
+            "correct": false,
+            "feedbackPt": "\"You made my trip\" é o jeito certo de agradecer.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Honestly, I had a blast. You guys made my trip.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Made my trip\" é \"fizeram minha viagem\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Aw! If you're ever back, you've got a couch to crash on.",
+        "translationPt": "Ah! Se voltar um dia, tem um sofá pra você dormir.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Aw, I don't need a couch in my bag.",
+            "correct": false,
+            "feedbackPt": "Ela ofereceu hospedagem, não quer te dar o móvel.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Same goes for you in Brazil. Come visit!",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Same goes for you\" devolve o convite.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "The same goes to you crash your car.",
+            "correct": false,
+            "feedbackPt": "\"Crash on\" é dormir no sofá de alguém.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I might take you up on that! Safe flight, okay?",
+        "translationPt": "Posso acabar aceitando! Bom voo, tá?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks, take care. Keep me posted!",
+            "correct": true,
+            "feedbackPt": "Natural! \"Keep me posted\" é \"me mantenha informado\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks, care yourself. Let me post.",
+            "correct": false,
+            "feedbackPt": "É \"take care\" e \"keep me posted\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Okay, I'll fly safe the pilot.",
+            "correct": false,
+            "feedbackPt": "Quem pilota não é você: apenas agradeça.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "had a blast",
+        "take care",
+        "safe flight",
+        "miss you"
+      ],
+      "answer": "take care"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v5",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "We're going to ___. (sentir sua falta)",
+      "options": [
+        "head home",
+        "safe flight",
+        "had a blast",
+        "miss you"
+      ],
+      "answer": "miss you"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "safe flight",
+        "take care",
+        "miss you",
+        "had a blast"
+      ],
+      "answer": "safe flight"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v4",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I ___ on Sunday. (voltar para casa)",
+      "options": [
+        "safe flight",
+        "head home",
+        "miss you",
+        "come visit"
+      ],
+      "answer": "head home"
+    }
+  ]
+}

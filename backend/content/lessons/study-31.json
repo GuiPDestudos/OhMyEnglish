@@ -1,0 +1,259 @@
+{
+  "id": "study-31",
+  "trackId": "study",
+  "order": 31,
+  "title": "Picking a topic",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "topic",
+      "meaningPt": "tema",
+      "emoji": "🏷️",
+      "imageQuery": "label tags with subject names",
+      "example": "What's your topic?"
+    },
+    {
+      "id": "v2",
+      "term": "narrow down",
+      "meaningPt": "delimitar, afunilar",
+      "emoji": "🔻",
+      "imageQuery": "funnel pouring into a small bottle",
+      "example": "You need to narrow down your idea."
+    },
+    {
+      "id": "v3",
+      "term": "broad",
+      "meaningPt": "amplo demais",
+      "emoji": "🌍",
+      "imageQuery": "globe showing the whole world",
+      "example": "That subject is too broad."
+    },
+    {
+      "id": "v4",
+      "term": "brainstorm",
+      "meaningPt": "levantar ideias",
+      "emoji": "🌩️",
+      "imageQuery": "team writing many ideas on sticky notes",
+      "example": "Let's brainstorm for ten minutes."
+    },
+    {
+      "id": "v5",
+      "term": "research question",
+      "meaningPt": "pergunta de pesquisa",
+      "emoji": "❔",
+      "imageQuery": "notebook with a large question mark",
+      "example": "Write your research question here."
+    },
+    {
+      "id": "v6",
+      "term": "interested in",
+      "meaningPt": "interessado em",
+      "emoji": "🤩",
+      "imageQuery": "student looking excited at a museum exhibit",
+      "example": "I'm interested in ocean life."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Noah",
+    "characterEmoji": "👨‍🦰",
+    "settingPt": "Você e um colega escolhem o tema da pesquisa.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Have you picked a topic for the research paper?",
+        "translationPt": "Já escolheu o tema do trabalho de pesquisa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not yet. I'm interested in pollution, though.",
+            "correct": true,
+            "feedbackPt": "\"Though\" no fim é o \"mas\" bem falado.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I picked some flowers.",
+            "correct": false,
+            "feedbackPt": "\"Pick a topic\" é escolher tema, não colher flores.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Not yet. I'm interested on pollution.",
+            "correct": false,
+            "feedbackPt": "O certo é \"interested in\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Pollution is pretty broad. Can you narrow it down?",
+        "translationPt": "Poluição é bem amplo. Dá para delimitar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure, I'll make my room narrow.",
+            "correct": false,
+            "feedbackPt": "Delimitar o tema não tem a ver com o quarto.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Maybe pollution in the whole world?",
+            "correct": false,
+            "feedbackPt": "Isso deixa o tema ainda mais amplo.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Maybe plastic in rivers?",
+            "correct": true,
+            "feedbackPt": "Boa: um recorte específico resolve.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Nice, that's way better. What's your research question?",
+        "translationPt": "Boa, bem melhor. Qual é a sua pergunta de pesquisa?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Why are you asking me questions?",
+            "correct": false,
+            "feedbackPt": "Não apresenta nenhuma pergunta de pesquisa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "How the plastic affects the fishes?",
+            "correct": false,
+            "feedbackPt": "Pergunta precisa de \"does\": \"How does plastic affect fish?\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "How does plastic affect fish in local rivers?",
+            "correct": true,
+            "feedbackPt": "Pergunta clara e possível de investigar.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Love it. Want to brainstorm some ideas together?",
+        "translationPt": "Adorei. Quer levantar ideias juntos?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yeah, two heads think more good than one.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"two heads are better than one\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, I'm afraid of storms.",
+            "correct": false,
+            "feedbackPt": "\"Brainstorm\" é levantar ideias, não uma tempestade.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yeah, two heads are better than one.",
+            "correct": true,
+            "feedbackPt": "Expressão igual à nossa \"duas cabeças pensam melhor\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "narrow down",
+        "topic",
+        "interested in",
+        "research question"
+      ],
+      "answer": "narrow down"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v5",
+        "v6",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Let's ___ for ten minutes. (levantar ideias)",
+      "options": [
+        "broad",
+        "brainstorm",
+        "research question",
+        "narrow down"
+      ],
+      "answer": "brainstorm"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "brainstorm",
+        "interested in",
+        "topic",
+        "research question"
+      ],
+      "answer": "research question"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I'm ___ ocean life. (interessado em)",
+      "options": [
+        "topic",
+        "narrow down",
+        "interested in",
+        "research question"
+      ],
+      "answer": "interested in"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "study-29",
+  "trackId": "study",
+  "order": 29,
+  "title": "Talk: Before the big test",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "final",
+      "meaningPt": "prova final",
+      "emoji": "🏁",
+      "imageQuery": "checkered finish flag",
+      "example": "The final is next week."
+    },
+    {
+      "id": "v2",
+      "term": "midterm",
+      "meaningPt": "prova do meio do semestre",
+      "emoji": "🌓",
+      "imageQuery": "half moon in the night sky",
+      "example": "I did well on the midterm."
+    },
+    {
+      "id": "v3",
+      "term": "chapter",
+      "meaningPt": "capítulo",
+      "emoji": "📖",
+      "imageQuery": "book open at the start of a chapter",
+      "example": "Read chapter six."
+    },
+    {
+      "id": "v4",
+      "term": "stay up",
+      "meaningPt": "ficar acordado até tarde",
+      "emoji": "🦉",
+      "imageQuery": "owl awake at night",
+      "example": "Don't stay up too late."
+    },
+    {
+      "id": "v5",
+      "term": "burned out",
+      "meaningPt": "esgotado",
+      "emoji": "🕯️",
+      "imageQuery": "candle burned down to the end",
+      "example": "I'm totally burned out."
+    },
+    {
+      "id": "v6",
+      "term": "cover",
+      "meaningPt": "abranger (matéria)",
+      "emoji": "☂️",
+      "imageQuery": "large umbrella covering several people",
+      "example": "What does the test cover?"
+    }
+  ],
+  "conversation": {
+    "characterName": "Owen",
+    "characterEmoji": "🧑🏻‍🎓",
+    "settingPt": "Um colega conversa com você às vésperas da prova final.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "The final's on Friday. Are you ready?",
+        "translationPt": "A final é na sexta. Está pronto?",
+        "goalPt": "Diga que ainda não.",
+        "hint": "Not...",
+        "answers": [
+          "Not yet",
+          "No, not yet",
+          "No, I'm not ready",
+          "I'm not ready",
+          "Not quite yet",
+          "Not quite",
+          "No, I'm not ready yet",
+          "No, I'm not"
+        ],
+        "feedbackPt": "\"Not quite yet\" é um \"ainda não\" bem suave."
+      },
+      {
+        "id": "t2",
+        "text": "Me neither. Do you know what the test covers?",
+        "translationPt": "Nem eu. Sabe o que cai na prova?",
+        "goalPt": "Diga que sim: ela cobre os capítulos de um a cinco.",
+        "hint": "Yes, it covers...",
+        "answers": [
+          "Yes, it covers chapters one to five",
+          "Yes, it covers chapters one through five",
+          "It covers chapters one to five",
+          "It covers chapters one through five",
+          "Yes, the test covers chapters one to five",
+          "Yes, the test covers chapters one through five",
+          "The test covers chapters one to five",
+          "The test covers chapters one through five",
+          "Yes, I do. It covers chapters one to five",
+          "Yes, I do. It covers chapters one through five",
+          "Yeah, chapters one to five",
+          "Yeah, chapters one through five",
+          "Chapters one to five",
+          "Chapters one through five"
+        ],
+        "feedbackPt": "\"Through\" deixa claro que o capítulo cinco está incluído."
+      },
+      {
+        "id": "t3",
+        "text": "Wow, that's a lot. How are you studying?",
+        "translationPt": "Nossa, é muita coisa. Como você está estudando?",
+        "goalPt": "Diga que está usando cartões de memorização (flashcards).",
+        "hint": "I'm using...",
+        "answers": [
+          "I'm using flashcards",
+          "I use flashcards",
+          "I'm studying with flashcards",
+          "With flashcards",
+          "I've been using flashcards"
+        ],
+        "feedbackPt": "\"I've been using\" mostra que começou há um tempo e continua."
+      },
+      {
+        "id": "t4",
+        "text": "Smart. I stayed up all night yesterday.",
+        "translationPt": "Esperto. Eu passei a noite acordado ontem.",
+        "goalPt": "Aconselhe: ele deveria dormir um pouco.",
+        "hint": "You should...",
+        "answers": [
+          "You should get some sleep",
+          "You should sleep a little",
+          "You should sleep a bit",
+          "You should sleep more",
+          "You should really get some rest",
+          "You should get some rest",
+          "I think you need to get some sleep",
+          "You need to get some sleep",
+          "I think you should get some sleep"
+        ],
+        "feedbackPt": "\"You should\" é o conselho de amigo."
+      },
+      {
+        "id": "t5",
+        "text": "You're probably right. Want to study together tomorrow?",
+        "translationPt": "Você deve ter razão. Quer estudar junto amanhã?",
+        "goalPt": "Aceite e diga que vocês podem se encontrar na biblioteca.",
+        "hint": "Sure, let's...",
+        "answers": [
+          "Sure, let's meet at the library",
+          "Sure, let's meet in the library",
+          "Sure, we can meet at the library",
+          "Sure, we can meet in the library",
+          "Yes, let's meet at the library",
+          "Yes, let's meet in the library",
+          "Let's meet at the library",
+          "Let's meet in the library",
+          "Yeah, we can meet at the library",
+          "Yeah, we can meet in the library",
+          "We can meet at the library",
+          "We can meet in the library",
+          "Sounds good. Let's meet at the library",
+          "Sounds good. Let's meet in the library"
+        ],
+        "feedbackPt": "\"Let's meet\" é o jeito prático de marcar."
+      }
+    ]
+  }
+}

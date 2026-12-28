@@ -1,0 +1,1265 @@
+[
+{
+ "order": 21,
+ "title": "Where's the peanut butter?",
+ "level": 2,
+ "vocab": [
+  [
+   "aisle",
+   "corredor (de loja)",
+   "🛤️",
+   "supermarket aisle with shelves",
+   "Cereal is in aisle five."
+  ],
+  [
+   "shelf",
+   "prateleira",
+   "📚",
+   "store shelf full of jars",
+   "It's on the bottom shelf."
+  ],
+  [
+   "jar",
+   "pote de vidro",
+   "🫙",
+   "glass jar with spread",
+   "I bought a jar of jam."
+  ],
+  [
+   "out of stock",
+   "em falta no estoque",
+   "🕳️",
+   "empty supermarket shelf",
+   "The oat milk is out of stock."
+  ],
+  [
+   "on sale",
+   "em promoção",
+   "🏷️",
+   "red discount sign in store",
+   "Strawberries are on sale today."
+  ],
+  [
+   "cart",
+   "carrinho de compras",
+   "🛒",
+   "shopping cart in supermarket",
+   "Could you push the cart?"
+  ]
+ ],
+ "scene": [
+  "Gary",
+  "🧑‍🦲",
+  "No mercado, um funcionário te vê procurando algo."
+ ],
+ "turns": [
+  {
+   "text": "Hi there! Need help finding anything?",
+   "pt": "Oi! Precisa de ajuda para achar alguma coisa?",
+   "ok": [
+    "Yeah, where can I find the peanut butter?",
+    "Isso! \"Where can I find...\" é a pergunta perfeita."
+   ],
+   "bad": [
+    [
+     "Yeah, where is finding the peanut butter?",
+     "A estrutura não existe: \"where can I find\"."
+    ],
+    [
+     "Yes, I'm looking peanut butter.",
+     "Falta o \"for\": \"looking for\"."
+    ]
+   ]
+  },
+  {
+   "text": "Aisle seven, on the top shelf.",
+   "pt": "Corredor sete, na prateleira de cima.",
+   "ok": [
+    "Cool. Do you have the crunchy kind?",
+    "Boa! \"Kind\" aqui é o tipo."
+   ],
+   "bad": [
+    [
+     "Cool. Do you have the gentle kind?",
+     "\"Kind\" como adjetivo é gentil; aqui \"gentle kind\" não diz nada."
+    ],
+    [
+     "Cool, I'll look in the hall.",
+     "No mercado o corredor é \"aisle\", não \"hall\"."
+    ]
+   ]
+  },
+  {
+   "text": "Sorry, crunchy is out of stock right now.",
+   "pt": "Desculpa, o crocante está em falta agora.",
+   "ok": [
+    "No problem. When will you get more?",
+    "Perfeito! Pergunta direta sobre reposição."
+   ],
+   "bad": [
+    [
+     "No problem. When will it have again?",
+     "Tradução de \"vai ter\": diga \"when will you get more\"."
+    ],
+    [
+     "Great, I'll take two of it, then.",
+     "Está em falta, então não dá para levar."
+    ]
+   ]
+  },
+  {
+   "text": "Friday. The smooth one's on sale, though.",
+   "pt": "Sexta. Mas o cremoso está em promoção.",
+   "ok": [
+    "Nice, I'll grab a jar of that.",
+    "Ótimo! \"Grab\" combina com compra rápida."
+   ],
+   "bad": [
+    [
+     "Nice, I'll grab a pot of that.",
+     "\"Pot\" é panela; pote de vidro é \"jar\"."
+    ],
+    [
+     "Nice, I'm on sale too.",
+     "Quem está em promoção é o produto."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 22,
+ "title": "Cooking together",
+ "level": 2,
+ "vocab": [
+  [
+   "chop",
+   "picar",
+   "🔪",
+   "knife chopping vegetables on board",
+   "Chop the carrots into small pieces."
+  ],
+  [
+   "stir",
+   "mexer (a panela)",
+   "🥄",
+   "wooden spoon stirring a pot",
+   "Stir the soup every few minutes."
+  ],
+  [
+   "boil",
+   "ferver / cozinhar na água",
+   "🫕",
+   "pot of boiling water",
+   "Boil the pasta for ten minutes."
+  ],
+  [
+   "pan",
+   "frigideira / panela",
+   "🍳",
+   "frying pan on stove",
+   "The pan is too hot."
+  ],
+  [
+   "taste",
+   "provar (comida)",
+   "👅",
+   "person tasting sauce from spoon",
+   "Can I taste the sauce?"
+  ],
+  [
+   "burn",
+   "queimar",
+   "🔥",
+   "burnt food in a pan",
+   "Don't let the garlic burn."
+  ]
+ ],
+ "scene": [
+  "Bella",
+  "👩🏼‍🍳",
+  "Sua amiga pede ajuda para fazer o jantar."
+ ],
+ "turns": [
+  {
+   "text": "Can you give me a hand with dinner?",
+   "pt": "Pode me dar uma mão com o jantar?",
+   "ok": [
+    "Sure! What do you need me to do?",
+    "Isso! Oferece ajuda e pede instrução."
+   ],
+   "bad": [
+    [
+     "Sure! Here is my hand.",
+     "\"Give me a hand\" é pedir ajuda, não a mão."
+    ],
+    [
+     "Sure! What do you need that I do?",
+     "Em inglês é \"need me to do\"."
+    ]
+   ]
+  },
+  {
+   "text": "Chop these onions for me, please.",
+   "pt": "Pica essas cebolas pra mim, por favor.",
+   "ok": [
+    "Okay. Big or small pieces?",
+    "Ótimo! Confirmar o tamanho mostra atenção."
+   ],
+   "bad": [
+    [
+     "Okay. I will shop the onions.",
+     "\"Shop\" é comprar; picar é \"chop\"."
+    ],
+    [
+     "Okay, big or little slices of water?",
+     "Água não se fatia: a pergunta não faz sentido."
+    ]
+   ]
+  },
+  {
+   "text": "Small. Then toss them in the pan.",
+   "pt": "Pequenos. Depois joga na frigideira.",
+   "ok": [
+    "Got it. Should I stir them?",
+    "Perfeito! \"Stir\" é mexer no fogo."
+   ],
+   "bad": [
+    [
+     "Got it. Should I move them with a spoon to mixing?",
+     "Enrolado e errado: basta \"stir\"."
+    ],
+    [
+     "Got it, I'll throw them in the trash.",
+     "\"Toss in the pan\" é pôr na frigideira, não jogar fora."
+    ]
+   ]
+  },
+  {
+   "text": "Yes, and don't let them burn!",
+   "pt": "Sim, e não deixa queimar!",
+   "ok": [
+    "Relax, I've got my eye on them.",
+    "Natural! \"Keep an eye on\" é vigiar."
+   ],
+   "bad": [
+    [
+     "Relax, I won't let them to burn.",
+     "Depois de \"let them\" não vai \"to\"."
+    ],
+    [
+     "Relax, I love burned onions, more fire!",
+     "Faz o contrário do que ela pediu."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 23,
+ "title": "The fitting room",
+ "level": 2,
+ "vocab": [
+  [
+   "try on",
+   "experimentar (roupa)",
+   "👚",
+   "person trying clothes in front of mirror",
+   "Can I try on this shirt?"
+  ],
+  [
+   "fitting room",
+   "provador",
+   "🚪",
+   "curtain of a store dressing room",
+   "The fitting room is over there."
+  ],
+  [
+   "size",
+   "tamanho",
+   "📏",
+   "clothing size tags on hangers",
+   "Do you have this in my size?"
+  ],
+  [
+   "tight",
+   "apertado",
+   "🤏",
+   "person struggling with tight jeans",
+   "These jeans are too tight."
+  ],
+  [
+   "baggy",
+   "largão / folgado",
+   "🎈",
+   "person wearing oversized sweatshirt",
+   "I like my pants a bit baggy."
+  ],
+  [
+   "fit",
+   "servir (no corpo)",
+   "✅",
+   "tailor checking a jacket fit",
+   "These boots don't fit me."
+  ]
+ ],
+ "scene": [
+  "Zoe",
+  "👩🏾‍🦱",
+  "Uma vendedora te ajuda numa loja de roupas."
+ ],
+ "turns": [
+  {
+   "text": "Hey! Looking for something special?",
+   "pt": "Oi! Procurando algo especial?",
+   "ok": [
+    "Just a jacket. Can I try on this one?",
+    "Isso! Diz o que quer e já pede para provar."
+   ],
+   "bad": [
+    [
+     "Just a jacket. Can I prove this one?",
+     "Falso amigo: \"prove\" é comprovar; experimentar é \"try on\"."
+    ],
+    [
+     "I'm looking at a something special.",
+     "\"Something\" não leva artigo, e a frase não responde."
+    ]
+   ]
+  },
+  {
+   "text": "Sure, the fitting room's in the back.",
+   "pt": "Claro, o provador fica nos fundos.",
+   "ok": [
+    "Thanks, I'll be right back.",
+    "Ótimo! Avisa que já volta."
+   ],
+   "bad": [
+    [
+     "Thanks, I'll prove it in my back.",
+     "\"In the back\" é o fundo da loja, não suas costas."
+    ],
+    [
+     "Thanks, where's the front camera?",
+     "Não tem relação com o provador."
+    ]
+   ]
+  },
+  {
+   "text": "So, how does it fit?",
+   "pt": "E aí, como ficou?",
+   "ok": [
+    "It's a little tight in the shoulders.",
+    "Perfeito! Diz o problema e onde."
+   ],
+   "bad": [
+    [
+     "It's a little justice in the shoulders.",
+     "\"Justo\" de roupa é \"tight\", não \"justice\"."
+    ],
+    [
+     "It fits me like too small.",
+     "Estrutura quebrada: diga \"it's too small\"."
+    ]
+   ]
+  },
+  {
+   "text": "Want me to grab a bigger size?",
+   "pt": "Quer que eu pegue um tamanho maior?",
+   "ok": [
+    "Yes, please. A medium would be great.",
+    "Muito bom! Aceita e diz qual."
+   ],
+   "bad": [
+    [
+     "Yes, please. A bigger number of me.",
+     "Tamanho é \"size\"; isso não faz sentido."
+    ],
+    [
+     "Yes, I want you grab.",
+     "Falta o \"to\", e basta \"yes, please\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 24,
+ "title": "Returning a sweater",
+ "level": 2,
+ "vocab": [
+  [
+   "return",
+   "devolver (compra)",
+   "↩️",
+   "customer handing item back at counter",
+   "I'd like to return these shoes."
+  ],
+  [
+   "exchange",
+   "trocar",
+   "🔄",
+   "two items being swapped at a store",
+   "Can I exchange it for a blue one?"
+  ],
+  [
+   "receipt",
+   "nota fiscal / recibo",
+   "🧾",
+   "paper receipt in hand",
+   "Keep your receipt, just in case."
+  ],
+  [
+   "refund",
+   "reembolso",
+   "💸",
+   "cash being given back to customer",
+   "They gave me a full refund."
+  ],
+  [
+   "store credit",
+   "crédito na loja",
+   "💳",
+   "gift card on a counter",
+   "You can get store credit instead."
+  ],
+  [
+   "tags",
+   "etiquetas",
+   "🔖",
+   "clothing with price tag attached",
+   "The tags are still on it."
+  ]
+ ],
+ "scene": [
+  "Nate",
+  "🧔🏻",
+  "Você vai à loja devolver um suéter."
+ ],
+ "turns": [
+  {
+   "text": "Hi! What can I help you with?",
+   "pt": "Oi! Como posso ajudar?",
+   "ok": [
+    "I'd like to return this sweater.",
+    "Isso! \"I'd like to\" é educado na medida."
+   ],
+   "bad": [
+    [
+     "I'd like to devolve this sweater.",
+     "\"Devolve\" é falso amigo; use \"return\"."
+    ],
+    [
+     "I like return this sweater.",
+     "Falta o \"would\" e o \"to\": \"I'd like to\"."
+    ]
+   ]
+  },
+  {
+   "text": "Sure. Do you have the receipt?",
+   "pt": "Claro. Você tem a nota?",
+   "ok": [
+    "Yes, here it is. The tags are still on.",
+    "Perfeito! Já mostra que está sem uso."
+   ],
+   "bad": [
+    [
+     "Yes, here is the recipe.",
+     "\"Recipe\" é receita de cozinha."
+    ],
+    [
+     "Yes, here are.",
+     "Falta o sujeito: \"here it is\"."
+    ]
+   ]
+  },
+  {
+   "text": "Was something wrong with it?",
+   "pt": "Tinha algum problema com ele?",
+   "ok": [
+    "It just doesn't fit me.",
+    "Curto e claro, ótimo!"
+   ],
+   "bad": [
+    [
+     "It just doesn't serve in me.",
+     "\"Servir\" de roupa é \"fit\", não \"serve\"."
+    ],
+    [
+     "Nothing, it's completely broken.",
+     "A resposta se contradiz."
+    ]
+   ]
+  },
+  {
+   "text": "Would you like a refund or an exchange?",
+   "pt": "Você quer reembolso ou troca?",
+   "ok": [
+    "A refund, please, if that's okay.",
+    "Ótimo! Escolhe e mantém a gentileza."
+   ],
+   "bad": [
+    [
+     "Yes, I would.",
+     "Ela deu duas opções: é preciso escolher uma."
+    ],
+    [
+     "A reform, please.",
+     "\"Reform\" é reforma política ou social, não reembolso."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 25,
+ "title": "Wrong order",
+ "level": 2,
+ "vocab": [
+  [
+   "delivery",
+   "entrega",
+   "🛵",
+   "delivery rider on scooter",
+   "Your delivery is on the way."
+  ],
+  [
+   "order",
+   "pedido",
+   "🛍️",
+   "paper bag of takeout food",
+   "My order number is on the bag."
+  ],
+  [
+   "missing",
+   "faltando",
+   "❓",
+   "bag with an item missing",
+   "There's a drink missing."
+  ],
+  [
+   "fries",
+   "batata frita",
+   "🍟",
+   "box of french fries",
+   "The fries are still warm."
+  ],
+  [
+   "leftovers",
+   "sobras",
+   "🥡",
+   "takeout containers with leftover food",
+   "We'll eat the leftovers tomorrow."
+  ],
+  [
+   "tip",
+   "gorjeta",
+   "🪙",
+   "coins left as gratuity",
+   "Don't forget to tip the driver."
+  ]
+ ],
+ "scene": [
+  "Ravi",
+  "👨🏽",
+  "O entregador chega, mas algo está errado no pedido."
+ ],
+ "turns": [
+  {
+   "text": "Delivery for Sam! Here you go.",
+   "pt": "Entrega para Sam! Aqui está.",
+   "ok": [
+    "Thanks! Let me check it real quick.",
+    "Isso! Conferir antes é natural e educado."
+   ],
+   "bad": [
+    [
+     "Thanks! Let me to check it.",
+     "Depois de \"let me\" não vai \"to\"."
+    ],
+    [
+     "Thanks, but I am delivery.",
+     "Quem entrega é ele, não você."
+    ]
+   ]
+  },
+  {
+   "text": "Sure, take your time.",
+   "pt": "Claro, sem pressa.",
+   "ok": [
+    "Hmm, I think the fries are missing.",
+    "Perfeito! \"I think\" suaviza a reclamação."
+   ],
+   "bad": [
+    [
+     "Hmm, I think is losing the fries.",
+     "\"Losing\" é perder; faltar é \"missing\"."
+    ],
+    [
+     "Hmm, the fries are losted.",
+     "\"Losted\" não existe: é \"lost\" ou \"missing\"."
+    ]
+   ]
+  },
+  {
+   "text": "Oh, man. Sorry about that.",
+   "pt": "Poxa. Desculpa por isso.",
+   "ok": [
+    "It's not your fault. What can we do?",
+    "Gentil e prático, ótimo!"
+   ],
+   "bad": [
+    [
+     "It's not your guilt.",
+     "Aqui \"culpa\" é \"fault\"; \"guilt\" é o sentimento."
+    ],
+    [
+     "Yes, be sorry forever.",
+     "Grosseiro e exagerado."
+    ]
+   ]
+  },
+  {
+   "text": "You can report it in the app for a refund.",
+   "pt": "Você pode avisar no aplicativo e receber reembolso.",
+   "ok": [
+    "Okay, I'll do that. Thanks for your help.",
+    "Muito bom! Encerra de forma simpática."
+   ],
+   "bad": [
+    [
+     "Okay, I'll make that in the application of food.",
+     "Se diz \"do that\" e \"in the app\"."
+    ],
+    [
+     "Okay, here's your refund.",
+     "Quem recebe o reembolso é você."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 26,
+ "title": "At the pharmacy",
+ "level": 2,
+ "vocab": [
+  [
+   "sore throat",
+   "dor de garganta",
+   "🤒",
+   "person holding sore throat",
+   "I woke up with a sore throat."
+  ],
+  [
+   "runny nose",
+   "nariz escorrendo",
+   "🤧",
+   "person blowing nose with tissue",
+   "This runny nose is driving me crazy."
+  ],
+  [
+   "cough",
+   "tosse / tossir",
+   "😷",
+   "person coughing into elbow",
+   "I have a dry cough."
+  ],
+  [
+   "pill",
+   "comprimido",
+   "💊",
+   "pills from a blister pack",
+   "Take one pill after meals."
+  ],
+  [
+   "drowsy",
+   "sonolento",
+   "😪",
+   "person dozing at a counter",
+   "That medicine makes me drowsy."
+  ],
+  [
+   "over the counter",
+   "sem receita",
+   "🏪",
+   "pharmacy counter with medicine boxes",
+   "You can buy it over the counter."
+  ]
+ ],
+ "scene": [
+  "Dr. Patel",
+  "👨🏽‍⚕️",
+  "Você procura um remédio para resfriado."
+ ],
+ "turns": [
+  {
+   "text": "Hi there. What's going on?",
+   "pt": "Olá. O que você está sentindo?",
+   "ok": [
+    "I have a sore throat and a runny nose.",
+    "Isso! Sintomas claros e com artigo."
+   ],
+   "bad": [
+    [
+     "I am with pain of throat.",
+     "O natural é \"I have a sore throat\"."
+    ],
+    [
+     "I'm going on the street.",
+     "\"What's going on\" pergunta o problema, não para onde você vai."
+    ]
+   ]
+  },
+  {
+   "text": "Any fever or cough?",
+   "pt": "Alguma febre ou tosse?",
+   "ok": [
+    "A little cough, but no fever.",
+    "Perfeito! Responde as duas coisas."
+   ],
+   "bad": [
+    [
+     "A little cough, but not have fever.",
+     "O certo é \"no fever\" ou \"I don't have a fever\"."
+    ],
+    [
+     "Yes, any.",
+     "Não diz qual dos dois você tem."
+    ]
+   ]
+  },
+  {
+   "text": "These should help. They're over the counter.",
+   "pt": "Estes devem ajudar. Não precisa de receita.",
+   "ok": [
+    "Will they make me drowsy?",
+    "Ótima pergunta sobre efeito colateral!"
+   ],
+   "bad": [
+    [
+     "Will they make me to sleepy?",
+     "Depois de \"make me\" não vai \"to\"."
+    ],
+    [
+     "Should I drink them over the counter?",
+     "\"Over the counter\" é sem receita, não o local de tomar."
+    ]
+   ]
+  },
+  {
+   "text": "Nope. Just take one every eight hours.",
+   "pt": "Não. É só tomar um a cada oito horas.",
+   "ok": [
+    "Got it. Thanks a lot!",
+    "Natural! Confirma que entendeu."
+   ],
+   "bad": [
+    [
+     "Got it. I'll drink one eight by eight hours.",
+     "Comprimido se \"take\", e é \"every eight hours\"."
+    ],
+    [
+     "No, I won't give you one.",
+     "Você é quem vai tomar, não dar."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 27,
+ "title": "Food truck lunch",
+ "level": 2,
+ "vocab": [
+  [
+   "to go",
+   "para viagem",
+   "🥤",
+   "takeaway cup and paper bag",
+   "Can I get that to go?"
+  ],
+  [
+   "for here",
+   "para comer aqui",
+   "🪑",
+   "plate of food on outdoor table",
+   "Is that for here?"
+  ],
+  [
+   "spicy",
+   "apimentado",
+   "🌶️",
+   "red chili peppers",
+   "This salsa is really spicy."
+  ],
+  [
+   "on the side",
+   "à parte",
+   "🫗",
+   "small cup of sauce beside plate",
+   "Dressing on the side, please."
+  ],
+  [
+   "allergic",
+   "alérgico",
+   "🤧",
+   "person refusing peanuts",
+   "I'm allergic to peanuts."
+  ],
+  [
+   "napkins",
+   "guardanapos",
+   "🧻",
+   "stack of paper napkins",
+   "Could I get some napkins?"
+  ]
+ ],
+ "scene": [
+  "Lupe",
+  "👩🏽‍🍳",
+  "Você pede um almoço num food truck."
+ ],
+ "turns": [
+  {
+   "text": "Hey, hon! What can I get you?",
+   "pt": "Oi, querido! O que vai ser?",
+   "ok": [
+    "Can I get two chicken tacos?",
+    "Isso! \"Can I get\" é o jeito mais comum de pedir."
+   ],
+   "bad": [
+    [
+     "I want that you give me two tacos.",
+     "Estrutura de português; diga \"can I get\"."
+    ],
+    [
+     "You can get two chicken tacos.",
+     "Inverteu os papéis: quem recebe é você."
+    ]
+   ]
+  },
+  {
+   "text": "You got it. Spicy sauce okay?",
+   "pt": "Pode deixar. Molho apimentado tudo bem?",
+   "ok": [
+    "On the side, please.",
+    "Perfeito! Assim você controla a quantidade."
+   ],
+   "bad": [
+    [
+     "In the side, please.",
+     "A expressão fixa é \"on the side\"."
+    ],
+    [
+     "Yes, the sauce is okay today?",
+     "Devolver a pergunta não responde."
+    ]
+   ]
+  },
+  {
+   "text": "Sure. For here or to go?",
+   "pt": "Claro. Pra comer aqui ou levar?",
+   "ok": [
+    "To go, please.",
+    "Direto ao ponto, ótimo!"
+   ],
+   "bad": [
+    [
+     "For to take, please.",
+     "Tradução literal: é \"to go\"."
+    ],
+    [
+     "Yes, please.",
+     "É preciso escolher uma das duas."
+    ]
+   ]
+  },
+  {
+   "text": "Any allergies I should know about?",
+   "pt": "Alguma alergia que eu precise saber?",
+   "ok": [
+    "Yeah, I'm allergic to peanuts.",
+    "Muito bom! \"Allergic to\" é a combinação certa."
+   ],
+   "bad": [
+    [
+     "Yeah, I have allergic with peanuts.",
+     "É \"I'm allergic to\", com o verbo \"be\"."
+    ],
+    [
+     "Yeah, I'm allergy to peanuts.",
+     "\"Allergy\" é o substantivo; o adjetivo é \"allergic\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 28,
+ "title": "At the checkout",
+ "level": 2,
+ "vocab": [
+  [
+   "checkout",
+   "caixa (da loja)",
+   "🧮",
+   "supermarket checkout counter",
+   "The checkout line is huge."
+  ],
+  [
+   "bag",
+   "sacola",
+   "👜",
+   "reusable shopping bag with groceries",
+   "I brought my own bag."
+  ],
+  [
+   "change",
+   "troco",
+   "🪙",
+   "coins and bills as change",
+   "Keep the change."
+  ],
+  [
+   "tap",
+   "aproximar o cartão",
+   "📶",
+   "contactless card payment",
+   "You can tap your card here."
+  ],
+  [
+   "total",
+   "valor total",
+   "🧾",
+   "cash register screen",
+   "Your total is on the screen."
+  ],
+  [
+   "points",
+   "pontos de fidelidade",
+   "⭐",
+   "loyalty card with stars",
+   "Do you collect points here?"
+  ]
+ ],
+ "scene": [
+  "Trevor",
+  "👨🏻‍💼",
+  "O caixa da loja está passando suas compras."
+ ],
+ "turns": [
+  {
+   "text": "Hi! Did you find everything okay?",
+   "pt": "Oi! Achou tudo direitinho?",
+   "ok": [
+    "Yes, I did, thanks.",
+    "Isso! Resposta curta usando \"did\"."
+   ],
+   "bad": [
+    [
+     "Yes, I found, thanks.",
+     "\"Find\" pede objeto: \"I found everything\"."
+    ],
+    [
+     "No, I'm not a finder.",
+     "Frase sem sentido no caixa."
+    ]
+   ]
+  },
+  {
+   "text": "Great. Do you want a bag?",
+   "pt": "Ótimo. Quer uma sacola?",
+   "ok": [
+    "No thanks, I brought my own.",
+    "Perfeito! \"My own\" é a minha própria."
+   ],
+   "bad": [
+    [
+     "No thanks, I brought the my own.",
+     "\"My own\" não leva \"the\"."
+    ],
+    [
+     "No thanks, I bring a bag yesterday.",
+     "Passado de \"bring\" é \"brought\", e ontem não importa."
+    ]
+   ]
+  },
+  {
+   "text": "Your total's on the screen. Cash or card?",
+   "pt": "O total está na tela. Dinheiro ou cartão?",
+   "ok": [
+    "Card. Can I tap?",
+    "Curto e natural, excelente!"
+   ],
+   "bad": [
+    [
+     "I will pay with the letter.",
+     "\"Letter\" é carta; cartão é \"card\"."
+    ],
+    [
+     "Yes, I'm paying.",
+     "Ele quer saber a forma de pagamento."
+    ]
+   ]
+  },
+  {
+   "text": "Sure thing. Do you want your receipt?",
+   "pt": "Claro. Quer a nota?",
+   "ok": [
+    "Nah, I'm good. Have a nice one!",
+    "Natural! \"I'm good\" recusa com leveza."
+   ],
+   "bad": [
+    [
+     "No, I am well of health.",
+     "\"I'm good\" é a recusa; saúde não vem ao caso."
+    ],
+    [
+     "No, you have it a good day for yourself.",
+     "Construção confusa: diga \"have a nice one\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 29,
+ "title": "Talk: The deli counter",
+ "level": 2,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "slices",
+   "fatias",
+   "🧀",
+   "sliced cheese on paper",
+   "Three slices are enough for me."
+  ],
+  [
+   "half a pound",
+   "cerca de 225 gramas",
+   "⚖️",
+   "deli scale weighing ham",
+   "I'll take half a pound of ham."
+  ],
+  [
+   "turkey",
+   "peru",
+   "🦃",
+   "sliced turkey breast",
+   "Smoked turkey is my favorite."
+  ],
+  [
+   "thin",
+   "fino",
+   "📄",
+   "very thinly sliced meat",
+   "Cut it really thin, please."
+  ],
+  [
+   "sample",
+   "amostra para provar",
+   "🥢",
+   "food sample on toothpick",
+   "Can I have a sample first?"
+  ],
+  [
+   "anything else",
+   "mais alguma coisa",
+   "➕",
+   "shop assistant waiting with a smile",
+   "Do you need anything else?"
+  ]
+ ],
+ "scene": [
+  "Rosa",
+  "👩🏻‍🍳",
+  "Você faz um pedido no balcão de frios do mercado."
+ ],
+ "turns": [
+  {
+   "text": "Next, please! What can I get for you?",
+   "pt": "O próximo! O que vai ser?",
+   "goalPt": "Diga que você quer meia libra de presunto.",
+   "hint": "Can I get...",
+   "answers": [
+    "[Can I|Could I|May I] [get|have] half a pound of ham, please",
+    "I'd like half a pound of ham (please)",
+    "I'll [take|have] half a pound of ham (please)"
+   ],
+   "feedbackPt": "\"Can I get...\" é o pedido padrão no balcão."
+  },
+  {
+   "text": "Sure. Thick or thin?",
+   "pt": "Claro. Grosso ou fino?",
+   "goalPt": "Diga que fino, por favor.",
+   "hint": "Thin...",
+   "answers": [
+    "Thin, please",
+    "[Really|Very] thin, please",
+    "[Can|Could] you (please) cut it thin",
+    "I'd like it thin (please)"
+   ],
+   "feedbackPt": "\"Thin, please\" é suficiente."
+  },
+  {
+   "text": "Got it. We also have smoked turkey today.",
+   "pt": "Certo. Hoje também temos peru defumado.",
+   "goalPt": "Pergunte se você pode provar uma amostra.",
+   "hint": "Can I try...",
+   "answers": [
+    "[Can|Could|May] I [try|have|get] a sample (please)",
+    "[Can|Could|May] I try it (first)",
+    "[Can|Could|May] I taste it (first)"
+   ],
+   "feedbackPt": "Pedir amostra é super comum nos balcões americanos."
+  },
+  {
+   "text": "Here you go. What do you think?",
+   "pt": "Aqui está. O que achou?",
+   "goalPt": "Diga que está muito bom e que vai levar um pouco também.",
+   "hint": "It's really good...",
+   "answers": [
+    "(Mm,) it's [really|very|so] good. I'll [take|have|get] some",
+    "(Wow,) that's [really|very|so] good. I'll [take|have|get] some too",
+    "[Delicious|Yummy]! I'll [take|have|get] some (too)"
+   ],
+   "feedbackPt": "\"I'll take some\" quer dizer que vai levar um pouco."
+  },
+  {
+   "text": "Great choice. Anything else?",
+   "pt": "Ótima escolha. Mais alguma coisa?",
+   "goalPt": "Diga que não, que é só isso, e agradeça.",
+   "hint": "No, that's all...",
+   "answers": [
+    "(No,) that's [all|it]. [Thank you|Thanks]",
+    "No, I'm good. [Thank you|Thanks] (so much)",
+    "(No,) that'll be all. [Thank you|Thanks]"
+   ],
+   "feedbackPt": "\"That's it\" e \"that's all\" significam \"é só\"."
+  }
+ ]
+},
+{
+ "order": 30,
+ "title": "Talk: Bringing it back",
+ "level": 2,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "headphones",
+   "fones de ouvido",
+   "🎧",
+   "pair of wireless headphones",
+   "My headphones stopped working."
+  ],
+  [
+   "defective",
+   "com defeito",
+   "⚠️",
+   "broken electronic device",
+   "I think this one is defective."
+  ],
+  [
+   "warranty",
+   "garantia",
+   "🛡️",
+   "warranty card with a product box",
+   "It's still under warranty."
+  ],
+  [
+   "box",
+   "caixa (embalagem)",
+   "📦",
+   "open product box",
+   "I kept the original box."
+  ],
+  [
+   "charger",
+   "carregador",
+   "🔌",
+   "phone charger cable",
+   "The charger came with it."
+  ],
+  [
+   "brand new",
+   "novinho",
+   "✨",
+   "shiny new gadget just unboxed",
+   "I want a brand new one."
+  ]
+ ],
+ "scene": [
+  "Jordan",
+  "🧑🏽",
+  "Você volta à loja com um fone de ouvido com defeito."
+ ],
+ "turns": [
+  {
+   "text": "Hi, welcome in! How can I help?",
+   "pt": "Oi, seja bem-vindo! Como posso ajudar?",
+   "goalPt": "Diga que quer devolver estes fones de ouvido.",
+   "hint": "I'd like to...",
+   "answers": [
+    "I'd like to return these headphones",
+    "I want to return these headphones",
+    "[Can|Could] I return these headphones",
+    "I need to return these headphones (please)"
+   ],
+   "feedbackPt": "\"Return\" é devolver uma compra."
+  },
+  {
+   "text": "Okay. What's the problem with them?",
+   "pt": "Certo. Qual o problema com eles?",
+   "goalPt": "Diga que o lado esquerdo não funciona.",
+   "hint": "The left side...",
+   "answers": [
+    "The left [side|one] doesn't work",
+    "The left [side|one] isn't working",
+    "The left [side|one] is not working",
+    "The left [side|one] stopped working"
+   ],
+   "feedbackPt": "Para aparelhos, \"work\" é funcionar."
+  },
+  {
+   "text": "They might be under warranty. When did you buy them?",
+   "pt": "Talvez ainda estejam na garantia. Quando você comprou?",
+   "goalPt": "Diga que comprou na semana passada.",
+   "hint": "I bought them...",
+   "answers": [
+    "I bought them last week",
+    "[I got|I bought] them last week",
+    "Last week"
+   ],
+   "feedbackPt": "\"Buy\" no passado vira \"bought\"."
+  },
+  {
+   "text": "Do you have your receipt?",
+   "pt": "Você tem a nota?",
+   "goalPt": "Diga que sim e entregue: \"aqui está\".",
+   "hint": "Yes, here...",
+   "answers": [
+    "(Yes,) here it is",
+    "(Yes,) here you go",
+    "(Yes,) I do. Here it is",
+    "(Yes,) I do. Here you go"
+   ],
+   "feedbackPt": "\"Here you go\" é o clássico ao entregar algo."
+  },
+  {
+   "text": "We can refund you or give you a brand new pair. Which one?",
+   "pt": "Podemos reembolsar ou te dar um par novinho. Qual prefere?",
+   "goalPt": "Diga que prefere trocar por um novo.",
+   "hint": "I'd rather...",
+   "answers": [
+    "I'd rather [exchange|swap] them (for a new pair)",
+    "I'd like to [exchange|swap] them (for a new pair)",
+    "[Can|Could] I [exchange|swap] them (for a new pair)",
+    "I'll take a new pair (please)"
+   ],
+   "feedbackPt": "\"I'd rather\" mostra preferência."
+  }
+ ]
+}
+]

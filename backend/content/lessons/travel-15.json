@@ -1,0 +1,259 @@
+{
+  "id": "travel-15",
+  "trackId": "travel",
+  "order": 15,
+  "title": "Catching the bus",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "bus stop",
+      "meaningPt": "ponto de ônibus",
+      "emoji": "🚏",
+      "imageQuery": "bus stop sign with a shelter",
+      "example": "Is this the bus stop?"
+    },
+    {
+      "id": "v2",
+      "term": "fare",
+      "meaningPt": "preço da passagem",
+      "emoji": "💲",
+      "imageQuery": "coins and a bus fare box",
+      "example": "What's the fare?"
+    },
+    {
+      "id": "v3",
+      "term": "exact change",
+      "meaningPt": "dinheiro trocado",
+      "emoji": "🪙",
+      "imageQuery": "coins counted in a hand",
+      "example": "You need exact change."
+    },
+    {
+      "id": "v4",
+      "term": "schedule",
+      "meaningPt": "horário (tabela)",
+      "emoji": "🗓️",
+      "imageQuery": "bus timetable posted on a pole",
+      "example": "Check the schedule."
+    },
+    {
+      "id": "v5",
+      "term": "seat",
+      "meaningPt": "assento",
+      "emoji": "💺",
+      "imageQuery": "empty bus seats",
+      "example": "Is this seat taken?"
+    },
+    {
+      "id": "v6",
+      "term": "get off",
+      "meaningPt": "descer (do transporte)",
+      "emoji": "🚶",
+      "imageQuery": "passenger stepping off a bus",
+      "example": "I get off here."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ray",
+    "characterEmoji": "🚌",
+    "settingPt": "O motorista do ônibus te atende na porta.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hop on. Where are you headed?",
+        "translationPt": "Sobe. Para onde você vai?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "My head is fine.",
+            "correct": false,
+            "feedbackPt": "\"Headed\" quer dizer \"indo para\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "To the art museum. What's the fare?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Destino e preço numa frase só.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "To the art museum. What's the price of the passage?",
+            "correct": false,
+            "feedbackPt": "\"Passage\" não é passagem de ônibus: diga \"fare\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Two fifty. Exact change only, no big bills.",
+        "translationPt": "Dois e cinquenta. Só dinheiro trocado, sem notas grandes.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No worries, I've got coins.",
+            "correct": true,
+            "feedbackPt": "Boa! \"I've got\" é o \"eu tenho\" do dia a dia.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "No worries, here's a hundred.",
+            "correct": false,
+            "feedbackPt": "Ele acabou de dizer que não aceita nota grande.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No worries, I have changed.",
+            "correct": false,
+            "feedbackPt": "Isso diz que você mudou como pessoa.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Perfect. Take any seat you like.",
+        "translationPt": "Perfeito. Sente onde quiser.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Thanks, I'll take it home.",
+            "correct": false,
+            "feedbackPt": "\"Take a seat\" é sentar, não levar o banco.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Thanks. Can you say me when I descend?",
+            "correct": false,
+            "feedbackPt": "É \"tell me\", e descer do ônibus é \"get off\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Thanks. Can you tell me when to get off?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Pedir aviso é a melhor estratégia.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You bet. It's the sixth bus stop after the bridge.",
+        "translationPt": "Pode deixar. É o sexto ponto depois da ponte.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Great, I'm appreciated.",
+            "correct": false,
+            "feedbackPt": "Isso diz que você é apreciado. O certo é \"I appreciate it\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Great, I appreciate it.",
+            "correct": true,
+            "feedbackPt": "Natural! Jeito caloroso de agradecer.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Great, I bet too.",
+            "correct": false,
+            "feedbackPt": "\"You bet\" quer dizer \"pode deixar\", não é aposta.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "exact change",
+        "bus stop",
+        "seat",
+        "fare"
+      ],
+      "answer": "exact change"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v4",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "What's the ___? (preço da passagem)",
+      "options": [
+        "bus stop",
+        "fare",
+        "exact change",
+        "get off"
+      ],
+      "answer": "fare"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "seat",
+        "fare",
+        "schedule",
+        "get off"
+      ],
+      "answer": "seat"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v6",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Is this the ___? (ponto de ônibus)",
+      "options": [
+        "get off",
+        "bus stop",
+        "seat",
+        "exact change"
+      ],
+      "answer": "bus stop"
+    }
+  ]
+}

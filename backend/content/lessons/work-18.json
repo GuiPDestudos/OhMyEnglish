@@ -1,0 +1,259 @@
+{
+  "id": "work-18",
+  "trackId": "work",
+  "order": 18,
+  "title": "Out of office",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "out of office",
+      "meaningPt": "fora do escritório",
+      "emoji": "📴",
+      "imageQuery": "automatic email reply on a laptop screen",
+      "example": "Turn on your out of office message."
+    },
+    {
+      "id": "v2",
+      "term": "voicemail",
+      "meaningPt": "caixa postal",
+      "emoji": "📼",
+      "imageQuery": "phone showing a new voice message",
+      "example": "Your call went to voicemail."
+    },
+    {
+      "id": "v3",
+      "term": "call back",
+      "meaningPt": "ligar de volta",
+      "emoji": "📲",
+      "imageQuery": "person returning a phone call",
+      "example": "I'll call back in an hour."
+    },
+    {
+      "id": "v4",
+      "term": "leave a message",
+      "meaningPt": "deixar recado",
+      "emoji": "🗒️",
+      "imageQuery": "note stuck on a computer monitor",
+      "example": "Do you want to leave a message?"
+    },
+    {
+      "id": "v5",
+      "term": "step out",
+      "meaningPt": "dar uma saída rápida",
+      "emoji": "🚪",
+      "imageQuery": "person walking out of an office door",
+      "example": "I need to step out for a minute."
+    },
+    {
+      "id": "v6",
+      "term": "urgent",
+      "meaningPt": "urgente",
+      "emoji": "🚨",
+      "imageQuery": "red warning light",
+      "example": "Is it urgent?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Carlos",
+    "characterEmoji": "👨‍💻",
+    "settingPt": "Alguém ligou para o seu colega e o Carlos atendeu a porta da sala.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, is Maria around? I've been calling and it goes to voicemail.",
+        "translationPt": "Ei, a Maria está por aí? Estou ligando e cai na caixa postal.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "She stepped on the outside.",
+            "correct": false,
+            "feedbackPt": "Sair rapidinho é \"step out\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Her voice mail is very beautiful.",
+            "correct": false,
+            "feedbackPt": "A pergunta é onde a Maria está, não sobre a voz dela.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "She had to step out. Is it urgent?",
+            "correct": true,
+            "feedbackPt": "Informa e já avalia a prioridade.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Kind of. I need her signature today.",
+        "translationPt": "Mais ou menos. Preciso da assinatura dela hoje.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Do you want to let a message?",
+            "correct": false,
+            "feedbackPt": "Recado se deixa com \"leave\", não \"let\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Today I don't have her signature, I'm not her.",
+            "correct": false,
+            "feedbackPt": "Não ajuda o colega; ofereça passar o recado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Do you want to leave a message?",
+            "correct": true,
+            "feedbackPt": "Oferta clássica de quem ajuda.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure. Tell her Carlos needs the contract signed.",
+        "translationPt": "Claro. Diz a ela que o Carlos precisa do contrato assinado.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I will say to she.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I'll tell her\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "She will call me Carlos.",
+            "correct": false,
+            "feedbackPt": "Quem precisa do retorno é o Carlos; o nome não muda.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Will do. She'll call back after her break.",
+            "correct": true,
+            "feedbackPt": "Confirma o recado e dá uma previsão.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Thanks. What if she's gone for the day?",
+        "translationPt": "Valeu. E se ela já tiver ido embora?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Then you'll get her out of office reply.",
+            "correct": true,
+            "feedbackPt": "\"Out of office\" é a resposta automática.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "She is gone, so she is dead.",
+            "correct": false,
+            "feedbackPt": "\"Gone for the day\" só quer dizer que já foi embora.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Then she goes to out of the officer.",
+            "correct": false,
+            "feedbackPt": "\"Officer\" é policial; o termo é \"out of office\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "leave a message",
+        "call back",
+        "urgent",
+        "voicemail"
+      ],
+      "answer": "call back"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v3",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I need to ___ for a minute. (dar uma saída rápida)",
+      "options": [
+        "voicemail",
+        "out of office",
+        "step out",
+        "leave a message"
+      ],
+      "answer": "step out"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "voicemail",
+        "out of office",
+        "leave a message",
+        "step out"
+      ],
+      "answer": "leave a message"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v2",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Is it ___? (urgente)",
+      "options": [
+        "step out",
+        "voicemail",
+        "urgent",
+        "leave a message"
+      ],
+      "answer": "urgent"
+    }
+  ]
+}

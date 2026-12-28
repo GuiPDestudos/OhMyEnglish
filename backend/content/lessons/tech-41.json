@@ -1,0 +1,259 @@
+{
+  "id": "tech-41",
+  "trackId": "tech",
+  "order": 41,
+  "title": "The job interview",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "interview",
+      "meaningPt": "entrevista",
+      "emoji": "🎙️",
+      "imageQuery": "studio microphone on a desk",
+      "example": "I have an interview on Tuesday."
+    },
+    {
+      "id": "v2",
+      "term": "experience",
+      "meaningPt": "experiência",
+      "emoji": "🎓",
+      "imageQuery": "graduation cap with a diploma",
+      "example": "Do you have experience with databases?"
+    },
+    {
+      "id": "v3",
+      "term": "strength",
+      "meaningPt": "ponto forte",
+      "emoji": "💪",
+      "imageQuery": "flexed arm muscle",
+      "example": "My main strength is debugging."
+    },
+    {
+      "id": "v4",
+      "term": "weakness",
+      "meaningPt": "ponto fraco",
+      "emoji": "🩹",
+      "imageQuery": "bandaged finger",
+      "example": "Public speaking used to be my weakness."
+    },
+    {
+      "id": "v5",
+      "term": "challenge",
+      "meaningPt": "desafio",
+      "emoji": "🧗",
+      "imageQuery": "climber on a steep rock",
+      "example": "The biggest challenge was the deadline."
+    },
+    {
+      "id": "v6",
+      "term": "hands-on",
+      "meaningPt": "prático, mão na massa",
+      "emoji": "🛠️",
+      "imageQuery": "hands repairing a circuit board",
+      "example": "I have hands-on experience with servers."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Rachel",
+    "characterEmoji": "👩🏼‍💼",
+    "settingPt": "Entrevista para uma vaga de desenvolvimento; quem pergunta é a Rachel.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Thanks for coming in. Could you walk me through your background?",
+        "translationPt": "Obrigada por vir. Pode me contar sua trajetória?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "My background is white.",
+            "correct": false,
+            "feedbackPt": "\"Background\" aqui é a sua trajetória, não o fundo de uma tela.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sure. I'm coding since three years.",
+            "correct": false,
+            "feedbackPt": "Para duração até agora use \"I've been coding for three years\", não \"I'm coding since\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sure. I studied computer engineering and I have three years of coding experience.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Formação e tempo de experiência em uma frase.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Great. What would you say is your main strength?",
+        "translationPt": "Ótimo. Qual você diria que é seu principal ponto forte?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm patient with hard bugs. I don't give up easily.",
+            "correct": true,
+            "feedbackPt": "Isso! Qualidade concreta com exemplo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I go to the gym three times a week.",
+            "correct": false,
+            "feedbackPt": "A vaga pede um ponto forte profissional.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I have many strongness.",
+            "correct": false,
+            "feedbackPt": "\"Strongness\" não se usa; diga \"strengths\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Tell me about a challenge you faced on a project.",
+        "translationPt": "Fale sobre um desafio que você enfrentou num projeto.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "We had to move a live system without downtime, so we did it in steps.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Situação e solução.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "The challenge was that I don't remember any project.",
+            "correct": false,
+            "feedbackPt": "Não apresentar um exemplo prejudica a entrevista.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "We have to moved a system last year.",
+            "correct": false,
+            "feedbackPt": "Passado: \"we had to move\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Do you have any questions for me?",
+        "translationPt": "Você tem alguma pergunta para mim?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes. What does a typical week look like for the team?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Perguntar mostra interesse real.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "No, I know everything already.",
+            "correct": false,
+            "feedbackPt": "Soa arrogante e desinteressado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes. How is a typical week of the team look?",
+            "correct": false,
+            "feedbackPt": "Use \"what does it look like\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "strength",
+        "interview",
+        "weakness",
+        "challenge"
+      ],
+      "answer": "weakness"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v4",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I have ___ experience with servers. (prático, mão na massa)",
+      "options": [
+        "hands-on",
+        "challenge",
+        "weakness",
+        "interview"
+      ],
+      "answer": "hands-on"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hands-on",
+        "weakness",
+        "challenge",
+        "experience"
+      ],
+      "answer": "challenge"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "My main ___ is debugging. (ponto forte)",
+      "options": [
+        "challenge",
+        "hands-on",
+        "experience",
+        "strength"
+      ],
+      "answer": "strength"
+    }
+  ]
+}

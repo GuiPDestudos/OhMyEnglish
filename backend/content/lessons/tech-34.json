@@ -1,0 +1,259 @@
+{
+  "id": "tech-34",
+  "trackId": "tech",
+  "order": 34,
+  "title": "Keeping secrets safe",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "password",
+      "meaningPt": "senha",
+      "emoji": "🔒",
+      "imageQuery": "closed padlock",
+      "example": "Never store a password as plain text."
+    },
+    {
+      "id": "v2",
+      "term": "token",
+      "meaningPt": "chave temporária de acesso",
+      "emoji": "🎟️",
+      "imageQuery": "arcade tokens",
+      "example": "The token is only valid for a day."
+    },
+    {
+      "id": "v3",
+      "term": "leak",
+      "meaningPt": "vazar",
+      "emoji": "💦",
+      "imageQuery": "water leaking from a pipe",
+      "example": "Did the key leak?"
+    },
+    {
+      "id": "v4",
+      "term": "encrypt",
+      "meaningPt": "criptografar",
+      "emoji": "🔐",
+      "imageQuery": "locked box with a key",
+      "example": "We encrypt the data on disk."
+    },
+    {
+      "id": "v5",
+      "term": "revoke",
+      "meaningPt": "cancelar um acesso",
+      "emoji": "✂️",
+      "imageQuery": "scissors cutting a plastic card",
+      "example": "Revoke that key right away."
+    },
+    {
+      "id": "v6",
+      "term": "environment variable",
+      "meaningPt": "valor guardado fora do código",
+      "emoji": "🧳",
+      "imageQuery": "packed travel suitcase",
+      "example": "Put it in an environment variable."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mei",
+    "characterEmoji": "👩🏻",
+    "settingPt": "A Mei achou uma chave secreta dentro do repositório.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Um, there's a secret key in our code. Did you add it?",
+        "translationPt": "Hum, tem uma chave secreta no nosso código. Foi você?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Oh no, was me.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito: \"it was me\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "It's a secret, I can't tell.",
+            "correct": false,
+            "feedbackPt": "Brincar não ajuda num incidente de segurança.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Oh no, that was me. Did it leak?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Assume e já pergunta o risco.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Maybe. The repo is public. What do we do first?",
+        "translationPt": "Talvez. O repositório é público. O que fazemos primeiro?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Revocate it now.",
+            "correct": false,
+            "feedbackPt": "O verbo é \"revoke\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Revoke it right now and create a new one.",
+            "correct": true,
+            "feedbackPt": "Isso! A chave antiga já não é confiável.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Delete the line and hope nobody saw.",
+            "correct": false,
+            "feedbackPt": "Apagar a linha não invalida a chave que já vazou.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Done. And where should the new key live?",
+        "translationPt": "Feito. E onde a chave nova deve ficar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "In the readme, so everyone can find it.",
+            "correct": false,
+            "feedbackPt": "O readme é visível a todos; a chave vazaria.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It should live in a nice house.",
+            "correct": false,
+            "feedbackPt": "\"Live\" aqui é onde fica guardada.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "In an environment variable, never in the code.",
+            "correct": true,
+            "feedbackPt": "Perfeito! É a prática correta.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Good. Are user passwords safe, at least?",
+        "translationPt": "Certo. Pelo menos as senhas dos usuários estão seguras?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, we hash them, and we encrypt the backups.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Senha se guarda com hash, backups criptografados.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, we are encrypt them.",
+            "correct": false,
+            "feedbackPt": "\"We are encrypt\" está errado: \"we encrypt them\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, passwords are very secret.",
+            "correct": false,
+            "feedbackPt": "Não explica como são protegidas.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "encrypt",
+        "revoke",
+        "password",
+        "leak"
+      ],
+      "answer": "leak"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v4",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Put it in an ___. (valor guardado fora do código)",
+      "options": [
+        "environment variable",
+        "password",
+        "leak",
+        "revoke"
+      ],
+      "answer": "environment variable"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "encrypt",
+        "password",
+        "token",
+        "environment variable"
+      ],
+      "answer": "password"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "___ that key right away. (cancelar um acesso)",
+      "options": [
+        "revoke",
+        "token",
+        "encrypt",
+        "environment variable"
+      ],
+      "answer": "revoke"
+    }
+  ]
+}

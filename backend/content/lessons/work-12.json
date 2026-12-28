@@ -1,0 +1,259 @@
+{
+  "id": "work-12",
+  "trackId": "work",
+  "order": 12,
+  "title": "Can you hear me?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "mute",
+      "meaningPt": "microfone desligado",
+      "emoji": "🔇",
+      "imageQuery": "video call screen with microphone off",
+      "example": "You're on mute."
+    },
+    {
+      "id": "v2",
+      "term": "share my screen",
+      "meaningPt": "compartilhar minha tela",
+      "emoji": "📺",
+      "imageQuery": "laptop sharing a presentation in a video call",
+      "example": "Let me share my screen."
+    },
+    {
+      "id": "v3",
+      "term": "frozen",
+      "meaningPt": "travado (imagem)",
+      "emoji": "🧊",
+      "imageQuery": "pixelated frozen video call on a laptop",
+      "example": "Your video looks frozen."
+    },
+    {
+      "id": "v4",
+      "term": "headset",
+      "meaningPt": "fone com microfone",
+      "emoji": "🎧",
+      "imageQuery": "headset with microphone on a desk",
+      "example": "I need a new headset."
+    },
+    {
+      "id": "v5",
+      "term": "connection",
+      "meaningPt": "conexão",
+      "emoji": "📶",
+      "imageQuery": "wifi router with blinking lights",
+      "example": "My connection is bad today."
+    },
+    {
+      "id": "v6",
+      "term": "log back in",
+      "meaningPt": "entrar de novo (no sistema)",
+      "emoji": "↩️",
+      "imageQuery": "person typing login on a laptop",
+      "example": "I'll log back in."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Derek",
+    "characterEmoji": "👨‍💼",
+    "settingPt": "Você entrou numa chamada de vídeo com o Derek.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hello? I can see you, but I can't hear a thing. Are you on mute?",
+        "translationPt": "Alô? Estou te vendo, mas não ouço nada. Você está no mudo?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Oh, sorry! Can you hear me now?",
+            "correct": true,
+            "feedbackPt": "A frase mais usada em qualquer chamada de vídeo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I am a mute person.",
+            "correct": false,
+            "feedbackPt": "\"On mute\" é o microfone desligado, não uma pessoa muda.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Can you listen me now?",
+            "correct": false,
+            "feedbackPt": "O natural é \"Can you hear me?\"; \"listen\" pede \"to\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Loud and clear. But your video looks frozen.",
+        "translationPt": "Alto e claro. Mas a sua imagem parece travada.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "My internet is with problem of connection.",
+            "correct": false,
+            "feedbackPt": "Frase traduzida; diga \"I'm having connection problems\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, I am very cold.",
+            "correct": false,
+            "feedbackPt": "\"Frozen\" aqui é a imagem travada, não frio.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, my connection is bad today.",
+            "correct": true,
+            "feedbackPt": "Curto e explica o problema.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "No worries. Want to turn your camera off?",
+        "translationPt": "Sem problema. Quer desligar a câmera?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'll divide my television.",
+            "correct": false,
+            "feedbackPt": "Compartilhar a tela é \"share my screen\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, I will close my camera door.",
+            "correct": false,
+            "feedbackPt": "Câmera se desliga com \"turn off\", sem porta nenhuma.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Good idea. I'll just share my screen.",
+            "correct": true,
+            "feedbackPt": "Boa! Resolve o problema e segue a reunião.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Uh, now it's all black on my end.",
+        "translationPt": "Ih, agora está tudo preto aqui do meu lado.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Give me a sec, I'll log back in.",
+            "correct": true,
+            "feedbackPt": "\"Give me a sec\" pede um instante sem formalidade.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Your end is very dark, goodbye.",
+            "correct": false,
+            "feedbackPt": "\"On my end\" é \"do meu lado\"; não é hora de se despedir.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Wait a moment, I will login again me.",
+            "correct": false,
+            "feedbackPt": "\"Login again me\" está errado; diga \"log back in\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "share my screen",
+        "mute",
+        "connection",
+        "frozen"
+      ],
+      "answer": "frozen"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v3",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "My ___ is bad today. (conexão)",
+      "options": [
+        "connection",
+        "log back in",
+        "headset",
+        "share my screen"
+      ],
+      "answer": "connection"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mute",
+        "frozen",
+        "share my screen",
+        "headset"
+      ],
+      "answer": "mute"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v6",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I need a new ___. (fone com microfone)",
+      "options": [
+        "mute",
+        "log back in",
+        "share my screen",
+        "headset"
+      ],
+      "answer": "headset"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "basics-33",
+  "trackId": "basics",
+  "order": 33,
+  "title": "Big weekend plans",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "weekend",
+      "meaningPt": "fim de semana",
+      "emoji": "🗓️",
+      "imageQuery": "friends enjoying saturday outdoors",
+      "example": "Any plans for the weekend?"
+    },
+    {
+      "id": "v2",
+      "term": "hike",
+      "meaningPt": "trilha / fazer trilha",
+      "emoji": "🥾",
+      "imageQuery": "people hiking on a mountain trail",
+      "example": "We're going on a hike Sunday."
+    },
+    {
+      "id": "v3",
+      "term": "sleep in",
+      "meaningPt": "dormir até tarde",
+      "emoji": "😴",
+      "imageQuery": "person sleeping late with sunlight",
+      "example": "I'm gonna sleep in tomorrow."
+    },
+    {
+      "id": "v4",
+      "term": "hang out",
+      "meaningPt": "passar o tempo junto",
+      "emoji": "🛋️",
+      "imageQuery": "friends relaxing together on couch",
+      "example": "Let's hang out after class."
+    },
+    {
+      "id": "v5",
+      "term": "run errands",
+      "meaningPt": "resolver coisas na rua",
+      "emoji": "🚶",
+      "imageQuery": "person carrying bags on city errands",
+      "example": "I have to run errands all morning."
+    },
+    {
+      "id": "v6",
+      "term": "road trip",
+      "meaningPt": "viagem de carro",
+      "emoji": "🚙",
+      "imageQuery": "car on open highway with luggage",
+      "example": "We're planning a road trip."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Kayla",
+    "characterEmoji": "👩🏽‍🦱",
+    "settingPt": "Na sexta, sua colega pergunta dos seus planos.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Finally, Friday! What are you up to this weekend?",
+        "translationPt": "Finalmente sexta! O que você vai fazer no fim de semana?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not sure yet. Probably sleep until late in.",
+            "correct": false,
+            "feedbackPt": "Dormir até tarde já é \"sleep in\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'm up to the second floor.",
+            "correct": false,
+            "feedbackPt": "\"Up to\" aqui é \"aprontando\", não andar.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Not sure yet. Probably sleep in.",
+            "correct": true,
+            "feedbackPt": "Isso! Plano vago é super normal.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sleeping in sounds amazing. That's it?",
+        "translationPt": "Dormir até tarde parece ótimo. Só isso?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Well, I have to run errands too.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Acrescenta um compromisso.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, it's raining errands.",
+            "correct": false,
+            "feedbackPt": "Não existe essa expressão.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Well, I must do errand in the street.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"run errands\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "We're going on a hike Sunday. You in?",
+        "translationPt": "Vamos fazer uma trilha domingo. Topa?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'd love to! Is it a hard one?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceita e pergunta a dificuldade.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'd love! Is it hard?",
+            "correct": false,
+            "feedbackPt": "Falta o \"to\": \"I'd love to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'm in the house, yes.",
+            "correct": false,
+            "feedbackPt": "\"You in?\" quer saber se você topa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Nah, it's pretty easy. I can pick you up.",
+        "translationPt": "Que nada, é bem fácil. Posso te buscar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Awesome, you can catch me.",
+            "correct": false,
+            "feedbackPt": "Buscar de carro é \"pick up\", não \"catch\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Awesome, just text me the time.",
+            "correct": true,
+            "feedbackPt": "Natural! Confirma e pede o horário.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Awesome, I can't walk at all.",
+            "correct": false,
+            "feedbackPt": "Isso cancela a trilha e contradiz o \"awesome\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sleep in",
+        "run errands",
+        "road trip",
+        "hang out"
+      ],
+      "answer": "run errands"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Let's ___ after class. (passar o tempo junto)",
+      "options": [
+        "hike",
+        "hang out",
+        "weekend",
+        "road trip"
+      ],
+      "answer": "hang out"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hang out",
+        "hike",
+        "weekend",
+        "road trip"
+      ],
+      "answer": "road trip"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v2",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I'm gonna ___ tomorrow. (dormir até tarde)",
+      "options": [
+        "hike",
+        "hang out",
+        "sleep in",
+        "run errands"
+      ],
+      "answer": "sleep in"
+    }
+  ]
+}

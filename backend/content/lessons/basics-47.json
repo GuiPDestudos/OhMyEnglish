@@ -1,0 +1,259 @@
+{
+  "id": "basics-47",
+  "trackId": "basics",
+  "order": 47,
+  "title": "Slang check",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "lit",
+      "meaningPt": "muito animado / irado",
+      "emoji": "🔥",
+      "imageQuery": "energetic party with lights",
+      "example": "The party last night was lit."
+    },
+    {
+      "id": "v2",
+      "term": "no cap",
+      "meaningPt": "sem mentira",
+      "emoji": "🧢",
+      "imageQuery": "person with serious honest face",
+      "example": "That was the best meal, no cap."
+    },
+    {
+      "id": "v3",
+      "term": "salty",
+      "meaningPt": "ressentido / bolado",
+      "emoji": "🧂",
+      "imageQuery": "grumpy person with arms crossed",
+      "example": "He's still salty about losing."
+    },
+    {
+      "id": "v4",
+      "term": "ghost",
+      "meaningPt": "sumir sem responder",
+      "emoji": "👻",
+      "imageQuery": "phone screen with unanswered messages",
+      "example": "Please don't ghost me."
+    },
+    {
+      "id": "v5",
+      "term": "lowkey",
+      "meaningPt": "meio que / discretamente",
+      "emoji": "🤫",
+      "imageQuery": "person making a quiet gesture",
+      "example": "I lowkey love this song."
+    },
+    {
+      "id": "v6",
+      "term": "slay",
+      "meaningPt": "arrasar",
+      "emoji": "💅",
+      "imageQuery": "confident person striking a pose",
+      "example": "You're gonna slay that interview."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jess",
+    "characterEmoji": "👩‍🎤",
+    "settingPt": "Sua amiga americana te testa nas gírias.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So, how was Mia's party? Spill!",
+        "translationPt": "E aí, como foi a festa da Mia? Conta tudo!",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I spilled my drink on the invitation.",
+            "correct": false,
+            "feedbackPt": "\"Spill!\" aqui é \"conta a fofoca\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "It was lighted! The DJ was amazing.",
+            "correct": false,
+            "feedbackPt": "A gíria é \"lit\"; \"lighted\" é iluminado.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "It was lit! The DJ was amazing.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Lit\" é festa animada.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "No way. Did you talk to Ryan?",
+        "translationPt": "Não acredito. Você falou com o Ryan?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Nah, he ghosted me last week.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Ghost\" é sumir sem responder.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Nah, he made me a ghost.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"he ghosted me\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I'm afraid of ghosts.",
+            "correct": false,
+            "feedbackPt": "A gíria não tem a ver com fantasmas.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ouch. Are you salty about it?",
+        "translationPt": "Ai. Você ficou bolado com isso?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, I put too much salt.",
+            "correct": false,
+            "feedbackPt": "\"Salty\" é ressentido, nada a ver com comida.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Lowkey, yeah. But I'll survive.",
+            "correct": true,
+            "feedbackPt": "Muito bom! \"Lowkey\" suaviza a admissão.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Low key is in the door.",
+            "correct": false,
+            "feedbackPt": "\"Lowkey\" não é chave baixa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You're better off. You looked amazing, no cap.",
+        "translationPt": "Melhor assim. Você estava incrível, sem mentira.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Aw, thanks! You totally slayed too.",
+            "correct": true,
+            "feedbackPt": "Fofo! Devolve o elogio com gíria.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Aw, thanks. I don't use cap.",
+            "correct": false,
+            "feedbackPt": "\"No cap\" significa \"sem mentira\", não boné.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Aw, thanks. You killed me too much.",
+            "correct": false,
+            "feedbackPt": "Soa como acusação; o elogio é \"you slayed\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "salty",
+        "lowkey",
+        "ghost",
+        "no cap"
+      ],
+      "answer": "salty"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v6",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "You're gonna ___ that interview. (arrasar)",
+      "options": [
+        "ghost",
+        "lit",
+        "lowkey",
+        "slay"
+      ],
+      "answer": "slay"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "lowkey",
+        "salty",
+        "lit",
+        "no cap"
+      ],
+      "answer": "lit"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v4",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "That was the best meal, ___. (sem mentira)",
+      "options": [
+        "no cap",
+        "ghost",
+        "slay",
+        "salty"
+      ],
+      "answer": "no cap"
+    }
+  ]
+}

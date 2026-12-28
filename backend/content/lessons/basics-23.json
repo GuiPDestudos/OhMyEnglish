@@ -1,0 +1,259 @@
+{
+  "id": "basics-23",
+  "trackId": "basics",
+  "order": 23,
+  "title": "The fitting room",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "try on",
+      "meaningPt": "experimentar (roupa)",
+      "emoji": "👚",
+      "imageQuery": "person trying clothes in front of mirror",
+      "example": "Can I try on this shirt?"
+    },
+    {
+      "id": "v2",
+      "term": "fitting room",
+      "meaningPt": "provador",
+      "emoji": "🚪",
+      "imageQuery": "curtain of a store dressing room",
+      "example": "The fitting room is over there."
+    },
+    {
+      "id": "v3",
+      "term": "size",
+      "meaningPt": "tamanho",
+      "emoji": "📏",
+      "imageQuery": "clothing size tags on hangers",
+      "example": "Do you have this in my size?"
+    },
+    {
+      "id": "v4",
+      "term": "tight",
+      "meaningPt": "apertado",
+      "emoji": "🤏",
+      "imageQuery": "person struggling with tight jeans",
+      "example": "These jeans are too tight."
+    },
+    {
+      "id": "v5",
+      "term": "baggy",
+      "meaningPt": "largão / folgado",
+      "emoji": "🎈",
+      "imageQuery": "person wearing oversized sweatshirt",
+      "example": "I like my pants a bit baggy."
+    },
+    {
+      "id": "v6",
+      "term": "fit",
+      "meaningPt": "servir (no corpo)",
+      "emoji": "✅",
+      "imageQuery": "tailor checking a jacket fit",
+      "example": "These boots don't fit me."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Zoe",
+    "characterEmoji": "👩🏾‍🦱",
+    "settingPt": "Uma vendedora te ajuda numa loja de roupas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! Looking for something special?",
+        "translationPt": "Oi! Procurando algo especial?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm looking at a something special.",
+            "correct": false,
+            "feedbackPt": "\"Something\" não leva artigo, e a frase não responde.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Just a jacket. Can I prove this one?",
+            "correct": false,
+            "feedbackPt": "Falso amigo: \"prove\" é comprovar; experimentar é \"try on\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Just a jacket. Can I try on this one?",
+            "correct": true,
+            "feedbackPt": "Isso! Diz o que quer e já pede para provar.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure, the fitting room's in the back.",
+        "translationPt": "Claro, o provador fica nos fundos.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Thanks, I'll prove it in my back.",
+            "correct": false,
+            "feedbackPt": "\"In the back\" é o fundo da loja, não suas costas.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Thanks, where's the front camera?",
+            "correct": false,
+            "feedbackPt": "Não tem relação com o provador.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Thanks, I'll be right back.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Avisa que já volta.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "So, how does it fit?",
+        "translationPt": "E aí, como ficou?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It's a little justice in the shoulders.",
+            "correct": false,
+            "feedbackPt": "\"Justo\" de roupa é \"tight\", não \"justice\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It fits me like too small.",
+            "correct": false,
+            "feedbackPt": "Estrutura quebrada: diga \"it's too small\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "It's a little tight in the shoulders.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Diz o problema e onde.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Want me to grab a bigger size?",
+        "translationPt": "Quer que eu pegue um tamanho maior?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, I want you grab.",
+            "correct": false,
+            "feedbackPt": "Falta o \"to\", e basta \"yes, please\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, please. A medium would be great.",
+            "correct": true,
+            "feedbackPt": "Muito bom! Aceita e diz qual.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, please. A bigger number of me.",
+            "correct": false,
+            "feedbackPt": "Tamanho é \"size\"; isso não faz sentido.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "try on",
+        "fitting room",
+        "size",
+        "tight"
+      ],
+      "answer": "fitting room"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v2",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Can I ___ this shirt? (experimentar (roupa))",
+      "options": [
+        "fit",
+        "baggy",
+        "try on",
+        "size"
+      ],
+      "answer": "try on"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "fit",
+        "tight",
+        "baggy",
+        "size"
+      ],
+      "answer": "size"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v4",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I like my pants a bit ___. (largão / folgado)",
+      "options": [
+        "fitting room",
+        "baggy",
+        "tight",
+        "fit"
+      ],
+      "answer": "baggy"
+    }
+  ]
+}

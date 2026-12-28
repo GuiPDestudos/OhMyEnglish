@@ -1,0 +1,204 @@
+{
+  "id": "travel-39",
+  "trackId": "travel",
+  "order": 39,
+  "title": "Talk: Lost luggage",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "airline",
+      "meaningPt": "companhia aérea",
+      "emoji": "🛩️",
+      "imageQuery": "airline counter at an airport",
+      "example": "Which airline did you fly?"
+    },
+    {
+      "id": "v2",
+      "term": "describe",
+      "meaningPt": "descrever",
+      "emoji": "🗣️",
+      "imageQuery": "person explaining something with hands",
+      "example": "Can you describe it?"
+    },
+    {
+      "id": "v3",
+      "term": "zipper",
+      "meaningPt": "zíper",
+      "emoji": "🤐",
+      "imageQuery": "close up of a suitcase zipper",
+      "example": "The zipper is broken."
+    },
+    {
+      "id": "v4",
+      "term": "handle",
+      "meaningPt": "alça",
+      "emoji": "🧳",
+      "imageQuery": "pulling a suitcase by the handle",
+      "example": "It has a silver handle."
+    },
+    {
+      "id": "v5",
+      "term": "sticker",
+      "meaningPt": "adesivo",
+      "emoji": "⭐",
+      "imageQuery": "suitcase covered in stickers",
+      "example": "There's a sticker on it."
+    },
+    {
+      "id": "v6",
+      "term": "contact",
+      "meaningPt": "contato",
+      "emoji": "📇",
+      "imageQuery": "contact details written in a form",
+      "example": "Leave a contact number."
+    }
+  ],
+  "conversation": {
+    "characterName": "Ivy",
+    "characterEmoji": "👩‍💼",
+    "settingPt": "Sua mala sumiu e a atendente precisa de informações.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi, this is the airline's baggage desk. How can I help you?",
+        "translationPt": "Oi, este é o balcão de bagagem da companhia aérea. Como posso ajudar?",
+        "goalPt": "Diga que sua mala não chegou.",
+        "hint": "My bag...",
+        "answers": [
+          "My bag didn't arrive",
+          "My bag didn't show up",
+          "My suitcase didn't arrive",
+          "My suitcase didn't show up",
+          "My bag never arrived",
+          "My bag never showed up",
+          "My suitcase never arrived",
+          "My suitcase never showed up",
+          "My bag is missing",
+          "My bag went missing",
+          "My suitcase is missing",
+          "My suitcase went missing",
+          "I can't find my bag",
+          "I can't find my suitcase",
+          "I think you lost my bag",
+          "I think you lost my suitcase"
+        ],
+        "feedbackPt": "\"Didn't show up\" é muito usado nesse caso."
+      },
+      {
+        "id": "t2",
+        "text": "I'm so sorry. Which flight were you on?",
+        "translationPt": "Sinto muito. Em qual voo você estava?",
+        "goalPt": "Diga que veio no voo de São Paulo.",
+        "hint": "I was on...",
+        "answers": [
+          "I was on the flight from São Paulo",
+          "I was on the flight from Sao Paulo",
+          "I was on the São Paulo flight",
+          "I was on the Sao Paulo flight",
+          "The São Paulo flight",
+          "The Sao Paulo flight",
+          "I came from São Paulo",
+          "I came from Sao Paulo",
+          "I flew in from São Paulo",
+          "I flew in from Sao Paulo",
+          "The one from São Paulo",
+          "The one from Sao Paulo"
+        ],
+        "feedbackPt": "\"On the flight from...\" é como se identifica o voo."
+      },
+      {
+        "id": "t3",
+        "text": "Got it. Can you describe the bag?",
+        "translationPt": "Entendi. Pode descrever a mala?",
+        "goalPt": "Diga que é uma mala grande e azul.",
+        "hint": "It's a big...",
+        "answers": [
+          "It's a big blue suitcase",
+          "It's a big blue bag",
+          "It's a large blue suitcase",
+          "It's a large blue bag",
+          "It's big and blue",
+          "Big and blue",
+          "It's a big blue one",
+          "It's a large blue one",
+          "A big blue one",
+          "A large blue one",
+          "It's big and it's blue",
+          "It's large and it's blue",
+          "It's a big suitcase, and it's blue",
+          "It's a big suitcase and it's blue",
+          "It's a big bag, and it's blue",
+          "It's a big bag and it's blue",
+          "It's a large suitcase, and it's blue",
+          "It's a large suitcase and it's blue",
+          "It's a large bag, and it's blue",
+          "It's a large bag and it's blue",
+          "A big suitcase, and it's blue",
+          "A big suitcase and it's blue",
+          "A big bag, and it's blue",
+          "A big bag and it's blue",
+          "A large suitcase, and it's blue",
+          "A large suitcase and it's blue",
+          "A large bag, and it's blue",
+          "A large bag and it's blue"
+        ],
+        "feedbackPt": "Tamanho antes da cor: \"big blue suitcase\"."
+      },
+      {
+        "id": "t4",
+        "text": "Does it have a sticker or anything else that stands out?",
+        "translationPt": "Tem um adesivo ou algo mais que chame atenção?",
+        "goalPt": "Diga que sim, tem um adesivo vermelho.",
+        "hint": "Yes, it has...",
+        "answers": [
+          "Yes, it has a red sticker on it",
+          "Yes, it has a red sticker",
+          "It has a red sticker on it",
+          "It has a red sticker",
+          "Yes, there's a red sticker on it",
+          "There's a red sticker on it",
+          "Yes, there is a red sticker",
+          "There is a red sticker",
+          "Yes, it's got a red sticker on it",
+          "Yes, it's got a red sticker",
+          "It's got a red sticker on it",
+          "It's got a red sticker",
+          "Yes, a red sticker",
+          "A red sticker"
+        ],
+        "feedbackPt": "\"It has a... on it\" descreve detalhes muito bem."
+      },
+      {
+        "id": "t5",
+        "text": "Perfect. Where should we send it when we find it?",
+        "translationPt": "Perfeito. Para onde mandamos quando acharmos?",
+        "goalPt": "Peça para mandarem para o seu hotel.",
+        "hint": "Please send...",
+        "answers": [
+          "Please send it to my hotel, please",
+          "Please send it to my hotel",
+          "Send it to my hotel, please",
+          "Send it to my hotel",
+          "Could you send it to my hotel, please",
+          "Could you send it to my hotel",
+          "Can you send it to my hotel, please",
+          "Can you send it to my hotel",
+          "Please deliver it to my hotel, please",
+          "Please deliver it to my hotel",
+          "Deliver it to my hotel, please",
+          "Deliver it to my hotel",
+          "Could you deliver it to my hotel, please",
+          "Could you deliver it to my hotel",
+          "Can you deliver it to my hotel, please",
+          "Can you deliver it to my hotel",
+          "To my hotel, please",
+          "To my hotel"
+        ],
+        "feedbackPt": "\"Send it to my hotel, please\" é claro e gentil."
+      }
+    ]
+  }
+}

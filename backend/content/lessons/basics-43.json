@@ -1,0 +1,259 @@
+{
+  "id": "basics-43",
+  "trackId": "basics",
+  "order": 43,
+  "title": "City or countryside?",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "overpriced",
+      "meaningPt": "caro demais",
+      "emoji": "💸",
+      "imageQuery": "shocked person looking at price tag",
+      "example": "City rent is totally overpriced."
+    },
+    {
+      "id": "v2",
+      "term": "peaceful",
+      "meaningPt": "tranquilo",
+      "emoji": "🕊️",
+      "imageQuery": "quiet countryside field at sunrise",
+      "example": "It's so peaceful out here."
+    },
+    {
+      "id": "v3",
+      "term": "traffic",
+      "meaningPt": "trânsito",
+      "emoji": "🚦",
+      "imageQuery": "cars stuck in a traffic jam",
+      "example": "The traffic drives me nuts."
+    },
+    {
+      "id": "v4",
+      "term": "I see your point",
+      "meaningPt": "entendo seu ponto",
+      "emoji": "👁️",
+      "imageQuery": "two people listening during a debate",
+      "example": "Okay, I see your point there."
+    },
+    {
+      "id": "v5",
+      "term": "not so sure",
+      "meaningPt": "não tenho tanta certeza",
+      "emoji": "🤔",
+      "imageQuery": "person with doubtful expression",
+      "example": "I'm not so sure about that."
+    },
+    {
+      "id": "v6",
+      "term": "depends",
+      "meaningPt": "depende",
+      "emoji": "🔀",
+      "imageQuery": "fork in a dirt road",
+      "example": "It depends on your job."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Nora",
+    "characterEmoji": "👵🏽",
+    "settingPt": "Numa roda de conversa, a Nora puxa um debate.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I say country life beats city life. Thoughts?",
+        "translationPt": "Eu digo que a vida no campo ganha da cidade. O que acha?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "You are wrong. Stop talking.",
+            "correct": false,
+            "feedbackPt": "Agressivo demais para um debate amigável.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Hmm, I'm not so sure about that.",
+            "correct": true,
+            "feedbackPt": "Isso! Discorda sem ser rude.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Hmm, I am not agree.",
+            "correct": false,
+            "feedbackPt": "\"Agree\" é verbo: \"I don't agree\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Come on! It's so peaceful out there.",
+        "translationPt": "Ah, vai! É tão tranquilo lá.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "True, but it can stay very bored.",
+            "correct": false,
+            "feedbackPt": "Lugar chato é \"boring\"; \"bored\" é quem sente.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "True, but peace is a kind of bread.",
+            "correct": false,
+            "feedbackPt": "Sem sentido no debate.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "True, but it can get pretty boring.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Concede e contrapõe.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Well, in the city you waste hours in traffic.",
+        "translationPt": "Bom, na cidade você perde horas no trânsito.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I love to lose my hours in the transit.",
+            "correct": false,
+            "feedbackPt": "\"Transit\" é transporte; trânsito é \"traffic\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I see your point of view is in the car.",
+            "correct": false,
+            "feedbackPt": "Confunde a expressão: basta \"I see your point\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I see your point. That part's awful.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Reconhece o argumento.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "So which one would you pick?",
+        "translationPt": "Então qual você escolheria?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I would pick which one, yes.",
+            "correct": false,
+            "feedbackPt": "Não escolhe nenhuma das opções.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Depend of the work.",
+            "correct": false,
+            "feedbackPt": "É \"it depends on\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Depends. With remote work, the country.",
+            "correct": true,
+            "feedbackPt": "Muito bom! \"Depends\" abre a condição.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "depends",
+        "not so sure",
+        "traffic",
+        "peaceful"
+      ],
+      "answer": "traffic"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v2",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Okay, ___ there. (entendo seu ponto)",
+      "options": [
+        "depends",
+        "not so sure",
+        "I see your point",
+        "traffic"
+      ],
+      "answer": "I see your point"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "depends",
+        "not so sure",
+        "I see your point",
+        "traffic"
+      ],
+      "answer": "depends"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v2",
+        "v6"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "City rent is totally ___. (caro demais)",
+      "options": [
+        "traffic",
+        "overpriced",
+        "I see your point",
+        "not so sure"
+      ],
+      "answer": "overpriced"
+    }
+  ]
+}

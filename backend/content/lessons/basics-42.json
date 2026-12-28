@@ -1,0 +1,259 @@
+{
+  "id": "basics-42",
+  "trackId": "basics",
+  "order": 42,
+  "title": "Movie night verdict",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "plot",
+      "meaningPt": "enredo",
+      "emoji": "🧶",
+      "imageQuery": "film script pages on a desk",
+      "example": "The plot made zero sense."
+    },
+    {
+      "id": "v2",
+      "term": "twist",
+      "meaningPt": "reviravolta",
+      "emoji": "🌀",
+      "imageQuery": "shocked audience at cinema",
+      "example": "I didn't see that twist coming."
+    },
+    {
+      "id": "v3",
+      "term": "acting",
+      "meaningPt": "atuação",
+      "emoji": "🎭",
+      "imageQuery": "actors performing on stage",
+      "example": "The acting was amazing."
+    },
+    {
+      "id": "v4",
+      "term": "overrated",
+      "meaningPt": "superestimado",
+      "emoji": "📉",
+      "imageQuery": "person giving a mixed gesture",
+      "example": "I think that show is overrated."
+    },
+    {
+      "id": "v5",
+      "term": "spoiler",
+      "meaningPt": "spoiler / revelar o final",
+      "emoji": "🤐",
+      "imageQuery": "person covering friend's mouth",
+      "example": "No spoiler, please!"
+    },
+    {
+      "id": "v6",
+      "term": "sequel",
+      "meaningPt": "continuação",
+      "emoji": "2️⃣",
+      "imageQuery": "cinema poster wall with marquee",
+      "example": "I'd totally watch a sequel."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Derek",
+    "characterEmoji": "🧔🏾‍♂️",
+    "settingPt": "Vocês acabaram de sair do cinema.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Okay, be honest. What did you think?",
+        "translationPt": "Tá, seja sincero. O que você achou?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I think yes.",
+            "correct": false,
+            "feedbackPt": "Não diz opinião nenhuma.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I liked it, but the plot dragged a bit.",
+            "correct": true,
+            "feedbackPt": "Isso! Opinião equilibrada; \"drag\" é arrastar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I liked, but the plot was boring to me very.",
+            "correct": false,
+            "feedbackPt": "\"Like\" pede objeto, e \"very\" não vai no fim.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Really? Even with that ending?",
+        "translationPt": "Sério? Mesmo com aquele final?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Okay, the turn was insane of good.",
+            "correct": false,
+            "feedbackPt": "Reviravolta é \"twist\", e \"insane of good\" não existe.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "The ending was at the start.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido sobre um final.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Okay, the twist was insane.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Insane\" é elogio aqui.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Right?! And the lead actress was incredible.",
+        "translationPt": "Né?! E a atriz principal foi incrível.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Totally disagree, I totally agree.",
+            "correct": false,
+            "feedbackPt": "Contradição na mesma frase.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Totally. Her actuation carried the movie.",
+            "correct": false,
+            "feedbackPt": "Falso amigo: atuação é \"acting\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Totally. Her acting carried the movie.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Carry\" é segurar o filme.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Think they'll make a sequel?",
+        "translationPt": "Será que vão fazer continuação?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Probably. I'd watch it for sure.",
+            "correct": true,
+            "feedbackPt": "Natural! \"For sure\" reforça.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Probably. I would assist it for sure.",
+            "correct": false,
+            "feedbackPt": "\"Assist\" é ajudar; assistir é \"watch\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "They make yesterday, probably.",
+            "correct": false,
+            "feedbackPt": "Futuro com \"yesterday\" não combina.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sequel",
+        "acting",
+        "twist",
+        "spoiler"
+      ],
+      "answer": "sequel"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v5",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I think that show is ___. (superestimado)",
+      "options": [
+        "spoiler",
+        "sequel",
+        "acting",
+        "overrated"
+      ],
+      "answer": "overrated"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sequel",
+        "plot",
+        "acting",
+        "twist"
+      ],
+      "answer": "twist"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v3",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "The ___ made zero sense. (enredo)",
+      "options": [
+        "spoiler",
+        "twist",
+        "plot",
+        "sequel"
+      ],
+      "answer": "plot"
+    }
+  ]
+}

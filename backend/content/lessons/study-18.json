@@ -1,0 +1,259 @@
+{
+  "id": "study-18",
+  "trackId": "study",
+  "order": 18,
+  "title": "Online class trouble",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "mute",
+      "meaningPt": "silenciar o microfone",
+      "emoji": "🔇",
+      "imageQuery": "muted microphone icon on a video call",
+      "example": "Press the button to mute yourself."
+    },
+    {
+      "id": "v2",
+      "term": "webcam",
+      "meaningPt": "câmera do computador",
+      "emoji": "📷",
+      "imageQuery": "webcam on top of a monitor",
+      "example": "My webcam isn't working."
+    },
+    {
+      "id": "v3",
+      "term": "connection",
+      "meaningPt": "conexão",
+      "emoji": "📶",
+      "imageQuery": "wifi router with blinking lights",
+      "example": "My connection is terrible."
+    },
+    {
+      "id": "v4",
+      "term": "freeze",
+      "meaningPt": "travar (a tela)",
+      "emoji": "🧊",
+      "imageQuery": "frozen image on a computer screen",
+      "example": "Does your screen freeze too?"
+    },
+    {
+      "id": "v5",
+      "term": "breakout room",
+      "meaningPt": "sala separada da chamada",
+      "emoji": "🚪",
+      "imageQuery": "video call split into small groups",
+      "example": "See you in the breakout room."
+    },
+    {
+      "id": "v6",
+      "term": "share my screen",
+      "meaningPt": "compartilhar minha tela",
+      "emoji": "🖥️",
+      "imageQuery": "person presenting a screen during a video call",
+      "example": "Let me share my screen."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Prof. Diaz",
+    "characterEmoji": "👨🏻‍🏫",
+    "settingPt": "Numa aula ao vivo pela internet.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I can't hear you. I think you're on mute.",
+        "translationPt": "Não estou te ouvindo. Acho que seu microfone está desligado.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Oops, sorry! Are you listening me now?",
+            "correct": false,
+            "feedbackPt": "Seria \"listening to me\", e aqui se pergunta \"Can you hear me?\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I'm not moody.",
+            "correct": false,
+            "feedbackPt": "\"Mute\" é microfone desligado, não humor.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Oops, sorry! Can you hear me now?",
+            "correct": true,
+            "feedbackPt": "Clássico das chamadas, na medida certa.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Loud and clear. But your picture keeps freezing.",
+        "translationPt": "Alto e claro. Mas sua imagem fica travando.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sorry, my connection is really bad today.",
+            "correct": true,
+            "feedbackPt": "Explica a causa sem rodeio.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, it's very cold here.",
+            "correct": false,
+            "feedbackPt": "\"Freeze\" aqui é a imagem travar, não sentir frio.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Sorry, my conexion is very bad.",
+            "correct": false,
+            "feedbackPt": "A grafia é \"connection\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Try turning off your webcam. That usually helps.",
+        "translationPt": "Tente desligar a câmera. Geralmente ajuda.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Okay, I'll turn off it.",
+            "correct": false,
+            "feedbackPt": "Com pronome, ele vai no meio: \"turn it off\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Okay, I'll turn around.",
+            "correct": false,
+            "feedbackPt": "\"Turn around\" é dar meia-volta, não desligar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Okay, I'll turn it off.",
+            "correct": true,
+            "feedbackPt": "Pronome no meio: \"turn it off\". Perfeito.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Much better. Now join your breakout room.",
+        "translationPt": "Bem melhor. Agora entre na sua sala em grupo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure. Can I share my shelf there?",
+            "correct": false,
+            "feedbackPt": "\"Shelf\" é prateleira; tela é \"screen\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I broke my room yesterday.",
+            "correct": false,
+            "feedbackPt": "\"Breakout room\" é a salinha da chamada, nada quebrou.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure. Can I share my screen there?",
+            "correct": true,
+            "feedbackPt": "Aceita e já tira a dúvida.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "share my screen",
+        "connection",
+        "mute",
+        "webcam"
+      ],
+      "answer": "share my screen"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v2",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Press the button to ___ yourself. (silenciar o microfone)",
+      "options": [
+        "breakout room",
+        "mute",
+        "connection",
+        "share my screen"
+      ],
+      "answer": "mute"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "connection",
+        "share my screen",
+        "freeze",
+        "mute"
+      ],
+      "answer": "freeze"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v1",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "See you in the ___. (sala separada da chamada)",
+      "options": [
+        "webcam",
+        "mute",
+        "breakout room",
+        "share my screen"
+      ],
+      "answer": "breakout room"
+    }
+  ]
+}

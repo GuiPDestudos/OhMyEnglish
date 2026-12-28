@@ -1,0 +1,259 @@
+{
+  "id": "tech-27",
+  "trackId": "tech",
+  "order": 27,
+  "title": "Hunting a memory leak",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "memory leak",
+      "meaningPt": "vazamento de memória",
+      "emoji": "🚰",
+      "imageQuery": "dripping water tap",
+      "example": "It looks like a memory leak."
+    },
+    {
+      "id": "v2",
+      "term": "crash",
+      "meaningPt": "travar e fechar",
+      "emoji": "💥",
+      "imageQuery": "crashed car bumper",
+      "example": "The service will crash by night."
+    },
+    {
+      "id": "v3",
+      "term": "keeps growing",
+      "meaningPt": "não para de crescer",
+      "emoji": "📈",
+      "imageQuery": "rising line graph",
+      "example": "The memory keeps growing."
+    },
+    {
+      "id": "v4",
+      "term": "snapshot",
+      "meaningPt": "retrato do estado num momento",
+      "emoji": "📸",
+      "imageQuery": "instant camera photo",
+      "example": "Take a snapshot of the heap."
+    },
+    {
+      "id": "v5",
+      "term": "release it",
+      "meaningPt": "liberar o recurso",
+      "emoji": "🎈",
+      "imageQuery": "hand letting go of a balloon",
+      "example": "We open the file but never release it."
+    },
+    {
+      "id": "v6",
+      "term": "overnight",
+      "meaningPt": "durante a noite",
+      "emoji": "🌃",
+      "imageQuery": "city skyline at night",
+      "example": "Let it run overnight."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Yuki",
+    "characterEmoji": "👩🏻‍💻",
+    "settingPt": "A Yuki notou que o serviço cai toda madrugada.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The service died again around four. Third time this week.",
+        "translationPt": "O serviço morreu de novo lá pelas quatro. Terceira vez na semana.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Does the memory usage go up before it crashes?",
+            "correct": true,
+            "feedbackPt": "Excelente pergunta para começar a investigar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Does the memory usage goes up before?",
+            "correct": false,
+            "feedbackPt": "Com \"does\" o verbo fica sem s: \"go\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I also die at four, I'm sleeping.",
+            "correct": false,
+            "feedbackPt": "Piada que ignora o problema.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Yes! It keeps growing all night and never drops.",
+        "translationPt": "Sim! Cresce a noite toda e nunca cai.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "That sounds like a memory liquid.",
+            "correct": false,
+            "feedbackPt": "\"Vazamento\" é \"leak\", não \"liquid\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Great, more memory is good.",
+            "correct": false,
+            "feedbackPt": "Memória que só cresce acaba derrubando o serviço.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "That sounds like a memory leak to me.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Sounds like\" sugere sem cravar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "How can we find what's holding it?",
+        "translationPt": "Como descobrimos o que está segurando a memória?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Let's take two snapshots and compare them.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Comparar mostra o que acumulou.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Let's compare with them two.",
+            "correct": false,
+            "feedbackPt": "A ordem está errada; diga \"compare them\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Let's take a photo of the office.",
+            "correct": false,
+            "feedbackPt": "\"Snapshot\" aqui é o retrato da memória do programa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Look: thousands of open connections. Nobody closes them.",
+        "translationPt": "Olha: milhares de conexões abertas. Ninguém fecha.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "We need to liberate them to the freedom.",
+            "correct": false,
+            "feedbackPt": "\"Liberate\" é libertar pessoas; diga \"release\" ou \"close\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "We need to release them after each request.",
+            "correct": true,
+            "feedbackPt": "Ótimo! A correção certa: liberar o que foi aberto.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "We need to open more connections.",
+            "correct": false,
+            "feedbackPt": "Isso pioraria o vazamento.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "overnight",
+        "crash",
+        "snapshot",
+        "memory leak"
+      ],
+      "answer": "memory leak"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v4",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Take a ___ of the heap. (retrato do estado num momento)",
+      "options": [
+        "memory leak",
+        "keeps growing",
+        "snapshot",
+        "crash"
+      ],
+      "answer": "snapshot"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "crash",
+        "keeps growing",
+        "overnight",
+        "memory leak"
+      ],
+      "answer": "overnight"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v6",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "We open the file but never ___. (liberar o recurso)",
+      "options": [
+        "snapshot",
+        "release it",
+        "keeps growing",
+        "overnight"
+      ],
+      "answer": "release it"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "basics-16",
+  "trackId": "basics",
+  "order": 16,
+  "title": "The leaky faucet",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "faucet",
+      "meaningPt": "torneira",
+      "emoji": "🚰",
+      "imageQuery": "kitchen faucet with water drop",
+      "example": "The faucet won't stop running."
+    },
+    {
+      "id": "v2",
+      "term": "leak",
+      "meaningPt": "vazamento",
+      "emoji": "💧",
+      "imageQuery": "water leaking from a pipe",
+      "example": "There's a leak under the sink."
+    },
+    {
+      "id": "v3",
+      "term": "sink",
+      "meaningPt": "pia",
+      "emoji": "🫧",
+      "imageQuery": "kitchen sink full of water",
+      "example": "Don't leave food in the sink."
+    },
+    {
+      "id": "v4",
+      "term": "fix",
+      "meaningPt": "consertar",
+      "emoji": "🔧",
+      "imageQuery": "wrench fixing a pipe",
+      "example": "Can you fix it today?"
+    },
+    {
+      "id": "v5",
+      "term": "clogged",
+      "meaningPt": "entupido",
+      "emoji": "🚫",
+      "imageQuery": "clogged drain with standing water",
+      "example": "The shower drain is clogged."
+    },
+    {
+      "id": "v6",
+      "term": "dripping",
+      "meaningPt": "pingando",
+      "emoji": "💦",
+      "imageQuery": "water drops falling from tap",
+      "example": "I can hear something dripping."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Frank",
+    "characterEmoji": "👨‍🔧",
+    "settingPt": "O encanador chega para ver a pia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Plumber here! What seems to be the problem?",
+        "translationPt": "Encanador chegando! Qual é o problema?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "The faucet is keeping to drip.",
+            "correct": false,
+            "feedbackPt": "A estrutura é \"keeps dripping\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "The kitchen's torch is dripping.",
+            "correct": false,
+            "feedbackPt": "\"Torch\" é tocha; torneira é \"faucet\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "The kitchen faucet keeps dripping.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Keeps + -ing\" indica algo que não para.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "How long has it been like that?",
+        "translationPt": "Faz quanto tempo que está assim?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Since two days.",
+            "correct": false,
+            "feedbackPt": "Duração pede \"for two days\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "It is very long, the faucet.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre tempo, não tamanho.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Since last weekend.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Since\" marca o começo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Any leak under the sink?",
+        "translationPt": "Algum vazamento embaixo da pia?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, has a little water there.",
+            "correct": false,
+            "feedbackPt": "Haver é \"there is\", não \"has\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, I like water very much.",
+            "correct": false,
+            "feedbackPt": "Ele quer um diagnóstico, não sua preferência.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, there's a little water there.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"There's\" diz que existe algo.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "All right, I can fix it in an hour.",
+        "translationPt": "Certo, consigo consertar em uma hora.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Great. How much will it coast?",
+            "correct": false,
+            "feedbackPt": "\"Coast\" é litoral; custar é \"cost\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Great. How many is the price?",
+            "correct": false,
+            "feedbackPt": "Preço usa \"how much\", não \"how many\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Great. How much will it cost?",
+            "correct": true,
+            "feedbackPt": "Natural! Perguntar o preço antes é essencial.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "fix",
+        "clogged",
+        "faucet",
+        "leak"
+      ],
+      "answer": "leak"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v6",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "The ___ won't stop running. (torneira)",
+      "options": [
+        "faucet",
+        "fix",
+        "leak",
+        "dripping"
+      ],
+      "answer": "faucet"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "fix",
+        "clogged",
+        "faucet",
+        "dripping"
+      ],
+      "answer": "clogged"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v5",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I can hear something ___. (pingando)",
+      "options": [
+        "fix",
+        "clogged",
+        "sink",
+        "dripping"
+      ],
+      "answer": "dripping"
+    }
+  ]
+}

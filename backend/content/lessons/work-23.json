@@ -1,0 +1,259 @@
+{
+  "id": "work-23",
+  "trackId": "work",
+  "order": 23,
+  "title": "Asking for feedback",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "feedback",
+      "meaningPt": "retorno sobre o trabalho",
+      "emoji": "🗣️",
+      "imageQuery": "two colleagues reviewing work together",
+      "example": "I'd love your feedback."
+    },
+    {
+      "id": "v2",
+      "term": "take a look",
+      "meaningPt": "dar uma olhada",
+      "emoji": "👀",
+      "imageQuery": "person looking closely at a screen",
+      "example": "Can you take a look at this?"
+    },
+    {
+      "id": "v3",
+      "term": "tweak",
+      "meaningPt": "pequeno ajuste",
+      "emoji": "🔧",
+      "imageQuery": "wrench tightening a small bolt",
+      "example": "It just needs one tweak."
+    },
+    {
+      "id": "v4",
+      "term": "nailed it",
+      "meaningPt": "mandou muito bem",
+      "emoji": "🔨",
+      "imageQuery": "hammer hitting a nail",
+      "example": "Wow, you nailed it!"
+    },
+    {
+      "id": "v5",
+      "term": "wordy",
+      "meaningPt": "com palavras demais",
+      "emoji": "📚",
+      "imageQuery": "page crowded with text",
+      "example": "The intro is a bit wordy."
+    },
+    {
+      "id": "v6",
+      "term": "work on",
+      "meaningPt": "trabalhar para melhorar",
+      "emoji": "🌱",
+      "imageQuery": "small plant growing in a pot",
+      "example": "That's something I can work on."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Grace",
+    "characterEmoji": "👩🏻‍🏫",
+    "settingPt": "Você pede à Grace, mais experiente, que avalie a sua proposta.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Sure, I've got a minute. What do you want me to look at?",
+        "translationPt": "Claro, tenho um minuto. O que quer que eu veja?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Can you take a look at my proposal and give me some feedback?",
+            "correct": true,
+            "feedbackPt": "Pedido claro: o que é e o que você quer.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Can you give a look in my proposal and give feedbacks?",
+            "correct": false,
+            "feedbackPt": "É \"take a look at\", e \"feedback\" não tem plural.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I want you look me.",
+            "correct": false,
+            "feedbackPt": "Isso pede que ela olhe para você, não para o texto.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "The idea is solid, but the intro is pretty wordy.",
+        "translationPt": "A ideia é boa, mas a introdução está bem prolixa.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Thank you, I love many words.",
+            "correct": false,
+            "feedbackPt": "\"Wordy\" é um problema apontado, não um elogio.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Good point. Should I cut it in half?",
+            "correct": true,
+            "feedbackPt": "Recebe bem a crítica e já propõe a correção.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "No, the intro is perfect, you are wrong.",
+            "correct": false,
+            "feedbackPt": "Rejeitar assim fecha a porta para o retorno que você pediu.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Yeah, half is about right. The pricing table, though? You nailed it.",
+        "translationPt": "É, metade está bom. Já a tabela de preços? Mandou muito bem.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I didn't use any nail.",
+            "correct": false,
+            "feedbackPt": "\"Nailed it\" é acertar em cheio, sem prego nenhum.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Thanks, I expended many times in it.",
+            "correct": false,
+            "feedbackPt": "Tempo se gasta com \"spend\": \"I spent a lot of time\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Oh, thanks! I spent a lot of time on that.",
+            "correct": true,
+            "feedbackPt": "Agradece o elogio sem se diminuir.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "It shows. Just one more tweak: add a summary at the top.",
+        "translationPt": "Dá para ver. Só mais um ajuste: coloque um resumo no começo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Will do. That's really helpful.",
+            "correct": true,
+            "feedbackPt": "Fecha reconhecendo que a ajuda foi útil.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Will do. I'll tweet it now.",
+            "correct": false,
+            "feedbackPt": "\"Tweak\" é ajuste, não publicar em rede social.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Okay, I add a summary yesterday.",
+            "correct": false,
+            "feedbackPt": "\"Yesterday\" pede passado, e o ajuste ainda vai ser feito.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "feedback",
+        "tweak",
+        "wordy",
+        "work on"
+      ],
+      "answer": "tweak"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v5",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Can you ___ at this? (dar uma olhada)",
+      "options": [
+        "take a look",
+        "nailed it",
+        "feedback",
+        "work on"
+      ],
+      "answer": "take a look"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "wordy",
+        "nailed it",
+        "feedback",
+        "work on"
+      ],
+      "answer": "feedback"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v4",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "The intro is a bit ___. (com palavras demais)",
+      "options": [
+        "wordy",
+        "work on",
+        "feedback",
+        "tweak"
+      ],
+      "answer": "wordy"
+    }
+  ]
+}

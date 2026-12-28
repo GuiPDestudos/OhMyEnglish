@@ -1,0 +1,259 @@
+{
+  "id": "tech-22",
+  "trackId": "tech",
+  "order": 22,
+  "title": "Production is down",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "outage",
+      "meaningPt": "queda do serviço",
+      "emoji": "🔌",
+      "imageQuery": "unplugged power cable",
+      "example": "We had an outage this morning."
+    },
+    {
+      "id": "v2",
+      "term": "down",
+      "meaningPt": "fora do ar",
+      "emoji": "📉",
+      "imageQuery": "falling line chart on a screen",
+      "example": "The website is down again."
+    },
+    {
+      "id": "v3",
+      "term": "incident",
+      "meaningPt": "incidente",
+      "emoji": "🚨",
+      "imageQuery": "flashing red emergency light",
+      "example": "I'm opening an incident now."
+    },
+    {
+      "id": "v4",
+      "term": "users",
+      "meaningPt": "usuários",
+      "emoji": "👥",
+      "imageQuery": "crowd of people using phones",
+      "example": "Many users can't log in."
+    },
+    {
+      "id": "v5",
+      "term": "restart",
+      "meaningPt": "reiniciar",
+      "emoji": "🔁",
+      "imageQuery": "finger pressing a power button",
+      "example": "Try to restart the service."
+    },
+    {
+      "id": "v6",
+      "term": "status page",
+      "meaningPt": "página pública com a situação do serviço",
+      "emoji": "📊",
+      "imageQuery": "dashboard screen with service indicators",
+      "example": "Please update the status page."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Raj",
+    "characterEmoji": "👨🏽‍💻",
+    "settingPt": "O site caiu no meio da tarde e o Raj chama você.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Drop everything. The site is down. Can you help?",
+        "translationPt": "Larga tudo. O site caiu. Pode ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I'm on it. Since when is it down?",
+            "correct": true,
+            "feedbackPt": "Excelente! Você aceita e já busca informação.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I'm in it.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"I'm on it\", não \"in it\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sure, after my lunch and my nap.",
+            "correct": false,
+            "feedbackPt": "Uma queda do site não espera.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "About five minutes. Many users are complaining.",
+        "translationPt": "Uns cinco minutos. Muitos usuários estão reclamando.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Okay, let's open an incident right away.",
+            "correct": true,
+            "feedbackPt": "Isso! Abrir o incidente organiza a resposta.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Okay, I'll open an accident.",
+            "correct": false,
+            "feedbackPt": "Falso cognato: \"accident\" é acidente; aqui é \"incident\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Users always complain, ignore them.",
+            "correct": false,
+            "feedbackPt": "O site está fora do ar; a reclamação é legítima.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Done. The server isn't responding at all. Ideas?",
+        "translationPt": "Feito. O servidor não responde nada. Ideias?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Let me check the memory, then restart the service.",
+            "correct": true,
+            "feedbackPt": "Muito bom! Olhar antes de reiniciar evita perder pistas.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Let me restarting it.",
+            "correct": false,
+            "feedbackPt": "Depois de \"let me\" o verbo vem na forma base: \"restart\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Maybe the server is tired and sad.",
+            "correct": false,
+            "feedbackPt": "Não propõe nenhuma ação concreta.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Meanwhile, who's telling the customers?",
+        "translationPt": "Enquanto isso, quem avisa os clientes?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll actualize the status page.",
+            "correct": false,
+            "feedbackPt": "\"Actualize\" não é atualizar; use \"update\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'll update the status page now.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Assume a comunicação.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "The customers will discover alone.",
+            "correct": false,
+            "feedbackPt": "Deixar o cliente sem aviso piora a situação.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "incident",
+        "outage",
+        "users",
+        "down"
+      ],
+      "answer": "incident"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v1",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Many ___ can't log in. (usuários)",
+      "options": [
+        "status page",
+        "incident",
+        "down",
+        "users"
+      ],
+      "answer": "users"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "outage",
+        "incident",
+        "down",
+        "users"
+      ],
+      "answer": "outage"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v6",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Please update the ___. (página pública com a situação do serviço)",
+      "options": [
+        "outage",
+        "down",
+        "status page",
+        "restart"
+      ],
+      "answer": "status page"
+    }
+  ]
+}

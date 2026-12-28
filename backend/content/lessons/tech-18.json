@@ -1,0 +1,259 @@
+{
+  "id": "tech-18",
+  "trackId": "tech",
+  "order": 18,
+  "title": "Pair programming",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "driver",
+      "meaningPt": "quem digita na dupla",
+      "emoji": "🚗",
+      "imageQuery": "hands on a car steering wheel",
+      "example": "You be the driver first."
+    },
+    {
+      "id": "v2",
+      "term": "navigator",
+      "meaningPt": "quem orienta na dupla",
+      "emoji": "🧭",
+      "imageQuery": "compass on a map",
+      "example": "The navigator thinks about the next step."
+    },
+    {
+      "id": "v3",
+      "term": "switch",
+      "meaningPt": "trocar de lugar",
+      "emoji": "🔀",
+      "imageQuery": "railway switch with two tracks",
+      "example": "Let's switch every twenty minutes."
+    },
+    {
+      "id": "v4",
+      "term": "out loud",
+      "meaningPt": "em voz alta",
+      "emoji": "📢",
+      "imageQuery": "person speaking into a megaphone",
+      "example": "Try to think out loud."
+    },
+    {
+      "id": "v5",
+      "term": "hang on",
+      "meaningPt": "espera um pouco",
+      "emoji": "✋",
+      "imageQuery": "raised open hand signaling stop",
+      "example": "Hang on, I missed a bracket."
+    },
+    {
+      "id": "v6",
+      "term": "take a break",
+      "meaningPt": "fazer uma pausa",
+      "emoji": "☕",
+      "imageQuery": "cup of coffee on a break table",
+      "example": "We should take a break."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ken",
+    "characterEmoji": "👨",
+    "settingPt": "Você e o Ken vão programar em dupla.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Ready to pair? Do you want to be the driver or the navigator?",
+        "translationPt": "Pronto para a dupla? Quer digitar ou orientar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I want.",
+            "correct": false,
+            "feedbackPt": "A pergunta pede escolher um papel.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'll drive first, if that's okay.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"I'll drive\" significa que você digita.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I don't have a driver's license.",
+            "correct": false,
+            "feedbackPt": "\"Driver\" aqui é quem digita, não motorista.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. Just think out loud so I can follow.",
+        "translationPt": "Claro. Só pense em voz alta para eu acompanhar.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Okay. First, I'm go to create the file.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I'm going to\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Okay. I will think very loudly inside my head.",
+            "correct": false,
+            "feedbackPt": "\"Out loud\" é falar o pensamento, não pensar calado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Okay. First, I'm going to create the new file.",
+            "correct": true,
+            "feedbackPt": "Isso! Narrar o passo é pensar em voz alta.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Hang on, I think you missed a comma there.",
+        "translationPt": "Espera, acho que faltou uma vírgula aí.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Oh, you're right. Thanks for catching that.",
+            "correct": true,
+            "feedbackPt": "Natural! Agradece sem se justificar.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Hang your comma somewhere else.",
+            "correct": false,
+            "feedbackPt": "\"Hang on\" é pedir para esperar, e a resposta é rude.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Oh, you have reason. Thanks.",
+            "correct": false,
+            "feedbackPt": "\"Ter razão\" é \"you're right\", não \"you have reason\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "We've been at this for an hour. Want to switch or take a break?",
+        "translationPt": "Já faz uma hora. Quer trocar ou fazer uma pausa?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Let's make a break.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"take a break\", não \"make\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Let's take a break, then switch.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Combina as duas opções.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "An hour has sixty minutes.",
+            "correct": false,
+            "feedbackPt": "Não escolhe nada do que ele propôs.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hang on",
+        "navigator",
+        "switch",
+        "out loud"
+      ],
+      "answer": "switch"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v6",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "You be the ___ first. (quem digita na dupla)",
+      "options": [
+        "driver",
+        "navigator",
+        "hang on",
+        "out loud"
+      ],
+      "answer": "driver"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "navigator",
+        "take a break",
+        "driver",
+        "hang on"
+      ],
+      "answer": "navigator"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v6",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "___, I missed a bracket. (espera um pouco)",
+      "options": [
+        "hang on",
+        "navigator",
+        "switch",
+        "take a break"
+      ],
+      "answer": "hang on"
+    }
+  ]
+}

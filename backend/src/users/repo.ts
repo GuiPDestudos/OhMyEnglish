@@ -10,6 +10,9 @@ export interface UserRow {
   last_active_date: string | null;
   selected_track_id: string | null;
   created_at: string;
+  daily_goal: number;
+  daily_xp: number;
+  daily_xp_date: string | null;
 }
 
 export interface PublicUser {
@@ -19,6 +22,7 @@ export interface PublicUser {
   xp: number;
   streak: number;
   selectedTrackId: string | null;
+  dailyGoal: number;
 }
 
 export class UsersRepo {
@@ -43,6 +47,10 @@ export class UsersRepo {
     this.db.prepare("UPDATE users SET selected_track_id = ? WHERE id = ?").run(trackId, id);
   }
 
+  setDailyGoal(id: number, dailyGoal: number): void {
+    this.db.prepare("UPDATE users SET daily_goal = ? WHERE id = ?").run(dailyGoal, id);
+  }
+
   toPublic(row: UserRow): PublicUser {
     return {
       id: row.id,
@@ -51,6 +59,7 @@ export class UsersRepo {
       xp: row.xp,
       streak: row.streak,
       selectedTrackId: row.selected_track_id,
+      dailyGoal: row.daily_goal,
     };
   }
 }

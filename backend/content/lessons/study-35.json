@@ -1,0 +1,259 @@
+{
+  "id": "study-35",
+  "trackId": "study",
+  "order": 35,
+  "title": "Meeting my advisor",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "advisor",
+      "meaningPt": "orientador",
+      "emoji": "🧓",
+      "imageQuery": "senior professor talking with a student",
+      "example": "My advisor is very supportive."
+    },
+    {
+      "id": "v2",
+      "term": "check in",
+      "meaningPt": "dar um retorno, ver como vai",
+      "emoji": "📞",
+      "imageQuery": "short phone call to give an update",
+      "example": "Let's check in every two weeks."
+    },
+    {
+      "id": "v3",
+      "term": "on track",
+      "meaningPt": "dentro do planejado",
+      "emoji": "🛤️",
+      "imageQuery": "train moving along railway tracks",
+      "example": "Are you on track?"
+    },
+    {
+      "id": "v4",
+      "term": "scope",
+      "meaningPt": "escopo, alcance",
+      "emoji": "🔭",
+      "imageQuery": "telescope pointed at the sky",
+      "example": "The scope is too big."
+    },
+    {
+      "id": "v5",
+      "term": "revise",
+      "meaningPt": "reescrever, corrigir o texto",
+      "emoji": "🖋️",
+      "imageQuery": "pen correcting a manuscript",
+      "example": "Please revise the second section."
+    },
+    {
+      "id": "v6",
+      "term": "progress",
+      "meaningPt": "progresso, andamento",
+      "emoji": "📈",
+      "imageQuery": "progress bar almost complete",
+      "example": "I've made some progress."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Dr. Ellis",
+    "characterEmoji": "👩🏼‍💼",
+    "settingPt": "Reunião de acompanhamento com sua orientadora.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good to see you. How's the project coming along?",
+        "translationPt": "Bom te ver. Como vai o projeto?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I've done some progresses on the first section.",
+            "correct": false,
+            "feedbackPt": "\"Progress\" não tem plural e usa \"make\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I've made some progress on the first section.",
+            "correct": true,
+            "feedbackPt": "\"Make progress\" é a combinação certa.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "It's coming by taxi.",
+            "correct": false,
+            "feedbackPt": "\"Coming along\" é \"andando, evoluindo\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Great. Are you on track to finish by May?",
+        "translationPt": "Ótimo. Vai dar para terminar até maio?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I think so, but I'm a little behind on the reading.",
+            "correct": true,
+            "feedbackPt": "Honesto e específico: orientadores gostam.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I'm on the train track now.",
+            "correct": false,
+            "feedbackPt": "\"On track\" é estar dentro do cronograma.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I think yes, but I'm delayed of the reading.",
+            "correct": false,
+            "feedbackPt": "É \"I think so\" e \"behind on\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Then let's trim the scope. Focus on just one city.",
+        "translationPt": "Então vamos reduzir o escopo. Foque em uma cidade só.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'll buy a new telescope.",
+            "correct": false,
+            "feedbackPt": "\"Scope\" aqui é o alcance da pesquisa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "That makes sense. I'll revise the plan.",
+            "correct": true,
+            "feedbackPt": "Aceita o conselho e diz a próxima ação.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "That makes sense. I'll review of the plan.",
+            "correct": false,
+            "feedbackPt": "Sem \"of\", e mudar o texto é \"revise\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Perfect. Let's check in again in two weeks.",
+        "translationPt": "Perfeito. Vamos conversar de novo daqui a duas semanas.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, I'll check out in two weeks.",
+            "correct": false,
+            "feedbackPt": "\"Check out\" é sair de hotel ou pegar livro.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I'll email you a time.",
+            "correct": true,
+            "feedbackPt": "Combina o próximo passo com clareza.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, I'll e-mail to you one hour.",
+            "correct": false,
+            "feedbackPt": "\"Email\" não pede \"to\", e é \"a time\" (um horário).",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "progress",
+        "advisor",
+        "scope",
+        "check in"
+      ],
+      "answer": "advisor"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v1",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Let's ___ every two weeks. (dar um retorno, ver como vai)",
+      "options": [
+        "scope",
+        "on track",
+        "check in",
+        "revise"
+      ],
+      "answer": "check in"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "advisor",
+        "revise",
+        "on track",
+        "progress"
+      ],
+      "answer": "progress"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v3",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Are you ___? (dentro do planejado)",
+      "options": [
+        "advisor",
+        "scope",
+        "on track",
+        "check in"
+      ],
+      "answer": "on track"
+    }
+  ]
+}

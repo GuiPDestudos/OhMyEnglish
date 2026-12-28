@@ -1,0 +1,259 @@
+{
+  "id": "work-41",
+  "trackId": "work",
+  "order": 41,
+  "title": "The job interview",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "background",
+      "meaningPt": "trajetória, experiência anterior",
+      "emoji": "🎓",
+      "imageQuery": "graduation cap and diploma",
+      "example": "Tell me about your background."
+    },
+    {
+      "id": "v2",
+      "term": "hands-on",
+      "meaningPt": "prático, mão na massa",
+      "emoji": "🛠️",
+      "imageQuery": "workshop tools being used by hand",
+      "example": "I have hands-on experience."
+    },
+    {
+      "id": "v3",
+      "term": "strength",
+      "meaningPt": "ponto forte",
+      "emoji": "💪",
+      "imageQuery": "flexed arm muscle",
+      "example": "Patience is my biggest strength."
+    },
+    {
+      "id": "v4",
+      "term": "weakness",
+      "meaningPt": "ponto fraco",
+      "emoji": "🥀",
+      "imageQuery": "wilting flower in a vase",
+      "example": "Public speaking used to be my weakness."
+    },
+    {
+      "id": "v5",
+      "term": "stand out",
+      "meaningPt": "se destacar",
+      "emoji": "🌟",
+      "imageQuery": "one yellow tulip among red tulips",
+      "example": "What makes you stand out?"
+    },
+    {
+      "id": "v6",
+      "term": "looking for",
+      "meaningPt": "em busca de",
+      "emoji": "🔭",
+      "imageQuery": "person looking through a telescope",
+      "example": "I'm looking for new challenges."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ms. Nguyen",
+    "characterEmoji": "👩🏻‍💼",
+    "settingPt": "Você está numa entrevista de emprego com a recrutadora.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Thanks for coming in. Walk me through your background.",
+        "translationPt": "Obrigada por vir. Me conte sua trajetória.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure. My background is white with blue.",
+            "correct": false,
+            "feedbackPt": "\"Background\" aqui é a trajetória, não o fundo de uma imagem.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sure. I've spent five years in logistics, mostly hands-on work.",
+            "correct": true,
+            "feedbackPt": "Resumo direto, com tempo e tipo de experiência.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I am born in a small city and I like dogs.",
+            "correct": false,
+            "feedbackPt": "Começa com erro (\"I was born\") e foge do profissional.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "What would you say is your biggest strength?",
+        "translationPt": "Qual é o seu maior ponto forte?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "My biggest force is the gym.",
+            "correct": false,
+            "feedbackPt": "\"Strength\" aqui é qualidade profissional, e \"force\" é força física.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I stay calm when things get messy.",
+            "correct": true,
+            "feedbackPt": "Ponto forte concreto e crível.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I don't have, you tell me.",
+            "correct": false,
+            "feedbackPt": "Devolver a pergunta passa insegurança e falta o objeto.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "And a weakness? Please don't say you're a perfectionist.",
+        "translationPt": "E um ponto fraco? Por favor, não diga que é perfeccionista.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I used to avoid delegating, but I'm working on it.",
+            "correct": true,
+            "feedbackPt": "Admite de verdade e mostra evolução.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I have no weakness, I'm perfect.",
+            "correct": false,
+            "feedbackPt": "Soa arrogante e não convence ninguém.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I am a perfectionist, very very.",
+            "correct": false,
+            "feedbackPt": "Foi justamente o que ela pediu para não dizer.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Fair answer. So why are you looking for a change?",
+        "translationPt": "Boa resposta. Por que está buscando uma mudança?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "My boss is a horrible person, that's why.",
+            "correct": false,
+            "feedbackPt": "Falar mal do chefe anterior pega muito mal.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'm looking for a place where I can grow.",
+            "correct": true,
+            "feedbackPt": "Foca no que você quer, sem falar mal de ninguém.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'm looking to my house.",
+            "correct": false,
+            "feedbackPt": "\"Look for\" é buscar; \"look to\" não cabe.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "strength",
+        "looking for",
+        "weakness",
+        "hands-on"
+      ],
+      "answer": "weakness"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v4",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I'm ___ new challenges. (em busca de)",
+      "options": [
+        "strength",
+        "background",
+        "looking for",
+        "weakness"
+      ],
+      "answer": "looking for"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hands-on",
+        "strength",
+        "stand out",
+        "background"
+      ],
+      "answer": "hands-on"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v5",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "What makes you ___? (se destacar)",
+      "options": [
+        "strength",
+        "hands-on",
+        "weakness",
+        "stand out"
+      ],
+      "answer": "stand out"
+    }
+  ]
+}

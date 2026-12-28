@@ -1,0 +1,259 @@
+{
+  "id": "tech-16",
+  "trackId": "tech",
+  "order": 16,
+  "title": "Keeping docs fresh",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "outdated",
+      "meaningPt": "desatualizado",
+      "emoji": "🕸️",
+      "imageQuery": "old spider web in a corner",
+      "example": "This guide is outdated."
+    },
+    {
+      "id": "v2",
+      "term": "step by step",
+      "meaningPt": "passo a passo",
+      "emoji": "👣",
+      "imageQuery": "footprints in the sand",
+      "example": "Write it step by step."
+    },
+    {
+      "id": "v3",
+      "term": "example",
+      "meaningPt": "exemplo",
+      "emoji": "🖼️",
+      "imageQuery": "framed sample picture on a wall",
+      "example": "Add an example of the request."
+    },
+    {
+      "id": "v4",
+      "term": "wiki",
+      "meaningPt": "site de documentação do time",
+      "emoji": "📚",
+      "imageQuery": "library shelves full of books",
+      "example": "It's all in the team wiki."
+    },
+    {
+      "id": "v5",
+      "term": "comment",
+      "meaningPt": "comentário no código",
+      "emoji": "💭",
+      "imageQuery": "thought bubble drawing",
+      "example": "That comment explains the weird line."
+    },
+    {
+      "id": "v6",
+      "term": "keep it short",
+      "meaningPt": "ser breve",
+      "emoji": "✂️",
+      "imageQuery": "scissors cutting paper",
+      "example": "Please keep it short and clear."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Paul",
+    "characterEmoji": "👨‍🦳",
+    "settingPt": "O Paul tentou seguir o guia de instalação e não conseguiu.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I followed the setup guide and nothing works. Who wrote it?",
+        "translationPt": "Segui o guia de instalação e nada funciona. Quem escreveu?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not sure, but I think it's outdated.",
+            "correct": true,
+            "feedbackPt": "Boa! Você aponta a causa sem culpar ninguém.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Not me. Not my problem.",
+            "correct": false,
+            "feedbackPt": "Soa defensivo e não ajuda o colega.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "It was wrote by someone.",
+            "correct": false,
+            "feedbackPt": "O particípio é \"written\", e isso não ajuda em nada.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Probably. Could you update it?",
+        "translationPt": "Provavelmente. Pode atualizar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure. I'll actualize it today.",
+            "correct": false,
+            "feedbackPt": "Falso cognato: \"actualize\" não é atualizar; use \"update\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure. I'll go through it step by step today.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Você aceita e diz como vai fazer.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Could you? Yes, you could.",
+            "correct": false,
+            "feedbackPt": "Ele pediu que você atualize, não o contrário.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Thanks. Please add an example for the config file.",
+        "translationPt": "Valeu. Inclua um exemplo para o arquivo de configuração, por favor.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I gave you a good example yesterday, with my behavior.",
+            "correct": false,
+            "feedbackPt": "Ele pede um exemplo de configuração, não de conduta.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Good idea. A real example is easier to copy.",
+            "correct": true,
+            "feedbackPt": "Natural! Concorda e explica a vantagem.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Good idea. I'll add an exemple.",
+            "correct": false,
+            "feedbackPt": "A grafia certa é \"example\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "And keep it short, okay? Nobody reads long pages.",
+        "translationPt": "E seja breve, tá? Ninguém lê página longa.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Nobody reads, so I won't write anything.",
+            "correct": false,
+            "feedbackPt": "Desistir do guia não resolve o problema.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I will keep it very shorter.",
+            "correct": false,
+            "feedbackPt": "\"Very shorter\" está errado: \"very short\" ou \"much shorter\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Totally. One page in the wiki, tops.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Concorda e dá um limite.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "comment",
+        "step by step",
+        "outdated",
+        "keep it short"
+      ],
+      "answer": "keep it short"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v5",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Add an ___ of the request. (exemplo)",
+      "options": [
+        "comment",
+        "outdated",
+        "example",
+        "wiki"
+      ],
+      "answer": "example"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "step by step",
+        "keep it short",
+        "example",
+        "comment"
+      ],
+      "answer": "comment"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v1",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Write it ___. (passo a passo)",
+      "options": [
+        "comment",
+        "step by step",
+        "wiki",
+        "outdated"
+      ],
+      "answer": "step by step"
+    }
+  ]
+}

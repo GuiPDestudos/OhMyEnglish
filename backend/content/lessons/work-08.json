@@ -1,0 +1,259 @@
+{
+  "id": "work-08",
+  "trackId": "work",
+  "order": 8,
+  "title": "Can you give me a hand?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "give me a hand",
+      "meaningPt": "me dar uma força",
+      "emoji": "🖐️",
+      "imageQuery": "one person helping another carry boxes",
+      "example": "Can you give me a hand with these boxes?"
+    },
+    {
+      "id": "v2",
+      "term": "figure out",
+      "meaningPt": "descobrir como fazer",
+      "emoji": "🧩",
+      "imageQuery": "person solving a puzzle at a desk",
+      "example": "I can't figure out this system."
+    },
+    {
+      "id": "v3",
+      "term": "password",
+      "meaningPt": "senha",
+      "emoji": "🔑",
+      "imageQuery": "login screen with password field",
+      "example": "My password doesn't work."
+    },
+    {
+      "id": "v4",
+      "term": "spreadsheet",
+      "meaningPt": "planilha",
+      "emoji": "📊",
+      "imageQuery": "spreadsheet with charts on a laptop screen",
+      "example": "The numbers are in the spreadsheet."
+    },
+    {
+      "id": "v5",
+      "term": "shift",
+      "meaningPt": "turno",
+      "emoji": "🔄",
+      "imageQuery": "workers changing shifts at a time clock",
+      "example": "My shift starts early."
+    },
+    {
+      "id": "v6",
+      "term": "clock out",
+      "meaningPt": "bater o ponto na saída",
+      "emoji": "🕔",
+      "imageQuery": "employee using a time clock",
+      "example": "Don't forget to clock out."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Priya",
+    "characterEmoji": "👩‍💻",
+    "settingPt": "Você está travado no sistema e a Priya senta ao lado.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, you've been staring at that screen for a while. Need help?",
+        "translationPt": "Ei, você está encarando essa tela faz tempo. Precisa de ajuda?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I don't get to make it discover.",
+            "correct": false,
+            "feedbackPt": "Tradução literal de \"não consigo descobrir\"; use \"I can't figure it out\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, give me your hand, please.",
+            "correct": false,
+            "feedbackPt": "Isso pede a mão da pessoa; a expressão é \"give me a hand\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, can you give me a hand? I can't figure out this system.",
+            "correct": true,
+            "feedbackPt": "Ótimo pedido: diz o que quer e por quê.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "No problem. Did you try your new password?",
+        "translationPt": "Sem problema. Tentou a sua senha nova?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I did, but it says it's wrong.",
+            "correct": true,
+            "feedbackPt": "\"I did\" responde bem a \"Did you...?\".",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, I tried yet.",
+            "correct": false,
+            "feedbackPt": "\"Yet\" vai em negativas e perguntas; aqui não cabe.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "My password is very kind.",
+            "correct": false,
+            "feedbackPt": "Não responde se você tentou a senha.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Try it without caps lock. There you go! Anything else?",
+        "translationPt": "Tenta sem o caps lock. Aí! Mais alguma coisa?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Just one more: what time do I clock out?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Clock out\" é registrar a saída.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, the clock is on the wall.",
+            "correct": false,
+            "feedbackPt": "Ela perguntou se você precisa de mais ajuda, não onde está o relógio.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "What hours I can go to out?",
+            "correct": false,
+            "feedbackPt": "Para horário use \"What time can I leave?\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Your shift ends at five. Just don't forget, or payroll gets mad.",
+        "translationPt": "Seu turno acaba às cinco. Só não esquece, senão o financeiro reclama.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks for the tip. You're a lifesaver!",
+            "correct": true,
+            "feedbackPt": "\"You're a lifesaver\" é um \"você me salvou\" bem natural.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I will not forgot.",
+            "correct": false,
+            "feedbackPt": "Depois de \"will not\" é \"forget\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks for the tip, here is two dollars.",
+            "correct": false,
+            "feedbackPt": "\"Tip\" aqui é dica, não gorjeta.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "spreadsheet",
+        "give me a hand",
+        "shift",
+        "figure out"
+      ],
+      "answer": "give me a hand"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v3",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Don't forget to ___. (bater o ponto na saída)",
+      "options": [
+        "give me a hand",
+        "clock out",
+        "shift",
+        "password"
+      ],
+      "answer": "clock out"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "figure out",
+        "shift",
+        "give me a hand",
+        "spreadsheet"
+      ],
+      "answer": "figure out"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v1",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The numbers are in the ___. (planilha)",
+      "options": [
+        "give me a hand",
+        "spreadsheet",
+        "clock out",
+        "password"
+      ],
+      "answer": "spreadsheet"
+    }
+  ]
+}

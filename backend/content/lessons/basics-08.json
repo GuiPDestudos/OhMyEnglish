@@ -1,0 +1,259 @@
+{
+  "id": "basics-08",
+  "trackId": "basics",
+  "order": 8,
+  "title": "The dog park chat",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "puppy",
+      "meaningPt": "filhote de cachorro",
+      "emoji": "🐶",
+      "imageQuery": "cute puppy sitting on grass",
+      "example": "The puppy chewed my sneakers."
+    },
+    {
+      "id": "v2",
+      "term": "friendly",
+      "meaningPt": "simpático / dócil",
+      "emoji": "😊",
+      "imageQuery": "friendly dog greeting a stranger",
+      "example": "Don't worry, he's really friendly."
+    },
+    {
+      "id": "v3",
+      "term": "pet",
+      "meaningPt": "fazer carinho",
+      "emoji": "🤚",
+      "imageQuery": "hand petting a dog",
+      "example": "Can I pet your dog?"
+    },
+    {
+      "id": "v4",
+      "term": "new around here",
+      "meaningPt": "novo por aqui",
+      "emoji": "🧭",
+      "imageQuery": "person looking at map on street",
+      "example": "I'm new around here."
+    },
+    {
+      "id": "v5",
+      "term": "stop by",
+      "meaningPt": "dar uma passada",
+      "emoji": "🛑",
+      "imageQuery": "person visiting a small shop",
+      "example": "I stop by the park after work."
+    },
+    {
+      "id": "v6",
+      "term": "by the way",
+      "meaningPt": "aliás / a propósito",
+      "emoji": "💬",
+      "imageQuery": "two people chatting on a bench",
+      "example": "By the way, I'm Owen."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Owen",
+    "characterEmoji": "👨‍🦰",
+    "settingPt": "No parque, o dono de outro cachorro começa a conversar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Your puppy is so cute! Can I pet him?",
+        "translationPt": "Seu filhote é muito fofo! Posso fazer carinho nele?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure, he's super friendly.",
+            "correct": true,
+            "feedbackPt": "Isso! Autoriza e ainda tranquiliza a pessoa.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sure, you can to pet.",
+            "correct": false,
+            "feedbackPt": "\"Can\" vem sem \"to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sure, he's super sympathetic.",
+            "correct": false,
+            "feedbackPt": "Falso amigo: \"sympathetic\" é compreensivo; dócil é \"friendly\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "What's his name?",
+        "translationPt": "Qual é o nome dele?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "He calls Biscuit.",
+            "correct": false,
+            "feedbackPt": "\"He calls\" significa que ele liga; nome é \"he's called\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "His name's Biscuit.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Simples e direto.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Her name is Biscuit.",
+            "correct": false,
+            "feedbackPt": "Ele é macho: o possessivo é \"his\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I haven't seen you guys before.",
+        "translationPt": "Nunca vi vocês por aqui.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I never saw before nobody.",
+            "correct": false,
+            "feedbackPt": "Negação dupla e ordem errada confundem tudo.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, we're new around here.",
+            "correct": true,
+            "feedbackPt": "Natural! Explica por que ele não conhece vocês.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, we are news here.",
+            "correct": false,
+            "feedbackPt": "\"News\" é notícia; novo é \"new\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Welcome! By the way, I'm Owen.",
+        "translationPt": "Bem-vindo! Aliás, eu sou o Owen.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Nice to meet you too much.",
+            "correct": false,
+            "feedbackPt": "\"Too much\" é demais, em excesso; diga só \"nice to meet you\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "My pleasure in knowing your person.",
+            "correct": false,
+            "feedbackPt": "Tradução forçada que ninguém fala.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Nice to meet you, Owen. I'm Bia.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Retribui e diz seu nome.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "puppy",
+        "friendly",
+        "stop by",
+        "by the way"
+      ],
+      "answer": "stop by"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v2",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I'm ___. (novo por aqui)",
+      "options": [
+        "by the way",
+        "new around here",
+        "puppy",
+        "pet"
+      ],
+      "answer": "new around here"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pet",
+        "new around here",
+        "friendly",
+        "by the way"
+      ],
+      "answer": "by the way"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v2",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Can I ___ your dog? (fazer carinho)",
+      "options": [
+        "friendly",
+        "by the way",
+        "puppy",
+        "pet"
+      ],
+      "answer": "pet"
+    }
+  ]
+}

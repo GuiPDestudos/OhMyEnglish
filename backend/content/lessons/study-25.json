@@ -1,0 +1,259 @@
+{
+  "id": "study-25",
+  "trackId": "study",
+  "order": 25,
+  "title": "Results are out",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "results",
+      "meaningPt": "resultados",
+      "emoji": "📊",
+      "imageQuery": "list of exam scores posted on a wall",
+      "example": "The results are online."
+    },
+    {
+      "id": "v2",
+      "term": "pass",
+      "meaningPt": "passar (na prova)",
+      "emoji": "✅",
+      "imageQuery": "student celebrating a successful test",
+      "example": "Did you pass?"
+    },
+    {
+      "id": "v3",
+      "term": "fail",
+      "meaningPt": "reprovar",
+      "emoji": "❌",
+      "imageQuery": "disappointed student holding a marked test",
+      "example": "I don't want to fail this class."
+    },
+    {
+      "id": "v4",
+      "term": "ace",
+      "meaningPt": "mandar muito bem, gabaritar",
+      "emoji": "🏆",
+      "imageQuery": "student holding a perfect score with a trophy",
+      "example": "You're going to ace it."
+    },
+    {
+      "id": "v5",
+      "term": "barely",
+      "meaningPt": "por pouco",
+      "emoji": "😅",
+      "imageQuery": "person wiping sweat in relief",
+      "example": "I barely passed."
+    },
+    {
+      "id": "v6",
+      "term": "average",
+      "meaningPt": "média",
+      "emoji": "⚖️",
+      "imageQuery": "balance scale in equilibrium",
+      "example": "My score was above average."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Kayla",
+    "characterEmoji": "👩🏾‍🦱",
+    "settingPt": "As notas acabaram de sair no sistema.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The results are up! Did you check yet?",
+        "translationPt": "Saíram os resultados! Já viu?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not yet. I'm too scared to look.",
+            "correct": true,
+            "feedbackPt": "\"Too scared to\" é \"com medo demais para\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Not already. I'm with fear of look.",
+            "correct": false,
+            "feedbackPt": "Diga \"not yet\" e \"scared to look\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I checked in at the hotel.",
+            "correct": false,
+            "feedbackPt": "\"Check\" os resultados não é fazer check-in.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Do it! I'll stand right here with you.",
+        "translationPt": "Anda! Vou ficar bem aqui com você.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Okay, I'll stand up for my rights.",
+            "correct": false,
+            "feedbackPt": "Ela pediu para você ver a nota.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Okay... I was passed! I can't believe!",
+            "correct": false,
+            "feedbackPt": "É \"I passed\", e \"believe\" pede \"it\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Okay... I passed! I can't believe it!",
+            "correct": true,
+            "feedbackPt": "Ótima explosão de alegria, bem natural.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Yes! What did you get?",
+        "translationPt": "Isso! Quanto você tirou?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "A B. That's above average!",
+            "correct": true,
+            "feedbackPt": "Informa a nota e comemora: \"above average\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I got up at seven.",
+            "correct": false,
+            "feedbackPt": "\"What did you get?\" pergunta a nota.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "A B. That's over the media!",
+            "correct": false,
+            "feedbackPt": "\"Média\" é \"average\"; \"media\" é imprensa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Nice! I barely passed, but I'll take it.",
+        "translationPt": "Boa! Passei raspando, mas está valendo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "A pass is a pass. Let's commemorate!",
+            "correct": false,
+            "feedbackPt": "\"Commemorate\" é homenagear uma data; festejar é \"celebrate\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Too bad you failed.",
+            "correct": false,
+            "feedbackPt": "Ela passou, mesmo que por pouco.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "A pass is a pass. Let's celebrate!",
+            "correct": true,
+            "feedbackPt": "\"A pass is a pass\" é \"passou, passou\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "fail",
+        "pass",
+        "barely",
+        "average"
+      ],
+      "answer": "average"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v1",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Did you ___? (passar (na prova))",
+      "options": [
+        "average",
+        "fail",
+        "pass",
+        "barely"
+      ],
+      "answer": "pass"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "average",
+        "fail",
+        "barely",
+        "pass"
+      ],
+      "answer": "barely"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v5",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I don't want to ___ this class. (reprovar)",
+      "options": [
+        "pass",
+        "average",
+        "fail",
+        "ace"
+      ],
+      "answer": "fail"
+    }
+  ]
+}

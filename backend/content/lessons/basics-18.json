@@ -1,0 +1,259 @@
+{
+  "id": "basics-18",
+  "trackId": "basics",
+  "order": 18,
+  "title": "Lights out",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "power",
+      "meaningPt": "energia elétrica",
+      "emoji": "⚡",
+      "imageQuery": "dark street during a blackout",
+      "example": "The power has been out for hours."
+    },
+    {
+      "id": "v2",
+      "term": "flashlight",
+      "meaningPt": "lanterna",
+      "emoji": "🔦",
+      "imageQuery": "flashlight beam in dark hallway",
+      "example": "I keep a flashlight by the bed."
+    },
+    {
+      "id": "v3",
+      "term": "candle",
+      "meaningPt": "vela",
+      "emoji": "🕯️",
+      "imageQuery": "lit candle on a table",
+      "example": "We lit a candle in the kitchen."
+    },
+    {
+      "id": "v4",
+      "term": "charge",
+      "meaningPt": "carregar (bateria)",
+      "emoji": "🔌",
+      "imageQuery": "phone plugged into charger",
+      "example": "I need to charge my laptop."
+    },
+    {
+      "id": "v5",
+      "term": "fridge",
+      "meaningPt": "geladeira",
+      "emoji": "🧊",
+      "imageQuery": "open refrigerator with food",
+      "example": "The milk is in the fridge."
+    },
+    {
+      "id": "v6",
+      "term": "landlord",
+      "meaningPt": "proprietário do imóvel",
+      "emoji": "🧑‍💼",
+      "imageQuery": "person handing apartment keys",
+      "example": "Our landlord replies really fast."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Andre",
+    "characterEmoji": "👨🏾",
+    "settingPt": "A luz do prédio acabou e você encontra o André no corredor.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, is your power out too?",
+        "translationPt": "Ei, sua luz também acabou?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yeah, I turned off the sun.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido numa falta de luz.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, my energy is out too.",
+            "correct": false,
+            "feedbackPt": "\"My energy\" é sua disposição; luz é \"power\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, the whole place went dark.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Go dark\" é ficar sem luz.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Do you have a flashlight I can use?",
+        "translationPt": "Você tem uma lanterna que eu possa usar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, I can use it.",
+            "correct": false,
+            "feedbackPt": "Ele pediu para usar; responder que você usa não ajuda.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Just a candle, but take it.",
+            "correct": true,
+            "feedbackPt": "Natural! Oferece o que tem.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Just a sail, but take it.",
+            "correct": false,
+            "feedbackPt": "Vela de cera é \"candle\"; \"sail\" é vela de barco.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I'm worried about the food in my fridge.",
+        "translationPt": "Estou preocupado com a comida na geladeira.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Just keep closed it the door.",
+            "correct": false,
+            "feedbackPt": "Ordem errada: \"keep the door closed\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Just keep the door closed.",
+            "correct": true,
+            "feedbackPt": "Ótimo conselho! Porta fechada conserva o frio.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Don't worry, the fridge isn't hungry.",
+            "correct": false,
+            "feedbackPt": "A preocupação é a comida estragar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Should we text the landlord?",
+        "translationPt": "Será que a gente manda mensagem pro proprietário?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yeah, I will send a text for the landlady of food.",
+            "correct": false,
+            "feedbackPt": "Mistura assuntos: a comida não tem proprietária.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yeah, I'll do it before my phone is dead tomorrow yesterday.",
+            "correct": false,
+            "feedbackPt": "Tempos misturados deixam a frase sem sentido.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yeah, I'll do it before my phone dies.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Aceita e mostra urgência.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "flashlight",
+        "fridge",
+        "landlord",
+        "power"
+      ],
+      "answer": "flashlight"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v2",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Our ___ replies really fast. (proprietário do imóvel)",
+      "options": [
+        "flashlight",
+        "fridge",
+        "landlord",
+        "charge"
+      ],
+      "answer": "landlord"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "landlord",
+        "flashlight",
+        "charge",
+        "fridge"
+      ],
+      "answer": "charge"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v3",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "The ___ has been out for hours. (energia elétrica)",
+      "options": [
+        "charge",
+        "fridge",
+        "power",
+        "candle"
+      ],
+      "answer": "power"
+    }
+  ]
+}

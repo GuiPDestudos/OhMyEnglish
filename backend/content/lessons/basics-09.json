@@ -1,0 +1,170 @@
+{
+  "id": "basics-09",
+  "trackId": "basics",
+  "order": 9,
+  "title": "Talk: First day at the club",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "nickname",
+      "meaningPt": "apelido",
+      "emoji": "🏷️",
+      "imageQuery": "name tag on a shirt",
+      "example": "My nickname is Duda."
+    },
+    {
+      "id": "v2",
+      "term": "originally",
+      "meaningPt": "originalmente / de origem",
+      "emoji": "📍",
+      "imageQuery": "pin on a world map",
+      "example": "I'm originally from Bahia."
+    },
+    {
+      "id": "v3",
+      "term": "hobby",
+      "meaningPt": "passatempo",
+      "emoji": "🎨",
+      "imageQuery": "person painting as a hobby",
+      "example": "Drawing is my favorite hobby."
+    },
+    {
+      "id": "v4",
+      "term": "join",
+      "meaningPt": "entrar / participar",
+      "emoji": "🤝",
+      "imageQuery": "group welcoming a new member",
+      "example": "I wanted to join a club."
+    },
+    {
+      "id": "v5",
+      "term": "member",
+      "meaningPt": "membro / participante",
+      "emoji": "🪪",
+      "imageQuery": "membership card in hand",
+      "example": "Are you a member here?"
+    },
+    {
+      "id": "v6",
+      "term": "shy",
+      "meaningPt": "tímido",
+      "emoji": "🙈",
+      "imageQuery": "shy person smiling quietly",
+      "example": "I'm a little shy at first."
+    }
+  ],
+  "conversation": {
+    "characterName": "Hannah",
+    "characterEmoji": "👩🏼",
+    "settingPt": "Você chega a um clube de conversação e a Hannah te recebe.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi there! I'm Hannah. What's your name?",
+        "translationPt": "Oi! Eu sou a Hannah. Qual é o seu nome?",
+        "goalPt": "Diga seu nome e que é um prazer conhecê-la.",
+        "hint": "Hi, I'm...",
+        "answers": [
+          "Hi Hannah, I'm {*}. Nice to meet you",
+          "Hi Hannah, I'm {*}. Great to meet you",
+          "Hi Hannah, I'm {*}. Good to meet you",
+          "I'm {*}. Nice to meet you",
+          "I'm {*}. Great to meet you",
+          "I'm {*}. Good to meet you",
+          "Hi, my name is {*}. Nice to meet you",
+          "Hi, my name is {*}. Great to meet you",
+          "My name is {*}. Nice to meet you",
+          "My name is {*}. Great to meet you",
+          "Nice to meet you. I'm {*}",
+          "Great to meet you. I'm {*}"
+        ],
+        "feedbackPt": "Nome mais \"nice to meet you\" é a apresentação clássica."
+      },
+      {
+        "id": "t2",
+        "text": "Great to meet you! Where are you from?",
+        "translationPt": "Prazer! De onde você é?",
+        "goalPt": "Diga que você é do Brasil.",
+        "hint": "I'm from...",
+        "answers": [
+          "I'm originally from Brazil",
+          "I'm from Brazil",
+          "From Brazil",
+          "I come from Brazil",
+          "I'm Brazilian"
+        ],
+        "feedbackPt": "\"I'm from...\" é o jeito mais comum; \"I'm Brazilian\" também vale."
+      },
+      {
+        "id": "t3",
+        "text": "Nice! Do you have any brothers or sisters?",
+        "translationPt": "Que legal! Você tem irmãos ou irmãs?",
+        "goalPt": "Diga que sim, que você tem uma irmã mais nova.",
+        "hint": "Yeah, I have...",
+        "answers": [
+          "Yeah, I have a younger sister",
+          "Yeah, I have a little sister",
+          "Yeah, I have a kid sister",
+          "I have a younger sister",
+          "I have a little sister",
+          "I have a kid sister",
+          "Yes, I do. I have a younger sister",
+          "Yes, I do. I have a little sister",
+          "Yes, I do. I have a kid sister",
+          "I do. I have a younger sister",
+          "I do. I have a little sister",
+          "I do. I have a kid sister",
+          "Yeah, I've got a younger sister",
+          "Yeah, I've got a little sister",
+          "Yeah, I've got a kid sister",
+          "I've got a younger sister",
+          "I've got a little sister",
+          "I've got a kid sister"
+        ],
+        "feedbackPt": "\"Younger\", \"little\" e \"kid sister\" são todas naturais."
+      },
+      {
+        "id": "t4",
+        "text": "Cool, don't be shy! Where do you live now?",
+        "translationPt": "Legal, não precisa ficar tímido! Onde você mora agora?",
+        "goalPt": "Diga que você mora em um apartamento perto do centro.",
+        "hint": "I live in...",
+        "answers": [
+          "I live in an apartment near downtown",
+          "I live in an apartment close to downtown",
+          "Now I live in an apartment near downtown",
+          "Now I live in an apartment close to downtown",
+          "I have an apartment near downtown",
+          "I have an apartment close to downtown"
+        ],
+        "feedbackPt": "\"Near downtown\" significa perto do centro."
+      },
+      {
+        "id": "t5",
+        "text": "Sorry, it's noisy. Are you a new member, too?",
+        "translationPt": "Desculpa o barulho. Você também é um novo membro?",
+        "goalPt": "Como você não ouviu bem, peça para ela repetir.",
+        "hint": "Sorry, can you...",
+        "answers": [
+          "Sorry, can you say that one more time, please",
+          "Sorry, can you say that again, please",
+          "Can you say that one more time, please",
+          "Can you say that again, please",
+          "Sorry, could you repeat that please",
+          "Sorry, could you repeat that",
+          "Could you repeat that please",
+          "Could you repeat that",
+          "Sorry? I didn't catch that",
+          "Sorry, can you repeat that please",
+          "Sorry, can you repeat that",
+          "Can you repeat that please",
+          "Can you repeat that"
+        ],
+        "feedbackPt": "Pedir para repetir mostra interesse, não vergonha."
+      }
+    ]
+  }
+}

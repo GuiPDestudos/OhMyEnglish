@@ -1,0 +1,259 @@
+{
+  "id": "tech-32",
+  "trackId": "tech",
+  "order": 32,
+  "title": "Choosing a database",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "database",
+      "meaningPt": "banco de dados",
+      "emoji": "🏦",
+      "imageQuery": "bank vault door",
+      "example": "Which database are we using?"
+    },
+    {
+      "id": "v2",
+      "term": "schema",
+      "meaningPt": "estrutura das tabelas",
+      "emoji": "📐",
+      "imageQuery": "architect blueprint drawing",
+      "example": "The schema changed last week."
+    },
+    {
+      "id": "v3",
+      "term": "table",
+      "meaningPt": "tabela",
+      "emoji": "🧮",
+      "imageQuery": "abacus with rows of beads",
+      "example": "Each order goes into one table."
+    },
+    {
+      "id": "v4",
+      "term": "relational",
+      "meaningPt": "relacional",
+      "emoji": "🕸️",
+      "imageQuery": "spider web connecting points",
+      "example": "A relational model fits this data."
+    },
+    {
+      "id": "v5",
+      "term": "records",
+      "meaningPt": "registros, linhas",
+      "emoji": "🗂️",
+      "imageQuery": "file folders with documents",
+      "example": "We have millions of records."
+    },
+    {
+      "id": "v6",
+      "term": "scale",
+      "meaningPt": "crescer aguentando mais uso",
+      "emoji": "🌱",
+      "imageQuery": "small plant growing into a tree",
+      "example": "Will it scale next year?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Aisha",
+    "characterEmoji": "👩🏾‍💻",
+    "settingPt": "A Aisha está planejando um sistema novo de reservas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "We're starting the booking system. Any thoughts on the database?",
+        "translationPt": "Vamos começar o sistema de reservas. O que acha sobre o banco?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'd go with a relationship.",
+            "correct": false,
+            "feedbackPt": "\"Relationship\" é relacionamento; o termo é \"relational\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "The database is a base of data.",
+            "correct": false,
+            "feedbackPt": "Repetir a definição não é uma opinião.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'd go with a relational one. Bookings are very connected.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Dá a escolha e o motivo.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sounds right. How big will it get?",
+        "translationPt": "Parece certo. Vai crescer quanto?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It will get very big of size.",
+            "correct": false,
+            "feedbackPt": "\"Big of size\" não existe.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Maybe a few millions of records.",
+            "correct": false,
+            "feedbackPt": "Com \"a few\", diga \"million\" sem s e sem \"of\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Maybe a few million records in a year.",
+            "correct": true,
+            "feedbackPt": "Isso! Uma ordem de grandeza realista.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Can a single server handle that?",
+        "translationPt": "Um servidor só aguenta isso?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Easily. We can scale later if we need to.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Simples agora, com caminho para crescer.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "We need ten thousand servers today.",
+            "correct": false,
+            "feedbackPt": "Exagero sem sentido para esse volume.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No, a server has no hands.",
+            "correct": false,
+            "feedbackPt": "\"Handle\" aqui é dar conta, não segurar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Okay. Could you sketch the schema before Friday?",
+        "translationPt": "Certo. Pode rascunhar o schema antes de sexta?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, I'll start with the main table.",
+            "correct": true,
+            "feedbackPt": "Natural! Aceita e diz por onde começa.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I'll made it.",
+            "correct": false,
+            "feedbackPt": "Depois de \"I'll\" vem o verbo base: \"make\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, I'll draw a scheme to rob a bank.",
+            "correct": false,
+            "feedbackPt": "\"Scheme\" é plano; aqui é \"schema\", a estrutura.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "database",
+        "schema",
+        "table",
+        "records"
+      ],
+      "answer": "table"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v6",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Which ___ are we using? (banco de dados)",
+      "options": [
+        "scale",
+        "schema",
+        "database",
+        "table"
+      ],
+      "answer": "database"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "table",
+        "relational",
+        "schema",
+        "scale"
+      ],
+      "answer": "schema"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v5",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "A ___ model fits this data. (relacional)",
+      "options": [
+        "scale",
+        "table",
+        "database",
+        "relational"
+      ],
+      "answer": "relational"
+    }
+  ]
+}

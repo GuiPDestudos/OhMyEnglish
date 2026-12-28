@@ -1,0 +1,259 @@
+{
+  "id": "work-07",
+  "trackId": "work",
+  "order": 7,
+  "title": "The printer is stuck",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "printer",
+      "meaningPt": "impressora",
+      "emoji": "🖨️",
+      "imageQuery": "office printer",
+      "example": "The printer is on the second floor."
+    },
+    {
+      "id": "v2",
+      "term": "paper jam",
+      "meaningPt": "papel atolado",
+      "emoji": "📄",
+      "imageQuery": "crumpled paper stuck in a printer",
+      "example": "We have a paper jam again."
+    },
+    {
+      "id": "v3",
+      "term": "tray",
+      "meaningPt": "bandeja",
+      "emoji": "🗂️",
+      "imageQuery": "printer paper tray being opened",
+      "example": "Put more paper in the tray."
+    },
+    {
+      "id": "v4",
+      "term": "toner",
+      "meaningPt": "toner da impressora",
+      "emoji": "🖤",
+      "imageQuery": "toner cartridge for a laser printer",
+      "example": "We're out of toner."
+    },
+    {
+      "id": "v5",
+      "term": "copies",
+      "meaningPt": "cópias",
+      "emoji": "📑",
+      "imageQuery": "stack of photocopied documents",
+      "example": "I need ten copies of this."
+    },
+    {
+      "id": "v6",
+      "term": "restart",
+      "meaningPt": "reiniciar",
+      "emoji": "🔌",
+      "imageQuery": "finger pressing a power button",
+      "example": "Try to restart it."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sam",
+    "characterEmoji": "🧑‍🔧",
+    "settingPt": "A impressora travou e o Sam está por perto.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Uh-oh, you look frustrated. Is the printer acting up?",
+        "translationPt": "Ih, você parece irritado. A impressora está dando problema?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, the paper is in a jelly.",
+            "correct": false,
+            "feedbackPt": "\"Jam\" aqui é atolamento, não geleia.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, she is acting in a movie.",
+            "correct": false,
+            "feedbackPt": "\"Acting up\" é dar defeito, não atuar.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, I think there's a paper jam.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"I think\" suaviza e \"paper jam\" diz o problema.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Did you open the tray and check?",
+        "translationPt": "Você abriu a bandeja e olhou?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No, I didn't opened.",
+            "correct": false,
+            "feedbackPt": "Com \"didn't\" o verbo fica na base: \"open\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I checked in at the hotel.",
+            "correct": false,
+            "feedbackPt": "\"Check in\" é fazer registro, não olhar a bandeja.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Not yet. Can you show me how?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Admite e pede ajuda na mesma frase.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure. Pull this out... there. Now restart it.",
+        "translationPt": "Claro. Puxa isto aqui... pronto. Agora reinicia.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I'd like to rest.",
+            "correct": false,
+            "feedbackPt": "\"Restart\" é reiniciar, não descansar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I will restart again the job of me.",
+            "correct": false,
+            "feedbackPt": "Ordem traduzida do português; bastaria \"I'll restart it\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Got it. Oh, it's working now!",
+            "correct": true,
+            "feedbackPt": "\"Got it\" mostra que você entendeu.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "See? Easy. How many copies do you need?",
+        "translationPt": "Viu? Fácil. De quantas cópias você precisa?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Just five, for the team.",
+            "correct": true,
+            "feedbackPt": "Curto, claro e com o motivo.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I need it since five.",
+            "correct": false,
+            "feedbackPt": "\"Since\" indica desde quando, não quantidade.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I need five copy.",
+            "correct": false,
+            "feedbackPt": "No plural é \"five copies\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "restart",
+        "toner",
+        "copies",
+        "printer"
+      ],
+      "answer": "printer"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v1",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "We have a ___ again. (papel atolado)",
+      "options": [
+        "toner",
+        "restart",
+        "copies",
+        "paper jam"
+      ],
+      "answer": "paper jam"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "printer",
+        "restart",
+        "paper jam",
+        "tray"
+      ],
+      "answer": "tray"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v4",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Try to ___ it. (reiniciar)",
+      "options": [
+        "paper jam",
+        "toner",
+        "restart",
+        "copies"
+      ],
+      "answer": "restart"
+    }
+  ]
+}

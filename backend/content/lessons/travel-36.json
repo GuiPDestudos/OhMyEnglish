@@ -1,0 +1,259 @@
+{
+  "id": "travel-36",
+  "trackId": "travel",
+  "order": 36,
+  "title": "A wrong charge",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "overcharged",
+      "meaningPt": "cobrado a mais",
+      "emoji": "💸",
+      "imageQuery": "surprised customer looking at a receipt",
+      "example": "I think you overcharged me."
+    },
+    {
+      "id": "v2",
+      "term": "twice",
+      "meaningPt": "duas vezes",
+      "emoji": "✌️",
+      "imageQuery": "two identical receipts side by side",
+      "example": "I was billed twice."
+    },
+    {
+      "id": "v3",
+      "term": "total",
+      "meaningPt": "valor total",
+      "emoji": "🧮",
+      "imageQuery": "bill with the total amount circled",
+      "example": "What's the total?"
+    },
+    {
+      "id": "v4",
+      "term": "mistake",
+      "meaningPt": "engano, erro",
+      "emoji": "⚠️",
+      "imageQuery": "person pointing at an error on paper",
+      "example": "There's a mistake here."
+    },
+    {
+      "id": "v5",
+      "term": "manager",
+      "meaningPt": "gerente",
+      "emoji": "👔",
+      "imageQuery": "store manager in a shirt and tie",
+      "example": "Can I talk to the manager?"
+    },
+    {
+      "id": "v6",
+      "term": "take it off",
+      "meaningPt": "tirar (da conta)",
+      "emoji": "➖",
+      "imageQuery": "waiter crossing out an item on a bill",
+      "example": "Could you take it off?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Kevin",
+    "characterEmoji": "🧑‍🍳",
+    "settingPt": "Você percebe algo errado na conta do restaurante.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Here's your bill. Was everything okay tonight?",
+        "translationPt": "Aqui está a conta. Estava tudo bem hoje?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "No, you are all wrong people.",
+            "correct": false,
+            "feedbackPt": "Ataque pessoal não resolve a conta.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "The food was great, but has an error here.",
+            "correct": false,
+            "feedbackPt": "Use \"there's a mistake\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "The food was great, but I think there's a mistake.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Elogia antes de reclamar, bem educado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh, let me take a look. What's wrong with it?",
+        "translationPt": "Ah, deixa eu ver. O que tem de errado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "You collected two times of the drinks.",
+            "correct": false,
+            "feedbackPt": "Cobrar é \"charge\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "The drinks were twice delicious.",
+            "correct": false,
+            "feedbackPt": "O problema é a cobrança repetida.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "We got charged twice for the drinks.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Got charged\" é \"fomos cobrados\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "You're right, my bad. Do you want me to take it off?",
+        "translationPt": "Verdade, foi mal. Quer que eu tire?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, take off your shirt.",
+            "correct": false,
+            "feedbackPt": "\"Take off\" aqui é tirar o item da conta.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, take off it, please.",
+            "correct": false,
+            "feedbackPt": "Com pronome, ele fica no meio: \"take it off\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, please. No worries, it happens.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Pede a correção sem criar climão.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Done. Your new total is forty-two dollars.",
+        "translationPt": "Pronto. Seu novo total é quarenta e dois dólares.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Great, thanks for arrange that.",
+            "correct": false,
+            "feedbackPt": "Depois de \"for\" use \"-ing\", e consertar é \"fix\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Great, that's my age.",
+            "correct": false,
+            "feedbackPt": "O valor é da conta, não a sua idade.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Great, thanks for fixing that.",
+            "correct": true,
+            "feedbackPt": "Natural! Agradece a correção.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "take it off",
+        "overcharged",
+        "total",
+        "twice"
+      ],
+      "answer": "overcharged"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v3",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Can I talk to the ___? (gerente)",
+      "options": [
+        "mistake",
+        "manager",
+        "take it off",
+        "overcharged"
+      ],
+      "answer": "manager"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mistake",
+        "overcharged",
+        "twice",
+        "take it off"
+      ],
+      "answer": "twice"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "There's a ___ here. (engano, erro)",
+      "options": [
+        "twice",
+        "manager",
+        "total",
+        "mistake"
+      ],
+      "answer": "mistake"
+    }
+  ]
+}

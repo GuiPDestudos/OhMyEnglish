@@ -1,0 +1,259 @@
+{
+  "id": "work-47",
+  "trackId": "work",
+  "order": 47,
+  "title": "Networking event",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "what do you do",
+      "meaningPt": "com o que você trabalha",
+      "emoji": "❓",
+      "imageQuery": "two people meeting at a conference",
+      "example": "So, what do you do?"
+    },
+    {
+      "id": "v2",
+      "term": "business card",
+      "meaningPt": "cartão de visita",
+      "emoji": "🪪",
+      "imageQuery": "business card held in a hand",
+      "example": "Here's my business card."
+    },
+    {
+      "id": "v3",
+      "term": "field",
+      "meaningPt": "área de atuação",
+      "emoji": "🌾",
+      "imageQuery": "wide open wheat field",
+      "example": "What field are you in?"
+    },
+    {
+      "id": "v4",
+      "term": "keep in touch",
+      "meaningPt": "manter contato",
+      "emoji": "📱",
+      "imageQuery": "phone showing a new contact",
+      "example": "Let's keep in touch."
+    },
+    {
+      "id": "v5",
+      "term": "connect",
+      "meaningPt": "adicionar à rede",
+      "emoji": "🔗",
+      "imageQuery": "chain links joined together",
+      "example": "Can we connect online?"
+    },
+    {
+      "id": "v6",
+      "term": "mutual",
+      "meaningPt": "em comum",
+      "emoji": "👫",
+      "imageQuery": "two people with a shared friend between them",
+      "example": "We have a mutual friend."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Vanessa",
+    "characterEmoji": "👩🏽‍💻",
+    "settingPt": "Num evento de profissionais, você fica ao lado da Vanessa na mesa de café.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "These events are a lot, huh? I'm Vanessa. So, what do you do?",
+        "translationPt": "Esses eventos cansam, né? Sou Vanessa. Com o que você trabalha?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I do many things, I do breakfast.",
+            "correct": false,
+            "feedbackPt": "\"What do you do?\" pergunta a profissão.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I work in supply chain. How about you?",
+            "correct": true,
+            "feedbackPt": "Responde e devolve a pergunta.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I work like supply chain.",
+            "correct": false,
+            "feedbackPt": "Para área usa-se \"in\": \"I work in supply chain\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I'm in marketing. Do you know anyone here?",
+        "translationPt": "Sou de marketing. Conhece alguém aqui?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Just one person, actually. We might have a mutual friend.",
+            "correct": true,
+            "feedbackPt": "Puxa um elo em comum.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I know nobody person.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I don't know anyone\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I have a mutual fund.",
+            "correct": false,
+            "feedbackPt": "\"Mutual friend\" é amigo em comum; \"mutual fund\" é fundo de investimento.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ha, small world. Which field is your friend in?",
+        "translationPt": "Que mundo pequeno. Em que área é o seu amigo?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "His field is very greenness.",
+            "correct": false,
+            "feedbackPt": "Não responde a área e inventa uma palavra.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "He is in a field with cows.",
+            "correct": false,
+            "feedbackPt": "\"Field\" aqui é área profissional, não um pasto.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "He's in finance, over at a small bank.",
+            "correct": true,
+            "feedbackPt": "Resposta natural e com um detalhe.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Cool. Here's my business card. Feel free to connect.",
+        "translationPt": "Legal. Aqui está meu cartão. Pode me adicionar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sorry, I don't accept credit cards.",
+            "correct": false,
+            "feedbackPt": "\"Business card\" é cartão de visita, não de crédito.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks! Let's definitely keep in touch.",
+            "correct": true,
+            "feedbackPt": "Fecha com simpatia e intenção de contato.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks, I will stay in the touch of you.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"keep in touch\", sem \"the\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "connect",
+        "keep in touch",
+        "mutual",
+        "business card"
+      ],
+      "answer": "connect"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v3",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "We have a ___ friend. (em comum)",
+      "options": [
+        "field",
+        "keep in touch",
+        "mutual",
+        "business card"
+      ],
+      "answer": "mutual"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "business card",
+        "field",
+        "keep in touch",
+        "what do you do"
+      ],
+      "answer": "what do you do"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v2",
+        "v6"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "What ___ are you in? (área de atuação)",
+      "options": [
+        "business card",
+        "what do you do",
+        "field",
+        "mutual"
+      ],
+      "answer": "field"
+    }
+  ]
+}

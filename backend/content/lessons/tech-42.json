@@ -1,0 +1,259 @@
+{
+  "id": "tech-42",
+  "trackId": "tech",
+  "order": 42,
+  "title": "Polishing your resume",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "resume",
+      "meaningPt": "currículo",
+      "emoji": "📄",
+      "imageQuery": "printed curriculum on a desk",
+      "example": "Can you look at my resume?"
+    },
+    {
+      "id": "v2",
+      "term": "bullet point",
+      "meaningPt": "item de lista",
+      "emoji": "•️",
+      "imageQuery": "dots in a written list",
+      "example": "Start each bullet point with a verb."
+    },
+    {
+      "id": "v3",
+      "term": "achievement",
+      "meaningPt": "conquista",
+      "emoji": "🏆",
+      "imageQuery": "golden trophy cup",
+      "example": "Show your biggest achievement first."
+    },
+    {
+      "id": "v4",
+      "term": "highlight",
+      "meaningPt": "destacar",
+      "emoji": "🖍️",
+      "imageQuery": "yellow highlighter on text",
+      "example": "You should highlight your results."
+    },
+    {
+      "id": "v5",
+      "term": "tailor",
+      "meaningPt": "adaptar sob medida",
+      "emoji": "🧵",
+      "imageQuery": "tailor measuring a suit",
+      "example": "Tailor it to each job."
+    },
+    {
+      "id": "v6",
+      "term": "skip",
+      "meaningPt": "pular, deixar de fora",
+      "emoji": "⏭️",
+      "imageQuery": "child skipping down a path",
+      "example": "You can skip the hobbies."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Peter",
+    "characterEmoji": "👨🏻‍🦰",
+    "settingPt": "O Peter, um amigo que já recrutou, olha seu currículo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Okay, I read your resume. Want honest feedback?",
+        "translationPt": "Certo, li seu currículo. Quer um retorno sincero?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "No, please say that it's perfect.",
+            "correct": false,
+            "feedbackPt": "Pedir só elogio não ajuda a melhorar.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Please. Don't hold back.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Don't hold back\" pede franqueza.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Please, don't be hold back.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"don't hold back\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "The first bullet point for your old job just says \"worked with code\". What did you actually achieve?",
+        "translationPt": "O primeiro item do seu antigo emprego só diz \"trabalhei com código\". O que você conseguiu de fato?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I worked with more code.",
+            "correct": false,
+            "feedbackPt": "Continua vago e não mostra resultado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I cut the page load time in half.",
+            "correct": true,
+            "feedbackPt": "Isso! Resultado com número vale mais.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I achieved to work there every day.",
+            "correct": false,
+            "feedbackPt": "\"Achieve to\" não existe, e ir ao trabalho não é conquista.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "That's huge! Why isn't it on there?",
+        "translationPt": "Isso é enorme! Por que não está aí?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I guess I didn't think it mattered. I'll add it.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Explica e age.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I didn't think it was matter.",
+            "correct": false,
+            "feedbackPt": "\"Matter\" é verbo: \"it mattered\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Because the paper is small.",
+            "correct": false,
+            "feedbackPt": "Um resultado importante merece espaço.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Also, two pages is long. What can you cut?",
+        "translationPt": "Além disso, duas páginas é muito. O que dá para cortar?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I can cut the paper with scissors.",
+            "correct": false,
+            "feedbackPt": "Ele fala de tirar informações, não de recortar.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I can to skip some things.",
+            "correct": false,
+            "feedbackPt": "Depois de \"can\" não vai \"to\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I can skip the old courses and the high school part.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Corta o que menos pesa.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "bullet point",
+        "achievement",
+        "skip",
+        "highlight"
+      ],
+      "answer": "achievement"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v2",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Can you look at my ___? (currículo)",
+      "options": [
+        "resume",
+        "bullet point",
+        "skip",
+        "achievement"
+      ],
+      "answer": "resume"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "achievement",
+        "bullet point",
+        "highlight",
+        "skip"
+      ],
+      "answer": "highlight"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "___ it to each job. (adaptar sob medida)",
+      "options": [
+        "skip",
+        "achievement",
+        "tailor",
+        "resume"
+      ],
+      "answer": "tailor"
+    }
+  ]
+}

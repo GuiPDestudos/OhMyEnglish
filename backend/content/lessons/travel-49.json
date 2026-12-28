@@ -1,0 +1,164 @@
+{
+  "id": "travel-49",
+  "trackId": "travel",
+  "order": 49,
+  "title": "Talk: Meeting travelers",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "traveler",
+      "meaningPt": "viajante",
+      "emoji": "🧳",
+      "imageQuery": "solo traveler looking at a city",
+      "example": "She's a solo traveler."
+    },
+    {
+      "id": "v2",
+      "term": "roommate",
+      "meaningPt": "colega de quarto",
+      "emoji": "🛏️",
+      "imageQuery": "two people sharing a dorm room",
+      "example": "My roommate is from Canada."
+    },
+    {
+      "id": "v3",
+      "term": "itinerary",
+      "meaningPt": "roteiro",
+      "emoji": "🗒️",
+      "imageQuery": "handwritten travel itinerary on a notebook",
+      "example": "What's your itinerary?"
+    },
+    {
+      "id": "v4",
+      "term": "by myself",
+      "meaningPt": "sozinho",
+      "emoji": "🚶",
+      "imageQuery": "person walking alone along a beach",
+      "example": "I'm traveling by myself."
+    },
+    {
+      "id": "v5",
+      "term": "recommend",
+      "meaningPt": "recomendar",
+      "emoji": "👍",
+      "imageQuery": "friend giving a thumbs up while pointing at a map",
+      "example": "What places do you recommend?"
+    },
+    {
+      "id": "v6",
+      "term": "come along",
+      "meaningPt": "vir junto",
+      "emoji": "👋",
+      "imageQuery": "friend waving someone to follow",
+      "example": "You can come along if you like."
+    }
+  ],
+  "conversation": {
+    "characterName": "Kai",
+    "characterEmoji": "🧑‍🦲",
+    "settingPt": "Seu novo colega de quarto no albergue quer te conhecer.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey! I'm your new roommate. Where are you from?",
+        "translationPt": "E aí! Sou seu novo colega de quarto. De onde você é?",
+        "goalPt": "Diga que é do Brasil.",
+        "hint": "I'm from...",
+        "answers": [
+          "I'm from Brazil",
+          "From Brazil",
+          "I come from Brazil",
+          "Brazil. How about you",
+          "Brazil",
+          "I'm from Brazil. How about you",
+          "I'm Brazilian"
+        ],
+        "feedbackPt": "Devolver a pergunta com \"How about you?\" mantém a conversa."
+      },
+      {
+        "id": "t2",
+        "text": "Cool! Are you traveling with friends?",
+        "translationPt": "Legal! Está viajando com amigos?",
+        "goalPt": "Diga que não, está viajando sozinho.",
+        "hint": "No, I'm traveling...",
+        "answers": [
+          "No, I'm traveling by myself",
+          "I'm traveling by myself",
+          "No, I'm traveling alone",
+          "I'm traveling alone",
+          "No, just me",
+          "Just me",
+          "No, I came by myself",
+          "I came by myself",
+          "No, I'm here on my own",
+          "I'm here on my own",
+          "No, I'm traveling solo",
+          "I'm traveling solo"
+        ],
+        "feedbackPt": "\"By myself\" e \"on my own\" significam sozinho."
+      },
+      {
+        "id": "t3",
+        "text": "Nice. What's been on your itinerary so far?",
+        "translationPt": "Boa. O que já rolou no seu roteiro até agora?",
+        "goalPt": "Diga que visitou o museu e foi à praia.",
+        "hint": "I've been to...",
+        "answers": [
+          "I've been to the museum and the beach",
+          "I visited the museum and went to the beach",
+          "I went to the museum and the beach",
+          "I've visited the museum and gone to the beach",
+          "The museum and the beach"
+        ],
+        "feedbackPt": "\"I've been to\" conta lugares que você já visitou."
+      },
+      {
+        "id": "t4",
+        "text": "Sweet. I'm going hiking tomorrow. Wanna come along?",
+        "translationPt": "Show. Vou fazer trilha amanhã. Quer vir junto?",
+        "goalPt": "Aceite com entusiasmo, dizendo que adoraria.",
+        "hint": "I'd love...",
+        "answers": [
+          "Yes, I'd love to",
+          "I'd love to",
+          "Yeah, I'd love to come along",
+          "Yeah, I'd love to come",
+          "I'd love to come along",
+          "I'd love to come",
+          "Yeah, I would love to",
+          "I would love to",
+          "I'd love that",
+          "Yeah, that sounds great",
+          "Yeah, that sounds awesome",
+          "That sounds great",
+          "That sounds awesome",
+          "Sure, count me in",
+          "Count me in"
+        ],
+        "feedbackPt": "\"I'm in\" e \"Count me in\" são jeitos informais de topar."
+      },
+      {
+        "id": "t5",
+        "text": "Awesome. We leave early, like six thirty. Is that cool?",
+        "translationPt": "Demais. Saímos cedo, umas seis e meia. Tudo bem?",
+        "goalPt": "Diga que sim e pergunte o que você deve levar.",
+        "hint": "Sure, what should...",
+        "answers": [
+          "Sure. What should I bring",
+          "What should I bring",
+          "Yeah, that's cool. What should I bring",
+          "Yes. What should I bring",
+          "Sure. What do I need to bring",
+          "What do I need to bring",
+          "Sure. What do I need to take",
+          "What do I need to take",
+          "No problem. What should I bring"
+        ],
+        "feedbackPt": "\"What should I bring?\" é a pergunta certa antes de um passeio."
+      }
+    ]
+  }
+}

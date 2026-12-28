@@ -1,0 +1,259 @@
+{
+  "id": "work-37",
+  "trackId": "work",
+  "order": 37,
+  "title": "Pitching a proposal",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "pitch",
+      "meaningPt": "apresentar para vender a ideia",
+      "emoji": "🎤",
+      "imageQuery": "speaker with a microphone on stage",
+      "example": "I have five minutes to pitch this."
+    },
+    {
+      "id": "v2",
+      "term": "upfront",
+      "meaningPt": "adiantado, de início",
+      "emoji": "💰",
+      "imageQuery": "bag of money",
+      "example": "There's no upfront cost."
+    },
+    {
+      "id": "v3",
+      "term": "roll out",
+      "meaningPt": "implantar aos poucos",
+      "emoji": "🧻",
+      "imageQuery": "roll of paper being unrolled",
+      "example": "We'd roll out in stages."
+    },
+    {
+      "id": "v4",
+      "term": "trial run",
+      "meaningPt": "teste experimental",
+      "emoji": "🧪",
+      "imageQuery": "test tube in a lab",
+      "example": "Let's do a trial run first."
+    },
+    {
+      "id": "v5",
+      "term": "sign off",
+      "meaningPt": "dar o aval final",
+      "emoji": "🖊️",
+      "imageQuery": "pen signing a document",
+      "example": "My boss has to sign off."
+    },
+    {
+      "id": "v6",
+      "term": "win-win",
+      "meaningPt": "bom para os dois lados",
+      "emoji": "🏆",
+      "imageQuery": "gold trophy",
+      "example": "It's a win-win."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mr. Coleman",
+    "characterEmoji": "👨🏿‍💼",
+    "settingPt": "Você apresenta a sua proposta a um diretor com pouco tempo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I've only got five minutes. What are you pitching?",
+        "translationPt": "Só tenho cinco minutos. O que você está propondo?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Well, let me tell you about my childhood.",
+            "correct": false,
+            "feedbackPt": "Com cinco minutos, fugir do assunto é fatal.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "A tool that cuts your paperwork in half.",
+            "correct": true,
+            "feedbackPt": "Vai direto ao benefício, que é o que importa.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm pitching a baseball to you.",
+            "correct": false,
+            "feedbackPt": "\"Pitch\" aqui é apresentar uma proposta.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sounds expensive. How much do we pay upfront?",
+        "translationPt": "Parece caro. Quanto pagamos adiantado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "You pay in front of the building.",
+            "correct": false,
+            "feedbackPt": "\"Upfront\" é adiantado, não em frente a um lugar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Nothing upfront. You start with a free trial run.",
+            "correct": true,
+            "feedbackPt": "Derruba a objeção e oferece teste.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Nothing in advance of the front.",
+            "correct": false,
+            "feedbackPt": "Junção confusa; diga \"Nothing upfront\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "And if the trial goes well?",
+        "translationPt": "E se o teste der certo?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Then we roll on the floor.",
+            "correct": false,
+            "feedbackPt": "\"Roll out\" é implantar, não rolar no chão.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Then we will to implant all.",
+            "correct": false,
+            "feedbackPt": "Sem \"to\" após \"will\", e \"implant\" soa médico.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Then we roll out to one team at a time.",
+            "correct": true,
+            "feedbackPt": "Mostra um plano gradual e seguro.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "All right. I like it, but I'm not the only one who decides.",
+        "translationPt": "Certo. Gostei, mas não sou o único que decide.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "No, you decide now, please.",
+            "correct": false,
+            "feedbackPt": "Pressionar quem não decide sozinho não adianta.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure. Who else needs to sign off?",
+            "correct": true,
+            "feedbackPt": "Pergunta chave para avançar a venda.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure. Who else needs to sing?",
+            "correct": false,
+            "feedbackPt": "Aval é \"sign off\", não cantar.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "roll out",
+        "sign off",
+        "pitch",
+        "upfront"
+      ],
+      "answer": "upfront"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v3",
+        "v2"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "We'd ___ in stages. (implantar aos poucos)",
+      "options": [
+        "roll out",
+        "trial run",
+        "win-win",
+        "sign off"
+      ],
+      "answer": "roll out"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "roll out",
+        "win-win",
+        "sign off",
+        "trial run"
+      ],
+      "answer": "sign off"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v6",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "It's a ___. (bom para os dois lados)",
+      "options": [
+        "pitch",
+        "trial run",
+        "win-win",
+        "sign off"
+      ],
+      "answer": "win-win"
+    }
+  ]
+}

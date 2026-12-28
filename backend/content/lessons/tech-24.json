@@ -1,0 +1,259 @@
+{
+  "id": "tech-24",
+  "trackId": "tech",
+  "order": 24,
+  "title": "The on-call night",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "on-call",
+      "meaningPt": "de plantão",
+      "emoji": "📟",
+      "imageQuery": "old pager device on a belt",
+      "example": "I'm on-call this week."
+    },
+    {
+      "id": "v2",
+      "term": "page",
+      "meaningPt": "acionar o plantonista",
+      "emoji": "📳",
+      "imageQuery": "phone vibrating on a nightstand",
+      "example": "The system will page you at night."
+    },
+    {
+      "id": "v3",
+      "term": "wake up",
+      "meaningPt": "acordar",
+      "emoji": "😴",
+      "imageQuery": "person waking up in bed",
+      "example": "I never wake up before seven."
+    },
+    {
+      "id": "v4",
+      "term": "escalate",
+      "meaningPt": "passar para alguém mais sênior",
+      "emoji": "🧗",
+      "imageQuery": "climber going up a wall",
+      "example": "If you can't fix it, escalate."
+    },
+    {
+      "id": "v5",
+      "term": "runbook",
+      "meaningPt": "guia do que fazer em cada alerta",
+      "emoji": "📕",
+      "imageQuery": "red manual on a desk",
+      "example": "Follow the runbook first."
+    },
+    {
+      "id": "v6",
+      "term": "shift",
+      "meaningPt": "turno",
+      "emoji": "🌙",
+      "imageQuery": "crescent moon in a night sky",
+      "example": "My shift ends at nine."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mateo",
+    "characterEmoji": "🧔🏽",
+    "settingPt": "O Mateo vai passar o plantão para você.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You're on-call from tonight. Nervous?",
+        "translationPt": "Você está de plantão a partir de hoje à noite. Nervoso?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "A bit. What happens if something fails at night?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Admitir e perguntar é o melhor caminho.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I'm not calling anyone.",
+            "correct": false,
+            "feedbackPt": "\"On-call\" é estar de plantão, não fazer ligações.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "A bit. What happen if something fail?",
+            "correct": false,
+            "feedbackPt": "Faltam os s: \"what happens if something fails\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Your phone will page you. It's pretty loud.",
+        "translationPt": "Seu celular vai acionar você. É bem alto.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'll turn my phone off then.",
+            "correct": false,
+            "feedbackPt": "Desligar o celular impede o plantão.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Good, because I don't agree easily.",
+            "correct": false,
+            "feedbackPt": "\"Acordar\" é \"wake up\", não \"agree\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Good, because I don't wake up easily.",
+            "correct": true,
+            "feedbackPt": "Simpático e informativo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ha! When it rings, what's your first step?",
+        "translationPt": "Rá! Quando tocar, qual é o primeiro passo?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I open the runbook of the alert yesterday.",
+            "correct": false,
+            "feedbackPt": "A frase mistura presente com \"yesterday\" sem sentido.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I open the runbook for that alert.",
+            "correct": true,
+            "feedbackPt": "Isso! O guia existe justamente para isso.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "My first step is with the left foot.",
+            "correct": false,
+            "feedbackPt": "\"Step\" aqui é a primeira ação.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Exactly. And if the runbook doesn't help?",
+        "translationPt": "Exatamente. E se o guia não ajudar?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Then I'll escalate to the backup person.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Pedir reforço faz parte do plantão.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Then I'll scale the wall.",
+            "correct": false,
+            "feedbackPt": "\"Escalate\" é passar o problema adiante, não subir parede.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Then I go back to sleep and pray.",
+            "correct": false,
+            "feedbackPt": "Ignorar um alerta real não é uma opção.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "escalate",
+        "runbook",
+        "shift",
+        "wake up"
+      ],
+      "answer": "escalate"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v3",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I never ___ before seven. (acordar)",
+      "options": [
+        "shift",
+        "wake up",
+        "on-call",
+        "page"
+      ],
+      "answer": "wake up"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "page",
+        "on-call",
+        "wake up",
+        "escalate"
+      ],
+      "answer": "page"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v2",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I'm ___ this week. (de plantão)",
+      "options": [
+        "wake up",
+        "shift",
+        "on-call",
+        "escalate"
+      ],
+      "answer": "on-call"
+    }
+  ]
+}

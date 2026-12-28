@@ -1,0 +1,259 @@
+{
+  "id": "basics-07",
+  "trackId": "basics",
+  "order": 7,
+  "title": "Wanna come over?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "come over",
+      "meaningPt": "aparecer em casa",
+      "emoji": "🚪",
+      "imageQuery": "friend arriving at front door",
+      "example": "You should come over this weekend."
+    },
+    {
+      "id": "v2",
+      "term": "I'm down",
+      "meaningPt": "tô dentro",
+      "emoji": "🙌",
+      "imageQuery": "excited friends raising hands",
+      "example": "Pizza tonight? I'm down!"
+    },
+    {
+      "id": "v3",
+      "term": "can't make it",
+      "meaningPt": "não vou conseguir ir",
+      "emoji": "🙅",
+      "imageQuery": "person declining politely",
+      "example": "I can't make it on Thursday."
+    },
+    {
+      "id": "v4",
+      "term": "rain check",
+      "meaningPt": "fica pra próxima",
+      "emoji": "☔",
+      "imageQuery": "person waving under an umbrella",
+      "example": "Can I take a rain check?"
+    },
+    {
+      "id": "v5",
+      "term": "bring",
+      "meaningPt": "levar / trazer",
+      "emoji": "🛍️",
+      "imageQuery": "guest arriving with a bag",
+      "example": "Should I bring anything?"
+    },
+    {
+      "id": "v6",
+      "term": "what time",
+      "meaningPt": "que horas",
+      "emoji": "🕗",
+      "imageQuery": "person checking wristwatch",
+      "example": "What time does the party start?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Priya",
+    "characterEmoji": "👩🏽",
+    "settingPt": "A Priya te convida para um jantar na casa dela.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "We're making tacos Saturday. Wanna come over?",
+        "translationPt": "Vamos fazer tacos sábado. Quer vir aqui?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm down! What time?",
+            "correct": true,
+            "feedbackPt": "Isso! \"I'm down\" aceita o convite com empolgação.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I accept your invitation with pleasure.",
+            "correct": false,
+            "feedbackPt": "Parece resposta de convite de casamento.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I want come.",
+            "correct": false,
+            "feedbackPt": "Falta o \"to\": \"I want to come\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Around seven. Does that work?",
+        "translationPt": "Lá pelas sete. Pode ser?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Seven is work.",
+            "correct": false,
+            "feedbackPt": "Isso diz que sete é trabalho; o certo é \"seven works\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Seven works for me.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Works for me\" confirma o horário.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I work seven days.",
+            "correct": false,
+            "feedbackPt": "Ela perguntou se o horário serve, não sua escala.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Awesome. Your roommate can tag along too.",
+        "translationPt": "Show. Seu colega de casa pode vir junto.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Thanks, but she can't to make it.",
+            "correct": false,
+            "feedbackPt": "Depois de \"can't\" não vai \"to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Thanks, but she doesn't can go.",
+            "correct": false,
+            "feedbackPt": "\"Can\" não usa \"doesn't\": é \"she can't\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Thanks, but she can't make it.",
+            "correct": true,
+            "feedbackPt": "Boa! Recusa gentil e clara.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "No worries. See you Saturday, then!",
+        "translationPt": "Sem problema. Te vejo sábado então!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Cool. Should I take you something from there?",
+            "correct": false,
+            "feedbackPt": "Confuso: para levar algo à festa, use \"bring\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Cool, I can't make it.",
+            "correct": false,
+            "feedbackPt": "Você já confirmou; agora isso contradiz tudo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Cool. Should I bring anything?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Perguntar se leva algo é muito comum e gentil.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "come over",
+        "bring",
+        "I'm down",
+        "what time"
+      ],
+      "answer": "I'm down"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v1"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Can I take a ___? (fica pra próxima)",
+      "options": [
+        "come over",
+        "bring",
+        "I'm down",
+        "rain check"
+      ],
+      "answer": "rain check"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "come over",
+        "can't make it",
+        "rain check",
+        "what time"
+      ],
+      "answer": "come over"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v1",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I ___ on Thursday. (não vou conseguir ir)",
+      "options": [
+        "I'm down",
+        "can't make it",
+        "come over",
+        "bring"
+      ],
+      "answer": "can't make it"
+    }
+  ]
+}

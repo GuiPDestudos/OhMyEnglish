@@ -1,0 +1,259 @@
+{
+  "id": "study-32",
+  "trackId": "study",
+  "order": 32,
+  "title": "Finding sources",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "source",
+      "meaningPt": "fonte (de pesquisa)",
+      "emoji": "⛲",
+      "imageQuery": "stone fountain with flowing water",
+      "example": "You need at least one more source."
+    },
+    {
+      "id": "v2",
+      "term": "database",
+      "meaningPt": "base de dados",
+      "emoji": "🗄️",
+      "imageQuery": "rows of servers storing information",
+      "example": "Search the library database."
+    },
+    {
+      "id": "v3",
+      "term": "article",
+      "meaningPt": "artigo",
+      "emoji": "📰",
+      "imageQuery": "magazine article open on a table",
+      "example": "I read an article about it."
+    },
+    {
+      "id": "v4",
+      "term": "reliable",
+      "meaningPt": "confiável",
+      "emoji": "🛡️",
+      "imageQuery": "shield with a check mark",
+      "example": "Is that website reliable?"
+    },
+    {
+      "id": "v5",
+      "term": "peer-reviewed",
+      "meaningPt": "revisado por especialistas",
+      "emoji": "🧑‍⚖️",
+      "imageQuery": "panel of experts examining a paper",
+      "example": "Use a peer-reviewed journal."
+    },
+    {
+      "id": "v6",
+      "term": "look up",
+      "meaningPt": "pesquisar, procurar",
+      "emoji": "🔎",
+      "imageQuery": "person searching for information on a laptop",
+      "example": "Let me look up the author."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mrs. Reyes",
+    "characterEmoji": "👩🏽‍💼",
+    "settingPt": "A bibliotecária te ajuda a achar boas fontes.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! What can I help you with?",
+        "translationPt": "Oi! Em que posso ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I need a reliable font about sleep.",
+            "correct": false,
+            "feedbackPt": "\"Font\" é tipo de letra; fonte de pesquisa é \"source\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I need help with me to sleep.",
+            "correct": false,
+            "feedbackPt": "Frase errada, e você quer material sobre o sono, não dormir.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I need a reliable source about sleep.",
+            "correct": true,
+            "feedbackPt": "Diz o que precisa e o assunto. Ótimo.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Did you just search on the internet?",
+        "translationPt": "Você só pesquisou na internet?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No, I surfed in the ocean.",
+            "correct": false,
+            "feedbackPt": "Ela fala de pesquisa on-line.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yeah, but I only found random blogs.",
+            "correct": true,
+            "feedbackPt": "\"Random\" é \"qualquer um\". Bem usado.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, but I only founded random blogs.",
+            "correct": false,
+            "feedbackPt": "\"Founded\" é fundar; o passado de \"find\" é \"found\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Try our database. Look for a peer-reviewed article.",
+        "translationPt": "Tente nossa base de dados. Procure um artigo revisado por especialistas.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "How can I tell if it's peer-reviewed?",
+            "correct": true,
+            "feedbackPt": "\"How can I tell\" é \"como sei\". Excelente.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "How can I say if it's peer-reviewed?",
+            "correct": false,
+            "feedbackPt": "Para \"saber distinguir\" se usa \"tell\", não \"say\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "My peers never review my clothes.",
+            "correct": false,
+            "feedbackPt": "Ela fala de um tipo de artigo científico.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "There's a filter. Just check that box before you search.",
+        "translationPt": "Tem um filtro. É só marcar a caixinha antes de buscar.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Oh, that's super handy. Thanks!",
+            "correct": true,
+            "feedbackPt": "\"Handy\" é \"prático, útil\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Oh, that's super of hand. Thanks!",
+            "correct": false,
+            "feedbackPt": "O adjetivo é \"handy\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'll bring a cardboard box.",
+            "correct": false,
+            "feedbackPt": "\"Check that box\" é marcar a opção na tela.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "database",
+        "source",
+        "reliable",
+        "article"
+      ],
+      "answer": "source"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v5",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I read an ___ about it. (artigo)",
+      "options": [
+        "database",
+        "article",
+        "reliable",
+        "look up"
+      ],
+      "answer": "article"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "database",
+        "article",
+        "look up",
+        "source"
+      ],
+      "answer": "look up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v6",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Is that website ___? (confiável)",
+      "options": [
+        "article",
+        "reliable",
+        "database",
+        "look up"
+      ],
+      "answer": "reliable"
+    }
+  ]
+}

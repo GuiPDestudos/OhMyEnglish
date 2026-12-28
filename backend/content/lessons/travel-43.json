@@ -1,0 +1,259 @@
+{
+  "id": "travel-43",
+  "trackId": "travel",
+  "order": 43,
+  "title": "Live show night",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "opening act",
+      "meaningPt": "banda de abertura",
+      "emoji": "🎸",
+      "imageQuery": "small band playing before a concert",
+      "example": "The opening act was great."
+    },
+    {
+      "id": "v2",
+      "term": "sold-out show",
+      "meaningPt": "show lotado",
+      "emoji": "🎫",
+      "imageQuery": "packed concert venue with a crowd",
+      "example": "It's a sold-out show."
+    },
+    {
+      "id": "v3",
+      "term": "front row",
+      "meaningPt": "primeira fila",
+      "emoji": "🔝",
+      "imageQuery": "fans standing at the front of a stage",
+      "example": "We're in the front row."
+    },
+    {
+      "id": "v4",
+      "term": "encore",
+      "meaningPt": "bis",
+      "emoji": "🔁",
+      "imageQuery": "band returning to the stage with lights",
+      "example": "They played an encore."
+    },
+    {
+      "id": "v5",
+      "term": "singer",
+      "meaningPt": "cantor, cantora",
+      "emoji": "🎤",
+      "imageQuery": "singer holding a microphone on stage",
+      "example": "The singer is amazing."
+    },
+    {
+      "id": "v6",
+      "term": "ear plugs",
+      "meaningPt": "protetores de ouvido",
+      "emoji": "👂",
+      "imageQuery": "small foam ear plugs in a hand",
+      "example": "Do you have ear plugs?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Zoe",
+    "characterEmoji": "🧑‍🎤",
+    "settingPt": "Na fila de um show, uma fã puxa conversa.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Are you as hyped as I am? This is a sold-out show!",
+        "translationPt": "Você está tão empolgado quanto eu? O show lotou!",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "So hyped! I've been waiting for this for months.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Hyped\" é \"na expectativa\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "So hyped! I'm waiting this since months.",
+            "correct": false,
+            "feedbackPt": "Use \"I've been waiting for this for months\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "No, I sold everything.",
+            "correct": false,
+            "feedbackPt": "\"Sold-out\" quer dizer que os ingressos acabaram.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Same here. Did you catch the opening act last time?",
+        "translationPt": "Eu também. Você viu a banda de abertura da outra vez?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Nah, this is my first time seeing them.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Nah\" é o \"não\" bem informal.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I caught a cold, not an act.",
+            "correct": false,
+            "feedbackPt": "\"Catch\" aqui é conseguir assistir.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Nah, is my first time to see them.",
+            "correct": false,
+            "feedbackPt": "Diga \"this is my first time seeing them\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Oh, you're in for a treat. The singer always comes out into the crowd.",
+        "translationPt": "Ah, você vai adorar. O cantor sempre desce para o meio do público.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No way! We've got to get closer to the stage.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"We've got to\" é \"temos que\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No way! We have that get more close.",
+            "correct": false,
+            "feedbackPt": "É \"got to\" e \"closer\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Thanks, but I'm not hungry for treats.",
+            "correct": false,
+            "feedbackPt": "\"In for a treat\" é \"vai curtir muito\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Let's squeeze in. And don't leave early, they always do an encore.",
+        "translationPt": "Vamos nos enfiar. E não saia cedo, eles sempre dão bis.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay, I'll leave now.",
+            "correct": false,
+            "feedbackPt": "Ela acabou de pedir para não sair cedo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'm not going anywhere!",
+            "correct": true,
+            "feedbackPt": "Natural! Frase animada de quem vai até o fim.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I will not go to nowhere!",
+            "correct": false,
+            "feedbackPt": "Dupla negativa: \"I'm not going anywhere\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "opening act",
+        "singer",
+        "ear plugs",
+        "sold-out show"
+      ],
+      "answer": "singer"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v1",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "They played an ___. (bis)",
+      "options": [
+        "singer",
+        "front row",
+        "encore",
+        "ear plugs"
+      ],
+      "answer": "encore"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "ear plugs",
+        "opening act",
+        "sold-out show",
+        "encore"
+      ],
+      "answer": "sold-out show"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v4",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "We're in the ___. (primeira fila)",
+      "options": [
+        "ear plugs",
+        "sold-out show",
+        "encore",
+        "front row"
+      ],
+      "answer": "front row"
+    }
+  ]
+}

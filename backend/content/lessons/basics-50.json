@@ -1,0 +1,189 @@
+{
+  "id": "basics-50",
+  "trackId": "basics",
+  "order": 50,
+  "title": "Talk: What's your take?",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "opinion",
+      "meaningPt": "opinião",
+      "emoji": "💭",
+      "imageQuery": "person sharing thoughts in a group",
+      "example": "In my opinion, that's true."
+    },
+    {
+      "id": "v2",
+      "term": "addicted",
+      "meaningPt": "viciado",
+      "emoji": "🧲",
+      "imageQuery": "person glued to phone screen",
+      "example": "I'm kind of addicted to it."
+    },
+    {
+      "id": "v3",
+      "term": "agree",
+      "meaningPt": "concordar",
+      "emoji": "🤝",
+      "imageQuery": "two people shaking hands after talk",
+      "example": "I totally agree with you."
+    },
+    {
+      "id": "v4",
+      "term": "useful",
+      "meaningPt": "útil",
+      "emoji": "🛠️",
+      "imageQuery": "toolbox with organized tools",
+      "example": "Maps are really useful."
+    },
+    {
+      "id": "v5",
+      "term": "waste of time",
+      "meaningPt": "perda de tempo",
+      "emoji": "⏱️",
+      "imageQuery": "person bored staring at clock",
+      "example": "That meeting was a waste of time."
+    },
+    {
+      "id": "v6",
+      "term": "balance",
+      "meaningPt": "equilíbrio",
+      "emoji": "⚖️",
+      "imageQuery": "stacked balanced stones",
+      "example": "It's all about balance."
+    }
+  ],
+  "conversation": {
+    "characterName": "Sienna",
+    "characterEmoji": "👩🏼‍💼",
+    "settingPt": "Num grupo de conversa, a Sienna quer a sua opinião.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Do you think people use their phones too much?",
+        "translationPt": "Você acha que as pessoas usam demais o celular?",
+        "goalPt": "Diga que sim, que você acha que usam.",
+        "hint": "Yeah, I think...",
+        "answers": [
+          "Yeah, I think so",
+          "Yeah, I think they do",
+          "I think so",
+          "I think they do",
+          "Yes, definitely",
+          "Yes, totally",
+          "Yes, I do",
+          "Definitely",
+          "Totally",
+          "I do",
+          "Yes, I think people use their phones too much",
+          "I think people use their phones too much",
+          "Yeah, they definitely do",
+          "They definitely do"
+        ],
+        "feedbackPt": "\"I think so\" é \"acho que sim\"."
+      },
+      {
+        "id": "t2",
+        "text": "Are you one of those people?",
+        "translationPt": "Você é uma dessas pessoas?",
+        "goalPt": "Admita que é um pouco viciado.",
+        "hint": "I'm kind of...",
+        "answers": [
+          "Yeah, I'm kind of addicted",
+          "Yeah, I'm sort of addicted",
+          "Yeah, I'm a little addicted",
+          "Yeah, I'm a bit addicted",
+          "I'm kind of addicted",
+          "I'm sort of addicted",
+          "I'm a little addicted",
+          "I'm a bit addicted",
+          "Yes, I am. I'm kind of addicted",
+          "Yes, I am. I'm a little addicted",
+          "Yes, I am. I'm a bit addicted",
+          "I am. I'm kind of addicted",
+          "I am. I'm a little addicted",
+          "I am. I'm a bit addicted",
+          "Honestly, I'm a little addicted to it",
+          "Honestly, I'm a little addicted",
+          "Honestly, I'm kind of addicted to it",
+          "Honestly, I'm kind of addicted",
+          "I'm a little addicted to it",
+          "I'm kind of addicted to it"
+        ],
+        "feedbackPt": "\"Kind of\" suaviza a confissão."
+      },
+      {
+        "id": "t3",
+        "text": "Some say social media is a waste of time.",
+        "translationPt": "Há quem diga que rede social é perda de tempo.",
+        "goalPt": "Discorde: diga que às vezes pode ser útil.",
+        "hint": "I disagree. It can...",
+        "answers": [
+          "I disagree. It can be useful sometimes",
+          "It can be useful sometimes",
+          "I disagree. Sometimes it can be really useful",
+          "I disagree. Sometimes it can be useful",
+          "Sometimes it can be really useful",
+          "Sometimes it can be useful",
+          "I don't agree. It can be useful sometimes",
+          "I'm not so sure. It can be useful sometimes"
+        ],
+        "feedbackPt": "Discordar e justificar é o jeito educado."
+      },
+      {
+        "id": "t4",
+        "text": "Fair. So what's the solution, in your opinion?",
+        "translationPt": "Justo. Qual é a solução, na sua opinião?",
+        "goalPt": "Diga que, na sua opinião, o importante é o equilíbrio.",
+        "hint": "I think it's all about...",
+        "answers": [
+          "In my opinion, it's all about balance",
+          "It's all about balance",
+          "I think it's all about balance",
+          "I think it's about balance",
+          "In my opinion, the key is balance",
+          "The key is balance",
+          "I think the key is balance"
+        ],
+        "feedbackPt": "\"It's all about...\" resume a ideia principal."
+      },
+      {
+        "id": "t5",
+        "text": "I love that. Would you try a day with no phone?",
+        "translationPt": "Adorei. Você tentaria um dia sem celular?",
+        "goalPt": "Diga que sim, que tentaria, mas que seria difícil.",
+        "hint": "Sure, but it'd be...",
+        "answers": [
+          "Sure, I would, but it would be really hard",
+          "Sure, I would, but it would be hard",
+          "I would, but it would be really hard",
+          "I would, but it would be hard",
+          "Yeah, I'd try it, but it'd be really hard",
+          "Yeah, I'd try it, but it'd be pretty hard",
+          "I'd try it, but it'd be really hard",
+          "I'd try it, but it'd be pretty hard",
+          "Sure, but it would be really hard",
+          "Sure, but it would be hard",
+          "But it would be really hard",
+          "But it would be hard",
+          "Yes, I would, but it'd be pretty hard",
+          "Yes, I would, but it'd be pretty difficult",
+          "Yes, I would, but it'd be pretty tough",
+          "Yes, I would, but it'd be really hard",
+          "Yes, I would, but it'd be really difficult",
+          "Yes, I would, but it'd be really tough",
+          "I would, but it'd be pretty hard",
+          "I would, but it'd be pretty difficult",
+          "I would, but it'd be pretty tough",
+          "I would, but it'd be really hard",
+          "I would, but it'd be really difficult",
+          "I would, but it'd be really tough"
+        ],
+        "feedbackPt": "\"It'd\" é a forma falada de \"it would\"."
+      }
+    ]
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "id": "work-21",
+  "trackId": "work",
+  "order": 21,
+  "title": "Tight deadline",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "deadline",
+      "meaningPt": "prazo final",
+      "emoji": "⏰",
+      "imageQuery": "calendar with a date circled in red",
+      "example": "The deadline is Friday."
+    },
+    {
+      "id": "v2",
+      "term": "tight",
+      "meaningPt": "apertado",
+      "emoji": "🗜️",
+      "imageQuery": "clamp squeezing a block of wood",
+      "example": "That's a really tight schedule."
+    },
+    {
+      "id": "v3",
+      "term": "pull it off",
+      "meaningPt": "conseguir (algo difícil)",
+      "emoji": "🎩",
+      "imageQuery": "magician pulling a rabbit out of a hat",
+      "example": "I think we can pull it off."
+    },
+    {
+      "id": "v4",
+      "term": "crunch time",
+      "meaningPt": "reta final",
+      "emoji": "🔥",
+      "imageQuery": "team working late at night in an office",
+      "example": "It's crunch time."
+    },
+    {
+      "id": "v5",
+      "term": "extra time",
+      "meaningPt": "mais tempo",
+      "emoji": "🪢",
+      "imageQuery": "stretched rubber band",
+      "example": "Could we get some extra time?"
+    },
+    {
+      "id": "v6",
+      "term": "on track",
+      "meaningPt": "dentro do planejado",
+      "emoji": "🛤️",
+      "imageQuery": "train tracks going straight ahead",
+      "example": "Are we still on track?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Hannah",
+    "characterEmoji": "👩‍💼",
+    "settingPt": "Faltam três dias para a entrega e a sua gerente, Hannah, pergunta como está.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Three days to the deadline. Are we on track?",
+        "translationPt": "Três dias para o prazo. Estamos dentro do planejado?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "The deadline is very die.",
+            "correct": false,
+            "feedbackPt": "\"Deadline\" é prazo e não tem a ver com morrer.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, we are in the rail.",
+            "correct": false,
+            "feedbackPt": "\"On track\" é estar no prazo; \"in the rail\" não quer dizer nada.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Mostly, but the testing part is going to be tight.",
+            "correct": true,
+            "feedbackPt": "Resposta honesta que já aponta o ponto de risco.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Tight how? Do you think we can pull it off?",
+        "translationPt": "Apertado como? Você acha que a gente consegue?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I think yes we can to do it.",
+            "correct": false,
+            "feedbackPt": "Depois de \"can\" não se usa \"to\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "We can pull the table off.",
+            "correct": false,
+            "feedbackPt": "\"Pull it off\" é conseguir, não puxar um móvel.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "We can, if someone helps me with the test cases.",
+            "correct": true,
+            "feedbackPt": "Diz que dá e deixa claro o que falta.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I can lend you Raj for two days. Would that do it?",
+        "translationPt": "Posso te emprestar o Raj por dois dias. Resolveria?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, do it would that.",
+            "correct": false,
+            "feedbackPt": "A ordem está errada; diga \"Yes, that would do it\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, Raj does not borrow me.",
+            "correct": false,
+            "feedbackPt": "Ela ofereceu ajuda do Raj; \"borrow\" não faz sentido aqui.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Definitely. That takes a lot of pressure off.",
+            "correct": true,
+            "feedbackPt": "Mostra alívio de um jeito bem natural.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Good. If it still slips, tell me early so I can ask for extra time.",
+        "translationPt": "Bom. Se ainda assim atrasar, me avise cedo para eu pedir mais tempo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I will advise you only after the deadline.",
+            "correct": false,
+            "feedbackPt": "Ela pediu aviso antecipado, não depois do prazo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Will do. I'll give you an update tomorrow.",
+            "correct": true,
+            "feedbackPt": "Assume o compromisso e marca quando dá notícia.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'll ask for a time extra.",
+            "correct": false,
+            "feedbackPt": "A ordem é \"extra time\", com o adjetivo antes.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "tight",
+        "deadline",
+        "pull it off",
+        "crunch time"
+      ],
+      "answer": "pull it off"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v5",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Are we still ___? (dentro do planejado)",
+      "options": [
+        "extra time",
+        "on track",
+        "crunch time",
+        "deadline"
+      ],
+      "answer": "on track"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "tight",
+        "deadline",
+        "extra time",
+        "pull it off"
+      ],
+      "answer": "deadline"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v3",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Could we get some ___? (mais tempo)",
+      "options": [
+        "crunch time",
+        "extra time",
+        "tight",
+        "pull it off"
+      ],
+      "answer": "extra time"
+    }
+  ]
+}

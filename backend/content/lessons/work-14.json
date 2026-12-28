@@ -1,0 +1,259 @@
+{
+  "id": "work-14",
+  "trackId": "work",
+  "order": 14,
+  "title": "Taking the minutes",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "minutes",
+      "meaningPt": "ata da reunião",
+      "emoji": "📋",
+      "imageQuery": "person writing meeting notes on a clipboard",
+      "example": "Who's taking the minutes?"
+    },
+    {
+      "id": "v2",
+      "term": "agenda",
+      "meaningPt": "pauta",
+      "emoji": "🧾",
+      "imageQuery": "printed list of meeting topics",
+      "example": "What's on the agenda today?"
+    },
+    {
+      "id": "v3",
+      "term": "action item",
+      "meaningPt": "tarefa definida na reunião",
+      "emoji": "📌",
+      "imageQuery": "sticky notes with tasks pinned on a board",
+      "example": "That's an action item for me."
+    },
+    {
+      "id": "v4",
+      "term": "jot down",
+      "meaningPt": "anotar rapidamente",
+      "emoji": "✏️",
+      "imageQuery": "pencil writing in a small notebook",
+      "example": "Let me jot down that date."
+    },
+    {
+      "id": "v5",
+      "term": "attendee",
+      "meaningPt": "participante",
+      "emoji": "🙋",
+      "imageQuery": "people seated around a conference table",
+      "example": "Every attendee gets a copy."
+    },
+    {
+      "id": "v6",
+      "term": "sum up",
+      "meaningPt": "resumir",
+      "emoji": "➕",
+      "imageQuery": "presenter pointing at a summary on a whiteboard",
+      "example": "To sum up, we're on track."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Tom",
+    "characterEmoji": "👨‍🏫",
+    "settingPt": "O Tom vai começar a reunião e precisa de alguém para a ata.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Before we start, can someone take the minutes today?",
+        "translationPt": "Antes de começar, alguém pode fazer a ata hoje?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I can do it, no problem.",
+            "correct": true,
+            "feedbackPt": "Isso! Voluntariar-se assim é bem natural.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I can take sixty seconds.",
+            "correct": false,
+            "feedbackPt": "\"Minutes\" aqui é a ata, não o tempo.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I can make the minutes of me.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"take the minutes\", sem \"of me\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Thanks! The agenda has three topics. Got it in front of you?",
+        "translationPt": "Valeu! A pauta tem três tópicos. Está com ela aí?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, I am in front of.",
+            "correct": false,
+            "feedbackPt": "A frase ficou incompleta; diga \"Yes, I have it here\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, my agenda has all my friends' numbers.",
+            "correct": false,
+            "feedbackPt": "\"Agenda\" é a pauta, não a agenda de telefones.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yep, I have it open right here.",
+            "correct": true,
+            "feedbackPt": "Confirmação clara e informal.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "We just agreed that Ana sends the report Friday. Did you catch that?",
+        "translationPt": "Acabamos de combinar que a Ana manda o relatório na sexta. Pegou?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Got it. I'll list it as an action item.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Mostra que registrou a tarefa.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, I didn't throw it.",
+            "correct": false,
+            "feedbackPt": "\"Catch that\" é entender, não pegar algo no ar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I noted it yesterday tomorrow.",
+            "correct": false,
+            "feedbackPt": "\"Yesterday tomorrow\" não faz sentido.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Perfect. Can you sum up before everyone leaves?",
+        "translationPt": "Perfeito. Pode resumir antes de o pessoal sair?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, one plus one is two.",
+            "correct": false,
+            "feedbackPt": "\"Sum up\" é resumir, não fazer conta.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I will resume the meeting.",
+            "correct": false,
+            "feedbackPt": "\"Resume\" é retomar; resumir é \"sum up\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure. Two decisions and three action items.",
+            "correct": true,
+            "feedbackPt": "Resumo curto e objetivo, como deve ser.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "action item",
+        "jot down",
+        "attendee",
+        "minutes"
+      ],
+      "answer": "attendee"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v3",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "To ___, we're on track. (resumir)",
+      "options": [
+        "minutes",
+        "attendee",
+        "sum up",
+        "action item"
+      ],
+      "answer": "sum up"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "jot down",
+        "minutes",
+        "agenda",
+        "action item"
+      ],
+      "answer": "agenda"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v6",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Who's taking the ___? (ata da reunião)",
+      "options": [
+        "jot down",
+        "minutes",
+        "action item",
+        "attendee"
+      ],
+      "answer": "minutes"
+    }
+  ]
+}

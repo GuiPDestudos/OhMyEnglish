@@ -1,0 +1,259 @@
+{
+  "id": "study-36",
+  "trackId": "study",
+  "order": 36,
+  "title": "Polishing the essay",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "essay",
+      "meaningPt": "redação, ensaio",
+      "emoji": "📝",
+      "imageQuery": "handwritten composition on lined paper",
+      "example": "I wrote an essay on friendship."
+    },
+    {
+      "id": "v2",
+      "term": "thesis statement",
+      "meaningPt": "frase da tese",
+      "emoji": "🚩",
+      "imageQuery": "red flag marking a central point",
+      "example": "Your thesis statement is clear."
+    },
+    {
+      "id": "v3",
+      "term": "paragraph",
+      "meaningPt": "parágrafo",
+      "emoji": "¶",
+      "imageQuery": "page of text divided into blocks",
+      "example": "Start a new paragraph here."
+    },
+    {
+      "id": "v4",
+      "term": "intro",
+      "meaningPt": "introdução",
+      "emoji": "🚪",
+      "imageQuery": "open front door of a house",
+      "example": "The intro is too long."
+    },
+    {
+      "id": "v5",
+      "term": "conclusion",
+      "meaningPt": "conclusão",
+      "emoji": "🏁",
+      "imageQuery": "finish line at the end of a race",
+      "example": "Your conclusion feels rushed."
+    },
+    {
+      "id": "v6",
+      "term": "proofread",
+      "meaningPt": "revisar erros do texto",
+      "emoji": "🔍",
+      "imageQuery": "magnifying glass over printed text",
+      "example": "Can you proofread this for me?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Caleb",
+    "characterEmoji": "🧑🏽‍💻",
+    "settingPt": "No centro de escrita, um monitor lê sua redação.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Nice to meet you. What do you want help with today?",
+        "translationPt": "Prazer. Com o que você quer ajuda hoje?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I want that you read my essay.",
+            "correct": false,
+            "feedbackPt": "Depois de \"want\" é \"I want you to read\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Could you prove my essay?",
+            "correct": false,
+            "feedbackPt": "\"Prove\" é provar; revisar é \"proofread\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Could you proofread my essay?",
+            "correct": true,
+            "feedbackPt": "Pedido claro, do jeito que se fala.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. Hmm, what's your main argument? I can't find a thesis statement.",
+        "translationPt": "Claro. Hum, qual é seu argumento principal? Não acho a frase da tese.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It's about many things and also others.",
+            "correct": false,
+            "feedbackPt": "Vago: não apresenta argumento nenhum.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "It's that school should to start later.",
+            "correct": false,
+            "feedbackPt": "Depois de \"should\" não vai \"to\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "It's that school should start later.",
+            "correct": true,
+            "feedbackPt": "Argumento dito em uma frase: é isso que falta no texto.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Great, put that at the end of your intro.",
+        "translationPt": "Ótimo, coloque isso no fim da introdução.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Okay. Should I change the conclusion too?",
+            "correct": true,
+            "feedbackPt": "Boa dúvida para manter o texto coerente.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Okay. Must I to change the conclusion too?",
+            "correct": false,
+            "feedbackPt": "\"Must\" não leva \"to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Okay, I'll put it in the trash.",
+            "correct": false,
+            "feedbackPt": "Ele pediu para colocar na introdução.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Just restate the idea. And split that giant paragraph.",
+        "translationPt": "É só retomar a ideia com outras palavras. E divida esse parágrafo gigante.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I don't eat banana splits.",
+            "correct": false,
+            "feedbackPt": "\"Split\" é dividir o parágrafo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Will do. It is pretty long!",
+            "correct": true,
+            "feedbackPt": "Concorda com bom humor.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Will do. It is pretty large of long!",
+            "correct": false,
+            "feedbackPt": "Basta \"pretty long\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "paragraph",
+        "proofread",
+        "thesis statement",
+        "conclusion"
+      ],
+      "answer": "conclusion"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v1",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I wrote an ___ on friendship. (redação, ensaio)",
+      "options": [
+        "essay",
+        "proofread",
+        "thesis statement",
+        "conclusion"
+      ],
+      "answer": "essay"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "proofread",
+        "conclusion",
+        "paragraph",
+        "thesis statement"
+      ],
+      "answer": "thesis statement"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v5",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The ___ is too long. (introdução)",
+      "options": [
+        "conclusion",
+        "intro",
+        "essay",
+        "paragraph"
+      ],
+      "answer": "intro"
+    }
+  ]
+}

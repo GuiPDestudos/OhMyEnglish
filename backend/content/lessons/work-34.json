@@ -1,0 +1,259 @@
+{
+  "id": "work-34",
+  "trackId": "work",
+  "order": 34,
+  "title": "Building your slides",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "slide deck",
+      "meaningPt": "conjunto de slides",
+      "emoji": "🖼️",
+      "imageQuery": "presentation slides on a screen",
+      "example": "Is the slide deck ready?"
+    },
+    {
+      "id": "v2",
+      "term": "bullet point",
+      "meaningPt": "tópico em lista",
+      "emoji": "🔸",
+      "imageQuery": "bulleted list on a white page",
+      "example": "Keep each bullet point short."
+    },
+    {
+      "id": "v3",
+      "term": "chart",
+      "meaningPt": "gráfico",
+      "emoji": "📊",
+      "imageQuery": "bar chart printed on paper",
+      "example": "This chart says it all."
+    },
+    {
+      "id": "v4",
+      "term": "font",
+      "meaningPt": "fonte (letra)",
+      "emoji": "🔡",
+      "imageQuery": "printed alphabet in different typefaces",
+      "example": "The font is too small."
+    },
+    {
+      "id": "v5",
+      "term": "cut down",
+      "meaningPt": "enxugar",
+      "emoji": "✂️",
+      "imageQuery": "scissors trimming paper",
+      "example": "We need to cut down the text."
+    },
+    {
+      "id": "v6",
+      "term": "takeaway",
+      "meaningPt": "principal mensagem",
+      "emoji": "🥡",
+      "imageQuery": "takeout food boxes",
+      "example": "What's the main takeaway?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Zoe",
+    "characterEmoji": "👩🏻‍🦱",
+    "settingPt": "A Zoe está revisando com você a apresentação para o cliente.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I opened your slide deck. Twenty-five slides for ten minutes?",
+        "translationPt": "Abri seus slides. Vinte e cinco para dez minutos?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yeah, I know. I need to cut down.",
+            "correct": true,
+            "feedbackPt": "Reconhece o excesso sem se justificar demais.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I have twenty-five years.",
+            "correct": false,
+            "feedbackPt": "O número é de slides, não a sua idade.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, and I will cut my finger.",
+            "correct": false,
+            "feedbackPt": "\"Cut down\" é reduzir o conteúdo, não se cortar.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Slide six is a wall of text. What's the main takeaway there?",
+        "translationPt": "O slide seis é um paredão de texto. Qual a mensagem principal?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "The takeaway is a pizza with soda.",
+            "correct": false,
+            "feedbackPt": "\"Takeaway\" aqui é a conclusão, não comida para viagem.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "The sales are doubling since March ago.",
+            "correct": false,
+            "feedbackPt": "\"March ago\" não existe; diga \"since March\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Basically, sales doubled since March.",
+            "correct": true,
+            "feedbackPt": "Resume a ideia em uma frase.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Then show a chart instead of five bullet points.",
+        "translationPt": "Então mostre um gráfico no lugar de cinco tópicos.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "One chart is more clearer than.",
+            "correct": false,
+            "feedbackPt": "\"More clearer\" é redundante e a comparação ficou solta.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Good idea, I will make a letter.",
+            "correct": false,
+            "feedbackPt": "\"Chart\" é gráfico, não carta.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Good idea, one chart will be much clearer.",
+            "correct": true,
+            "feedbackPt": "Aceita a sugestão e diz o benefício.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "And please make the font bigger. My eyes hurt.",
+        "translationPt": "E aumente a letra, por favor. Meus olhos doem.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, I'll change the fountain.",
+            "correct": false,
+            "feedbackPt": "Letra é \"font\"; \"fountain\" é chafariz.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I will make bigger the eyes.",
+            "correct": false,
+            "feedbackPt": "Ela pediu letra maior, não mexer nos olhos.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure thing. I'll bump it up right now.",
+            "correct": true,
+            "feedbackPt": "\"Bump it up\" é o jeito informal de aumentar.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "takeaway",
+        "font",
+        "chart",
+        "cut down"
+      ],
+      "answer": "font"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v3",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "What's the main ___? (principal mensagem)",
+      "options": [
+        "font",
+        "bullet point",
+        "chart",
+        "takeaway"
+      ],
+      "answer": "takeaway"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cut down",
+        "slide deck",
+        "chart",
+        "bullet point"
+      ],
+      "answer": "chart"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v3",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Keep each ___ short. (tópico em lista)",
+      "options": [
+        "cut down",
+        "slide deck",
+        "bullet point",
+        "font"
+      ],
+      "answer": "bullet point"
+    }
+  ]
+}

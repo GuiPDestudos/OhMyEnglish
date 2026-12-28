@@ -1,0 +1,259 @@
+{
+  "id": "work-15",
+  "trackId": "work",
+  "order": 15,
+  "title": "Something came up",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "came up",
+      "meaningPt": "surgiu (um imprevisto)",
+      "emoji": "⚡",
+      "imageQuery": "surprised person looking at a phone at work",
+      "example": "Sorry, something came up."
+    },
+    {
+      "id": "v2",
+      "term": "reschedule",
+      "meaningPt": "remarcar",
+      "emoji": "🔀",
+      "imageQuery": "calendar with a date being moved",
+      "example": "Can we reschedule?"
+    },
+    {
+      "id": "v3",
+      "term": "push back",
+      "meaningPt": "adiar",
+      "emoji": "⏭️",
+      "imageQuery": "hand moving a sticky note to a later day",
+      "example": "Let's push back the call."
+    },
+    {
+      "id": "v4",
+      "term": "first thing",
+      "meaningPt": "logo cedo",
+      "emoji": "🌅",
+      "imageQuery": "office at sunrise with a cup on a desk",
+      "example": "I'll do it first thing tomorrow."
+    },
+    {
+      "id": "v5",
+      "term": "clash",
+      "meaningPt": "conflito de horário",
+      "emoji": "💥",
+      "imageQuery": "two overlapping events on a calendar app",
+      "example": "I have a clash at ten."
+    },
+    {
+      "id": "v6",
+      "term": "sorry about that",
+      "meaningPt": "foi mal por isso",
+      "emoji": "🙏",
+      "imageQuery": "person apologizing with hands together",
+      "example": "Sorry about that, my mistake."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Lauren",
+    "characterEmoji": "👩‍⚕️",
+    "settingPt": "Você precisa mudar o horário com a Lauren.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! We're still on for four o'clock, right?",
+        "translationPt": "Oi! Continua de pé para as quatro, né?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Actually, something came up. Can we reschedule?",
+            "correct": true,
+            "feedbackPt": "\"Actually\" prepara a pessoa antes da mudança.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, we are still on the chair.",
+            "correct": false,
+            "feedbackPt": "\"Still on\" quer dizer que está confirmado, não sentado.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Actually, something went up.",
+            "correct": false,
+            "feedbackPt": "Imprevisto é \"came up\"; \"went up\" é subiu.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh, sure. Is everything okay?",
+        "translationPt": "Ah, claro. Está tudo bem?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, it's a crash of schedules in the car.",
+            "correct": false,
+            "feedbackPt": "Conflito de horário é \"clash\"; \"crash\" é batida.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Everything is okay, I am a clash.",
+            "correct": false,
+            "feedbackPt": "Você tem um conflito (\"I have a clash\"), não é um.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, just a clash with another call. Sorry about that.",
+            "correct": true,
+            "feedbackPt": "Explicou e pediu desculpa sem exagero.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "No biggie. When can you do it instead?",
+        "translationPt": "Tranquilo. Quando você consegue então?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "First thing is my family.",
+            "correct": false,
+            "feedbackPt": "\"First thing\" aqui é logo cedo, não prioridade pessoal.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I can do it in the past week.",
+            "correct": false,
+            "feedbackPt": "Não dá para marcar algo no passado.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "How about first thing tomorrow?",
+            "correct": true,
+            "feedbackPt": "Proposta específica, fácil de aceitar.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I'm booked till ten. Can we push back to eleven?",
+        "translationPt": "Estou ocupada até as dez. Podemos jogar para as onze?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Eleven is okay, thanks for comprehension.",
+            "correct": false,
+            "feedbackPt": "Em inglês se agradece com \"for understanding\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Eleven is perfect. Thanks for understanding!",
+            "correct": true,
+            "feedbackPt": "Fechou o horário e agradeceu a compreensão.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, you can push me.",
+            "correct": false,
+            "feedbackPt": "\"Push back\" é adiar o horário, não empurrar alguém.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "reschedule",
+        "clash",
+        "first thing",
+        "push back"
+      ],
+      "answer": "first thing"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v2",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I have a ___ at ten. (conflito de horário)",
+      "options": [
+        "clash",
+        "first thing",
+        "push back",
+        "came up"
+      ],
+      "answer": "clash"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "clash",
+        "reschedule",
+        "sorry about that",
+        "came up"
+      ],
+      "answer": "came up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v6",
+        "v4",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Let's ___ the call. (adiar)",
+      "options": [
+        "clash",
+        "push back",
+        "reschedule",
+        "came up"
+      ],
+      "answer": "push back"
+    }
+  ]
+}

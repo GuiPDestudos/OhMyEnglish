@@ -1,0 +1,259 @@
+{
+  "id": "basics-46",
+  "trackId": "basics",
+  "order": 46,
+  "title": "When we were kids",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "used to",
+      "meaningPt": "costumava",
+      "emoji": "🕰️",
+      "imageQuery": "old black and white family photo",
+      "example": "We used to walk to school."
+    },
+    {
+      "id": "v2",
+      "term": "back then",
+      "meaningPt": "naquela época",
+      "emoji": "📻",
+      "imageQuery": "vintage radio in living room",
+      "example": "Life was slower back then."
+    },
+    {
+      "id": "v3",
+      "term": "miss",
+      "meaningPt": "sentir saudade",
+      "emoji": "🥹",
+      "imageQuery": "person looking at old photo wistfully",
+      "example": "I miss those summers."
+    },
+    {
+      "id": "v4",
+      "term": "remind",
+      "meaningPt": "lembrar (alguém de algo)",
+      "emoji": "🔔",
+      "imageQuery": "string tied around a finger",
+      "example": "Old songs remind me of home."
+    },
+    {
+      "id": "v5",
+      "term": "childhood",
+      "meaningPt": "infância",
+      "emoji": "🧸",
+      "imageQuery": "teddy bear and old toys",
+      "example": "She had a happy childhood."
+    },
+    {
+      "id": "v6",
+      "term": "climb",
+      "meaningPt": "subir / escalar",
+      "emoji": "🌳",
+      "imageQuery": "child climbing a tree",
+      "example": "We would climb every tree."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Grandpa Lou",
+    "characterEmoji": "👴🏽",
+    "settingPt": "O avô de um amigo começa a lembrar do passado.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "When I was your age, we didn't have phones.",
+        "translationPt": "Na sua idade, a gente não tinha telefone.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Really? Call me later.",
+            "correct": false,
+            "feedbackPt": "Não combina: ele está contando uma lembrança.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Really? What did you used to did?",
+            "correct": false,
+            "feedbackPt": "Depois de \"did\" vem \"use to do\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Really? What did you do for fun back then?",
+            "correct": true,
+            "feedbackPt": "Isso! Demonstra interesse pela história.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh, we used to climb trees all day.",
+        "translationPt": "Ah, a gente subia em árvore o dia inteiro.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "That sounds fun! Did you ever fall?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Pergunta que puxa mais história.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "That sounds fun! Did you ever fell?",
+            "correct": false,
+            "feedbackPt": "Depois de \"did\", o verbo é \"fall\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "That sounds fun. I am a tree.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Once! Broke my arm. My mom was furious.",
+        "translationPt": "Uma vez! Quebrei o braço. Minha mãe ficou furiosa.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Congratulations to your arm!",
+            "correct": false,
+            "feedbackPt": "Quebrar o braço não é motivo de parabéns.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Ouch! I bet she was staying nervous.",
+            "correct": false,
+            "feedbackPt": "Ficar brava não é \"stay nervous\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Ouch! I bet she freaked out.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"I bet\" é \"aposto\".",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "She sure did. Gosh, I miss those days.",
+        "translationPt": "Se ficou. Nossa, que saudade daquele tempo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I don't miss the bus today.",
+            "correct": false,
+            "feedbackPt": "Aqui \"miss\" é saudade, não perder o ônibus.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "It reminds me of my own childhood.",
+            "correct": true,
+            "feedbackPt": "Lindo! \"Remind me of\" é \"me lembra\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "It remembers me my childhood.",
+            "correct": false,
+            "feedbackPt": "\"Lembrar alguém\" é \"remind\", com \"of\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "back then",
+        "used to",
+        "remind",
+        "childhood"
+      ],
+      "answer": "used to"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v2",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "We would ___ every tree. (subir / escalar)",
+      "options": [
+        "remind",
+        "used to",
+        "back then",
+        "climb"
+      ],
+      "answer": "climb"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "back then",
+        "remind",
+        "childhood",
+        "used to"
+      ],
+      "answer": "childhood"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v5",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Life was slower ___. (naquela época)",
+      "options": [
+        "used to",
+        "climb",
+        "miss",
+        "back then"
+      ],
+      "answer": "back then"
+    }
+  ]
+}

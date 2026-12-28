@@ -1,0 +1,259 @@
+{
+  "id": "travel-04",
+  "trackId": "travel",
+  "order": 4,
+  "title": "Boarding time",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "boarding",
+      "meaningPt": "embarque",
+      "emoji": "🛫",
+      "imageQuery": "passengers lining up to board a plane",
+      "example": "Boarding starts in ten minutes."
+    },
+    {
+      "id": "v2",
+      "term": "group",
+      "meaningPt": "grupo de embarque",
+      "emoji": "👥",
+      "imageQuery": "boarding group signs at an airport gate",
+      "example": "I'm in group three."
+    },
+    {
+      "id": "v3",
+      "term": "delayed",
+      "meaningPt": "atrasado",
+      "emoji": "🕒",
+      "imageQuery": "departure board showing a delayed flight",
+      "example": "Our flight is delayed."
+    },
+    {
+      "id": "v4",
+      "term": "on time",
+      "meaningPt": "no horário",
+      "emoji": "✅",
+      "imageQuery": "airport departure board with flights",
+      "example": "Is the plane on time?"
+    },
+    {
+      "id": "v5",
+      "term": "line",
+      "meaningPt": "fila",
+      "emoji": "🚶",
+      "imageQuery": "long queue of travelers at a gate",
+      "example": "Is this the line for Miami?"
+    },
+    {
+      "id": "v6",
+      "term": "overhead bin",
+      "meaningPt": "compartimento de bagagem superior",
+      "emoji": "🧳",
+      "imageQuery": "suitcase being placed in an airplane overhead bin",
+      "example": "Put your bag in the overhead bin."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jordan",
+    "characterEmoji": "🧔",
+    "settingPt": "Um passageiro puxa conversa na fila do portão.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Excuse me, is this the line for group three?",
+        "translationPt": "Com licença, esta é a fila do grupo três?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I think yes.",
+            "correct": false,
+            "feedbackPt": "Brasileirismo de \"acho que sim\". O certo é \"I think so\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I'm not a group.",
+            "correct": false,
+            "feedbackPt": "Ele pergunta sobre a fila, não se você é um grupo.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I think so. I'm in group three too.",
+            "correct": true,
+            "feedbackPt": "Boa! \"I think so\" responde sem dar certeza demais.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Cool. Do you know if the flight is on time?",
+        "translationPt": "Legal. Sabe se o voo está no horário?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It's in the time.",
+            "correct": false,
+            "feedbackPt": "\"No horário\" é \"on time\", não \"in the time\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "It's a little delayed, maybe twenty minutes.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"A little delayed\" é bem natural.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "It has delay of twenty.",
+            "correct": false,
+            "feedbackPt": "Falta estrutura: diga \"it's delayed\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Oh, great... Is boarding going to take long, you think?",
+        "translationPt": "Ah, que ótimo... Acha que o embarque vai demorar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Probably not. The line looks short.",
+            "correct": true,
+            "feedbackPt": "Isso! Opinião com motivo, bem conversado.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, my name is long.",
+            "correct": false,
+            "feedbackPt": "\"Long\" aqui é sobre tempo, não sobre nomes.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Probably no. The row is short.",
+            "correct": false,
+            "feedbackPt": "Em resposta curta é \"probably not\", e fila de pessoas é \"line\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Nice. I just hope there's room in the overhead bin for my bag.",
+        "translationPt": "Beleza. Só espero que tenha espaço no compartimento pra minha mala.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yeah, get on early and you'll be fine.",
+            "correct": true,
+            "feedbackPt": "Natural! Dica amigável em tom de conversa.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, there is a room with two beds.",
+            "correct": false,
+            "feedbackPt": "\"Room\" aqui é espaço, não quarto.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "You must to enter before.",
+            "correct": false,
+            "feedbackPt": "\"Must\" não leva \"to\", e soa como ordem.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "group",
+        "overhead bin",
+        "on time",
+        "delayed"
+      ],
+      "answer": "overhead bin"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v1",
+        "v6"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Is the plane ___? (no horário)",
+      "options": [
+        "line",
+        "on time",
+        "overhead bin",
+        "boarding"
+      ],
+      "answer": "on time"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "delayed",
+        "overhead bin",
+        "group",
+        "line"
+      ],
+      "answer": "group"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Is this the ___ for Miami? (fila)",
+      "options": [
+        "group",
+        "boarding",
+        "overhead bin",
+        "line"
+      ],
+      "answer": "line"
+    }
+  ]
+}

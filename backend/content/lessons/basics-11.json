@@ -1,0 +1,259 @@
+{
+  "id": "basics-11",
+  "trackId": "basics",
+  "order": 11,
+  "title": "Running late",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "overslept",
+      "meaningPt": "perdi a hora",
+      "emoji": "😴",
+      "imageQuery": "person waking up in panic",
+      "example": "I totally overslept this morning."
+    },
+    {
+      "id": "v2",
+      "term": "alarm",
+      "meaningPt": "despertador",
+      "emoji": "⏰",
+      "imageQuery": "ringing alarm clock on nightstand",
+      "example": "My alarm didn't go off."
+    },
+    {
+      "id": "v3",
+      "term": "in a hurry",
+      "meaningPt": "com pressa",
+      "emoji": "🏃",
+      "imageQuery": "person rushing out of the house",
+      "example": "I can't talk, I'm in a hurry."
+    },
+    {
+      "id": "v4",
+      "term": "skip breakfast",
+      "meaningPt": "pular o café da manhã",
+      "emoji": "🥐",
+      "imageQuery": "person leaving untouched breakfast",
+      "example": "I usually skip breakfast on weekdays."
+    },
+    {
+      "id": "v5",
+      "term": "keys",
+      "meaningPt": "chaves",
+      "emoji": "🔑",
+      "imageQuery": "bunch of house keys",
+      "example": "Have you seen my keys?"
+    },
+    {
+      "id": "v6",
+      "term": "grab",
+      "meaningPt": "pegar rapidinho",
+      "emoji": "🫳",
+      "imageQuery": "hand grabbing a banana",
+      "example": "Let me grab my jacket."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Leo",
+    "characterEmoji": "👱",
+    "settingPt": "Seu colega de casa te vê correndo de manhã.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Whoa, why are you running around?",
+        "translationPt": "Nossa, por que você está correndo pra todo lado?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I am with hurry.",
+            "correct": false,
+            "feedbackPt": "Pressa em inglês é \"in a hurry\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I slept over!",
+            "correct": false,
+            "feedbackPt": "\"Sleep over\" é dormir na casa de alguém; perder a hora é \"oversleep\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I overslept! I'm in a hurry.",
+            "correct": true,
+            "feedbackPt": "Isso! Motivo e urgência em duas frases curtas.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Didn't your alarm go off?",
+        "translationPt": "Seu despertador não tocou?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Nope, it didn't played.",
+            "correct": false,
+            "feedbackPt": "Depois de \"didn't\" não vai passado, e alarme não \"play\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Nope, I forgot to set it.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Set the alarm\" é programar o despertador.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I am alarmed.",
+            "correct": false,
+            "feedbackPt": "\"Alarmed\" é assustado; a pergunta é sobre o despertador.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Want some eggs before you go?",
+        "translationPt": "Quer uns ovos antes de sair?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I have not time.",
+            "correct": false,
+            "feedbackPt": "O certo é \"I don't have time\" ou só \"no time\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, thank you, I shall dine later.",
+            "correct": false,
+            "feedbackPt": "Dramático e formal demais para a cozinha de casa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No time. I'll just grab a banana.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Grab\" é pegar algo rapidinho.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Okay. Uh, aren't you forgetting something?",
+        "translationPt": "Tá bom. Ué, não está esquecendo nada?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Oh no, my keys! Where are they?",
+            "correct": true,
+            "feedbackPt": "Natural! Chave é plural quando é o molho: \"they\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Oh, my key's where is?",
+            "correct": false,
+            "feedbackPt": "Em pergunta o \"where\" vem na frente: \"where are my keys?\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "No, I never forget to eat.",
+            "correct": false,
+            "feedbackPt": "Ele fala de algo que você vai levar, e você ainda está atrasado.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "keys",
+        "grab",
+        "in a hurry",
+        "skip breakfast"
+      ],
+      "answer": "skip breakfast"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v3",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Let me ___ my jacket. (pegar rapidinho)",
+      "options": [
+        "skip breakfast",
+        "overslept",
+        "keys",
+        "grab"
+      ],
+      "answer": "grab"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "skip breakfast",
+        "keys",
+        "alarm",
+        "overslept"
+      ],
+      "answer": "keys"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v2",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I can't talk, I'm ___. (com pressa)",
+      "options": [
+        "overslept",
+        "skip breakfast",
+        "in a hurry",
+        "grab"
+      ],
+      "answer": "in a hurry"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "travel-03",
+  "trackId": "travel",
+  "order": 3,
+  "title": "Through security",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "liquids",
+      "meaningPt": "líquidos",
+      "emoji": "🧴",
+      "imageQuery": "small bottles in a clear plastic bag",
+      "example": "Are liquids allowed in my backpack?"
+    },
+    {
+      "id": "v2",
+      "term": "laptop",
+      "meaningPt": "notebook",
+      "emoji": "💻",
+      "imageQuery": "open laptop on a table",
+      "example": "My laptop is in this bag."
+    },
+    {
+      "id": "v3",
+      "term": "belt",
+      "meaningPt": "cinto",
+      "emoji": "👖",
+      "imageQuery": "leather belt with a metal buckle",
+      "example": "Should I take off my belt?"
+    },
+    {
+      "id": "v4",
+      "term": "tray",
+      "meaningPt": "bandeja",
+      "emoji": "📥",
+      "imageQuery": "gray plastic tray at airport security",
+      "example": "Put your keys in the tray."
+    },
+    {
+      "id": "v5",
+      "term": "metal detector",
+      "meaningPt": "detector de metais",
+      "emoji": "🚨",
+      "imageQuery": "walk-through metal detector at an airport",
+      "example": "Please walk through the metal detector."
+    },
+    {
+      "id": "v6",
+      "term": "pockets",
+      "meaningPt": "bolsos",
+      "emoji": "🪙",
+      "imageQuery": "person emptying jeans pockets",
+      "example": "My pockets are empty."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Officer Brooks",
+    "characterEmoji": "👮",
+    "settingPt": "Você chegou ao raio-X do aeroporto.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi. Any liquids or a laptop in that backpack?",
+        "translationPt": "Oi. Tem líquidos ou notebook nessa mochila?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I am liquid.",
+            "correct": false,
+            "feedbackPt": "Isso diz que você é um líquido. Fale do que está na mochila.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Just a laptop. No liquids.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Resposta curta que cobre as duas coisas.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I have a notebook of paper.",
+            "correct": false,
+            "feedbackPt": "\"Notebook\" em inglês pode confundir: aqui o notebook é \"laptop\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Okay, take the laptop out and put it in a tray.",
+        "translationPt": "Certo, tire o notebook e coloque numa bandeja.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure. I will take out to the laptop.",
+            "correct": false,
+            "feedbackPt": "A ordem é \"take it out\", sem \"to\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, thank you, I'm not hungry.",
+            "correct": false,
+            "feedbackPt": "\"Tray\" aqui é a bandeja do raio-X, não de comida.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Sure. Does my belt go in the tray too?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aproveitar para perguntar do cinto evita apito.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Yes, belt off. And empty your pockets, please.",
+        "translationPt": "Sim, tire o cinto. E esvazie os bolsos, por favor.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I have 30 years.",
+            "correct": false,
+            "feedbackPt": "Essa é sobre idade (e o certo seria \"I'm 30\"). Não responde ao pedido.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No problem. My pockets are empty now.",
+            "correct": true,
+            "feedbackPt": "Isso! Confirma que já fez o que ele pediu.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "My pocket is in the bathroom.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido: o bolso está na sua roupa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Great. Now walk through the metal detector.",
+        "translationPt": "Ótimo. Agora passe pelo detector de metais.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay, going through now.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Going through\" mostra que você entendeu.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Which gate is the detector?",
+            "correct": false,
+            "feedbackPt": "Ele está bem na sua frente; portão não tem nada a ver.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Okay, I will pass the metal detector to you.",
+            "correct": false,
+            "feedbackPt": "\"Pass to you\" é entregar um objeto. Você vai atravessar: \"go through\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "laptop",
+        "metal detector",
+        "tray",
+        "belt"
+      ],
+      "answer": "laptop"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v4",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Please walk through the ___. (detector de metais)",
+      "options": [
+        "tray",
+        "liquids",
+        "laptop",
+        "metal detector"
+      ],
+      "answer": "metal detector"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "belt",
+        "tray",
+        "laptop",
+        "pockets"
+      ],
+      "answer": "belt"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v2",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Are ___ allowed in my backpack? (líquidos)",
+      "options": [
+        "liquids",
+        "tray",
+        "metal detector",
+        "laptop"
+      ],
+      "answer": "liquids"
+    }
+  ]
+}

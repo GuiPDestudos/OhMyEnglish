@@ -1,0 +1,259 @@
+{
+  "id": "travel-13",
+  "trackId": "travel",
+  "order": 13,
+  "title": "Riding the subway",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "subway",
+      "meaningPt": "metrô",
+      "emoji": "🚇",
+      "imageQuery": "subway train arriving at a station",
+      "example": "Let's take the subway."
+    },
+    {
+      "id": "v2",
+      "term": "platform",
+      "meaningPt": "plataforma",
+      "emoji": "🚉",
+      "imageQuery": "empty subway platform with a yellow line",
+      "example": "Wait on platform two."
+    },
+    {
+      "id": "v3",
+      "term": "transfer",
+      "meaningPt": "baldeação, trocar de linha",
+      "emoji": "🔀",
+      "imageQuery": "subway map with connecting lines",
+      "example": "You need to transfer at Central."
+    },
+    {
+      "id": "v4",
+      "term": "downtown",
+      "meaningPt": "sentido centro",
+      "emoji": "🏙️",
+      "imageQuery": "city downtown skyline",
+      "example": "This train goes downtown."
+    },
+    {
+      "id": "v5",
+      "term": "ticket machine",
+      "meaningPt": "máquina de bilhetes",
+      "emoji": "🎟️",
+      "imageQuery": "person using a ticket vending machine",
+      "example": "Use the ticket machine."
+    },
+    {
+      "id": "v6",
+      "term": "stop",
+      "meaningPt": "parada, estação",
+      "emoji": "🛑",
+      "imageQuery": "subway station name sign",
+      "example": "Get off at the next stop."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Dana",
+    "characterEmoji": "👩‍🦰",
+    "settingPt": "Na estação, você pede ajuda a uma moradora.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You look a little lost. Need a hand?",
+        "translationPt": "Você parece meio perdido. Quer uma ajuda?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, please. Does this subway go downtown?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Aceita a ajuda e pergunta o destino.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I have two hands.",
+            "correct": false,
+            "feedbackPt": "\"Need a hand\" quer dizer \"precisa de ajuda\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, please. This subway go to the down city?",
+            "correct": false,
+            "feedbackPt": "Centro é \"downtown\" e o verbo pede \"does... go\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "It does, but you're on the wrong platform. Go across to the other side.",
+        "translationPt": "Vai, mas você está na plataforma errada. Atravesse para o outro lado.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Oh, thanks! I need to make a transference?",
+            "correct": false,
+            "feedbackPt": "\"Transference\" não é baldeação: use \"transfer\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Oh, thanks! I will cross the street to the beach.",
+            "correct": false,
+            "feedbackPt": "Ela falou da plataforma, não de praia.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Oh, thanks! Do I need to transfer?",
+            "correct": true,
+            "feedbackPt": "Boa! Saber da baldeação evita erro.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Nope, it's direct. It's four stops from here.",
+        "translationPt": "Não, é direto. São quatro estações daqui.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Cool. So I get off at the fourth stop?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Confirmar a informação é muito natural.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Cool. So I go down in the fourth point?",
+            "correct": false,
+            "feedbackPt": "Descer do trem é \"get off\", e estação é \"stop\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Cool. So four trains are coming.",
+            "correct": false,
+            "feedbackPt": "São quatro estações, não quatro trens.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Exactly. Grab a ticket at the ticket machine over there.",
+        "translationPt": "Isso. Pegue um bilhete na máquina ali.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Understood machine. Goodbye forever.",
+            "correct": false,
+            "feedbackPt": "Frase robótica. Basta \"got it, thanks!\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I got you a ticket yesterday.",
+            "correct": false,
+            "feedbackPt": "Fala de outra situação; ela só explicou onde comprar.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Got it. Thanks so much!",
+            "correct": true,
+            "feedbackPt": "Natural! \"Got it\" é o \"entendi\" do dia a dia.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "subway",
+        "transfer",
+        "platform",
+        "downtown"
+      ],
+      "answer": "platform"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v3",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Let's take the ___. (metrô)",
+      "options": [
+        "stop",
+        "ticket machine",
+        "transfer",
+        "subway"
+      ],
+      "answer": "subway"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "downtown",
+        "platform",
+        "subway",
+        "ticket machine"
+      ],
+      "answer": "ticket machine"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v5",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "You need to ___ at Central. (baldeação, trocar de linha)",
+      "options": [
+        "subway",
+        "stop",
+        "ticket machine",
+        "transfer"
+      ],
+      "answer": "transfer"
+    }
+  ]
+}

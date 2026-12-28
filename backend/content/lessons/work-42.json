@@ -1,0 +1,259 @@
+{
+  "id": "work-42",
+  "trackId": "work",
+  "order": 42,
+  "title": "Questions for the interviewer",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "day-to-day",
+      "meaningPt": "o dia a dia do cargo",
+      "emoji": "🗓️",
+      "imageQuery": "weekly planner filled with tasks",
+      "example": "What's the day-to-day like?"
+    },
+    {
+      "id": "v2",
+      "term": "hybrid",
+      "meaningPt": "híbrido (casa e escritório)",
+      "emoji": "🏘️",
+      "imageQuery": "house next to an office building",
+      "example": "The role is hybrid."
+    },
+    {
+      "id": "v3",
+      "term": "benefits",
+      "meaningPt": "benefícios",
+      "emoji": "🏥",
+      "imageQuery": "health insurance card",
+      "example": "The benefits are solid."
+    },
+    {
+      "id": "v4",
+      "term": "salary range",
+      "meaningPt": "faixa salarial",
+      "emoji": "💲",
+      "imageQuery": "ladder of coins stacked by height",
+      "example": "What's the salary range?"
+    },
+    {
+      "id": "v5",
+      "term": "next steps",
+      "meaningPt": "próximos passos",
+      "emoji": "🪜",
+      "imageQuery": "staircase going up",
+      "example": "What are the next steps?"
+    },
+    {
+      "id": "v6",
+      "term": "fit in",
+      "meaningPt": "se encaixar",
+      "emoji": "🧩",
+      "imageQuery": "puzzle piece sliding into place",
+      "example": "I think I'd fit in here."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mr. Patel",
+    "characterEmoji": "👨🏽‍💼",
+    "settingPt": "No fim da entrevista, o gestor abre espaço para as suas perguntas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "That's all from me. What would you like to know?",
+        "translationPt": "Da minha parte é isso. O que você gostaria de saber?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "What's the day-to-day like on this team?",
+            "correct": true,
+            "feedbackPt": "Pergunta que mostra interesse real.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Nothing, can I go now?",
+            "correct": false,
+            "feedbackPt": "Sair sem perguntar passa desinteresse.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "How is the day of the day?",
+            "correct": false,
+            "feedbackPt": "A expressão é \"day-to-day\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Mostly planning and vendor calls. It's a hybrid role, by the way.",
+        "translationPt": "Principalmente planejamento e ligações com fornecedores. É híbrido, aliás.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Nice. Is my car hybrid too?",
+            "correct": false,
+            "feedbackPt": "\"Hybrid\" fala do modelo de trabalho, não de carro.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Nice. How many days are in the office?",
+            "correct": true,
+            "feedbackPt": "Aprofunda o ponto que ele trouxe.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "How many days have the office?",
+            "correct": false,
+            "feedbackPt": "A pergunta certa é \"How many days are in the office?\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Three. Anything about pay or benefits?",
+        "translationPt": "Três. Alguma coisa sobre salário ou benefícios?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, could you share the salary range?",
+            "correct": true,
+            "feedbackPt": "Direto e educado, sem rodeios.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "How much you will pay me, give me.",
+            "correct": false,
+            "feedbackPt": "A ordem está errada e soa como exigência.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, what is the salad range?",
+            "correct": false,
+            "feedbackPt": "\"Salary\" é salário; \"salad\" é salada.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "We'll send it in writing. You seem like you'd fit in well.",
+        "translationPt": "Enviaremos por escrito. Acho que você se encaixaria bem.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "When I begin to work, tomorrow?",
+            "correct": false,
+            "feedbackPt": "Presumir que já foi contratado é precipitado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thank you, I fit my clothes.",
+            "correct": false,
+            "feedbackPt": "\"Fit in\" é se enturmar, não caber na roupa.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thank you! What are the next steps?",
+            "correct": true,
+            "feedbackPt": "Agradece e mantém o processo andando.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "benefits",
+        "hybrid",
+        "salary range",
+        "fit in"
+      ],
+      "answer": "fit in"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v1",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "What's the ___? (faixa salarial)",
+      "options": [
+        "hybrid",
+        "salary range",
+        "day-to-day",
+        "next steps"
+      ],
+      "answer": "salary range"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "benefits",
+        "fit in",
+        "hybrid",
+        "next steps"
+      ],
+      "answer": "benefits"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v2",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The role is ___. (híbrido (casa e escritório))",
+      "options": [
+        "day-to-day",
+        "salary range",
+        "hybrid",
+        "benefits"
+      ],
+      "answer": "hybrid"
+    }
+  ]
+}

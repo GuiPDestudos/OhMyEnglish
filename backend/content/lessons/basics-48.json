@@ -1,0 +1,259 @@
+{
+  "id": "basics-48",
+  "trackId": "basics",
+  "order": 48,
+  "title": "Figure of speech",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "piece of cake",
+      "meaningPt": "moleza",
+      "emoji": "🍰",
+      "imageQuery": "person easily solving a puzzle",
+      "example": "The test was a piece of cake."
+    },
+    {
+      "id": "v2",
+      "term": "break the ice",
+      "meaningPt": "quebrar o gelo",
+      "emoji": "🧊",
+      "imageQuery": "people starting a conversation at event",
+      "example": "A joke can break the ice."
+    },
+    {
+      "id": "v3",
+      "term": "under the weather",
+      "meaningPt": "meio doente",
+      "emoji": "🤒",
+      "imageQuery": "person wrapped in blanket with thermometer",
+      "example": "I'm feeling under the weather."
+    },
+    {
+      "id": "v4",
+      "term": "hit the books",
+      "meaningPt": "estudar pra valer",
+      "emoji": "📚",
+      "imageQuery": "student studying with stacked books",
+      "example": "I need to hit the books tonight."
+    },
+    {
+      "id": "v5",
+      "term": "once in a blue moon",
+      "meaningPt": "muito raramente",
+      "emoji": "🌕",
+      "imageQuery": "bright full moon in night sky",
+      "example": "He calls once in a blue moon."
+    },
+    {
+      "id": "v6",
+      "term": "spill the beans",
+      "meaningPt": "contar o segredo",
+      "emoji": "🫘",
+      "imageQuery": "beans spilled from a jar",
+      "example": "Come on, spill the beans!"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Professor Kim",
+    "characterEmoji": "👨🏻‍🏫",
+    "settingPt": "Seu amigo professor usa várias expressões idiomáticas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "How was your driving test? Tell me!",
+        "translationPt": "Como foi sua prova de direção? Conta!",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Piece of pie of water! I passed.",
+            "correct": false,
+            "feedbackPt": "A expressão é fixa: \"piece of cake\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Piece of cake! I passed.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Piece of cake\" é muito fácil.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I ate the test.",
+            "correct": false,
+            "feedbackPt": "A expressão sobre bolo não é comer a prova.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Fantastic! And your new class?",
+        "translationPt": "Que ótimo! E a turma nova?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Good. We broke the window of ice.",
+            "correct": false,
+            "feedbackPt": "Deforma a expressão e perde o sentido.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Good. A game broke the gel.",
+            "correct": false,
+            "feedbackPt": "A expressão usa \"ice\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Good. A silly game broke the ice.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Break the ice\" no passado.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Nice. You look a bit pale, though.",
+        "translationPt": "Legal. Mas você está meio pálido.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, I'm below the climate.",
+            "correct": false,
+            "feedbackPt": "Não se traduz palavra por palavra.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, I love rainy weather.",
+            "correct": false,
+            "feedbackPt": "A expressão fala de saúde, não de gosto.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, I'm a little under the weather.",
+            "correct": true,
+            "feedbackPt": "Ótimo! É o mesmo que \"meio doente\".",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Then rest. Don't hit the books tonight.",
+        "translationPt": "Então descanse. Nada de estudar pesado hoje.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay, I'll spill the books.",
+            "correct": false,
+            "feedbackPt": "Mistura duas expressões.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Don't worry, that happens once in a blue moon.",
+            "correct": true,
+            "feedbackPt": "Divertido! Brinca que quase nunca estuda.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Don't worry, I won't punch my books of blue.",
+            "correct": false,
+            "feedbackPt": "Confunde \"hit the books\" com bater em livro.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "under the weather",
+        "break the ice",
+        "hit the books",
+        "once in a blue moon"
+      ],
+      "answer": "hit the books"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v3",
+        "v1",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "The test was a ___. (moleza)",
+      "options": [
+        "once in a blue moon",
+        "under the weather",
+        "piece of cake",
+        "break the ice"
+      ],
+      "answer": "piece of cake"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "under the weather",
+        "piece of cake",
+        "hit the books",
+        "once in a blue moon"
+      ],
+      "answer": "under the weather"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v5",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "He calls ___. (muito raramente)",
+      "options": [
+        "once in a blue moon",
+        "hit the books",
+        "under the weather",
+        "break the ice"
+      ],
+      "answer": "once in a blue moon"
+    }
+  ]
+}

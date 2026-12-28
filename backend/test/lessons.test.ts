@@ -26,13 +26,13 @@ const get = (url: string, t: string | null = token) =>
   app.inject({ method: "GET", url, headers: t ? { authorization: `Bearer ${t}` } : {} });
 
 describe("GET /tracks", () => {
-  it("5 trilhas com lessonCount 2", async () => {
+  it("5 trilhas com o lessonCount do conteúdo", async () => {
     const res = await get("/tracks");
     expect(res.statusCode).toBe(200);
     const { tracks } = res.json();
     expect(tracks).toHaveLength(5);
     for (const t of tracks) {
-      expect(t.lessonCount).toBe(2);
+      expect(t.lessonCount).toBe(app.content.lessonsByTrack.get(t.id)!.length);
       expect(Object.keys(t).sort()).toEqual(["color", "description", "emoji", "id", "lessonCount", "title"]);
     }
   });
@@ -47,9 +47,10 @@ describe("GET /tracks/:trackId", () => {
     expect(res.statusCode).toBe(200);
     const b = res.json();
     expect(b.track.id).toBe("tech");
-    expect(b.lessons).toEqual([
-      { id: "tech-01", title: "Daily standup", order: 1, level: 1, locked: false, bestStars: 0 },
-      { id: "tech-02", title: "Debugging with a teammate", order: 2, level: 2, locked: true, bestStars: 0 },
+    expect(b.units[0]).toEqual({ number: 1, title: "No time" });
+    expect(b.lessons.slice(0, 2)).toEqual([
+      { id: "tech-01", title: "Daily standup", order: 1, level: 1, locked: false, bestStars: 0, unit: 1, kind: "standard" },
+      { id: "tech-02", title: "Debugging with a teammate", order: 2, level: 2, locked: true, bestStars: 0, unit: 1, kind: "standard" },
     ]);
   });
   it("trilha inexistente -> 404 NOT_FOUND", async () => {

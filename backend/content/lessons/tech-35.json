@@ -1,0 +1,259 @@
+{
+  "id": "tech-35",
+  "trackId": "tech",
+  "order": 35,
+  "title": "Moving to the cloud",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "cloud",
+      "meaningPt": "nuvem",
+      "emoji": "☁️",
+      "imageQuery": "white cloud in a blue sky",
+      "example": "We're moving everything to the cloud."
+    },
+    {
+      "id": "v2",
+      "term": "provider",
+      "meaningPt": "fornecedor do serviço",
+      "emoji": "🏢",
+      "imageQuery": "office building",
+      "example": "Our provider had a problem."
+    },
+    {
+      "id": "v3",
+      "term": "region",
+      "meaningPt": "região dos servidores",
+      "emoji": "🗺️",
+      "imageQuery": "folded map",
+      "example": "Pick a region close to the users."
+    },
+    {
+      "id": "v4",
+      "term": "instance",
+      "meaningPt": "máquina virtual rodando",
+      "emoji": "🖥️",
+      "imageQuery": "rack of server computers",
+      "example": "Each instance runs a copy of the app."
+    },
+    {
+      "id": "v5",
+      "term": "bill",
+      "meaningPt": "conta, fatura",
+      "emoji": "🧾",
+      "imageQuery": "restaurant bill on a table",
+      "example": "The bill doubled this month."
+    },
+    {
+      "id": "v6",
+      "term": "auto scaling",
+      "meaningPt": "aumento automático de máquinas",
+      "emoji": "🎈",
+      "imageQuery": "balloons inflating",
+      "example": "Auto scaling handles busy days."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Viktor",
+    "characterEmoji": "👨🏼‍🦲",
+    "settingPt": "O Viktor, seu gerente, está olhando os custos de infraestrutura.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Have you seen the cloud bill? It went way up.",
+        "translationPt": "Viu a conta da nuvem? Subiu muito.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not yet. Is it one service or everything?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Pergunta que vai direto à causa.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I seen it.",
+            "correct": false,
+            "feedbackPt": "Falta o auxiliar: \"I've seen it\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Not yet. The cloud is very beautiful today.",
+            "correct": false,
+            "feedbackPt": "Aqui \"cloud\" é o serviço de computação.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Mostly servers. We have eight instances running.",
+        "translationPt": "Principalmente servidores. Temos oito instâncias ligadas.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Eight is good, let's buy more.",
+            "correct": false,
+            "feedbackPt": "Mais máquinas aumentariam a conta.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "That's a lot. At night we barely need two.",
+            "correct": true,
+            "feedbackPt": "Isso! Aponta o desperdício com um dado.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "That's a lot of instant.",
+            "correct": false,
+            "feedbackPt": "\"Instant\" é instante; aqui é \"instance\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "So what would you do?",
+        "translationPt": "Então o que você faria?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'd turn on auto scaling with a small minimum.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Cresce só quando precisa.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I will would turn it on.",
+            "correct": false,
+            "feedbackPt": "Não se combina \"will\" com \"would\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'd cry about the bill.",
+            "correct": false,
+            "feedbackPt": "Não propõe nenhuma solução.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Any risk for users far from here?",
+        "translationPt": "Algum risco para usuários longe daqui?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, the users will leave the region.",
+            "correct": false,
+            "feedbackPt": "\"Region\" é onde ficam os servidores.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Not from this. The region stays the same.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Explica que a localização não muda.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Not from this. The region stay equal.",
+            "correct": false,
+            "feedbackPt": "Diga \"stays the same\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cloud",
+        "instance",
+        "provider",
+        "region"
+      ],
+      "answer": "region"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v5",
+        "v4"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "___ handles busy days. (aumento automático de máquinas)",
+      "options": [
+        "auto scaling",
+        "instance",
+        "cloud",
+        "bill"
+      ],
+      "answer": "auto scaling"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "bill",
+        "instance",
+        "provider",
+        "cloud"
+      ],
+      "answer": "cloud"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v6",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Each ___ runs a copy of the app. (máquina virtual rodando)",
+      "options": [
+        "auto scaling",
+        "bill",
+        "provider",
+        "instance"
+      ],
+      "answer": "instance"
+    }
+  ]
+}

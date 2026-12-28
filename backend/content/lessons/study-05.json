@@ -1,0 +1,259 @@
+{
+  "id": "study-05",
+  "trackId": "study",
+  "order": 5,
+  "title": "Lunch at the dining hall",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "dining hall",
+      "meaningPt": "refeitório",
+      "emoji": "🍽️",
+      "imageQuery": "university cafeteria with long tables",
+      "example": "The dining hall opens at noon."
+    },
+    {
+      "id": "v2",
+      "term": "meal plan",
+      "meaningPt": "plano de refeições",
+      "emoji": "🎫",
+      "imageQuery": "student swiping a card at a cafeteria register",
+      "example": "I have a meal plan this semester."
+    },
+    {
+      "id": "v3",
+      "term": "tray",
+      "meaningPt": "bandeja",
+      "emoji": "🍱",
+      "imageQuery": "cafeteria tray with plates of food",
+      "example": "Grab a tray over there."
+    },
+    {
+      "id": "v4",
+      "term": "leftovers",
+      "meaningPt": "sobras de comida",
+      "emoji": "🥡",
+      "imageQuery": "takeout box with leftover food",
+      "example": "I ate leftovers for dinner."
+    },
+    {
+      "id": "v5",
+      "term": "grab a bite",
+      "meaningPt": "comer alguma coisa rápida",
+      "emoji": "🥪",
+      "imageQuery": "friends eating sandwiches on campus",
+      "example": "Want to grab a bite after class?"
+    },
+    {
+      "id": "v6",
+      "term": "refill",
+      "meaningPt": "refil, encher de novo",
+      "emoji": "🥤",
+      "imageQuery": "soda fountain filling a cup",
+      "example": "Is the refill free?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jess",
+    "characterEmoji": "👩‍🦰",
+    "settingPt": "Na fila do refeitório, ao meio-dia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! First time at the dining hall?",
+        "translationPt": "Oi! Primeira vez no refeitório?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yeah, I'm the first in my class.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta se é a sua primeira vez ali, não sua colocação.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, it is. Where do I get a tray?",
+            "correct": true,
+            "feedbackPt": "Ótimo: responde e já pede a informação.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, it's the first time what I eat here.",
+            "correct": false,
+            "feedbackPt": "Depois de \"first time\" não se usa \"what\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Right over there, by the door. Do you have a meal plan?",
+        "translationPt": "Logo ali, perto da porta. Você tem plano de refeições?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yep, I just swipe my card, right?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Swipe\" é passar o cartão na máquina.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yep, I has one.",
+            "correct": false,
+            "feedbackPt": "Com \"I\" o certo é \"I have\", nunca \"I has\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yep, I have a plan to travel.",
+            "correct": false,
+            "feedbackPt": "O assunto é o plano de refeições, não um plano de viagem.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Exactly. The pasta is good today. What are you getting?",
+        "translationPt": "Isso. O macarrão está bom hoje. O que você vai pegar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I will to eat the pasta.",
+            "correct": false,
+            "feedbackPt": "Depois de \"will\" vem o verbo sem \"to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'll try the pasta, then.",
+            "correct": true,
+            "feedbackPt": "\"I'll try\" é perfeito para aceitar uma sugestão.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'm getting fat.",
+            "correct": false,
+            "feedbackPt": "Isso diz que você está engordando; fale o prato que vai pegar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Good call. Want to grab a bite together again tomorrow?",
+        "translationPt": "Boa escolha. Quer comer junto de novo amanhã?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, but please don't bite me.",
+            "correct": false,
+            "feedbackPt": "\"Grab a bite\" é fazer um lanche, ninguém vai te morder.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, I accept your proposal of marriage.",
+            "correct": false,
+            "feedbackPt": "Ela só chamou você para comer.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, sounds good!",
+            "correct": true,
+            "feedbackPt": "\"Sounds good\" é o sim mais natural que existe.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "dining hall",
+        "refill",
+        "tray",
+        "meal plan"
+      ],
+      "answer": "meal plan"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v5",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Grab a ___ over there. (bandeja)",
+      "options": [
+        "tray",
+        "refill",
+        "grab a bite",
+        "meal plan"
+      ],
+      "answer": "tray"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "grab a bite",
+        "refill",
+        "leftovers",
+        "tray"
+      ],
+      "answer": "refill"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v1",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "I ate ___ for dinner. (sobras de comida)",
+      "options": [
+        "tray",
+        "grab a bite",
+        "leftovers",
+        "refill"
+      ],
+      "answer": "leftovers"
+    }
+  ]
+}

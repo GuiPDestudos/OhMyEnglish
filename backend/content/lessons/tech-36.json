@@ -1,0 +1,259 @@
+{
+  "id": "tech-36",
+  "trackId": "tech",
+  "order": 36,
+  "title": "Message queues",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "queue",
+      "meaningPt": "fila",
+      "emoji": "🚶",
+      "imageQuery": "people waiting in a line",
+      "example": "The message goes into a queue."
+    },
+    {
+      "id": "v2",
+      "term": "worker",
+      "meaningPt": "processo que consome a fila",
+      "emoji": "👷",
+      "imageQuery": "construction worker with a helmet",
+      "example": "One worker sends the emails."
+    },
+    {
+      "id": "v3",
+      "term": "background",
+      "meaningPt": "em segundo plano",
+      "emoji": "🎨",
+      "imageQuery": "painted theater backdrop",
+      "example": "Run it in the background."
+    },
+    {
+      "id": "v4",
+      "term": "retry",
+      "meaningPt": "tentar de novo",
+      "emoji": "🔁",
+      "imageQuery": "person trying to open a door again",
+      "example": "The system will retry three times."
+    },
+    {
+      "id": "v5",
+      "term": "pile up",
+      "meaningPt": "acumular",
+      "emoji": "🗻",
+      "imageQuery": "tall pile of dirty dishes",
+      "example": "Messages start to pile up."
+    },
+    {
+      "id": "v6",
+      "term": "asynchronous",
+      "meaningPt": "que não espera a resposta",
+      "emoji": "📮",
+      "imageQuery": "person dropping a letter in a mailbox",
+      "example": "The call is asynchronous."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sara",
+    "characterEmoji": "👩🏼",
+    "settingPt": "A Sara reclama que o cadastro demora por causa do e-mail de boas-vindas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Sign up takes ages because we send the email right there. Ideas?",
+        "translationPt": "O cadastro demora porque mandamos o e-mail na hora. Ideias?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Let's put it in a queue and send it in the background.",
+            "correct": true,
+            "feedbackPt": "Ótimo! O usuário não precisa esperar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Let's put the user in a queue.",
+            "correct": false,
+            "feedbackPt": "Quem vai para a fila é a tarefa, não o usuário.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Let's putting it in background.",
+            "correct": false,
+            "feedbackPt": "Depois de \"let's\" vem o verbo base.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Nice. Who actually sends it then?",
+        "translationPt": "Legal. Quem manda o e-mail então?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "A worker separate read the queue.",
+            "correct": false,
+            "feedbackPt": "A ordem é \"a separate worker reads\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "A separate employee types each email.",
+            "correct": false,
+            "feedbackPt": "\"Worker\" aqui é um processo do sistema.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "A separate worker reads the queue and sends it.",
+            "correct": true,
+            "feedbackPt": "Isso! Descreve o fluxo com clareza.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "What if the mail service is offline?",
+        "translationPt": "E se o serviço de e-mail estiver fora do ar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "The message stays there and we retry later.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Nada se perde.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "The message stays there and we return later.",
+            "correct": false,
+            "feedbackPt": "\"Retry\" é tentar de novo; \"return\" é voltar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Then the user never signs up.",
+            "correct": false,
+            "feedbackPt": "O cadastro não depende mais do e-mail.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Okay, but what should we monitor?",
+        "translationPt": "Certo, mas o que devemos monitorar?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "The queue size, for messages not to pile up them.",
+            "correct": false,
+            "feedbackPt": "A construção está errada: \"so they don't pile up\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "The queue size, so messages don't pile up.",
+            "correct": true,
+            "feedbackPt": "Perfeito! É o sinal de que o worker não dá conta.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "The size of the queue of the bank.",
+            "correct": false,
+            "feedbackPt": "\"Queue\" aqui é a fila de mensagens do sistema.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "asynchronous",
+        "queue",
+        "pile up",
+        "background"
+      ],
+      "answer": "queue"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v2",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The system will ___ three times. (tentar de novo)",
+      "options": [
+        "queue",
+        "worker",
+        "retry",
+        "pile up"
+      ],
+      "answer": "retry"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "asynchronous",
+        "retry",
+        "queue",
+        "background"
+      ],
+      "answer": "asynchronous"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v5",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Run it in the ___. (em segundo plano)",
+      "options": [
+        "worker",
+        "background",
+        "asynchronous",
+        "queue"
+      ],
+      "answer": "background"
+    }
+  ]
+}

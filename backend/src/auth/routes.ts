@@ -28,7 +28,12 @@ export const TzQuerySchema = z.object({
   tzOffsetMinutes: z.coerce.number().int().min(-720).max(840).default(0),
 });
 
-const PatchMeSchema = z.object({ selectedTrackId: z.string().min(1).max(60) });
+const PatchMeSchema = z
+  .object({
+    selectedTrackId: z.string().min(1).max(60).optional(),
+    dailyGoal: z.union([z.literal(50), z.literal(100), z.literal(200)]).optional(),
+  })
+  .refine((b) => b.selectedTrackId !== undefined || b.dailyGoal !== undefined);
 
 export interface AuthRoutesDeps {
   users: UsersRepo;
@@ -86,10 +91,12 @@ export async function authRoutes(app: FastifyInstance, deps: AuthRoutesDeps): Pr
 
   app.patch("/me", { preHandler: app.authenticate }, async (req) => {
     const body = PatchMeSchema.parse(req.body);
-    if (!content.tracks.some((t) => t.id === body.selectedTrackId)) {
+    const { selectedTrackId, dailyGoal } = body;
+    if (selectedTrackId !== undefined && !content.tracks.some((t) => t.id === selectedTrackId)) {
       throw new ApiError(400, "UNKNOWN_TRACK", "Trilha desconhecida.");
     }
-    users.setSelectedTrack(req.user.sub, body.selectedTrackId);
+    if (selectedTrackId !== undefined) users.setSelectedTrack(req.user.sub, selectedTrackId);
+    if (dailyGoal !== undefined) users.setDailyGoal(req.user.sub, dailyGoal);
     return { user: users.toPublic(users.findById(req.user.sub)!) };
   });
 }

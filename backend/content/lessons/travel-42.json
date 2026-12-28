@@ -1,0 +1,259 @@
+{
+  "id": "travel-42",
+  "trackId": "travel",
+  "order": 42,
+  "title": "On the trail",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "hike",
+      "meaningPt": "trilha, caminhada",
+      "emoji": "🥾",
+      "imageQuery": "hikers walking on a mountain path",
+      "example": "The hike takes three hours."
+    },
+    {
+      "id": "v2",
+      "term": "trailhead",
+      "meaningPt": "início da trilha",
+      "emoji": "🚩",
+      "imageQuery": "wooden sign at the start of a hiking trail",
+      "example": "Meet me at the trailhead."
+    },
+    {
+      "id": "v3",
+      "term": "steep",
+      "meaningPt": "íngreme",
+      "emoji": "⛰️",
+      "imageQuery": "very steep mountain path",
+      "example": "The last part is pretty steep."
+    },
+    {
+      "id": "v4",
+      "term": "worth it",
+      "meaningPt": "vale a pena",
+      "emoji": "🏆",
+      "imageQuery": "hiker celebrating at a summit",
+      "example": "The view is worth it."
+    },
+    {
+      "id": "v5",
+      "term": "out of breath",
+      "meaningPt": "sem fôlego",
+      "emoji": "😮‍💨",
+      "imageQuery": "tired hiker bending over to rest",
+      "example": "I'm totally out of breath."
+    },
+    {
+      "id": "v6",
+      "term": "waterfall",
+      "meaningPt": "cachoeira",
+      "emoji": "💧",
+      "imageQuery": "tall waterfall in a forest",
+      "example": "There's a waterfall at the end."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ranger Joy",
+    "characterEmoji": "🧝‍♀️",
+    "settingPt": "No começo da trilha, a guarda do parque te orienta.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Morning! First time doing this hike?",
+        "translationPt": "Bom dia! Primeira vez fazendo essa trilha?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, is it so hard how people talk?",
+            "correct": false,
+            "feedbackPt": "Compare com \"as... as\" e use \"say\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, is it as tough as people say?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"As tough as\" compara com o que dizem.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I hiked it a hundred times.",
+            "correct": false,
+            "feedbackPt": "\"Yes\" confirma que é a primeira vez: a frase se contradiz.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Only the last mile. It gets steep, but the waterfall makes up for it.",
+        "translationPt": "Só a última milha. Fica íngreme, mas a cachoeira compensa.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Then it's totally worth it. How long does it take?",
+            "correct": true,
+            "feedbackPt": "Boa! \"Totally worth it\" é muito comum.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Then it totally worths. How much time delays?",
+            "correct": false,
+            "feedbackPt": "\"Worth\" vem com o verbo \"be\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I'll make up the waterfall too.",
+            "correct": false,
+            "feedbackPt": "\"Make up for\" é compensar, não inventar.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "About three hours round trip, if you don't stop much.",
+        "translationPt": "Umas três horas ida e volta, se você não parar muito.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Great, I'll take a round trip flight.",
+            "correct": false,
+            "feedbackPt": "\"Round trip\" aqui é ida e volta a pé.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'll probably stop a lot. I get out of breath easily.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Sincero e bem natural.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I will probably stop much. I stay without air easy.",
+            "correct": false,
+            "feedbackPt": "\"Sem fôlego\" é \"out of breath\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "No shame in that. Just head back before it gets dark.",
+        "translationPt": "Sem problema nenhum. Só volte antes de escurecer.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'm ashamed, sorry.",
+            "correct": false,
+            "feedbackPt": "\"No shame\" quer dizer que está tudo bem.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I will make. Thanks for the head up.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"will do\" e \"heads-up\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Will do. Thanks for the heads-up!",
+            "correct": true,
+            "feedbackPt": "Natural! \"Will do\" é \"pode deixar\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "trailhead",
+        "out of breath",
+        "worth it",
+        "hike"
+      ],
+      "answer": "worth it"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v5",
+        "v2",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "The last part is pretty ___. (íngreme)",
+      "options": [
+        "trailhead",
+        "hike",
+        "steep",
+        "waterfall"
+      ],
+      "answer": "steep"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hike",
+        "out of breath",
+        "trailhead",
+        "steep"
+      ],
+      "answer": "hike"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v2",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I'm totally ___. (sem fôlego)",
+      "options": [
+        "out of breath",
+        "worth it",
+        "waterfall",
+        "steep"
+      ],
+      "answer": "out of breath"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": "tech-30",
+  "trackId": "tech",
+  "order": 30,
+  "title": "Talk: during the incident",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "mitigate",
+      "meaningPt": "reduzir o dano",
+      "emoji": "🧯",
+      "imageQuery": "fire extinguisher",
+      "example": "First we mitigate, then we fix."
+    },
+    {
+      "id": "v2",
+      "term": "under control",
+      "meaningPt": "sob controle",
+      "emoji": "🕹️",
+      "imageQuery": "hand holding a game controller",
+      "example": "The situation is under control."
+    },
+    {
+      "id": "v3",
+      "term": "back up and running",
+      "meaningPt": "funcionando de novo",
+      "emoji": "🆙",
+      "imageQuery": "person getting up and standing again",
+      "example": "We're back up and running."
+    },
+    {
+      "id": "v4",
+      "term": "keep an eye on",
+      "meaningPt": "ficar de olho em",
+      "emoji": "👁️",
+      "imageQuery": "close up of a human eye",
+      "example": "Keep an eye on the errors."
+    },
+    {
+      "id": "v5",
+      "term": "update",
+      "meaningPt": "dar notícia, novidade",
+      "emoji": "📰",
+      "imageQuery": "folded newspaper",
+      "example": "Can you give us an update?"
+    },
+    {
+      "id": "v6",
+      "term": "root out",
+      "meaningPt": "eliminar pela raiz",
+      "emoji": "🥕",
+      "imageQuery": "carrot pulled out of the soil",
+      "example": "We'll root out the problem later."
+    }
+  ],
+  "conversation": {
+    "characterName": "Hassan",
+    "characterEmoji": "🧔🏾",
+    "settingPt": "O Hassan coordena o incidente e pede notícias a você.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Can you give me an update? What's going on?",
+        "translationPt": "Pode me atualizar? O que está acontecendo?",
+        "goalPt": "Diga que o banco de dados está fora do ar.",
+        "hint": "The database...",
+        "answers": [
+          "The database is down",
+          "Our database is down",
+          "The database just went down",
+          "The database went down",
+          "The database has gone down",
+          "The database is not working",
+          "The database is not responding",
+          "The database isn't working",
+          "The database isn't responding"
+        ],
+        "feedbackPt": "\"Is down\" é o jeito direto de dizer que caiu."
+      },
+      {
+        "id": "t2",
+        "text": "Okay. What are you doing to mitigate it?",
+        "translationPt": "Certo. O que você está fazendo para reduzir o dano?",
+        "goalPt": "Diga que você está reiniciando o servidor.",
+        "hint": "I'm restarting...",
+        "answers": [
+          "I'm restarting the server now",
+          "I'm restarting the server",
+          "We're restarting the server now",
+          "We're restarting the server",
+          "Right now, I'm restarting the server",
+          "I'm rebooting the server now",
+          "I'm rebooting the server"
+        ],
+        "feedbackPt": "Use o \"-ing\" para o que está fazendo neste momento."
+      },
+      {
+        "id": "t3",
+        "text": "Good. Do you need more people?",
+        "translationPt": "Ótimo. Precisa de mais gente?",
+        "goalPt": "Diga que não, que está sob controle.",
+        "hint": "No, it's...",
+        "answers": [
+          "No, it's under control now",
+          "No, it's under control",
+          "It's under control now",
+          "It's under control",
+          "No, I think we have it under control",
+          "No, we have it under control",
+          "I think we have it under control",
+          "We have it under control",
+          "No, I've got it under control",
+          "I've got it under control",
+          "No, everything is under control",
+          "Everything is under control",
+          "No, I'm good, it's under control",
+          "No, I'm good it's under control",
+          "No, we're good, it's under control",
+          "No, we're good it's under control",
+          "I'm good, it's under control",
+          "I'm good it's under control",
+          "We're good, it's under control",
+          "We're good it's under control"
+        ],
+        "feedbackPt": "\"Under control\" tranquiliza quem coordena."
+      },
+      {
+        "id": "t4",
+        "text": "The graphs look better now. Is it fixed?",
+        "translationPt": "Os gráficos melhoraram. Está resolvido?",
+        "goalPt": "Diga que sim, que já está funcionando de novo.",
+        "hint": "Yes, we're back...",
+        "answers": [
+          "Yes, we're back up and running",
+          "We're back up and running",
+          "Yes, we are back up and running now",
+          "Yes, we are back up and running",
+          "We are back up and running now",
+          "We are back up and running",
+          "Yes, it's back up and running",
+          "It's back up and running",
+          "Yes, the service is back up and running",
+          "Yes, the database is back up and running",
+          "Yes, everything is back up and running",
+          "The service is back up and running",
+          "The database is back up and running",
+          "Everything is back up and running"
+        ],
+        "feedbackPt": "\"Back up and running\" é a frase clássica de fim de incidente."
+      },
+      {
+        "id": "t5",
+        "text": "Great work. What happens next?",
+        "translationPt": "Bom trabalho. Qual é o próximo passo?",
+        "goalPt": "Diga que você vai ficar de olho nisso.",
+        "hint": "I'll keep...",
+        "answers": [
+          "I'll keep an eye on it",
+          "I'll keep an eye on this",
+          "I'll keep an eye on things",
+          "I will keep an eye on it",
+          "I will keep an eye on this",
+          "I will keep an eye on things",
+          "I'm going to keep an eye on it",
+          "I'm going to keep an eye on this",
+          "I'm going to keep an eye on things",
+          "Now I'll keep an eye on the server",
+          "Now I'll keep an eye on the database",
+          "Now I'll keep an eye on the graphs",
+          "I'll keep an eye on the server",
+          "I'll keep an eye on the database",
+          "I'll keep an eye on the graphs"
+        ],
+        "feedbackPt": "\"Keep an eye on\" é acompanhar de perto."
+      }
+    ]
+  }
+}

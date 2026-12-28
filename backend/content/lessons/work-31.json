@@ -1,0 +1,259 @@
+{
+  "id": "work-31",
+  "trackId": "work",
+  "order": 31,
+  "title": "Answering a client call",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "speaking",
+      "meaningPt": "é ele(a) mesmo(a), ao telefone",
+      "emoji": "📞",
+      "imageQuery": "person answering an office phone",
+      "example": "Yes, this is Ana speaking."
+    },
+    {
+      "id": "v2",
+      "term": "put you through",
+      "meaningPt": "transferir a sua ligação",
+      "emoji": "🔗",
+      "imageQuery": "old telephone switchboard with cables",
+      "example": "Let me put you through to billing."
+    },
+    {
+      "id": "v3",
+      "term": "hold on",
+      "meaningPt": "aguarde um instante",
+      "emoji": "✋",
+      "imageQuery": "hand raised asking someone to wait",
+      "example": "Can you hold on a second?"
+    },
+    {
+      "id": "v4",
+      "term": "account number",
+      "meaningPt": "número da conta",
+      "emoji": "🔢",
+      "imageQuery": "customer number printed on a bill",
+      "example": "Do you have your account number?"
+    },
+    {
+      "id": "v5",
+      "term": "get back to you",
+      "meaningPt": "te dar um retorno",
+      "emoji": "🔙",
+      "imageQuery": "person returning a call with a note in hand",
+      "example": "I'll get back to you this afternoon."
+    },
+    {
+      "id": "v6",
+      "term": "spell",
+      "meaningPt": "soletrar",
+      "emoji": "🔠",
+      "imageQuery": "letter blocks forming a name",
+      "example": "Could you spell your last name?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mr. Harris",
+    "characterEmoji": "👨🏻‍💼",
+    "settingPt": "O telefone toca e é um cliente, o senhor Harris.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi, this is Paul Harris. Could I talk to someone about my order?",
+        "translationPt": "Oi, aqui é Paul Harris. Posso falar com alguém sobre o meu pedido?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure, could you soletrate your name?",
+            "correct": false,
+            "feedbackPt": "\"Soletrate\" não existe; o verbo é \"spell\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Who wants?",
+            "correct": false,
+            "feedbackPt": "Soa rude; prefira \"May I ask who's calling?\", e ele já disse o nome.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sure, I can help. Could you spell your last name?",
+            "correct": true,
+            "feedbackPt": "Oferece ajuda e já coleta o dado necessário.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "H-A-R-R-I-S. I ordered forty chairs and got four.",
+        "translationPt": "H-A-R-R-I-S. Pedi quarenta cadeiras e recebi quatro.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm sorry about that. Do you have your account number?",
+            "correct": true,
+            "feedbackPt": "Pede desculpa e avança para resolver.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Do you have the number of your counting?",
+            "correct": false,
+            "feedbackPt": "O termo é \"account number\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Congratulations on your four chairs!",
+            "correct": false,
+            "feedbackPt": "Ele está reclamando de entrega errada, não comemorando.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Yes, it's on the invoice. But I'd rather talk to the sales manager.",
+        "translationPt": "Sim, está na nota. Mas prefiro falar com o gerente de vendas.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Hold on the chair, please.",
+            "correct": false,
+            "feedbackPt": "\"Hold on\" é aguardar na linha, sem cadeira nenhuma.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Of course. Hold on, I'll put you through.",
+            "correct": true,
+            "feedbackPt": "Duas frases clássicas de atendimento.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Of course. I'll put you down.",
+            "correct": false,
+            "feedbackPt": "\"Put you down\" é menosprezar; transferir é \"put you through\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "And if she's not there?",
+        "translationPt": "E se ela não estiver?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Then she will return back you someday.",
+            "correct": false,
+            "feedbackPt": "É \"get back to you\", e \"someday\" não passa confiança.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "If she is not there, she is here.",
+            "correct": false,
+            "feedbackPt": "Não responde à preocupação do cliente.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Then I'll make sure she gets back to you today.",
+            "correct": true,
+            "feedbackPt": "Garante o retorno com prazo.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "speaking",
+        "account number",
+        "get back to you",
+        "put you through"
+      ],
+      "answer": "put you through"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v2",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Do you have your ___? (número da conta)",
+      "options": [
+        "speaking",
+        "account number",
+        "spell",
+        "hold on"
+      ],
+      "answer": "account number"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "get back to you",
+        "speaking",
+        "hold on",
+        "account number"
+      ],
+      "answer": "speaking"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v3",
+        "v1"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Can you ___ a second? (aguarde um instante)",
+      "options": [
+        "account number",
+        "get back to you",
+        "hold on",
+        "spell"
+      ],
+      "answer": "hold on"
+    }
+  ]
+}

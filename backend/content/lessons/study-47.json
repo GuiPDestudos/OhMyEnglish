@@ -1,0 +1,259 @@
+{
+  "id": "study-47",
+  "trackId": "study",
+  "order": 47,
+  "title": "Graduation day",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "graduation",
+      "meaningPt": "formatura",
+      "emoji": "🎓",
+      "imageQuery": "graduates throwing caps in the air",
+      "example": "My graduation is in December."
+    },
+    {
+      "id": "v2",
+      "term": "cap and gown",
+      "meaningPt": "beca e capelo",
+      "emoji": "👘",
+      "imageQuery": "student wearing academic robe",
+      "example": "I picked up my cap and gown."
+    },
+    {
+      "id": "v3",
+      "term": "ceremony",
+      "meaningPt": "cerimônia",
+      "emoji": "🎺",
+      "imageQuery": "formal event with a stage and musicians",
+      "example": "The ceremony lasted two hours."
+    },
+    {
+      "id": "v4",
+      "term": "diploma",
+      "meaningPt": "diploma",
+      "emoji": "📜",
+      "imageQuery": "rolled certificate tied with a ribbon",
+      "example": "I finally got my diploma."
+    },
+    {
+      "id": "v5",
+      "term": "proud of",
+      "meaningPt": "orgulhoso de",
+      "emoji": "🥹",
+      "imageQuery": "parent hugging a graduate with tears of joy",
+      "example": "We're so proud of you."
+    },
+    {
+      "id": "v6",
+      "term": "throw a party",
+      "meaningPt": "dar uma festa",
+      "emoji": "🎊",
+      "imageQuery": "decorated room ready for a celebration",
+      "example": "Let's throw a party."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Aunt May",
+    "characterEmoji": "👵",
+    "settingPt": "Sua tia americana te encontra logo depois da cerimônia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Congratulations, honey! How does it feel to have that diploma?",
+        "translationPt": "Parabéns, meu bem! Como é ter esse diploma na mão?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "It feels like paper.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta sobre a emoção, não a textura.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "The chip didn't fall yet!",
+            "correct": false,
+            "feedbackPt": "\"A ficha não caiu\" não se traduz assim: \"it hasn't sunk in\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "It still hasn't sunk in!",
+            "correct": true,
+            "feedbackPt": "\"Sink in\" é \"a ficha cair\". Excelente.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "We're so proud of you. Were you nervous walking across the stage?",
+        "translationPt": "Temos muito orgulho de você. Ficou nervoso ao atravessar o palco?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "A little. I was afraid I'd trip on my gown.",
+            "correct": true,
+            "feedbackPt": "Detalhe divertido e gramática certinha.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "A little. I was afraid of I trip on my gown.",
+            "correct": false,
+            "feedbackPt": "Diga \"afraid I'd trip\", sem \"of\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "No, I took a taxi across.",
+            "correct": false,
+            "feedbackPt": "Não se atravessa um palco de táxi.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Well, you did great. So, are you going to throw a party?",
+        "translationPt": "Pois foi muito bem. E aí, vai dar uma festa?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, I'll play a party at my house.",
+            "correct": false,
+            "feedbackPt": "Dar festa é \"throw\" ou \"have a party\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, I don't throw things.",
+            "correct": false,
+            "feedbackPt": "\"Throw a party\" é dar uma festa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Just a small get-together at my place. You should come!",
+            "correct": true,
+            "feedbackPt": "\"Get-together\" é uma reuniãozinha informal.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I wouldn't miss it. Now stand still, let me take a picture!",
+        "translationPt": "Não perderia por nada. Agora fique parado, deixe eu tirar uma foto!",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, let me fix my cap first.",
+            "correct": true,
+            "feedbackPt": "Simpático e rápido.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I'll stay standing yet.",
+            "correct": false,
+            "feedbackPt": "\"Still\" é \"parado\"; a frase não significa nada.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, let me fix my chapel first.",
+            "correct": false,
+            "feedbackPt": "\"Chapel\" é capela; capelo é \"cap\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "diploma",
+        "throw a party",
+        "ceremony",
+        "proud of"
+      ],
+      "answer": "proud of"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v6",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "My ___ is in December. (formatura)",
+      "options": [
+        "proud of",
+        "graduation",
+        "diploma",
+        "cap and gown"
+      ],
+      "answer": "graduation"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "ceremony",
+        "diploma",
+        "cap and gown",
+        "graduation"
+      ],
+      "answer": "diploma"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v3",
+        "v5",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "The ___ lasted two hours. (cerimônia)",
+      "options": [
+        "diploma",
+        "graduation",
+        "cap and gown",
+        "ceremony"
+      ],
+      "answer": "ceremony"
+    }
+  ]
+}

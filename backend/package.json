@@ -8,7 +8,9 @@
     "start": "tsx src/server.ts",
     "build": "tsc",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "content:build": "node scripts/build-content.mjs",
+    "content:check": "node scripts/build-content.mjs --check"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",

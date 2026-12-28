@@ -1,0 +1,259 @@
+{
+  "id": "work-22",
+  "trackId": "work",
+  "order": 22,
+  "title": "Splitting the work",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "take on",
+      "meaningPt": "assumir (uma tarefa)",
+      "emoji": "💪",
+      "imageQuery": "person lifting a heavy box of files",
+      "example": "I can take on the research."
+    },
+    {
+      "id": "v2",
+      "term": "handle",
+      "meaningPt": "cuidar de",
+      "emoji": "🫱",
+      "imageQuery": "hand holding a door handle",
+      "example": "Who's going to handle the budget?"
+    },
+    {
+      "id": "v3",
+      "term": "divide up",
+      "meaningPt": "repartir entre as pessoas",
+      "emoji": "🍕",
+      "imageQuery": "pizza cut into equal slices",
+      "example": "Let's divide up the tasks."
+    },
+    {
+      "id": "v4",
+      "term": "workload",
+      "meaningPt": "carga de trabalho",
+      "emoji": "🏋️",
+      "imageQuery": "person lifting heavy weights",
+      "example": "My workload is pretty light this week."
+    },
+    {
+      "id": "v5",
+      "term": "up for grabs",
+      "meaningPt": "ainda sem dono",
+      "emoji": "🎁",
+      "imageQuery": "hands reaching for a gift box",
+      "example": "The last task is up for grabs."
+    },
+    {
+      "id": "v6",
+      "term": "team up",
+      "meaningPt": "trabalhar em dupla",
+      "emoji": "🤜",
+      "imageQuery": "two people fist bumping",
+      "example": "Want to team up on the slides?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Andre",
+    "characterEmoji": "👨🏾‍💼",
+    "settingPt": "Você e o Andre vão repartir as tarefas de um evento interno.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Okay, we've got four things to do. How should we divide up the work?",
+        "translationPt": "Certo, temos quatro coisas. Como repartimos?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "We should divide four by two equals.",
+            "correct": false,
+            "feedbackPt": "Ele quer saber quem faz o quê, não a conta.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I can take on the invitations and the budget.",
+            "correct": true,
+            "feedbackPt": "Oferece tarefas concretas, o que agiliza tudo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I can take in the invitations and budget.",
+            "correct": false,
+            "feedbackPt": "Assumir é \"take on\"; \"take in\" é absorver ou acolher.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Nice. Then I'll handle the venue. What about the catering?",
+        "translationPt": "Boa. Então eu cuido do local. E o buffet?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It is up to grab the food with hands.",
+            "correct": false,
+            "feedbackPt": "\"Up for grabs\" é estar sem responsável.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "The catering is a handle of the door.",
+            "correct": false,
+            "feedbackPt": "\"Handle\" aqui é cuidar, não maçaneta.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "That's still up for grabs. Maybe Lena can do it?",
+            "correct": true,
+            "feedbackPt": "Aponta que falta dono e sugere alguém.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Lena's workload is crazy right now. Any other ideas?",
+        "translationPt": "A Lena está sobrecarregada. Outra ideia?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Then she is crazy, call a doctor.",
+            "correct": false,
+            "feedbackPt": "\"Crazy workload\" é excesso de trabalho, não loucura.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Then let's team up and do it together.",
+            "correct": true,
+            "feedbackPt": "Proposta colaborativa e direta.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Let's make a team up of the Lena.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"team up\", sem \"make\" nem \"of the\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Works for me. Can you put all this in the tracker?",
+        "translationPt": "Pode ser. Consegue colocar tudo isso no controle de tarefas?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, I'll track a truck.",
+            "correct": false,
+            "feedbackPt": "\"Tracker\" é a ferramenta de tarefas, não rastrear caminhão.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I'll add our names next to each task.",
+            "correct": true,
+            "feedbackPt": "Deixa registrado quem faz o quê.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I put it yesterday tomorrow.",
+            "correct": false,
+            "feedbackPt": "Os tempos se contradizem; use \"I'll add it\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "handle",
+        "divide up",
+        "workload",
+        "up for grabs"
+      ],
+      "answer": "workload"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v5",
+        "v1"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "The last task is ___. (ainda sem dono)",
+      "options": [
+        "workload",
+        "team up",
+        "up for grabs",
+        "divide up"
+      ],
+      "answer": "up for grabs"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "team up",
+        "take on",
+        "workload",
+        "divide up"
+      ],
+      "answer": "take on"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v6",
+        "v5"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Want to ___ on the slides? (trabalhar em dupla)",
+      "options": [
+        "workload",
+        "take on",
+        "team up",
+        "up for grabs"
+      ],
+      "answer": "team up"
+    }
+  ]
+}

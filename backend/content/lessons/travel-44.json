@@ -1,0 +1,259 @@
+{
+  "id": "travel-44",
+  "trackId": "travel",
+  "order": 44,
+  "title": "Vacation rental",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "host",
+      "meaningPt": "anfitrião",
+      "emoji": "🧑‍💼",
+      "imageQuery": "friendly host welcoming guests at a door",
+      "example": "Our host was really friendly."
+    },
+    {
+      "id": "v2",
+      "term": "lockbox",
+      "meaningPt": "cofre de chaves",
+      "emoji": "🔐",
+      "imageQuery": "key lockbox mounted beside a door",
+      "example": "The key is in the lockbox."
+    },
+    {
+      "id": "v3",
+      "term": "house rules",
+      "meaningPt": "regras da casa",
+      "emoji": "📜",
+      "imageQuery": "framed list of rules on a wall",
+      "example": "Please read the house rules."
+    },
+    {
+      "id": "v4",
+      "term": "trash",
+      "meaningPt": "lixo",
+      "emoji": "🗑️",
+      "imageQuery": "trash bins outside a house",
+      "example": "Take out the trash on Monday."
+    },
+    {
+      "id": "v5",
+      "term": "spare blankets",
+      "meaningPt": "cobertores extras",
+      "emoji": "🛌",
+      "imageQuery": "folded blankets in a closet",
+      "example": "There are spare blankets in the closet."
+    },
+    {
+      "id": "v6",
+      "term": "make yourself at home",
+      "meaningPt": "fique à vontade",
+      "emoji": "🏡",
+      "imageQuery": "cozy living room with a sofa",
+      "example": "Come in and make yourself at home."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Grant",
+    "characterEmoji": "🧔‍♂️",
+    "settingPt": "O anfitrião da casa de temporada te recebe.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, you made it! Any trouble finding the place?",
+        "translationPt": "E aí, chegaram! Tiveram dificuldade de achar a casa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I made it with my hands.",
+            "correct": false,
+            "feedbackPt": "\"You made it\" quer dizer \"você conseguiu chegar\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Not at all, your directions were spot on.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Spot on\" é \"certinho\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Nothing, your directions were very exacts.",
+            "correct": false,
+            "feedbackPt": "Adjetivo não vai no plural; diga \"spot on\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Awesome. So, the key goes back in the lockbox when you head out.",
+        "translationPt": "Ótimo. A chave volta para o cofre quando vocês saírem.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Got it. I'll keep the key forever.",
+            "correct": false,
+            "feedbackPt": "Ele disse para devolver ao cofre.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Got it. Which is the number of the secret?",
+            "correct": false,
+            "feedbackPt": "Senha numérica de porta é \"code\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Got it. What's the code?",
+            "correct": true,
+            "feedbackPt": "Boa! Pergunta que ninguém pode esquecer.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I'll text it to you. By the way, the house rules say quiet hours start at ten.",
+        "translationPt": "Te mando por mensagem. Aliás, as regras da casa dizem que o silêncio começa às dez.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No worries, we are peoples very silent.",
+            "correct": false,
+            "feedbackPt": "\"People\" já é plural e o adjetivo vem antes.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Great, we'll throw a party at midnight.",
+            "correct": false,
+            "feedbackPt": "Isso quebra a regra que ele acabou de dizer.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No worries, we're pretty quiet people.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Tranquiliza o anfitrião.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Perfect. Make yourself at home, and text me if anything comes up.",
+        "translationPt": "Perfeito. Fiquem à vontade, e me mande mensagem se surgir algo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Will do, thanks for having us.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Thanks for having us\" agradece a acolhida.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'll make myself a new home.",
+            "correct": false,
+            "feedbackPt": "\"Make yourself at home\" é só ficar à vontade.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks for receiving we.",
+            "correct": false,
+            "feedbackPt": "Diga \"thanks for having us\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "trash",
+        "make yourself at home",
+        "spare blankets",
+        "house rules"
+      ],
+      "answer": "trash"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v6",
+        "v1"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The key is in the ___. (cofre de chaves)",
+      "options": [
+        "lockbox",
+        "make yourself at home",
+        "house rules",
+        "spare blankets"
+      ],
+      "answer": "lockbox"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "spare blankets",
+        "make yourself at home",
+        "house rules",
+        "lockbox"
+      ],
+      "answer": "house rules"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v3",
+        "v2"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Our ___ was really friendly. (anfitrião)",
+      "options": [
+        "make yourself at home",
+        "house rules",
+        "host",
+        "lockbox"
+      ],
+      "answer": "host"
+    }
+  ]
+}

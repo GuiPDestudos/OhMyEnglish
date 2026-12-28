@@ -1,0 +1,259 @@
+{
+  "id": "tech-26",
+  "trackId": "tech",
+  "order": 26,
+  "title": "A slow page",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "latency",
+      "meaningPt": "demora na resposta",
+      "emoji": "🐢",
+      "imageQuery": "sea turtle swimming slowly",
+      "example": "Latency went up after lunch."
+    },
+    {
+      "id": "v2",
+      "term": "bottleneck",
+      "meaningPt": "gargalo",
+      "emoji": "🍾",
+      "imageQuery": "narrow neck of a glass bottle",
+      "example": "The database is the bottleneck."
+    },
+    {
+      "id": "v3",
+      "term": "profile",
+      "meaningPt": "medir onde o tempo é gasto",
+      "emoji": "⏱️",
+      "imageQuery": "stopwatch in a hand",
+      "example": "Let's profile the request first."
+    },
+    {
+      "id": "v4",
+      "term": "query",
+      "meaningPt": "consulta ao banco",
+      "emoji": "🔎",
+      "imageQuery": "magnifying glass over a spreadsheet",
+      "example": "This query takes five seconds."
+    },
+    {
+      "id": "v5",
+      "term": "cache",
+      "meaningPt": "guardar para reusar",
+      "emoji": "🧊",
+      "imageQuery": "ice cubes in a freezer tray",
+      "example": "We can cache that result."
+    },
+    {
+      "id": "v6",
+      "term": "load time",
+      "meaningPt": "tempo de carregamento",
+      "emoji": "⌛",
+      "imageQuery": "hourglass with falling sand",
+      "example": "The load time is still too high."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Andre",
+    "characterEmoji": "👨🏿‍💻",
+    "settingPt": "O Andre está preocupado com a lentidão da página de produtos.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The product page takes forever. Did you notice?",
+        "translationPt": "A página de produtos demora uma eternidade. Você notou?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "No, forever is a long time.",
+            "correct": false,
+            "feedbackPt": "Brincadeira que não confirma nem nega o problema.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, the load time is around eight seconds.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Um número dá peso ao problema.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I noted it in my notebook.",
+            "correct": false,
+            "feedbackPt": "\"Notice\" é perceber; \"note\" é anotar.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Ouch. Any idea where the bottleneck is?",
+        "translationPt": "Ai. Ideia de onde está o gargalo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Not yet. Let's profiling it.",
+            "correct": false,
+            "feedbackPt": "Depois de \"let's\" vem o verbo base.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, the bottle is on the table.",
+            "correct": false,
+            "feedbackPt": "\"Bottleneck\" é gargalo de desempenho, não uma garrafa.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Not yet. Let's profile it before we guess.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Medir antes de adivinhar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I ran it. One query takes most of the time.",
+        "translationPt": "Rodei. Uma consulta consome quase todo o tempo.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It's probably missing an index. I'll check.",
+            "correct": true,
+            "feedbackPt": "Isso! Hipótese técnica comum e próximo passo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "It's probably missing of an index.",
+            "correct": false,
+            "feedbackPt": "\"Missing\" não pede \"of\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "We should make the query more long.",
+            "correct": false,
+            "feedbackPt": "Deixar a consulta maior não a torna mais rápida.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "And could we cache the result too?",
+        "translationPt": "E poderíamos colocar o resultado em cache também?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "No, cash is only for money.",
+            "correct": false,
+            "feedbackPt": "\"Cache\" soa como \"cash\", mas aqui é guardar dados.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, prices don't change so oftenly.",
+            "correct": false,
+            "feedbackPt": "\"Oftenly\" não existe.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, prices don't change that often.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Justifica quando o cache faz sentido.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cache",
+        "load time",
+        "query",
+        "latency"
+      ],
+      "answer": "load time"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v6",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Let's ___ the request first. (medir onde o tempo é gasto)",
+      "options": [
+        "query",
+        "cache",
+        "profile",
+        "load time"
+      ],
+      "answer": "profile"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cache",
+        "latency",
+        "bottleneck",
+        "profile"
+      ],
+      "answer": "latency"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v5",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The database is the ___. (gargalo)",
+      "options": [
+        "latency",
+        "cache",
+        "bottleneck",
+        "load time"
+      ],
+      "answer": "bottleneck"
+    }
+  ]
+}

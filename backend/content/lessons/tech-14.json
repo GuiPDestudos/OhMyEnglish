@@ -1,0 +1,259 @@
+{
+  "id": "tech-14",
+  "trackId": "tech",
+  "order": 14,
+  "title": "Writing tests",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "unit test",
+      "meaningPt": "teste de uma parte pequena do código",
+      "emoji": "🧪",
+      "imageQuery": "test tube in a laboratory",
+      "example": "Write a unit test for this function."
+    },
+    {
+      "id": "v2",
+      "term": "coverage",
+      "meaningPt": "quanto do código os testes cobrem",
+      "emoji": "☂️",
+      "imageQuery": "open umbrella covering a person",
+      "example": "Our coverage is around eighty percent."
+    },
+    {
+      "id": "v3",
+      "term": "flaky",
+      "meaningPt": "que falha de vez em quando",
+      "emoji": "🎲",
+      "imageQuery": "pair of dice on a table",
+      "example": "That test is flaky and fails at random."
+    },
+    {
+      "id": "v4",
+      "term": "mock",
+      "meaningPt": "imitação usada no teste",
+      "emoji": "🎭",
+      "imageQuery": "theater masks",
+      "example": "Use a mock instead of the real server."
+    },
+    {
+      "id": "v5",
+      "term": "pass",
+      "meaningPt": "passar (o teste)",
+      "emoji": "🟢",
+      "imageQuery": "green traffic light",
+      "example": "All tests pass on my laptop."
+    },
+    {
+      "id": "v6",
+      "term": "assert",
+      "meaningPt": "afirmar o resultado esperado",
+      "emoji": "⚖️",
+      "imageQuery": "balance scale comparing two weights",
+      "example": "Then we assert that the total is correct."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ivan",
+    "characterEmoji": "🧑‍🔬",
+    "settingPt": "O Ivan está ajudando você a testar uma função de preço.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So, did you write a unit test for the discount function?",
+        "translationPt": "E aí, escreveu um teste unitário para a função de desconto?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Just one so far. It check a normal price.",
+            "correct": false,
+            "feedbackPt": "Com \"it\" o verbo leva s: \"checks\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I did a test of the university.",
+            "correct": false,
+            "feedbackPt": "\"Unit\" é unidade, não universidade.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Just one so far. It checks a normal price.",
+            "correct": true,
+            "feedbackPt": "Boa! Honesto sobre o que já está coberto.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "What about a price of zero?",
+        "translationPt": "E um preço igual a zero?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Oh, good point. I'll add another case.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Good point\" reconhece a ideia do colega.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Oh, good point. I'll add more one case.",
+            "correct": false,
+            "feedbackPt": "A ordem certa é \"one more case\" ou \"another case\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Zero is free, so don't worry.",
+            "correct": false,
+            "feedbackPt": "Um valor zero é justamente o tipo de caso que se testa.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "This function calls the payment service. How will you test that?",
+        "translationPt": "Essa função chama o serviço de pagamento. Como vai testar isso?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I'll use a mock, so we don't charge anyone.",
+            "correct": true,
+            "feedbackPt": "Excelente! Mock evita chamar o serviço de verdade.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'll use a mock, for we not charge anyone.",
+            "correct": false,
+            "feedbackPt": "\"For we not\" é tradução literal; diga \"so we don't\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I'll pay with my card many times.",
+            "correct": false,
+            "feedbackPt": "Testes não devem gerar cobranças reais.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Nice. Run it again. Is it green?",
+        "translationPt": "Legal. Rode de novo. Passou?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "It is passing by here.",
+            "correct": false,
+            "feedbackPt": "\"Passing by\" é passar por um lugar, não passar no teste.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "It passes now, but that old test looks flaky.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Você deu o resultado e ainda avisou do teste instável.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "No, the screen is black and white.",
+            "correct": false,
+            "feedbackPt": "\"Green\" quer dizer que os testes passaram.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "mock",
+        "coverage",
+        "assert",
+        "flaky"
+      ],
+      "answer": "coverage"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Then we ___ that the total is correct. (afirmar o resultado esperado)",
+      "options": [
+        "assert",
+        "pass",
+        "coverage",
+        "unit test"
+      ],
+      "answer": "assert"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "unit test",
+        "mock",
+        "pass",
+        "flaky"
+      ],
+      "answer": "flaky"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Write a ___ for this function. (teste de uma parte pequena do código)",
+      "options": [
+        "coverage",
+        "unit test",
+        "flaky",
+        "mock"
+      ],
+      "answer": "unit test"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "basics-41",
+  "trackId": "basics",
+  "order": 41,
+  "title": "Locked out",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "locked out",
+      "meaningPt": "trancado do lado de fora",
+      "emoji": "🔒",
+      "imageQuery": "person standing outside locked door",
+      "example": "I got locked out last night."
+    },
+    {
+      "id": "v2",
+      "term": "turns out",
+      "meaningPt": "no fim das contas / acontece que",
+      "emoji": "🔄",
+      "imageQuery": "person discovering something surprising",
+      "example": "Turns out the door was open."
+    },
+    {
+      "id": "v3",
+      "term": "freak out",
+      "meaningPt": "surtar / entrar em pânico",
+      "emoji": "😱",
+      "imageQuery": "person panicking with hands on face",
+      "example": "Don't freak out, it's fine."
+    },
+    {
+      "id": "v4",
+      "term": "locksmith",
+      "meaningPt": "chaveiro (profissional)",
+      "emoji": "🗝️",
+      "imageQuery": "locksmith opening a door lock",
+      "example": "The locksmith charged a fortune."
+    },
+    {
+      "id": "v5",
+      "term": "eventually",
+      "meaningPt": "no fim / depois de um tempo",
+      "emoji": "⏳",
+      "imageQuery": "person finally relaxing after waiting",
+      "example": "We eventually got home."
+    },
+    {
+      "id": "v6",
+      "term": "pocket",
+      "meaningPt": "bolso",
+      "emoji": "👖",
+      "imageQuery": "hand reaching into jeans pocket",
+      "example": "Check your back pocket."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Hailey",
+    "characterEmoji": "👩🏼‍🦱",
+    "settingPt": "Você conta para a Hailey o perrengue de ontem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You look wiped out. Rough night?",
+        "translationPt": "Você está com cara de acabado. Noite difícil?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Oh yeah. I got locked out of my place.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Get locked out\" é ficar pra fora.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Oh yeah, I locked the night.",
+            "correct": false,
+            "feedbackPt": "Não se tranca a noite; a frase não faz sentido.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Oh yeah. I stayed locked for out of home.",
+            "correct": false,
+            "feedbackPt": "Tradução literal de \"fiquei trancado fora\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "No way! What did you do?",
+        "translationPt": "Mentira! O que você fez?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "In the first, I freak out totally.",
+            "correct": false,
+            "feedbackPt": "É \"at first\", e o passado é \"freaked\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I do nothing tomorrow.",
+            "correct": false,
+            "feedbackPt": "A história é no passado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "At first, I totally freaked out.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"At first\" organiza a história.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I would too. Did you call a locksmith?",
+        "translationPt": "Eu também surtaria. Você chamou um chaveiro?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No, I called a keychain.",
+            "correct": false,
+            "feedbackPt": "\"Keychain\" é o objeto; o profissional é \"locksmith\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I was about to, but my neighbor showed up.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"I was about to\" cria suspense.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I was almost calling, but appeared my neighbor.",
+            "correct": false,
+            "feedbackPt": "O sujeito vem antes: \"my neighbor showed up\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "And? How'd you get in?",
+        "translationPt": "E aí? Como você entrou?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Turns out the keys are in the pocket of I.",
+            "correct": false,
+            "feedbackPt": "O certo é \"my pocket\", e no passado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, I got in by how.",
+            "correct": false,
+            "feedbackPt": "Não responde como você entrou.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Turns out the keys were in my pocket!",
+            "correct": true,
+            "feedbackPt": "Ótimo final! \"Turns out\" revela a surpresa.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "locksmith",
+        "turns out",
+        "pocket",
+        "locked out"
+      ],
+      "answer": "locksmith"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v3",
+        "v1"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I got ___ last night. (trancado do lado de fora)",
+      "options": [
+        "locksmith",
+        "eventually",
+        "locked out",
+        "turns out"
+      ],
+      "answer": "locked out"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "locked out",
+        "pocket",
+        "freak out",
+        "turns out"
+      ],
+      "answer": "pocket"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "___ the door was open. (no fim das contas / acontece que)",
+      "options": [
+        "turns out",
+        "locked out",
+        "locksmith",
+        "eventually"
+      ],
+      "answer": "turns out"
+    }
+  ]
+}

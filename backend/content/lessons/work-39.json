@@ -1,0 +1,190 @@
+{
+  "id": "work-39",
+  "trackId": "work",
+  "order": 39,
+  "title": "Talk: Calming down a client",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "apologize",
+      "meaningPt": "pedir desculpas",
+      "emoji": "🙏",
+      "imageQuery": "person bowing to apologize",
+      "example": "I'd like to apologize for the delay."
+    },
+    {
+      "id": "v2",
+      "term": "on our side",
+      "meaningPt": "da nossa parte",
+      "emoji": "🏠",
+      "imageQuery": "house representing our company",
+      "example": "The mistake was on our side."
+    },
+    {
+      "id": "v3",
+      "term": "right away",
+      "meaningPt": "imediatamente",
+      "emoji": "⚡",
+      "imageQuery": "lightning bolt in the sky",
+      "example": "We'll fix it right away."
+    },
+    {
+      "id": "v4",
+      "term": "delivery",
+      "meaningPt": "entrega",
+      "emoji": "🚚",
+      "imageQuery": "courier delivering a package",
+      "example": "The delivery arrived late."
+    },
+    {
+      "id": "v5",
+      "term": "waive",
+      "meaningPt": "isentar (uma taxa)",
+      "emoji": "🆓",
+      "imageQuery": "free sign in a shop window",
+      "example": "We can waive the fee."
+    },
+    {
+      "id": "v6",
+      "term": "patience",
+      "meaningPt": "paciência",
+      "emoji": "🧘",
+      "imageQuery": "person meditating calmly",
+      "example": "Thank you for your patience."
+    }
+  ],
+  "conversation": {
+    "characterName": "Mr. Brooks",
+    "characterEmoji": "👨🏼‍🦲",
+    "settingPt": "O senhor Brooks liga irritado porque a entrega não chegou.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "My delivery was supposed to be here Monday. Where is it?",
+        "translationPt": "Minha entrega era para chegar segunda. Cadê?",
+        "goalPt": "Peça desculpas pelo atraso.",
+        "hint": "I'm so sorry...",
+        "answers": [
+          "I'm sorry about the delay",
+          "I'm sorry for the delay",
+          "I'm so sorry about the delay",
+          "I'm so sorry for the delay",
+          "I'm very sorry about the delay",
+          "I'm very sorry for the delay",
+          "I'm really sorry about the delay",
+          "I'm really sorry for the delay",
+          "I am sorry about the delay",
+          "I am sorry for the delay",
+          "I am so sorry about the delay",
+          "I am so sorry for the delay",
+          "I am very sorry about the delay",
+          "I am very sorry for the delay",
+          "I am really sorry about the delay",
+          "I am really sorry for the delay",
+          "I really apologize for the delay",
+          "I apologize for the delay",
+          "I'd like to apologize for the delay",
+          "We're sorry about the delay",
+          "We're sorry for the delay",
+          "We're so sorry about the delay",
+          "We're so sorry for the delay",
+          "We're very sorry about the delay",
+          "We're very sorry for the delay",
+          "We're really sorry about the delay",
+          "We're really sorry for the delay",
+          "I'm sorry it's late",
+          "I'm so sorry it's late",
+          "I'm very sorry it's late",
+          "I'm really sorry it's late"
+        ],
+        "feedbackPt": "Depois de \"sorry\" vão \"about\" ou \"for\"."
+      },
+      {
+        "id": "t2",
+        "text": "Sorry doesn't get me my stuff. What happened?",
+        "translationPt": "Desculpa não me traz as coisas. O que houve?",
+        "goalPt": "Diga que o erro foi da sua empresa (do nosso lado).",
+        "hint": "It was...",
+        "answers": [
+          "It was a mistake on our side",
+          "Honestly, the mistake was on our side",
+          "The mistake was on our side",
+          "It was our mistake",
+          "Honestly, it was our fault",
+          "It was our fault",
+          "That was our mistake",
+          "That was our fault",
+          "That was a mistake on our side"
+        ],
+        "feedbackPt": "Assumir com \"on our side\" transmite honestidade."
+      },
+      {
+        "id": "t3",
+        "text": "Well, at least you admit it. So when will it arrive?",
+        "translationPt": "Bom, pelo menos admite. Quando chega?",
+        "goalPt": "Diga que vai verificar agora mesmo e retornar a ele.",
+        "hint": "I'll check...",
+        "answers": [
+          "I'll check right away and get back to you",
+          "I'll look into it right away and get back to you",
+          "Let me check right away and get back to you",
+          "Let me look into it right away and get back to you",
+          "I'll check right away and call you back",
+          "I'll check right now and get back to you",
+          "I'll look into it right now and get back to you",
+          "Let me check right now and call you back"
+        ],
+        "feedbackPt": "\"Get back to you\" garante que ele terá resposta."
+      },
+      {
+        "id": "t4",
+        "text": "And I paid extra for express shipping!",
+        "translationPt": "E eu paguei a mais pelo envio expresso!",
+        "goalPt": "Ofereça isentar a taxa de envio.",
+        "hint": "We can...",
+        "answers": [
+          "We can waive the shipping fee",
+          "We can waive the shipping cost",
+          "We'll waive the shipping fee",
+          "We'll waive the shipping cost",
+          "I can waive the shipping fee",
+          "I can waive the shipping cost",
+          "We can refund the shipping fee",
+          "We can refund the shipping cost",
+          "We'll refund the shipping fee",
+          "We'll refund the shipping cost",
+          "Of course, we'll refund your shipping",
+          "We'll refund your shipping"
+        ],
+        "feedbackPt": "\"Waive\" é abrir mão de cobrar uma taxa."
+      },
+      {
+        "id": "t5",
+        "text": "All right. I'll wait for your call.",
+        "translationPt": "Tudo bem. Vou esperar a ligação.",
+        "goalPt": "Agradeça a paciência dele.",
+        "hint": "Thank you for...",
+        "answers": [
+          "Thanks for your patience",
+          "Thanks so much for your patience",
+          "Thanks very much for your patience",
+          "Thank you for your patience",
+          "Thank you so much for your patience",
+          "Thank you very much for your patience",
+          "Thanks for being so patient",
+          "Thanks for being patient",
+          "Thank you for being so patient",
+          "Thank you for being patient",
+          "I really appreciate your patience",
+          "I appreciate your patience",
+          "Thanks for your patience, Mr. Brooks",
+          "Thank you for your patience, Mr. Brooks"
+        ],
+        "feedbackPt": "Encerrar agradecendo a paciência deixa uma boa impressão."
+      }
+    ]
+  }
+}

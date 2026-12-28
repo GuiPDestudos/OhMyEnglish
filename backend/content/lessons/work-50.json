@@ -1,0 +1,170 @@
+{
+  "id": "work-50",
+  "trackId": "work",
+  "order": 50,
+  "title": "Talk: Planning your career",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "career path",
+      "meaningPt": "trajetória de carreira",
+      "emoji": "🛤️",
+      "imageQuery": "winding road toward the horizon",
+      "example": "What's your career path?"
+    },
+    {
+      "id": "v2",
+      "term": "mentor",
+      "meaningPt": "mentor",
+      "emoji": "🦉",
+      "imageQuery": "older professional guiding a younger one",
+      "example": "She's been my mentor for years."
+    },
+    {
+      "id": "v3",
+      "term": "skill",
+      "meaningPt": "habilidade",
+      "emoji": "🎨",
+      "imageQuery": "artist painting with a fine brush",
+      "example": "Public speaking is a useful skill."
+    },
+    {
+      "id": "v4",
+      "term": "promotion",
+      "meaningPt": "promoção de cargo",
+      "emoji": "🎖️",
+      "imageQuery": "military medal on a uniform",
+      "example": "I'm aiming for a promotion."
+    },
+    {
+      "id": "v5",
+      "term": "course",
+      "meaningPt": "curso",
+      "emoji": "📘",
+      "imageQuery": "blue textbook on a desk",
+      "example": "I'm taking an online course."
+    },
+    {
+      "id": "v6",
+      "term": "lead",
+      "meaningPt": "liderar",
+      "emoji": "🧭",
+      "imageQuery": "compass in a hand",
+      "example": "I want to lead a project."
+    }
+  ],
+  "conversation": {
+    "characterName": "Monica",
+    "characterEmoji": "👩🏻‍🦳",
+    "settingPt": "A Monica, sua mentora, marcou um café para falar do seu futuro.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "So, where do you see yourself in a few years?",
+        "translationPt": "Então, onde você se vê em alguns anos?",
+        "goalPt": "Diga que você quer liderar uma equipe.",
+        "hint": "I want to...",
+        "answers": [
+          "I want to lead a team",
+          "I'd like to lead a team",
+          "I see myself leading a team",
+          "I hope to lead a team",
+          "I want to be leading a team",
+          "In a few years, I want to lead a team"
+        ],
+        "feedbackPt": "\"I see myself\" seguido de -ing soa bem natural."
+      },
+      {
+        "id": "t2",
+        "text": "I can see that. What's holding you back?",
+        "translationPt": "Consigo imaginar. O que está te segurando?",
+        "goalPt": "Diga que precisa melhorar a sua habilidade de falar em público.",
+        "hint": "I need to...",
+        "answers": [
+          "I need to improve my public speaking skills",
+          "I need to improve my public speaking",
+          "I need to work on my public speaking skills",
+          "I need to work on my public speaking",
+          "I have to improve my public speaking skills",
+          "I have to improve my public speaking",
+          "I need to get better at public speaking",
+          "My public speaking needs work"
+        ],
+        "feedbackPt": "\"Get better at\" significa melhorar em algo."
+      },
+      {
+        "id": "t3",
+        "text": "Very fixable. What are you doing about it?",
+        "translationPt": "Dá para resolver. O que você está fazendo a respeito?",
+        "goalPt": "Diga que está fazendo um curso on-line.",
+        "hint": "I'm taking...",
+        "answers": [
+          "I'm taking an online course",
+          "I'm taking a course online",
+          "I'm doing an online course",
+          "I've started an online course",
+          "I just started an online course",
+          "I just signed up for an online course"
+        ],
+        "feedbackPt": "\"Take a course\" é fazer um curso."
+      },
+      {
+        "id": "t4",
+        "text": "Good for you. Would it help if we met every month?",
+        "translationPt": "Muito bem. Ajudaria se a gente se encontrasse todo mês?",
+        "goalPt": "Diga que sim, que adoraria, e pergunte se ela pode ser sua mentora.",
+        "hint": "I'd love that...",
+        "answers": [
+          "Yes, I'd love that. Would you be my mentor?",
+          "Yes, I'd love that. Could you be my mentor?",
+          "I'd love that. Would you be my mentor?",
+          "I'd love that. Could you be my mentor?",
+          "Yes, I'd love that. Will you be my mentor?",
+          "I'd love that. Will you be my mentor?",
+          "Yes, that would be great. Would you be my mentor?",
+          "Yes, that would be great. Could you be my mentor?",
+          "That would be great. Would you be my mentor?",
+          "That would be great. Could you be my mentor?",
+          "Yes, I'd really love that. Would you be my mentor?",
+          "Yes, I'd really love that. Could you be my mentor?",
+          "I'd really love that. Would you be my mentor?",
+          "I'd really love that. Could you be my mentor?",
+          "Yes, I'd love that. Can you be my mentor?",
+          "I'd love that. Can you be my mentor?"
+        ],
+        "feedbackPt": "\"Would you be my mentor?\" é um pedido educado."
+      },
+      {
+        "id": "t5",
+        "text": "I'd be happy to. Bring your goals next time.",
+        "translationPt": "Com prazer. Traga suas metas da próxima vez.",
+        "goalPt": "Agradeça e diga que aprecia muito a ajuda dela.",
+        "hint": "Thank you, I...",
+        "answers": [
+          "Thanks. I really appreciate your help",
+          "Thanks. I appreciate your help",
+          "Thank you. I really appreciate your help",
+          "Thank you. I appreciate your help",
+          "Thanks so much. I really appreciate it",
+          "Thanks. I really appreciate it",
+          "Thank you so much. I really appreciate it",
+          "Thank you. I really appreciate it",
+          "Thanks. I really appreciate your support",
+          "Thank you. I really appreciate your support",
+          "Thanks, I really appreciate it",
+          "Thanks, I really appreciate this",
+          "Thanks, I appreciate it",
+          "Thanks, I appreciate this",
+          "Thank you, I really appreciate it",
+          "Thank you, I really appreciate this",
+          "Thank you, I appreciate it",
+          "Thank you, I appreciate this"
+        ],
+        "feedbackPt": "\"I appreciate it\" é um agradecimento sincero e profissional."
+      }
+    ]
+  }
+}

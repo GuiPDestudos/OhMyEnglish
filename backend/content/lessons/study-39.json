@@ -1,0 +1,153 @@
+{
+  "id": "study-39",
+  "trackId": "study",
+  "order": 39,
+  "title": "Talk: Your research",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "survey",
+      "meaningPt": "questionário, enquete",
+      "emoji": "📋",
+      "imageQuery": "person answering a questionnaire",
+      "example": "Please answer our survey."
+    },
+    {
+      "id": "v2",
+      "term": "sample",
+      "meaningPt": "amostra",
+      "emoji": "🧫",
+      "imageQuery": "petri dish with a lab sample",
+      "example": "Our sample was too small."
+    },
+    {
+      "id": "v3",
+      "term": "interview",
+      "meaningPt": "entrevista",
+      "emoji": "🎤",
+      "imageQuery": "reporter holding a microphone to a person",
+      "example": "I did an interview with a nurse."
+    },
+    {
+      "id": "v4",
+      "term": "hypothesis",
+      "meaningPt": "hipótese",
+      "emoji": "💭",
+      "imageQuery": "scientist thinking about an idea",
+      "example": "My hypothesis was wrong."
+    },
+    {
+      "id": "v5",
+      "term": "data",
+      "meaningPt": "dados",
+      "emoji": "💾",
+      "imageQuery": "spreadsheet full of numbers",
+      "example": "We're still collecting data."
+    },
+    {
+      "id": "v6",
+      "term": "findings",
+      "meaningPt": "descobertas da pesquisa",
+      "emoji": "🔦",
+      "imageQuery": "flashlight revealing something in the dark",
+      "example": "The findings surprised me."
+    }
+  ],
+  "conversation": {
+    "characterName": "Prof. Hayes",
+    "characterEmoji": "🧔🏼‍♂️",
+    "settingPt": "O professor pergunta sobre a sua pesquisa.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "So, tell me. What's your research about?",
+        "translationPt": "Então, me conte. Sobre o que é a sua pesquisa?",
+        "goalPt": "Diga que é sobre hábitos de sono.",
+        "hint": "It's about...",
+        "answers": [
+          "It's about sleep habits",
+          "My research is about sleep habits",
+          "About sleep habits",
+          "I'm studying sleep habits",
+          "I'm researching sleep habits"
+        ],
+        "feedbackPt": "\"It's about...\" apresenta qualquer tema."
+      },
+      {
+        "id": "t2",
+        "text": "Interesting. How are you collecting your data?",
+        "translationPt": "Interessante. Como você está coletando os dados?",
+        "goalPt": "Diga que está usando um questionário on-line.",
+        "hint": "I'm using...",
+        "answers": [
+          "I'm using an online survey",
+          "We're using an online survey",
+          "I'm doing an online survey",
+          "We're doing an online survey",
+          "With an online survey",
+          "I'm collecting it with an online survey",
+          "I'm collecting it through an online survey"
+        ],
+        "feedbackPt": "\"Survey\" pede \"an\" antes de \"online\"."
+      },
+      {
+        "id": "t3",
+        "text": "How many people have answered so far?",
+        "translationPt": "Quantas pessoas responderam até agora?",
+        "goalPt": "Diga que cerca de cinquenta pessoas responderam.",
+        "hint": "About fifty...",
+        "answers": [
+          "About fifty people",
+          "About fifty people have answered so far",
+          "About fifty people have answered",
+          "About fifty so far",
+          "About fifty",
+          "Around fifty people have answered",
+          "Around fifty people",
+          "We have about fifty answers so far",
+          "We have about fifty answers"
+        ],
+        "feedbackPt": "\"So far\" quer dizer \"até agora\"."
+      },
+      {
+        "id": "t4",
+        "text": "Not bad. What was your hypothesis?",
+        "translationPt": "Nada mau. Qual era a sua hipótese?",
+        "goalPt": "Diga que os estudantes não dormem o suficiente.",
+        "hint": "My hypothesis is that...",
+        "answers": [
+          "My hypothesis is that students don't get enough sleep",
+          "My hypothesis is that students don't sleep enough",
+          "Students don't get enough sleep",
+          "Students don't sleep enough",
+          "My hypothesis was that students don't get enough sleep",
+          "My hypothesis was that students don't sleep enough",
+          "I think students don't get enough sleep",
+          "I think students don't sleep enough"
+        ],
+        "feedbackPt": "\"Enough\" vem depois do verbo (\"sleep enough\") e antes do substantivo (\"enough sleep\")."
+      },
+      {
+        "id": "t5",
+        "text": "Good. When will you have your findings?",
+        "translationPt": "Bom. Quando você terá os resultados?",
+        "goalPt": "Diga que vai tê-los no mês que vem.",
+        "hint": "I'll have them...",
+        "answers": [
+          "I'll have them next month",
+          "We'll have them next month",
+          "I'll have my findings next month",
+          "I'll have the findings next month",
+          "Probably next month",
+          "Next month",
+          "I should have them by next month",
+          "I should have them next month"
+        ],
+        "feedbackPt": "\"Next month\" não leva preposição antes."
+      }
+    ]
+  }
+}

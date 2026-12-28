@@ -1,0 +1,259 @@
+{
+  "id": "study-42",
+  "trackId": "study",
+  "order": 42,
+  "title": "Student visa interview",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "student visa",
+      "meaningPt": "visto de estudante",
+      "emoji": "🛂",
+      "imageQuery": "passport control officer stamping a document",
+      "example": "I need a student visa."
+    },
+    {
+      "id": "v2",
+      "term": "passport",
+      "meaningPt": "passaporte",
+      "emoji": "📘",
+      "imageQuery": "passport lying on a map",
+      "example": "My passport expires in June."
+    },
+    {
+      "id": "v3",
+      "term": "embassy",
+      "meaningPt": "embaixada",
+      "emoji": "🏛️",
+      "imageQuery": "embassy building with flags",
+      "example": "The embassy is downtown."
+    },
+    {
+      "id": "v4",
+      "term": "paperwork",
+      "meaningPt": "papelada",
+      "emoji": "🗃️",
+      "imageQuery": "tall stack of documents and folders",
+      "example": "The paperwork took weeks."
+    },
+    {
+      "id": "v5",
+      "term": "proof of funds",
+      "meaningPt": "comprovante financeiro",
+      "emoji": "🏦",
+      "imageQuery": "bank statement on a desk",
+      "example": "Bring proof of funds."
+    },
+    {
+      "id": "v6",
+      "term": "appointment",
+      "meaningPt": "horário marcado",
+      "emoji": "📅",
+      "imageQuery": "date marked in an agenda",
+      "example": "I have an appointment on Tuesday."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Officer Price",
+    "characterEmoji": "👮",
+    "settingPt": "No guichê de vistos da embaixada.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good morning. Passport, please. Why are you applying for a student visa?",
+        "translationPt": "Bom dia. Passaporte, por favor. Por que você está pedindo visto de estudante?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I've been accepted into a one-year program.",
+            "correct": true,
+            "feedbackPt": "\"I've been accepted into\" soa seguro e correto.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Because I like to apply things.",
+            "correct": false,
+            "feedbackPt": "Não informa o motivo da viagem.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I was approved in the college for one year study.",
+            "correct": false,
+            "feedbackPt": "\"Passar\" é \"be accepted into\", não \"approved in\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "And how are you going to pay for it?",
+        "translationPt": "E como você vai pagar por isso?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'll pay with my parents.",
+            "correct": false,
+            "feedbackPt": "Isso soa como usar seus pais como pagamento.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I pretend to work there.",
+            "correct": false,
+            "feedbackPt": "\"Pretend\" é fingir; \"pretender\" é \"intend\" ou \"plan\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I have a partial scholarship and my parents' support.",
+            "correct": true,
+            "feedbackPt": "Responde com as duas fontes, sem rodeios.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Do you have proof of funds with you?",
+        "translationPt": "Você tem o comprovante financeiro aí?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, here is my proof of math test.",
+            "correct": false,
+            "feedbackPt": "Ele pede comprovante de dinheiro, não uma prova escolar.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, it's right here with the rest of my paperwork.",
+            "correct": true,
+            "feedbackPt": "Entrega mostrando que está organizado.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yes, here are my paperworks.",
+            "correct": false,
+            "feedbackPt": "\"Paperwork\" não tem plural.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Everything looks good. Do you plan to return home afterward?",
+        "translationPt": "Tudo certo. Você pretende voltar para casa depois?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Home is where the heart is, who knows?",
+            "correct": false,
+            "feedbackPt": "Numa entrevista de visto, resposta vaga só atrapalha.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, I plan returning for home.",
+            "correct": false,
+            "feedbackPt": "O certo é \"plan to return home\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I plan to finish my degree back home.",
+            "correct": true,
+            "feedbackPt": "Resposta que mostra um vínculo claro com o seu país.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "paperwork",
+        "appointment",
+        "proof of funds",
+        "passport"
+      ],
+      "answer": "appointment"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v1",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Bring ___. (comprovante financeiro)",
+      "options": [
+        "embassy",
+        "student visa",
+        "proof of funds",
+        "passport"
+      ],
+      "answer": "proof of funds"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "proof of funds",
+        "paperwork",
+        "passport",
+        "student visa"
+      ],
+      "answer": "paperwork"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v3",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "The ___ is downtown. (embaixada)",
+      "options": [
+        "embassy",
+        "appointment",
+        "proof of funds",
+        "paperwork"
+      ],
+      "answer": "embassy"
+    }
+  ]
+}

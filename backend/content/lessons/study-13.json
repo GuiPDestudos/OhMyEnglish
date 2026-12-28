@@ -1,0 +1,259 @@
+{
+  "id": "study-13",
+  "trackId": "study",
+  "order": 13,
+  "title": "Handing it in",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "turn in",
+      "meaningPt": "entregar (trabalho)",
+      "emoji": "📥",
+      "imageQuery": "student handing a paper to a teacher",
+      "example": "I have to turn in my paper."
+    },
+    {
+      "id": "v2",
+      "term": "cover page",
+      "meaningPt": "folha de rosto",
+      "emoji": "📄",
+      "imageQuery": "printed report with a title page",
+      "example": "Put your name on the cover page."
+    },
+    {
+      "id": "v3",
+      "term": "word count",
+      "meaningPt": "número de palavras",
+      "emoji": "🔢",
+      "imageQuery": "laptop screen showing a document being typed",
+      "example": "Check the word count."
+    },
+    {
+      "id": "v4",
+      "term": "printout",
+      "meaningPt": "cópia impressa",
+      "emoji": "🖨️",
+      "imageQuery": "printer releasing printed pages",
+      "example": "I need a printout, not an email."
+    },
+    {
+      "id": "v5",
+      "term": "staple",
+      "meaningPt": "grampear",
+      "emoji": "📎",
+      "imageQuery": "stapler fastening sheets of paper",
+      "example": "Please staple the pages together."
+    },
+    {
+      "id": "v6",
+      "term": "on time",
+      "meaningPt": "no prazo, na hora",
+      "emoji": "✅",
+      "imageQuery": "person checking a finished task before the clock strikes",
+      "example": "She always finishes on time."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Mr. Grant",
+    "characterEmoji": "👨‍🏫",
+    "settingPt": "Na mesa do professor, no dia da entrega.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good morning. Are you ready to turn in your paper?",
+        "translationPt": "Bom dia. Pronto para entregar o trabalho?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, here's my printout.",
+            "correct": true,
+            "feedbackPt": "\"Here's\" acompanha bem o gesto de entregar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Turn left at the door.",
+            "correct": false,
+            "feedbackPt": "\"Turn in\" é entregar, não virar à esquerda.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, here's my impression.",
+            "correct": false,
+            "feedbackPt": "\"Impression\" é impressão no sentido de opinião; o papel é \"printout\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Thanks. Hmm, there's no cover page.",
+        "translationPt": "Obrigado. Hum, está sem folha de rosto.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Oh, sorry! Can I adding it now?",
+            "correct": false,
+            "feedbackPt": "Depois de \"can\" o verbo fica na forma base: \"add\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, my bed has a cover.",
+            "correct": false,
+            "feedbackPt": "Ele fala da primeira folha do trabalho.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Oh, sorry! Can I add it now?",
+            "correct": true,
+            "feedbackPt": "Pede desculpa e já propõe a solução.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure, go ahead. And please staple everything.",
+        "translationPt": "Claro, vá em frente. E grampeie tudo, por favor.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Do you have a grampo I can use?",
+            "correct": false,
+            "feedbackPt": "\"Grampo\" não é inglês; o aparelho é \"stapler\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I'm not very stable today.",
+            "correct": false,
+            "feedbackPt": "\"Staple\" é grampear, nada a ver com estar estável.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Do you have a stapler I can use?",
+            "correct": true,
+            "feedbackPt": "Muito bem: \"stapler\" é o grampeador.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "It's on my desk. Good job getting it in on time.",
+        "translationPt": "Está na minha mesa. Parabéns por entregar no prazo.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Thanks! I worked hard on it.",
+            "correct": true,
+            "feedbackPt": "\"Worked hard on it\" valoriza seu esforço com naturalidade.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "What time is it on?",
+            "correct": false,
+            "feedbackPt": "Ele elogiou você por cumprir o prazo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thanks! I worked hardly on it.",
+            "correct": false,
+            "feedbackPt": "\"Hardly\" significa \"quase nada\"; o certo é \"hard\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "staple",
+        "cover page",
+        "turn in",
+        "on time"
+      ],
+      "answer": "turn in"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v2",
+        "v5"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Put your name on the ___. (folha de rosto)",
+      "options": [
+        "word count",
+        "printout",
+        "on time",
+        "cover page"
+      ],
+      "answer": "cover page"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "turn in",
+        "word count",
+        "on time",
+        "staple"
+      ],
+      "answer": "staple"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v2",
+        "v5"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Check the ___. (número de palavras)",
+      "options": [
+        "word count",
+        "cover page",
+        "turn in",
+        "printout"
+      ],
+      "answer": "word count"
+    }
+  ]
+}

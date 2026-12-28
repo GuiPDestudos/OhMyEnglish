@@ -1,0 +1,259 @@
+{
+  "id": "tech-38",
+  "trackId": "tech",
+  "order": 38,
+  "title": "Working with AI tools",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "prompt",
+      "meaningPt": "instrução dada ao assistente",
+      "emoji": "🗯️",
+      "imageQuery": "speech balloon drawing",
+      "example": "Try a more specific prompt."
+    },
+    {
+      "id": "v2",
+      "term": "assistant",
+      "meaningPt": "assistente",
+      "emoji": "🤖",
+      "imageQuery": "friendly robot toy",
+      "example": "The assistant wrote a first version."
+    },
+    {
+      "id": "v3",
+      "term": "hallucinate",
+      "meaningPt": "inventar coisas",
+      "emoji": "🦄",
+      "imageQuery": "unicorn figurine",
+      "example": "The model can hallucinate a function."
+    },
+    {
+      "id": "v4",
+      "term": "double-check",
+      "meaningPt": "conferir de novo",
+      "emoji": "✅",
+      "imageQuery": "person ticking a checklist twice",
+      "example": "Always double-check the output."
+    },
+    {
+      "id": "v5",
+      "term": "generate",
+      "meaningPt": "gerar",
+      "emoji": "⚙️",
+      "imageQuery": "spinning metal gears",
+      "example": "It can generate tests quickly."
+    },
+    {
+      "id": "v6",
+      "term": "context",
+      "meaningPt": "contexto",
+      "emoji": "🧩",
+      "imageQuery": "puzzle piece fitting a picture",
+      "example": "Give it more context."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Julia",
+    "characterEmoji": "👩🏼‍🦱",
+    "settingPt": "A Julia testou um assistente de código e não gostou do resultado.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "The assistant gave me nonsense. Does that happen to you?",
+        "translationPt": "O assistente me deu bobagem. Acontece com você?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Never, I don't talk to people.",
+            "correct": false,
+            "feedbackPt": "Ela fala de uma ferramenta, e a resposta não ajuda.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sometimes. It helps to give it more contest.",
+            "correct": false,
+            "feedbackPt": "\"Contest\" é competição; o termo é \"context\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Sometimes. It helps to give it more context.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Concorda e dá uma dica.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "I just typed \"fix this\". Was that bad?",
+        "translationPt": "Só digitei \"fix this\". Foi ruim?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "A bit vague. Say to it what you expect.",
+            "correct": false,
+            "feedbackPt": "O natural é \"tell it\", não \"say to it\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "A bit vague. Tell it what you expect in the prompt.",
+            "correct": true,
+            "feedbackPt": "Isso! Sugestão concreta e gentil.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, you are bad.",
+            "correct": false,
+            "feedbackPt": "Ataca a pessoa em vez de ajudar.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "It even invented a function that doesn't exist!",
+        "translationPt": "Ele até inventou uma função que não existe!",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, they have hallucination of the drugs.",
+            "correct": false,
+            "feedbackPt": "Aqui o termo é sobre o modelo inventar coisas.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, he hallucinate always.",
+            "correct": false,
+            "feedbackPt": "Para a ferramenta usa-se \"it\" e \"hallucinates\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, they hallucinate sometimes.",
+            "correct": true,
+            "feedbackPt": "Curto e natural.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "So can I trust the tests it writes?",
+        "translationPt": "Então posso confiar nos testes que ele escreve?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Use them as a start, but double-check every one.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Equilíbrio entre usar e revisar.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, trust everything with your eyes closed.",
+            "correct": false,
+            "feedbackPt": "Confiar sem revisar é justamente o risco.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Use them as a start, but double-checking each ones.",
+            "correct": false,
+            "feedbackPt": "O certo é \"double-check each one\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "prompt",
+        "assistant",
+        "hallucinate",
+        "double-check"
+      ],
+      "answer": "prompt"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The ___ wrote a first version. (assistente)",
+      "options": [
+        "assistant",
+        "prompt",
+        "hallucinate",
+        "double-check"
+      ],
+      "answer": "assistant"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "hallucinate",
+        "double-check",
+        "prompt",
+        "generate"
+      ],
+      "answer": "hallucinate"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v5",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Give it more ___. (contexto)",
+      "options": [
+        "assistant",
+        "context",
+        "hallucinate",
+        "prompt"
+      ],
+      "answer": "context"
+    }
+  ]
+}

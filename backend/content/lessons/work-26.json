@@ -1,0 +1,259 @@
+{
+  "id": "work-26",
+  "trackId": "work",
+  "order": 26,
+  "title": "Covering for a coworker",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "cover for",
+      "meaningPt": "quebrar o galho no lugar de",
+      "emoji": "☂️",
+      "imageQuery": "one person holding an umbrella over another",
+      "example": "Can you cover for me on Monday?"
+    },
+    {
+      "id": "v2",
+      "term": "call in sick",
+      "meaningPt": "avisar que está doente e faltar",
+      "emoji": "🤒",
+      "imageQuery": "sick person in bed talking on the phone",
+      "example": "He had to call in sick."
+    },
+    {
+      "id": "v3",
+      "term": "hand off",
+      "meaningPt": "passar o trabalho adiante",
+      "emoji": "🏃",
+      "imageQuery": "runner passing a relay baton",
+      "example": "I'll hand off my tasks before I leave."
+    },
+    {
+      "id": "v4",
+      "term": "notes",
+      "meaningPt": "anotações",
+      "emoji": "📒",
+      "imageQuery": "open notebook full of handwriting",
+      "example": "I left some notes for you."
+    },
+    {
+      "id": "v5",
+      "term": "heads-up",
+      "meaningPt": "aviso com antecedência",
+      "emoji": "📢",
+      "imageQuery": "megaphone",
+      "example": "Thanks for the heads-up."
+    },
+    {
+      "id": "v6",
+      "term": "owe you one",
+      "meaningPt": "te devo uma",
+      "emoji": "🤞",
+      "imageQuery": "two friends shaking hands warmly",
+      "example": "I owe you one."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Miguel",
+    "characterEmoji": "👨🏽‍🔧",
+    "settingPt": "O Miguel precisa faltar e pede que você segure as pontas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, I've got a family thing Thursday. Could you cover for me?",
+        "translationPt": "Ei, tenho um compromisso de família na quinta. Pode me cobrir?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Sure, what do you need me to handle?",
+            "correct": true,
+            "feedbackPt": "Aceita e já pergunta o que precisa fazer.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Sure, what do you want me to cover, the table?",
+            "correct": false,
+            "feedbackPt": "\"Cover for someone\" é substituir a pessoa, não cobrir objetos.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I can cover to you the Thursday.",
+            "correct": false,
+            "feedbackPt": "A regência é \"cover for you on Thursday\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Just the client call at ten. I'll leave you some notes.",
+        "translationPt": "Só a ligação com o cliente às dez. Vou deixar anotações.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Great, I will watch the clock out the window.",
+            "correct": false,
+            "feedbackPt": "\"Watch out for\" é ficar atento a problemas.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I like your musical notes.",
+            "correct": false,
+            "feedbackPt": "Aqui \"notes\" são anotações, não notas musicais.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Great. Anything I should watch out for?",
+            "correct": true,
+            "feedbackPt": "Pergunta esperta para não ser pego de surpresa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "He likes to talk about pricing. Just tell him I'll follow up.",
+        "translationPt": "Ele gosta de falar de preço. Diga só que eu retorno.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Got it, I will follow him up the stairs.",
+            "correct": false,
+            "feedbackPt": "\"Follow up\" é retornar o contato, não seguir a pessoa.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Okay, I'll promise him a free year.",
+            "correct": false,
+            "feedbackPt": "Ele pediu para não decidir sobre preço; prometer isso é um erro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Got it. No promises on price from me.",
+            "correct": true,
+            "feedbackPt": "Mostra que entendeu o limite do que pode dizer.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Exactly. Man, I owe you one.",
+        "translationPt": "Exato. Cara, te devo uma.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Don't sweat it. You'd do the same for me.",
+            "correct": true,
+            "feedbackPt": "\"Don't sweat it\" é o \"esquenta não\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Don't sweat, it is not hot.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"Don't sweat it\" e não fala de calor.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, you owe me one dollar.",
+            "correct": false,
+            "feedbackPt": "\"I owe you one\" é um favor, não dinheiro.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "owe you one",
+        "heads-up",
+        "call in sick",
+        "cover for"
+      ],
+      "answer": "owe you one"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v2",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "He had to ___. (avisar que está doente e faltar)",
+      "options": [
+        "call in sick",
+        "heads-up",
+        "owe you one",
+        "hand off"
+      ],
+      "answer": "call in sick"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "call in sick",
+        "notes",
+        "cover for",
+        "hand off"
+      ],
+      "answer": "notes"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v5",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I'll ___ my tasks before I leave. (passar o trabalho adiante)",
+      "options": [
+        "heads-up",
+        "notes",
+        "hand off",
+        "call in sick"
+      ],
+      "answer": "hand off"
+    }
+  ]
+}

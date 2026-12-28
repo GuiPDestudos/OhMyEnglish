@@ -1,0 +1,175 @@
+{
+  "id": "tech-40",
+  "trackId": "tech",
+  "order": 40,
+  "title": "Talk: a security concern",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "suspicious",
+      "meaningPt": "suspeito",
+      "emoji": "🕵️",
+      "imageQuery": "person hiding behind a newspaper",
+      "example": "I see a suspicious login."
+    },
+    {
+      "id": "v2",
+      "term": "attacker",
+      "meaningPt": "invasor",
+      "emoji": "🦹",
+      "imageQuery": "masked villain costume",
+      "example": "The attacker tried many passwords."
+    },
+    {
+      "id": "v3",
+      "term": "lock out",
+      "meaningPt": "bloquear o acesso",
+      "emoji": "⛔",
+      "imageQuery": "no entry road sign",
+      "example": "We can lock out that account."
+    },
+    {
+      "id": "v4",
+      "term": "reset",
+      "meaningPt": "redefinir",
+      "emoji": "🔃",
+      "imageQuery": "hand resetting a combination lock",
+      "example": "Ask the user to reset the password."
+    },
+    {
+      "id": "v5",
+      "term": "two-factor",
+      "meaningPt": "verificação em duas etapas",
+      "emoji": "✌️",
+      "imageQuery": "hand showing two fingers",
+      "example": "Turn on two-factor for everyone."
+    },
+    {
+      "id": "v6",
+      "term": "report it",
+      "meaningPt": "comunicar o problema",
+      "emoji": "📣",
+      "imageQuery": "person speaking into a megaphone",
+      "example": "You should report it now."
+    }
+  ],
+  "conversation": {
+    "characterName": "Zara",
+    "characterEmoji": "👩🏾‍🦱",
+    "settingPt": "A Zara, da segurança, fala sobre um acesso estranho.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi, did you notice anything strange today?",
+        "translationPt": "Oi, você notou algo estranho hoje?",
+        "goalPt": "Diga que sim, que você viu um login suspeito.",
+        "hint": "Yes, I saw...",
+        "answers": [
+          "Yes, I saw a suspicious login",
+          "I saw a suspicious login",
+          "Yes, I noticed a suspicious login",
+          "I noticed a suspicious login",
+          "Yes, there was a suspicious login",
+          "There was a suspicious login",
+          "Yes, I did, I saw a suspicious login",
+          "Yes, I did I saw a suspicious login",
+          "I did, I saw a suspicious login",
+          "I did I saw a suspicious login"
+        ],
+        "feedbackPt": "\"Saw\" e \"noticed\" servem igualmente bem."
+      },
+      {
+        "id": "t2",
+        "text": "Really? Where was it from?",
+        "translationPt": "Sério? De onde veio?",
+        "goalPt": "Diga que não sabe de onde veio.",
+        "hint": "I don't...",
+        "answers": [
+          "I don't know where it was from",
+          "I don't know",
+          "I don't know yet",
+          "I'm not sure yet",
+          "I'm not sure",
+          "I'm not sure where it was from",
+          "I have no idea yet",
+          "I have no idea"
+        ],
+        "feedbackPt": "Admitir que não sabe é melhor do que chutar."
+      },
+      {
+        "id": "t3",
+        "text": "Okay. What should we do with that account?",
+        "translationPt": "Certo. O que fazemos com essa conta?",
+        "goalPt": "Diga que devemos bloquear a conta.",
+        "hint": "We should lock...",
+        "answers": [
+          "We should lock the account",
+          "We should lock that account",
+          "We should lock this account",
+          "I think we should lock the account",
+          "We should lock it out",
+          "We should lock that account out",
+          "We should lock out the account",
+          "We should lock out that account",
+          "Let's lock the account",
+          "Let's lock that account"
+        ],
+        "feedbackPt": "\"Lock\" e \"lock out\" indicam bloquear o acesso."
+      },
+      {
+        "id": "t4",
+        "text": "Done. And the user's password?",
+        "translationPt": "Feito. E a senha do usuário?",
+        "goalPt": "Diga que o usuário precisa redefini-la.",
+        "hint": "The user needs...",
+        "answers": [
+          "The user needs to reset it",
+          "The user needs to reset the password",
+          "The user needs to reset their password",
+          "The user has to reset the password",
+          "The user has to reset their password",
+          "We should ask the user to reset it",
+          "We should ask the user to reset the password",
+          "Ask the user to reset it",
+          "Ask the user to reset the password",
+          "They should reset it",
+          "They should reset the password",
+          "She should reset it",
+          "She should reset the password",
+          "He should reset it",
+          "He should reset the password"
+        ],
+        "feedbackPt": "\"Reset\" é o verbo certo para senhas."
+      },
+      {
+        "id": "t5",
+        "text": "Good. Anything to prevent this in the future?",
+        "translationPt": "Ótimo. Algo para evitar isso no futuro?",
+        "goalPt": "Sugira ativar a verificação em duas etapas.",
+        "hint": "We should turn on...",
+        "answers": [
+          "We should turn on two-factor authentication",
+          "We should turn on two-factor",
+          "Maybe we could turn on two-factor authentication",
+          "Maybe we could turn on two-factor",
+          "We could turn on two-factor authentication",
+          "We could turn on two-factor",
+          "Let's turn on two-factor authentication",
+          "Let's turn on two-factor",
+          "We should enable two-factor authentication",
+          "We should enable two-factor",
+          "We should use two-factor authentication",
+          "We should use two-factor",
+          "Maybe turn on two-factor authentication",
+          "Maybe turn on two-factor",
+          "Turn on two-factor authentication",
+          "Turn on two-factor"
+        ],
+        "feedbackPt": "\"Turn on\" é ligar ou ativar um recurso."
+      }
+    ]
+  }
+}

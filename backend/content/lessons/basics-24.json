@@ -1,0 +1,259 @@
+{
+  "id": "basics-24",
+  "trackId": "basics",
+  "order": 24,
+  "title": "Returning a sweater",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "return",
+      "meaningPt": "devolver (compra)",
+      "emoji": "↩️",
+      "imageQuery": "customer handing item back at counter",
+      "example": "I'd like to return these shoes."
+    },
+    {
+      "id": "v2",
+      "term": "exchange",
+      "meaningPt": "trocar",
+      "emoji": "🔄",
+      "imageQuery": "two items being swapped at a store",
+      "example": "Can I exchange it for a blue one?"
+    },
+    {
+      "id": "v3",
+      "term": "receipt",
+      "meaningPt": "nota fiscal / recibo",
+      "emoji": "🧾",
+      "imageQuery": "paper receipt in hand",
+      "example": "Keep your receipt, just in case."
+    },
+    {
+      "id": "v4",
+      "term": "refund",
+      "meaningPt": "reembolso",
+      "emoji": "💸",
+      "imageQuery": "cash being given back to customer",
+      "example": "They gave me a full refund."
+    },
+    {
+      "id": "v5",
+      "term": "store credit",
+      "meaningPt": "crédito na loja",
+      "emoji": "💳",
+      "imageQuery": "gift card on a counter",
+      "example": "You can get store credit instead."
+    },
+    {
+      "id": "v6",
+      "term": "tags",
+      "meaningPt": "etiquetas",
+      "emoji": "🔖",
+      "imageQuery": "clothing with price tag attached",
+      "example": "The tags are still on it."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Nate",
+    "characterEmoji": "🧔🏻",
+    "settingPt": "Você vai à loja devolver um suéter.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! What can I help you with?",
+        "translationPt": "Oi! Como posso ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I like return this sweater.",
+            "correct": false,
+            "feedbackPt": "Falta o \"would\" e o \"to\": \"I'd like to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "I'd like to return this sweater.",
+            "correct": true,
+            "feedbackPt": "Isso! \"I'd like to\" é educado na medida.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'd like to devolve this sweater.",
+            "correct": false,
+            "feedbackPt": "\"Devolve\" é falso amigo; use \"return\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. Do you have the receipt?",
+        "translationPt": "Claro. Você tem a nota?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, here is the recipe.",
+            "correct": false,
+            "feedbackPt": "\"Recipe\" é receita de cozinha.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, here are.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito: \"here it is\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, here it is. The tags are still on.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Já mostra que está sem uso.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Was something wrong with it?",
+        "translationPt": "Tinha algum problema com ele?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It just doesn't serve in me.",
+            "correct": false,
+            "feedbackPt": "\"Servir\" de roupa é \"fit\", não \"serve\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It just doesn't fit me.",
+            "correct": true,
+            "feedbackPt": "Curto e claro, ótimo!",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Nothing, it's completely broken.",
+            "correct": false,
+            "feedbackPt": "A resposta se contradiz.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Would you like a refund or an exchange?",
+        "translationPt": "Você quer reembolso ou troca?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "A reform, please.",
+            "correct": false,
+            "feedbackPt": "\"Reform\" é reforma política ou social, não reembolso.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "A refund, please, if that's okay.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Escolhe e mantém a gentileza.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I would.",
+            "correct": false,
+            "feedbackPt": "Ela deu duas opções: é preciso escolher uma.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "tags",
+        "exchange",
+        "store credit",
+        "return"
+      ],
+      "answer": "tags"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v2",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "They gave me a full ___. (reembolso)",
+      "options": [
+        "store credit",
+        "receipt",
+        "return",
+        "refund"
+      ],
+      "answer": "refund"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "tags",
+        "exchange",
+        "receipt",
+        "store credit"
+      ],
+      "answer": "store credit"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v3",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Can I ___ it for a blue one? (trocar)",
+      "options": [
+        "exchange",
+        "tags",
+        "return",
+        "refund"
+      ],
+      "answer": "exchange"
+    }
+  ]
+}

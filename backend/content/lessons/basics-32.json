@@ -1,0 +1,259 @@
+{
+  "id": "basics-32",
+  "trackId": "basics",
+  "order": 32,
+  "title": "Need some advice",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "advice",
+      "meaningPt": "conselho",
+      "emoji": "🧠",
+      "imageQuery": "older friend giving guidance to younger one",
+      "example": "Can I ask you for some advice?"
+    },
+    {
+      "id": "v2",
+      "term": "job offer",
+      "meaningPt": "proposta de emprego",
+      "emoji": "💼",
+      "imageQuery": "person reading an offer letter",
+      "example": "I got a job offer in Denver."
+    },
+    {
+      "id": "v3",
+      "term": "pros and cons",
+      "meaningPt": "prós e contras",
+      "emoji": "⚖️",
+      "imageQuery": "notebook with two columns list",
+      "example": "Let's list the pros and cons."
+    },
+    {
+      "id": "v4",
+      "term": "gut",
+      "meaningPt": "intuição",
+      "emoji": "🎯",
+      "imageQuery": "person with hand on stomach thinking",
+      "example": "Just trust your gut."
+    },
+    {
+      "id": "v5",
+      "term": "regret",
+      "meaningPt": "se arrepender",
+      "emoji": "😔",
+      "imageQuery": "person looking back with worry",
+      "example": "You won't regret it."
+    },
+    {
+      "id": "v6",
+      "term": "figure out",
+      "meaningPt": "descobrir / decidir",
+      "emoji": "🧩",
+      "imageQuery": "hands completing a puzzle",
+      "example": "I need to figure out what to do."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Oscar",
+    "characterEmoji": "👨🏼‍🦱",
+    "settingPt": "Você pede um conselho a um amigo sobre uma mudança.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You said you needed to talk. What's up?",
+        "translationPt": "Você disse que precisava conversar. O que houve?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I got a job offer in another city.",
+            "correct": true,
+            "feedbackPt": "Isso! Vai direto à novidade.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I won a proposal of job in other city.",
+            "correct": false,
+            "feedbackPt": "Proposta de emprego é \"job offer\", e é \"another city\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "What's up is the sky.",
+            "correct": false,
+            "feedbackPt": "Piada fora de hora; ele quer saber o assunto.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Whoa, congrats! Are you gonna take it?",
+        "translationPt": "Uau, parabéns! Você vai aceitar?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm not sure. I can't figure it out.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Mostra a dúvida com naturalidade.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I'm not sure. I can't discover.",
+            "correct": false,
+            "feedbackPt": "Decidir ou entender é \"figure out\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I'm not.",
+            "correct": false,
+            "feedbackPt": "Resposta contraditória.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Well, what's your gut telling you?",
+        "translationPt": "Bom, o que sua intuição diz?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "My gut says that I am with fear.",
+            "correct": false,
+            "feedbackPt": "Diga \"I'm scared\", não \"with fear\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "My stomach says it wants lunch.",
+            "correct": false,
+            "feedbackPt": "\"Gut\" aqui é intuição, não fome.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "To go, but I'm scared I'll miss home.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Sentimento e motivo juntos.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "If I were you, I'd try it for a year.",
+        "translationPt": "Se eu fosse você, tentaria por um ano.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "You're right. I will regret if I didn't go yesterday.",
+            "correct": false,
+            "feedbackPt": "Os tempos não combinam.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Thanks, but you are not me, never.",
+            "correct": false,
+            "feedbackPt": "Ríspido com quem está ajudando.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "You're right. I might regret it if I don't.",
+            "correct": true,
+            "feedbackPt": "Muito bom! Aceita o conselho com reflexão.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "pros and cons",
+        "regret",
+        "figure out",
+        "advice"
+      ],
+      "answer": "pros and cons"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v5",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I need to ___ what to do. (descobrir / decidir)",
+      "options": [
+        "advice",
+        "job offer",
+        "figure out",
+        "regret"
+      ],
+      "answer": "figure out"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "advice",
+        "regret",
+        "gut",
+        "job offer"
+      ],
+      "answer": "advice"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v6",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "You won't ___ it. (se arrepender)",
+      "options": [
+        "job offer",
+        "gut",
+        "pros and cons",
+        "regret"
+      ],
+      "answer": "regret"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "tech-29",
+  "trackId": "tech",
+  "order": 29,
+  "title": "Talk: something broke",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "reproduce",
+      "meaningPt": "fazer o erro acontecer de novo",
+      "emoji": "🔂",
+      "imageQuery": "photocopier making copies",
+      "example": "I can't reproduce the problem."
+    },
+    {
+      "id": "v2",
+      "term": "happen",
+      "meaningPt": "acontecer",
+      "emoji": "❓",
+      "imageQuery": "big question mark sign",
+      "example": "When did it happen?"
+    },
+    {
+      "id": "v3",
+      "term": "look into",
+      "meaningPt": "investigar",
+      "emoji": "🔬",
+      "imageQuery": "scientist looking into a microscope",
+      "example": "I'll look into it."
+    },
+    {
+      "id": "v4",
+      "term": "keep you posted",
+      "meaningPt": "manter você informado",
+      "emoji": "📮",
+      "imageQuery": "red mailbox on a street",
+      "example": "I'll keep you posted."
+    },
+    {
+      "id": "v5",
+      "term": "right after",
+      "meaningPt": "logo depois",
+      "emoji": "⏭️",
+      "imageQuery": "next track button",
+      "example": "It failed right after the update."
+    },
+    {
+      "id": "v6",
+      "term": "as far as I know",
+      "meaningPt": "até onde eu sei",
+      "emoji": "🤔",
+      "imageQuery": "person thinking with hand on chin",
+      "example": "As far as I know, nobody changed it."
+    }
+  ],
+  "conversation": {
+    "characterName": "Olivia",
+    "characterEmoji": "👩🏽‍💼",
+    "settingPt": "A Olivia, do suporte, traz uma reclamação de cliente.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey, a customer says the app keeps closing. Can you check it?",
+        "translationPt": "Oi, um cliente diz que o app fica fechando. Pode conferir?",
+        "goalPt": "Diga que claro, que você vai investigar.",
+        "hint": "Sure, I'll...",
+        "answers": [
+          "Sure, I'll look into it now",
+          "Sure, I'll look into it",
+          "I'll look into it now",
+          "I'll look into it",
+          "Yes, I will look into it now",
+          "Yes, I will look into it",
+          "I will look into it now",
+          "I will look into it",
+          "Sure, I can look into it now",
+          "Sure, I can look into it",
+          "I can look into it now",
+          "I can look into it",
+          "Sure, let me look into it",
+          "Let me look into it",
+          "Sure, I'll check it now",
+          "Sure, I'll check it",
+          "Sure I'll check it now",
+          "Sure I'll check it",
+          "Of course, I'll check it now",
+          "Of course, I'll check it",
+          "Of course I'll check it now",
+          "Of course I'll check it",
+          "Sure, I'll check it out",
+          "Sure I'll check it out",
+          "Of course, I'll check it out",
+          "Of course I'll check it out"
+        ],
+        "feedbackPt": "\"Look into it\" é o jeito padrão de dizer que vai investigar."
+      },
+      {
+        "id": "t2",
+        "text": "Thanks. She says it happens when she opens her cart.",
+        "translationPt": "Valeu. Ela diz que acontece quando abre o carrinho.",
+        "goalPt": "Diga que você não consegue reproduzir o erro.",
+        "hint": "I can't...",
+        "answers": [
+          "Hmm, I can't reproduce it yet",
+          "Hmm, I can't reproduce it",
+          "Hmm, I can't reproduce yet",
+          "Hmm, I can't reproduce",
+          "I can't reproduce it yet",
+          "I can't reproduce it",
+          "I can't reproduce yet",
+          "I can't reproduce",
+          "Hmm, I can't reproduce the problem",
+          "Hmm, I can't reproduce the bug",
+          "Hmm, I can't reproduce the error",
+          "Hmm, I can't reproduce the issue",
+          "I can't reproduce the problem",
+          "I can't reproduce the bug",
+          "I can't reproduce the error",
+          "I can't reproduce the issue",
+          "Hmm, I'm not able to reproduce it yet",
+          "Hmm, I'm not able to reproduce it",
+          "Hmm, I'm not able to reproduce yet",
+          "Hmm, I'm not able to reproduce",
+          "I'm not able to reproduce it yet",
+          "I'm not able to reproduce it",
+          "I'm not able to reproduce yet",
+          "I'm not able to reproduce",
+          "I couldn't reproduce it",
+          "I couldn't reproduce"
+        ],
+        "feedbackPt": "\"Reproduce\" é a palavra usada por todo dev para isso."
+      },
+      {
+        "id": "t3",
+        "text": "Hmm. It started yesterday. Did we change anything?",
+        "translationPt": "Hum. Começou ontem. Mudamos alguma coisa?",
+        "goalPt": "Diga que, até onde você sabe, não.",
+        "hint": "As far as...",
+        "answers": [
+          "As far as I know, no",
+          "As far as I know no",
+          "As far as I know, we didn't",
+          "As far as I know we didn't",
+          "As far as I know, nothing changed",
+          "As far as I know, nothing",
+          "As far as I know nothing changed",
+          "As far as I know nothing",
+          "No, not as far as I know",
+          "Not as far as I know",
+          "As far as I know, we didn't change anything",
+          "As far as I know we didn't change anything"
+        ],
+        "feedbackPt": "\"As far as I know\" protege você caso haja algo que não viu."
+      },
+      {
+        "id": "t4",
+        "text": "Actually, there was an update yesterday at noon.",
+        "translationPt": "Na verdade, teve uma atualização ontem ao meio-dia.",
+        "goalPt": "Pergunte se o problema começou logo depois da atualização.",
+        "hint": "Did it start...",
+        "answers": [
+          "Did it start right after the update",
+          "Did it begin right after the update",
+          "Did it happen right after the update",
+          "Did the problem start right after the update",
+          "Did the error start right after the update",
+          "Did it start right after that update",
+          "Did it start right after update",
+          "Oh, did it start right after that",
+          "Did it start right after that",
+          "So did it start right after the update"
+        ],
+        "feedbackPt": "Com \"did\" o verbo volta para a forma base: \"start\"."
+      },
+      {
+        "id": "t5",
+        "text": "It did! Can you let me know what you find?",
+        "translationPt": "Começou! Pode me contar o que descobrir?",
+        "goalPt": "Diga que sim, que vai mantê-la informada.",
+        "hint": "Sure, I'll keep...",
+        "answers": [
+          "Sure, I'll keep you posted",
+          "I'll keep you posted",
+          "Yes, I will keep you posted",
+          "I will keep you posted",
+          "Sure, I'll let you know",
+          "Sure I'll let you know",
+          "Of course, I'll let you know",
+          "Of course I'll let you know",
+          "Yes, I will let you know",
+          "I will let you know",
+          "Sure, I'll keep you updated",
+          "I'll keep you updated"
+        ],
+        "feedbackPt": "\"I'll keep you posted\" é muito natural no trabalho."
+      }
+    ]
+  }
+}

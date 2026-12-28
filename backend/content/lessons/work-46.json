@@ -1,0 +1,259 @@
+{
+  "id": "work-46",
+  "trackId": "work",
+  "order": 46,
+  "title": "Giving your notice",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "two weeks' notice",
+      "meaningPt": "aviso prévio de duas semanas",
+      "emoji": "📆",
+      "imageQuery": "desk calendar with two weeks marked",
+      "example": "I'm giving my two weeks' notice."
+    },
+    {
+      "id": "v2",
+      "term": "offer",
+      "meaningPt": "proposta de emprego",
+      "emoji": "📩",
+      "imageQuery": "envelope with a letter on a desk",
+      "example": "I got a job offer."
+    },
+    {
+      "id": "v3",
+      "term": "move on",
+      "meaningPt": "seguir em frente",
+      "emoji": "🛫",
+      "imageQuery": "airplane taking off",
+      "example": "It's time for me to move on."
+    },
+    {
+      "id": "v4",
+      "term": "transition",
+      "meaningPt": "período de passagem",
+      "emoji": "🔀",
+      "imageQuery": "relay runners exchanging a baton",
+      "example": "I'll help with the transition."
+    },
+    {
+      "id": "v5",
+      "term": "grateful",
+      "meaningPt": "grato",
+      "emoji": "🙏",
+      "imageQuery": "hands pressed together in thanks",
+      "example": "I'm really grateful for this job."
+    },
+    {
+      "id": "v6",
+      "term": "counteroffer",
+      "meaningPt": "contraproposta",
+      "emoji": "🔁",
+      "imageQuery": "two documents being exchanged",
+      "example": "Would you consider a counteroffer?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Gregory",
+    "characterEmoji": "👨🏼‍💼",
+    "settingPt": "Você aceitou outro emprego e precisa contar ao seu chefe, Gregory.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You looked serious when you asked to talk. Everything all right?",
+        "translationPt": "Você parecia sério ao pedir para conversar. Tudo bem?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I received an offering for the church.",
+            "correct": false,
+            "feedbackPt": "\"Offer\" é proposta de emprego, não oferta religiosa.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, but I demitted myself.",
+            "correct": false,
+            "feedbackPt": "\"Demit\" é falso amigo; diga \"I'm resigning\" ou \"I'm quitting\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, but I've accepted another offer.",
+            "correct": true,
+            "feedbackPt": "Dá a notícia com clareza e sem rodeios.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh. I didn't see that coming. When's your last day?",
+        "translationPt": "Ah. Não esperava. Quando é o seu último dia?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "My last day was never.",
+            "correct": false,
+            "feedbackPt": "Não responde e não faz sentido.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I'm giving two weeks' notice, so the 30th.",
+            "correct": true,
+            "feedbackPt": "Cumpre o costume e informa a data.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I'm giving two weeks of news.",
+            "correct": false,
+            "feedbackPt": "Aviso prévio é \"notice\", não \"news\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Is there anything we could do to keep you? A counteroffer?",
+        "translationPt": "Há algo que possamos fazer? Uma contraproposta?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Only if you pay me one billion.",
+            "correct": false,
+            "feedbackPt": "Uma exigência absurda queima a relação.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I appreciate it, but I'm ready to move on.",
+            "correct": true,
+            "feedbackPt": "Recusa com gentileza e firmeza.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I appreciate, but I want move the office.",
+            "correct": false,
+            "feedbackPt": "\"Appreciate\" pede objeto e \"move on\" é seguir em frente.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I respect that. We'll need a smooth transition.",
+        "translationPt": "Respeito. Vamos precisar de uma boa passagem.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Of course. I'm grateful, so I'll help however I can.",
+            "correct": true,
+            "feedbackPt": "Sai deixando as portas abertas.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Of course, not my problem anymore.",
+            "correct": false,
+            "feedbackPt": "Lavar as mãos destrói a boa impressão.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I am gratefully to smooth you.",
+            "correct": false,
+            "feedbackPt": "Use \"grateful\" como adjetivo, e \"smooth\" não se aplica a pessoas assim.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "move on",
+        "counteroffer",
+        "grateful",
+        "transition"
+      ],
+      "answer": "grateful"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v1",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Would you consider a ___? (contraproposta)",
+      "options": [
+        "two weeks' notice",
+        "counteroffer",
+        "offer",
+        "grateful"
+      ],
+      "answer": "counteroffer"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "offer",
+        "counteroffer",
+        "transition",
+        "move on"
+      ],
+      "answer": "transition"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v2",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I got a job ___. (proposta de emprego)",
+      "options": [
+        "transition",
+        "move on",
+        "two weeks' notice",
+        "offer"
+      ],
+      "answer": "offer"
+    }
+  ]
+}

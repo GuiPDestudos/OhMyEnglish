@@ -1,0 +1,259 @@
+{
+  "id": "travel-32",
+  "trackId": "travel",
+  "order": 32,
+  "title": "Flight canceled",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "canceled",
+      "meaningPt": "cancelado",
+      "emoji": "❌",
+      "imageQuery": "departure board showing canceled flights",
+      "example": "Our flight got canceled."
+    },
+    {
+      "id": "v2",
+      "term": "rebook",
+      "meaningPt": "remarcar",
+      "emoji": "🔄",
+      "imageQuery": "airline agent typing at a counter",
+      "example": "Can you rebook me?"
+    },
+    {
+      "id": "v3",
+      "term": "next flight",
+      "meaningPt": "próximo voo",
+      "emoji": "✈️",
+      "imageQuery": "airplane waiting at a gate",
+      "example": "When is the next flight?"
+    },
+    {
+      "id": "v4",
+      "term": "voucher",
+      "meaningPt": "vale, cupom",
+      "emoji": "🎟️",
+      "imageQuery": "paper meal voucher",
+      "example": "Here's a meal voucher."
+    },
+    {
+      "id": "v5",
+      "term": "standby",
+      "meaningPt": "lista de espera",
+      "emoji": "⏳",
+      "imageQuery": "passengers waiting near a gate desk",
+      "example": "I can put you on standby."
+    },
+    {
+      "id": "v6",
+      "term": "overnight",
+      "meaningPt": "durante a noite",
+      "emoji": "🌙",
+      "imageQuery": "travelers sleeping in an airport at night",
+      "example": "We're stuck here overnight."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Trevor",
+    "characterEmoji": "🧑‍💼",
+    "settingPt": "O voo foi cancelado e você está no balcão da companhia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I'm really sorry, folks, the flight's been canceled because of the storm.",
+        "translationPt": "Sinto muito, pessoal, o voo foi cancelado por causa da tempestade.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Okay. Can you mark my flight again?",
+            "correct": false,
+            "feedbackPt": "Remarcar é \"rebook\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Ugh, okay. Can you rebook me?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Vai direto à solução.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Okay. Can you cancel the storm?",
+            "correct": false,
+            "feedbackPt": "Ninguém controla o tempo.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure. The next flight with seats is tomorrow at noon.",
+        "translationPt": "Claro. O próximo voo com lugar é amanhã ao meio-dia.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Perfect, I love waiting one week.",
+            "correct": false,
+            "feedbackPt": "É amanhã, e você não ganharia nada fingindo gostar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Is there anything sooner? I have to be there tonight.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Anything sooner\" pede algo mais cedo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Has something more early?",
+            "correct": false,
+            "feedbackPt": "Use \"Is there anything sooner?\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "I can put you on standby for the nine o'clock tonight.",
+        "translationPt": "Posso te colocar na espera do voo das nove de hoje.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Let's try. And if I don't enter in?",
+            "correct": false,
+            "feedbackPt": "Embarcar é \"get on\", e a pergunta é \"What if...?\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, I will stand by the window.",
+            "correct": false,
+            "feedbackPt": "\"Standby\" é lista de espera, não ficar em pé.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Let's try that. What if I don't get on?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Já pensa no plano B.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Then you keep the noon seat, and we'll cover a hotel overnight.",
+        "translationPt": "Aí você fica com o lugar do meio-dia e cobrimos o hotel da noite.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "That works. We receive a ticket of food too?",
+            "correct": false,
+            "feedbackPt": "Vale-refeição é \"meal voucher\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "That works. Cover me with a blanket.",
+            "correct": false,
+            "feedbackPt": "\"Cover\" aqui é pagar o hotel.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "That works. Do we get a meal voucher too?",
+            "correct": true,
+            "feedbackPt": "Natural! Perguntar pela refeição é seu direito.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "voucher",
+        "canceled",
+        "standby",
+        "next flight"
+      ],
+      "answer": "voucher"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v1",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "We're stuck here ___. (durante a noite)",
+      "options": [
+        "canceled",
+        "voucher",
+        "overnight",
+        "next flight"
+      ],
+      "answer": "overnight"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "next flight",
+        "standby",
+        "voucher",
+        "rebook"
+      ],
+      "answer": "rebook"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v3",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I can put you on ___. (lista de espera)",
+      "options": [
+        "standby",
+        "voucher",
+        "next flight",
+        "overnight"
+      ],
+      "answer": "standby"
+    }
+  ]
+}

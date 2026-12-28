@@ -1,0 +1,259 @@
+{
+  "id": "study-17",
+  "trackId": "study",
+  "order": 17,
+  "title": "The online portal",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "log in",
+      "meaningPt": "entrar na conta",
+      "emoji": "🔓",
+      "imageQuery": "login screen on a laptop",
+      "example": "You need to log in first."
+    },
+    {
+      "id": "v2",
+      "term": "upload",
+      "meaningPt": "enviar (arquivo)",
+      "emoji": "☁️",
+      "imageQuery": "progress bar sending a file to the cloud",
+      "example": "Upload your essay here."
+    },
+    {
+      "id": "v3",
+      "term": "download",
+      "meaningPt": "baixar",
+      "emoji": "⬇️",
+      "imageQuery": "download arrow on a computer screen",
+      "example": "Download the reading list."
+    },
+    {
+      "id": "v4",
+      "term": "password",
+      "meaningPt": "senha",
+      "emoji": "🔒",
+      "imageQuery": "padlock on a computer keyboard",
+      "example": "I forgot my password."
+    },
+    {
+      "id": "v5",
+      "term": "discussion board",
+      "meaningPt": "fórum da turma",
+      "emoji": "💬",
+      "imageQuery": "online forum with comments on a screen",
+      "example": "Post it on the discussion board."
+    },
+    {
+      "id": "v6",
+      "term": "file",
+      "meaningPt": "arquivo",
+      "emoji": "🗂️",
+      "imageQuery": "folder with documents",
+      "example": "The file is too big."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jake",
+    "characterEmoji": "🧑🏼",
+    "settingPt": "Você pede ajuda a um colega com a plataforma on-line.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You look annoyed. What's wrong?",
+        "translationPt": "Você está com cara de irritado. O que houve?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I can't log in to the website.",
+            "correct": true,
+            "feedbackPt": "Problema explicado em uma frase. Ótimo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I don't can enter in the site.",
+            "correct": false,
+            "feedbackPt": "Diga \"I can't log in\"; \"don't can\" não existe.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Nothing is wrong, it's a right answer.",
+            "correct": false,
+            "feedbackPt": "Ele pergunta qual é o seu problema.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Did you try resetting your password?",
+        "translationPt": "Você tentou redefinir a senha?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Not yet. Where I click?",
+            "correct": false,
+            "feedbackPt": "Falta o \"do\": \"Where do I click?\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I passed every word.",
+            "correct": false,
+            "feedbackPt": "\"Password\" é senha, não passar palavras.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Not yet. Where do I click?",
+            "correct": true,
+            "feedbackPt": "Admite e pede o próximo passo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Right here: \"Forgot password\". Then you can upload your homework.",
+        "translationPt": "Bem aqui: \"Esqueci a senha\". Aí você envia a tarefa.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It worked! The archive is very big.",
+            "correct": false,
+            "feedbackPt": "\"Archive\" é acervo; arquivo de computador é \"file\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "It worked! I'll charge it on my phone.",
+            "correct": false,
+            "feedbackPt": "Enviar arquivo é \"upload\"; \"charge\" é carregar bateria.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "It worked! Now it says the file is too big.",
+            "correct": true,
+            "feedbackPt": "Ótima atualização: o que deu certo e o novo problema.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Save it as a PDF. It'll be smaller.",
+        "translationPt": "Salve como PDF. Vai ficar menor.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Good idea. I owe you one.",
+            "correct": true,
+            "feedbackPt": "\"I owe you one\" é \"fico te devendo\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Good idea. I must you one.",
+            "correct": false,
+            "feedbackPt": "\"Dever\" um favor é \"owe\", não \"must\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "I'll save money, thanks.",
+            "correct": false,
+            "feedbackPt": "\"Save\" aqui é salvar o arquivo.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "upload",
+        "download",
+        "log in",
+        "discussion board"
+      ],
+      "answer": "upload"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v6",
+        "v1"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "The ___ is too big. (arquivo)",
+      "options": [
+        "password",
+        "discussion board",
+        "download",
+        "file"
+      ],
+      "answer": "file"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "file",
+        "password",
+        "discussion board",
+        "upload"
+      ],
+      "answer": "password"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v3",
+        "v6",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Post it on the ___. (fórum da turma)",
+      "options": [
+        "discussion board",
+        "file",
+        "upload",
+        "password"
+      ],
+      "answer": "discussion board"
+    }
+  ]
+}

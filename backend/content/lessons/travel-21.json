@@ -1,0 +1,259 @@
+{
+  "id": "travel-21",
+  "trackId": "travel",
+  "order": 21,
+  "title": "Booking a table",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "table for two",
+      "meaningPt": "mesa para dois",
+      "emoji": "🍽️",
+      "imageQuery": "small restaurant table set for two",
+      "example": "Do you have a table for two?"
+    },
+    {
+      "id": "v2",
+      "term": "fully booked",
+      "meaningPt": "lotado, sem vagas",
+      "emoji": "📕",
+      "imageQuery": "restaurant with every table occupied",
+      "example": "Sorry, we're fully booked tonight."
+    },
+    {
+      "id": "v3",
+      "term": "patio",
+      "meaningPt": "área externa",
+      "emoji": "🌿",
+      "imageQuery": "restaurant patio with plants and tables",
+      "example": "Can we sit on the patio?"
+    },
+    {
+      "id": "v4",
+      "term": "walk-in",
+      "meaningPt": "cliente sem reserva",
+      "emoji": "🚶",
+      "imageQuery": "person entering a restaurant door",
+      "example": "Do you take any walk-in guests?"
+    },
+    {
+      "id": "v5",
+      "term": "wait time",
+      "meaningPt": "tempo de espera",
+      "emoji": "⏱️",
+      "imageQuery": "people waiting outside a restaurant",
+      "example": "What's the wait time?"
+    },
+    {
+      "id": "v6",
+      "term": "party",
+      "meaningPt": "grupo de pessoas (na reserva)",
+      "emoji": "👨‍👩‍👧‍👦",
+      "imageQuery": "group of friends at a restaurant",
+      "example": "How many are in your party?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sofia",
+    "characterEmoji": "👩‍🦳",
+    "settingPt": "Você liga para um restaurante popular para reservar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Thanks for calling The Olive Room, this is Sofia. How can I help?",
+        "translationPt": "Obrigada por ligar para o Olive Room, aqui é Sofia. Como posso ajudar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hi, can you call me later? I have no idea.",
+            "correct": false,
+            "feedbackPt": "Foi você que ligou: diga o que precisa.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Hi, I want a table of two persons now tonight.",
+            "correct": false,
+            "feedbackPt": "É \"table for two\", e \"persons now\" soa bem estranho.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Hi, I was wondering if you have a table for two tonight.",
+            "correct": true,
+            "feedbackPt": "Excelente! \"I was wondering if...\" é educado e muito natural.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Let me check... we're fully booked until nine. Is that too late?",
+        "translationPt": "Deixa eu ver... estamos lotados até as nove. É tarde demais?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No, I'm not late, I'm on the phone.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta se nove horas é tarde para você.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Nine works. Could we sit on the patio?",
+            "correct": true,
+            "feedbackPt": "Boa! \"Nine works\" quer dizer que nove está ótimo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Nine functions. We can sit outside of patio?",
+            "correct": false,
+            "feedbackPt": "\"Funciona\" para horário é \"works\", não \"functions\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure, as long as it doesn't rain. What name should I put down?",
+        "translationPt": "Claro, desde que não chova. Coloco em nome de quem?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "My name is called of Costa.",
+            "correct": false,
+            "feedbackPt": "Basta \"my name is Costa\" ou \"under Costa\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "You can put me down on the floor, Costa.",
+            "correct": false,
+            "feedbackPt": "\"Put down\" aqui é anotar o nome, não te colocar no chão.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Put it under Costa, please.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Under\" + nome, do jeito americano.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Got it. Just so you know, we only hold the table for fifteen minutes.",
+        "translationPt": "Anotado. Só avisando: seguramos a mesa por quinze minutos.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "No problem, you can hold it with your hands.",
+            "correct": false,
+            "feedbackPt": "\"Hold the table\" é guardar a reserva.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "No problem, we'll be there on time.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Mostra que entendeu a regra.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "No problem, we will arrive in time of fifteen.",
+            "correct": false,
+            "feedbackPt": "Frase confusa: diga \"we'll be there on time\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "patio",
+        "table for two",
+        "party",
+        "wait time"
+      ],
+      "answer": "patio"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v3",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Do you have a ___? (mesa para dois)",
+      "options": [
+        "patio",
+        "wait time",
+        "fully booked",
+        "table for two"
+      ],
+      "answer": "table for two"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "wait time",
+        "walk-in",
+        "table for two",
+        "party"
+      ],
+      "answer": "walk-in"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v2",
+        "v3",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Sorry, we're ___ tonight. (lotado, sem vagas)",
+      "options": [
+        "fully booked",
+        "walk-in",
+        "patio",
+        "wait time"
+      ],
+      "answer": "fully booked"
+    }
+  ]
+}

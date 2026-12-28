@@ -1,0 +1,259 @@
+{
+  "id": "work-48",
+  "trackId": "work",
+  "order": 48,
+  "title": "Leading your first team",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "one-on-one",
+      "meaningPt": "conversa individual",
+      "emoji": "👤",
+      "imageQuery": "two people talking across a small table",
+      "example": "Let's set a weekly one-on-one."
+    },
+    {
+      "id": "v2",
+      "term": "delegate",
+      "meaningPt": "delegar",
+      "emoji": "📤",
+      "imageQuery": "hand passing a folder to another",
+      "example": "I'm learning to delegate."
+    },
+    {
+      "id": "v3",
+      "term": "have your back",
+      "meaningPt": "te dar apoio",
+      "emoji": "🛡️",
+      "imageQuery": "person standing behind a friend to protect",
+      "example": "Don't worry, I have your back."
+    },
+    {
+      "id": "v4",
+      "term": "micromanage",
+      "meaningPt": "controlar cada detalhe",
+      "emoji": "🔬",
+      "imageQuery": "microscope on a lab table",
+      "example": "I try not to micromanage."
+    },
+    {
+      "id": "v5",
+      "term": "morale",
+      "meaningPt": "ânimo da equipe",
+      "emoji": "🎈",
+      "imageQuery": "colorful balloons",
+      "example": "Team morale is low."
+    },
+    {
+      "id": "v6",
+      "term": "shout-out",
+      "meaningPt": "reconhecimento público",
+      "emoji": "📣",
+      "imageQuery": "person cheering with a megaphone",
+      "example": "Give Mia a shout-out."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Danielle",
+    "characterEmoji": "👩🏿‍🏫",
+    "settingPt": "Você virou líder e a Danielle, da sua equipe, quer conversar.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Congrats on the promotion! So what changes for us now?",
+        "translationPt": "Parabéns pela promoção! O que muda para a gente agora?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Not much yet. I'd like a weekly one-on-one with everyone.",
+            "correct": true,
+            "feedbackPt": "Calma e propõe um canal de diálogo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Now I command all of you, obey.",
+            "correct": false,
+            "feedbackPt": "Tom autoritário derruba a confiança logo no início.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "We will have one by one of weekly.",
+            "correct": false,
+            "feedbackPt": "O termo é \"one-on-one\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sounds good. Just please don't micromanage.",
+        "translationPt": "Parece bom. Só não fique controlando cada detalhe.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I will delete you the tasks.",
+            "correct": false,
+            "feedbackPt": "\"Delegate\" é delegar; \"delete\" é apagar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Don't worry, I don't use microscope.",
+            "correct": false,
+            "feedbackPt": "\"Micromanage\" é controlar demais, não usar microscópio.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Promise. I'll delegate and trust you.",
+            "correct": true,
+            "feedbackPt": "Responde com compromisso concreto.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Thanks. Honestly, morale's been kind of low lately.",
+        "translationPt": "Obrigada. Sinceramente, o ânimo anda meio baixo.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "That is not my problem, honestly.",
+            "correct": false,
+            "feedbackPt": "Um líder não pode lavar as mãos.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "The moral of the story is to work.",
+            "correct": false,
+            "feedbackPt": "\"Morale\" é o ânimo; \"moral\" é a lição.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I noticed. What do you think would help?",
+            "correct": true,
+            "feedbackPt": "Escuta a equipe antes de decidir.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Maybe more recognition? People worked really hard.",
+        "translationPt": "Talvez mais reconhecimento? O pessoal se esforçou muito.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Agreed. I'll give a shout-out at Monday's meeting.",
+            "correct": true,
+            "feedbackPt": "Ação rápida e visível.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "People can recognize them alone.",
+            "correct": false,
+            "feedbackPt": "Não assume o papel de líder e \"alone\" está mal usado.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Agreed. I will shout at everyone Monday.",
+            "correct": false,
+            "feedbackPt": "\"Shout-out\" é elogio público; \"shout at\" é gritar com alguém.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "one-on-one",
+        "micromanage",
+        "shout-out",
+        "delegate"
+      ],
+      "answer": "micromanage"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v3",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I'm learning to ___. (delegar)",
+      "options": [
+        "have your back",
+        "shout-out",
+        "one-on-one",
+        "delegate"
+      ],
+      "answer": "delegate"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "delegate",
+        "one-on-one",
+        "micromanage",
+        "have your back"
+      ],
+      "answer": "have your back"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v6",
+        "v4"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Let's set a weekly ___. (conversa individual)",
+      "options": [
+        "shout-out",
+        "have your back",
+        "one-on-one",
+        "micromanage"
+      ],
+      "answer": "one-on-one"
+    }
+  ]
+}

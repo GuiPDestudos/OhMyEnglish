@@ -1,0 +1,203 @@
+{
+  "id": "work-10",
+  "trackId": "work",
+  "order": 10,
+  "title": "Talk: Asking for help",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "stapler",
+      "meaningPt": "grampeador",
+      "emoji": "📎",
+      "imageQuery": "red stapler on a desk",
+      "example": "Can I borrow your stapler?"
+    },
+    {
+      "id": "v2",
+      "term": "borrow",
+      "meaningPt": "pegar emprestado",
+      "emoji": "🤲",
+      "imageQuery": "hand taking a pen from a colleague",
+      "example": "You can borrow my charger."
+    },
+    {
+      "id": "v3",
+      "term": "charger",
+      "meaningPt": "carregador",
+      "emoji": "🔋",
+      "imageQuery": "laptop charger cable plugged in",
+      "example": "I forgot my charger at home."
+    },
+    {
+      "id": "v4",
+      "term": "supply closet",
+      "meaningPt": "armário de material",
+      "emoji": "🚪",
+      "imageQuery": "office supply closet with shelves",
+      "example": "Pens are in the supply closet."
+    },
+    {
+      "id": "v5",
+      "term": "extension",
+      "meaningPt": "ramal",
+      "emoji": "☎️",
+      "imageQuery": "office desk phone with extension buttons",
+      "example": "My extension is on the list."
+    },
+    {
+      "id": "v6",
+      "term": "get the hang of",
+      "meaningPt": "pegar o jeito de",
+      "emoji": "🎯",
+      "imageQuery": "person practicing on a computer",
+      "example": "You'll get the hang of it soon."
+    }
+  ],
+  "conversation": {
+    "characterName": "Olivia",
+    "characterEmoji": "👱‍♀️",
+    "settingPt": "Você precisa de ajuda e vai até a mesa da Olivia.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey, what's up? You look a little lost.",
+        "translationPt": "E aí? Você parece meio perdido.",
+        "goalPt": "Pergunte se ela pode te ajudar.",
+        "hint": "Can you...",
+        "answers": [
+          "Yeah, can you help me, please?",
+          "Yeah, can you help me?",
+          "Can you help me, please?",
+          "Can you help me?",
+          "Yeah, could you help me, please?",
+          "Yeah, could you help me?",
+          "Could you help me, please?",
+          "Could you help me?",
+          "Yeah, can you give me a hand, please?",
+          "Yeah, can you give me a hand?",
+          "Can you give me a hand, please?",
+          "Can you give me a hand?",
+          "Yeah, could you give me a hand, please?",
+          "Yeah, could you give me a hand?",
+          "Could you give me a hand, please?",
+          "Could you give me a hand?"
+        ],
+        "feedbackPt": "\"Can you\" e \"could you\" funcionam; o segundo é um pouco mais educado."
+      },
+      {
+        "id": "t2",
+        "text": "Of course. What do you need?",
+        "translationPt": "Claro. Do que você precisa?",
+        "goalPt": "Diga que você esqueceu o seu carregador.",
+        "hint": "I forgot...",
+        "answers": [
+          "I forgot my laptop charger",
+          "I forgot my charger",
+          "I forgot my laptop charger at home",
+          "I forgot my charger at home",
+          "I left my laptop charger at home",
+          "I left my charger at home",
+          "I don't have my laptop charger",
+          "I don't have my charger"
+        ],
+        "feedbackPt": "Para algo que ficou em um lugar, \"I left it at home\" também serve."
+      },
+      {
+        "id": "t3",
+        "text": "Been there. You can use mine. I also have a stapler, if you need it.",
+        "translationPt": "Já passei por isso. Pode usar o meu. Também tenho um grampeador, se precisar.",
+        "goalPt": "Agradeça e pergunte se pode pegar o grampeador emprestado.",
+        "hint": "Thanks! Can I...",
+        "answers": [
+          "Thanks! Can I borrow it too?",
+          "Thanks! Can I borrow it?",
+          "Thanks! Can I borrow your stapler too?",
+          "Thanks! Can I borrow your stapler?",
+          "Thanks! Can I borrow the stapler too?",
+          "Thanks! Can I borrow the stapler?",
+          "Thank you! Can I borrow it too?",
+          "Thank you! Can I borrow it?",
+          "Thank you! Can I borrow your stapler too?",
+          "Thank you! Can I borrow your stapler?",
+          "Thank you! Can I borrow the stapler too?",
+          "Thank you! Can I borrow the stapler?",
+          "Thanks so much. Could I borrow it too?",
+          "Thanks so much. Could I borrow it?",
+          "Thanks so much. Could I borrow your stapler too?",
+          "Thanks so much. Could I borrow your stapler?",
+          "Thanks so much. Could I borrow the stapler too?",
+          "Thanks so much. Could I borrow the stapler?",
+          "Thanks. Could I borrow it too?",
+          "Thanks. Could I borrow it?",
+          "Thanks. Could I borrow your stapler too?",
+          "Thanks. Could I borrow your stapler?",
+          "Thanks. Could I borrow the stapler too?",
+          "Thanks. Could I borrow the stapler?",
+          "Thank you so much. Could I borrow it too?",
+          "Thank you so much. Could I borrow it?",
+          "Thank you so much. Could I borrow your stapler too?",
+          "Thank you so much. Could I borrow your stapler?",
+          "Thank you so much. Could I borrow the stapler too?",
+          "Thank you so much. Could I borrow the stapler?",
+          "Thank you. Could I borrow it too?",
+          "Thank you. Could I borrow it?",
+          "Thank you. Could I borrow your stapler too?",
+          "Thank you. Could I borrow your stapler?",
+          "Thank you. Could I borrow the stapler too?",
+          "Thank you. Could I borrow the stapler?",
+          "Thanks! Can I borrow your stapler as well?",
+          "Thank you! Can I borrow your stapler as well?"
+        ],
+        "feedbackPt": "\"Borrow\" é pegar emprestado; \"lend\" seria emprestar para alguém."
+      },
+      {
+        "id": "t4",
+        "text": "Sure thing. How are you doing with the new system?",
+        "translationPt": "Claro. Como você está indo com o sistema novo?",
+        "goalPt": "Diga que ainda está pegando o jeito.",
+        "hint": "I'm still...",
+        "answers": [
+          "I'm still getting the hang of it",
+          "I'm still learning it",
+          "I'm still learning",
+          "Still learning it",
+          "Still learning",
+          "I'm still getting used to it",
+          "I'm still figuring it out"
+        ],
+        "feedbackPt": "\"Getting the hang of it\" soa bem de quem está aprendendo sem estresse."
+      },
+      {
+        "id": "t5",
+        "text": "You'll be fine. Call my extension if you get stuck.",
+        "translationPt": "Você vai se sair bem. Ligue no meu ramal se travar.",
+        "goalPt": "Diga que vai ligar e agradeça pela ajuda.",
+        "hint": "Will do...",
+        "answers": [
+          "Will do. Thanks so much for your help",
+          "Will do. Thanks for your help",
+          "Will do. Thank you so much for your help",
+          "Will do. Thank you for your help",
+          "Okay, I will. Thanks so much for your help",
+          "Okay, I will. Thanks for your help",
+          "Okay, I will. Thank you so much for your help",
+          "Okay, I will. Thank you for your help",
+          "I will. Thanks so much for your help",
+          "I will. Thanks for your help",
+          "I will. Thank you so much for your help",
+          "I will. Thank you for your help",
+          "Will do. Thanks for helping me",
+          "Will do. Thanks for helping",
+          "Okay, I'll call you. Thanks for your help",
+          "Okay, I'll call you. Thank you for your help",
+          "I'll call you. Thanks for your help",
+          "I'll call you. Thank you for your help"
+        ],
+        "feedbackPt": "\"Thanks for your help\" encerra com gentileza."
+      }
+    ]
+  }
+}

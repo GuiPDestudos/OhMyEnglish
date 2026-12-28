@@ -1,0 +1,1010 @@
+[
+{
+ "order": 3,
+ "title": "Family photos",
+ "level": 1,
+ "vocab": [
+  [
+   "mom",
+   "mãe",
+   "👩‍🦰",
+   "mother smiling in family photo",
+   "My mom makes the best pancakes."
+  ],
+  [
+   "dad",
+   "pai",
+   "👨‍🦳",
+   "father holding a camera",
+   "My dad is really into fishing."
+  ],
+  [
+   "older brother",
+   "irmão mais velho",
+   "🧔",
+   "two adult brothers side by side",
+   "My older brother lives in Recife."
+  ],
+  [
+   "kid sister",
+   "irmã caçula",
+   "👧",
+   "little girl with older sibling",
+   "My kid sister is still in school."
+  ],
+  [
+   "grandma",
+   "vó",
+   "👵",
+   "grandmother hugging grandchild",
+   "Grandma always sends me voice messages."
+  ],
+  [
+   "look alike",
+   "ser parecidos",
+   "👯",
+   "two sisters who look the same",
+   "You two look alike in this picture."
+  ]
+ ],
+ "scene": [
+  "Nina",
+  "👩",
+  "A Nina vê uma foto da sua família no seu celular."
+ ],
+ "turns": [
+  {
+   "text": "Aww, is that your family?",
+   "pt": "Ai, é a sua família?",
+   "ok": [
+    "Yeah, that's my mom and dad.",
+    "Isso! \"That's\" é o jeito normal de apontar alguém numa foto."
+   ],
+   "bad": [
+    [
+     "Yes, is my family.",
+     "Em inglês falta o sujeito: tem que ser \"it's my family\"."
+    ],
+    [
+     "Yes, I have twenty photos.",
+     "Ela quer saber quem está na foto, não quantas fotos você tem."
+    ]
+   ]
+  },
+  {
+   "text": "Who's the tall guy in the back?",
+   "pt": "Quem é o cara alto lá atrás?",
+   "ok": [
+    "That's my older brother.",
+    "Perfeito! \"Older brother\" já diz tudo."
+   ],
+   "bad": [
+    [
+     "He is my brother more old.",
+     "\"More old\" não existe: o comparativo é \"older\"."
+    ],
+    [
+     "He's tall, yes.",
+     "Isso só repete que ele é alto; a pergunta é quem ele é."
+    ]
+   ]
+  },
+  {
+   "text": "No way, you two look alike! And the little one?",
+   "pt": "Não acredito, vocês dois são muito parecidos! E a pequena?",
+   "ok": [
+    "That's my kid sister. She's ten.",
+    "Natural! \"Kid sister\" é irmã caçula."
+   ],
+   "bad": [
+    [
+     "She has ten years.",
+     "Idade em inglês usa o verbo \"to be\": \"she's ten\"."
+    ],
+    [
+     "That's my parents.",
+     "\"Parents\" são os pais, e ela perguntou pela menininha."
+    ]
+   ]
+  },
+  {
+   "text": "She's adorable. Do you guys get together a lot?",
+   "pt": "Ela é um amor. Vocês se reúnem bastante?",
+   "ok": [
+    "Every Sunday, at my grandma's place.",
+    "Ótimo! Frequência e lugar respondem tudo numa frase só."
+   ],
+   "bad": [
+    [
+     "Yes, we are together a lot of Sunday.",
+     "A frase está quebrada: o certo é \"every Sunday\"."
+    ],
+    [
+     "I appreciate your kind interest.",
+     "Formal demais para um papo sobre fotos."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 4,
+ "title": "Where do you live?",
+ "level": 1,
+ "vocab": [
+  [
+   "downtown",
+   "centro da cidade",
+   "🏙️",
+   "busy city center street",
+   "I work downtown, near the big library."
+  ],
+  [
+   "neighborhood",
+   "bairro",
+   "🏘️",
+   "quiet residential neighborhood houses",
+   "My neighborhood is super quiet at night."
+  ],
+  [
+   "grew up",
+   "cresci / cresceu",
+   "🌱",
+   "child playing in a small town street",
+   "I grew up in a tiny town."
+  ],
+  [
+   "apartment",
+   "apartamento",
+   "🏢",
+   "small apartment building balcony",
+   "Our apartment is on the third floor."
+  ],
+  [
+   "around the corner",
+   "logo ali na esquina",
+   "↩️",
+   "bakery on a street corner",
+   "There's a bakery around the corner."
+  ],
+  [
+   "commute",
+   "trajeto até o trabalho",
+   "🚌",
+   "people riding a crowded bus",
+   "My commute takes forever on Mondays."
+  ]
+ ],
+ "scene": [
+  "Marcus",
+  "👨",
+  "Na fila do curso, o Marcus puxa assunto sobre o seu bairro."
+ ],
+ "turns": [
+  {
+   "text": "So, where do you live?",
+   "pt": "E aí, onde você mora?",
+   "ok": [
+    "I live in a neighborhood near downtown.",
+    "Isso! \"I live in...\" é direto e natural."
+   ],
+   "bad": [
+    [
+     "I leave near downtown.",
+     "\"Leave\" é ir embora; morar é \"live\"."
+    ],
+    [
+     "I am living on the Brazil.",
+     "País não leva \"the\" nem \"on\": seria \"in Brazil\"."
+    ]
+   ]
+  },
+  {
+   "text": "Oh cool. A house or an apartment?",
+   "pt": "Ah, legal. Casa ou apartamento?",
+   "ok": [
+    "A small apartment, on the second floor.",
+    "Perfeito! Resposta curta com um detalhe mantém o papo."
+   ],
+   "bad": [
+    [
+     "Yes, I am.",
+     "A pergunta é de escolha, então \"yes\" não serve."
+    ],
+    [
+     "A small departament.",
+     "Falso amigo: apartamento é \"apartment\"."
+    ]
+   ]
+  },
+  {
+   "text": "Is that where you grew up?",
+   "pt": "Foi lá que você cresceu?",
+   "ok": [
+    "Nope, I grew up in a small town.",
+    "Muito bom! \"Nope\" é um \"não\" bem casual."
+   ],
+   "bad": [
+    [
+     "No, I was born to grow there.",
+     "Essa frase não faz sentido; diga onde você cresceu."
+    ],
+    [
+     "No, I grow up there now.",
+     "Infância é passado: \"grew up\", não \"grow up\"."
+    ]
+   ]
+  },
+  {
+   "text": "Got it. Is your commute bad?",
+   "pt": "Entendi. Seu trajeto é ruim?",
+   "ok": [
+    "Not really, work is around the corner.",
+    "Ótimo! \"Not really\" suaviza o \"não\"."
+   ],
+   "bad": [
+    [
+     "Yes, my commute is very delicious.",
+     "\"Delicious\" é para comida, não para trajeto."
+    ],
+    [
+     "I commute a car blue.",
+     "Falta a preposição e a ordem está trocada."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 5,
+ "title": "Say that again?",
+ "level": 1,
+ "vocab": [
+  [
+   "sorry?",
+   "como? / o quê?",
+   "🤨",
+   "person cupping ear to hear",
+   "Sorry? I didn't get your name."
+  ],
+  [
+   "one more time",
+   "mais uma vez",
+   "🔁",
+   "teacher gesturing to repeat",
+   "Can you say that one more time?"
+  ],
+  [
+   "slow down",
+   "fala mais devagar",
+   "🐢",
+   "hand gesture asking to slow down",
+   "Could you slow down a little?"
+  ],
+  [
+   "loud",
+   "alto (som)",
+   "🔊",
+   "loud speakers at a party",
+   "The music is so loud in here."
+  ],
+  [
+   "catch that",
+   "entender o que foi dito",
+   "🎣",
+   "person leaning in to listen",
+   "I didn't catch that, sorry."
+  ],
+  [
+   "spell",
+   "soletrar",
+   "🔤",
+   "alphabet letter blocks",
+   "How do you spell your last name?"
+  ]
+ ],
+ "scene": [
+  "Tasha",
+  "👩🏾",
+  "A música está alta na festa e você mal ouve a Tasha."
+ ],
+ "turns": [
+  {
+   "text": "Hi! I'm Tasha, Ben's roommate!",
+   "pt": "Oi! Eu sou a Tasha, colega de casa do Ben!",
+   "ok": [
+    "Sorry? I didn't catch that.",
+    "Isso! É o jeito educado e natural de pedir para repetir."
+   ],
+   "bad": [
+    [
+     "What? Repeat!",
+     "Soa como uma ordem, meio grosseiro com quem acabou de chegar."
+    ],
+    [
+     "I didn't caught that.",
+     "Depois de \"didn't\" o verbo volta ao normal: \"catch\"."
+    ]
+   ]
+  },
+  {
+   "text": "I said I'm Tasha! It's so loud in here!",
+   "pt": "Eu disse que sou a Tasha! Que barulho aqui!",
+   "ok": [
+    "I know! Nice to meet you, Tasha.",
+    "Boa! Concorde sobre o barulho e cumprimente."
+   ],
+   "bad": [
+    [
+     "Yes, is very high.",
+     "Volume é \"loud\", e a frase precisa do \"it\"."
+    ],
+    [
+     "Nice to know you, Tasha.",
+     "Ao ser apresentado se diz \"nice to meet you\"."
+    ]
+   ]
+  },
+  {
+   "text": "So what do you do when you're not at parties, like, on a normal weekend or whatever?",
+   "pt": "Então o que cê faz quando não tá em festa, tipo, num fim de semana normal, sei lá?",
+   "ok": [
+    "Whoa, can you slow down a little?",
+    "Perfeito! \"Slow down\" pede para falar mais devagar."
+   ],
+   "bad": [
+    [
+     "Can you speak more slow, please, madam?",
+     "\"Madam\" numa festa soa estranho, e o certo é \"more slowly\"."
+    ],
+    [
+     "Yes, I do.",
+     "Você não entendeu a pergunta, então não dá para concordar."
+    ]
+   ]
+  },
+  {
+   "text": "Sure. What do you do for fun?",
+   "pt": "Claro. O que você faz pra se divertir?",
+   "ok": [
+    "I play soccer and watch shows.",
+    "Ótimo! Duas atividades simples já dão assunto."
+   ],
+   "bad": [
+    [
+     "I am fun, thank you.",
+     "Isso diz que você é divertido, não o que faz."
+    ],
+    [
+     "I make sports on the weekend.",
+     "Com esporte se usa \"play\" ou \"do\", nunca \"make\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 6,
+ "title": "Who's calling?",
+ "level": 1,
+ "vocab": [
+  [
+   "hang on",
+   "peraí / um momento",
+   "✋",
+   "person holding phone asking to wait",
+   "Hang on, let me get a pen."
+  ],
+  [
+   "call back",
+   "ligar de volta",
+   "📲",
+   "person returning a phone call",
+   "I'll call back after lunch."
+  ],
+  [
+   "voicemail",
+   "caixa postal",
+   "📼",
+   "phone screen showing voice message",
+   "Your call went straight to voicemail."
+  ],
+  [
+   "message",
+   "recado",
+   "📝",
+   "handwritten note next to a phone",
+   "Can I leave a message for her?"
+  ],
+  [
+   "breaking up",
+   "ligação cortando",
+   "📶",
+   "person struggling with bad phone signal",
+   "Sorry, you're breaking up a bit."
+  ],
+  [
+   "battery",
+   "bateria",
+   "🔋",
+   "phone with low battery icon",
+   "My battery is about to die."
+  ]
+ ],
+ "scene": [
+  "Kevin",
+  "🧔🏽",
+  "Você liga para sua amiga Julia, mas quem atende é o irmão dela."
+ ],
+ "turns": [
+  {
+   "text": "Hello? This is Kevin.",
+   "pt": "Alô? Aqui é o Kevin.",
+   "ok": [
+    "Hi, it's Lucas. Is Julia there?",
+    "Isso! Ao telefone, \"it's...\" é como se apresenta."
+   ],
+   "bad": [
+    [
+     "I am Lucas. I want Julia.",
+     "Soa brusco e estranho; no telefone diga \"it's Lucas\"."
+    ],
+    [
+     "Hi, who speaks?",
+     "Tradução literal: o natural é \"who's this?\", e ele já se identificou."
+    ]
+   ]
+  },
+  {
+   "text": "Hang on... nope, she's in the shower.",
+   "pt": "Peraí... não, ela está no banho.",
+   "ok": [
+    "No problem. I'll call back later.",
+    "Perfeito! \"Call back\" é ligar de novo."
+   ],
+   "bad": [
+    [
+     "No problem. I will return the call to back.",
+     "Não se mistura \"return\" com \"back\": diga \"I'll call back\"."
+    ],
+    [
+     "Great, put her on!",
+     "Ela está no banho, não pode atender agora."
+    ]
+   ]
+  },
+  {
+   "text": "Sure thing. Wanna leave a message?",
+   "pt": "Claro. Quer deixar um recado?",
+   "ok": [
+    "Yeah, tell her movie night is Friday.",
+    "Ótimo! \"Tell her...\" passa o recado direto."
+   ],
+   "bad": [
+    [
+     "Yeah, say to she movie night is Friday.",
+     "O certo é \"tell her\": pronome objeto e sem \"to\"."
+    ],
+    [
+     "Yes, I have a massage.",
+     "\"Massage\" é massagem; recado é \"message\"."
+    ]
+   ]
+  },
+  {
+   "text": "Got it. Sorry, you're breaking up.",
+   "pt": "Anotado. Desculpa, sua voz está cortando.",
+   "ok": [
+    "My bad, my battery's dying. Bye!",
+    "Natural! Explica o problema e se despede."
+   ],
+   "bad": [
+    [
+     "I am not broken, I am fine.",
+     "\"Breaking up\" aqui é a ligação falhando, não você."
+    ],
+    [
+     "I wish you a pleasant evening, sir.",
+     "Formal demais para o irmão de uma amiga."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 7,
+ "title": "Wanna come over?",
+ "level": 1,
+ "vocab": [
+  [
+   "come over",
+   "aparecer em casa",
+   "🚪",
+   "friend arriving at front door",
+   "You should come over this weekend."
+  ],
+  [
+   "I'm down",
+   "tô dentro",
+   "🙌",
+   "excited friends raising hands",
+   "Pizza tonight? I'm down!"
+  ],
+  [
+   "can't make it",
+   "não vou conseguir ir",
+   "🙅",
+   "person declining politely",
+   "I can't make it on Thursday."
+  ],
+  [
+   "rain check",
+   "fica pra próxima",
+   "☔",
+   "person waving under an umbrella",
+   "Can I take a rain check?"
+  ],
+  [
+   "bring",
+   "levar / trazer",
+   "🛍️",
+   "guest arriving with a bag",
+   "Should I bring anything?"
+  ],
+  [
+   "what time",
+   "que horas",
+   "🕗",
+   "person checking wristwatch",
+   "What time does the party start?"
+  ]
+ ],
+ "scene": [
+  "Priya",
+  "👩🏽",
+  "A Priya te convida para um jantar na casa dela."
+ ],
+ "turns": [
+  {
+   "text": "We're making tacos Saturday. Wanna come over?",
+   "pt": "Vamos fazer tacos sábado. Quer vir aqui?",
+   "ok": [
+    "I'm down! What time?",
+    "Isso! \"I'm down\" aceita o convite com empolgação."
+   ],
+   "bad": [
+    [
+     "I accept your invitation with pleasure.",
+     "Parece resposta de convite de casamento."
+    ],
+    [
+     "Yes, I want come.",
+     "Falta o \"to\": \"I want to come\"."
+    ]
+   ]
+  },
+  {
+   "text": "Around seven. Does that work?",
+   "pt": "Lá pelas sete. Pode ser?",
+   "ok": [
+    "Seven works for me.",
+    "Perfeito! \"Works for me\" confirma o horário."
+   ],
+   "bad": [
+    [
+     "Seven is work.",
+     "Isso diz que sete é trabalho; o certo é \"seven works\"."
+    ],
+    [
+     "I work seven days.",
+     "Ela perguntou se o horário serve, não sua escala."
+    ]
+   ]
+  },
+  {
+   "text": "Awesome. Your roommate can tag along too.",
+   "pt": "Show. Seu colega de casa pode vir junto.",
+   "ok": [
+    "Thanks, but she can't make it.",
+    "Boa! Recusa gentil e clara."
+   ],
+   "bad": [
+    [
+     "Thanks, but she can't to make it.",
+     "Depois de \"can't\" não vai \"to\"."
+    ],
+    [
+     "Thanks, but she doesn't can go.",
+     "\"Can\" não usa \"doesn't\": é \"she can't\"."
+    ]
+   ]
+  },
+  {
+   "text": "No worries. See you Saturday, then!",
+   "pt": "Sem problema. Te vejo sábado então!",
+   "ok": [
+    "Cool. Should I bring anything?",
+    "Ótimo! Perguntar se leva algo é muito comum e gentil."
+   ],
+   "bad": [
+    [
+     "Cool. Should I take you something from there?",
+     "Confuso: para levar algo à festa, use \"bring\"."
+    ],
+    [
+     "Cool, I can't make it.",
+     "Você já confirmou; agora isso contradiz tudo."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 8,
+ "title": "The dog park chat",
+ "level": 1,
+ "vocab": [
+  [
+   "puppy",
+   "filhote de cachorro",
+   "🐶",
+   "cute puppy sitting on grass",
+   "The puppy chewed my sneakers."
+  ],
+  [
+   "friendly",
+   "simpático / dócil",
+   "😊",
+   "friendly dog greeting a stranger",
+   "Don't worry, he's really friendly."
+  ],
+  [
+   "pet",
+   "fazer carinho",
+   "🤚",
+   "hand petting a dog",
+   "Can I pet your dog?"
+  ],
+  [
+   "new around here",
+   "novo por aqui",
+   "🧭",
+   "person looking at map on street",
+   "I'm new around here."
+  ],
+  [
+   "stop by",
+   "dar uma passada",
+   "🛑",
+   "person visiting a small shop",
+   "I stop by the park after work."
+  ],
+  [
+   "by the way",
+   "aliás / a propósito",
+   "💬",
+   "two people chatting on a bench",
+   "By the way, I'm Owen."
+  ]
+ ],
+ "scene": [
+  "Owen",
+  "👨‍🦰",
+  "No parque, o dono de outro cachorro começa a conversar."
+ ],
+ "turns": [
+  {
+   "text": "Your puppy is so cute! Can I pet him?",
+   "pt": "Seu filhote é muito fofo! Posso fazer carinho nele?",
+   "ok": [
+    "Sure, he's super friendly.",
+    "Isso! Autoriza e ainda tranquiliza a pessoa."
+   ],
+   "bad": [
+    [
+     "Sure, he's super sympathetic.",
+     "Falso amigo: \"sympathetic\" é compreensivo; dócil é \"friendly\"."
+    ],
+    [
+     "Sure, you can to pet.",
+     "\"Can\" vem sem \"to\"."
+    ]
+   ]
+  },
+  {
+   "text": "What's his name?",
+   "pt": "Qual é o nome dele?",
+   "ok": [
+    "His name's Biscuit.",
+    "Perfeito! Simples e direto."
+   ],
+   "bad": [
+    [
+     "Her name is Biscuit.",
+     "Ele é macho: o possessivo é \"his\"."
+    ],
+    [
+     "He calls Biscuit.",
+     "\"He calls\" significa que ele liga; nome é \"he's called\"."
+    ]
+   ]
+  },
+  {
+   "text": "I haven't seen you guys before.",
+   "pt": "Nunca vi vocês por aqui.",
+   "ok": [
+    "Yeah, we're new around here.",
+    "Natural! Explica por que ele não conhece vocês."
+   ],
+   "bad": [
+    [
+     "Yeah, we are news here.",
+     "\"News\" é notícia; novo é \"new\"."
+    ],
+    [
+     "No, I never saw before nobody.",
+     "Negação dupla e ordem errada confundem tudo."
+    ]
+   ]
+  },
+  {
+   "text": "Welcome! By the way, I'm Owen.",
+   "pt": "Bem-vindo! Aliás, eu sou o Owen.",
+   "ok": [
+    "Nice to meet you, Owen. I'm Bia.",
+    "Ótimo! Retribui e diz seu nome."
+   ],
+   "bad": [
+    [
+     "My pleasure in knowing your person.",
+     "Tradução forçada que ninguém fala."
+    ],
+    [
+     "Nice to meet you too much.",
+     "\"Too much\" é demais, em excesso; diga só \"nice to meet you\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 9,
+ "title": "Talk: First day at the club",
+ "level": 1,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "nickname",
+   "apelido",
+   "🏷️",
+   "name tag on a shirt",
+   "My nickname is Duda."
+  ],
+  [
+   "originally",
+   "originalmente / de origem",
+   "📍",
+   "pin on a world map",
+   "I'm originally from Bahia."
+  ],
+  [
+   "hobby",
+   "passatempo",
+   "🎨",
+   "person painting as a hobby",
+   "Drawing is my favorite hobby."
+  ],
+  [
+   "join",
+   "entrar / participar",
+   "🤝",
+   "group welcoming a new member",
+   "I wanted to join a club."
+  ],
+  [
+   "member",
+   "membro / participante",
+   "🪪",
+   "membership card in hand",
+   "Are you a member here?"
+  ],
+  [
+   "shy",
+   "tímido",
+   "🙈",
+   "shy person smiling quietly",
+   "I'm a little shy at first."
+  ]
+ ],
+ "scene": [
+  "Hannah",
+  "👩🏼",
+  "Você chega a um clube de conversação e a Hannah te recebe."
+ ],
+ "turns": [
+  {
+   "text": "Hi there! I'm Hannah. What's your name?",
+   "pt": "Oi! Eu sou a Hannah. Qual é o seu nome?",
+   "goalPt": "Diga seu nome e que é um prazer conhecê-la.",
+   "hint": "Hi, I'm...",
+   "answers": [
+    "(Hi Hannah,) I'm {*}. [Nice|Great|Good] to meet you",
+    "(Hi,) my name is {*}. [Nice|Great] to meet you",
+    "[Nice|Great] to meet you. I'm {*}"
+   ],
+   "feedbackPt": "Nome mais \"nice to meet you\" é a apresentação clássica."
+  },
+  {
+   "text": "Great to meet you! Where are you from?",
+   "pt": "Prazer! De onde você é?",
+   "goalPt": "Diga que você é do Brasil.",
+   "hint": "I'm from...",
+   "answers": [
+    "I'm (originally) from Brazil",
+    "(I'm) from Brazil",
+    "I come from Brazil",
+    "I'm Brazilian"
+   ],
+   "feedbackPt": "\"I'm from...\" é o jeito mais comum; \"I'm Brazilian\" também vale."
+  },
+  {
+   "text": "Nice! Do you have any brothers or sisters?",
+   "pt": "Que legal! Você tem irmãos ou irmãs?",
+   "goalPt": "Diga que sim, que você tem uma irmã mais nova.",
+   "hint": "Yeah, I have...",
+   "answers": [
+    "(Yeah,) I have a [younger|little|kid] sister",
+    "(Yes,) I do. I have a [younger|little|kid] sister",
+    "(Yeah,) I've got a [younger|little|kid] sister"
+   ],
+   "feedbackPt": "\"Younger\", \"little\" e \"kid sister\" são todas naturais."
+  },
+  {
+   "text": "Cool, don't be shy! Where do you live now?",
+   "pt": "Legal, não precisa ficar tímido! Onde você mora agora?",
+   "goalPt": "Diga que você mora em um apartamento perto do centro.",
+   "hint": "I live in...",
+   "answers": [
+    "I live in an apartment [near|close to] downtown",
+    "(Now) I live in an apartment [near|close to] downtown",
+    "I have an apartment [near|close to] downtown"
+   ],
+   "feedbackPt": "\"Near downtown\" significa perto do centro."
+  },
+  {
+   "text": "Sorry, it's noisy. Are you a new member, too?",
+   "pt": "Desculpa o barulho. Você também é um novo membro?",
+   "goalPt": "Como você não ouviu bem, peça para ela repetir.",
+   "hint": "Sorry, can you...",
+   "answers": [
+    "(Sorry,) can you say that [one more time|again], please",
+    "(Sorry,) could you repeat that (please)",
+    "Sorry? I didn't catch that",
+    "(Sorry,) can you repeat that (please)"
+   ],
+   "feedbackPt": "Pedir para repetir mostra interesse, não vergonha."
+  }
+ ]
+},
+{
+ "order": 10,
+ "title": "Talk: Calling a friend's dad",
+ "level": 1,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "landline",
+   "telefone fixo",
+   "☎️",
+   "old home landline telephone",
+   "Nobody answers the landline anymore."
+  ],
+  [
+   "reach",
+   "conseguir falar com",
+   "📞",
+   "person trying to reach someone by phone",
+   "I couldn't reach you yesterday."
+  ],
+  [
+   "garage",
+   "garagem",
+   "🚗",
+   "open home garage with tools",
+   "Dad is working in the garage."
+  ],
+  [
+   "barbecue",
+   "churrasco",
+   "🍖",
+   "backyard barbecue grill with meat",
+   "We're having a barbecue on Sunday."
+  ],
+  [
+   "later on",
+   "mais tarde",
+   "⏳",
+   "hourglass on a table",
+   "I'll text you later on."
+  ],
+  [
+   "invite",
+   "convidar",
+   "💌",
+   "hand holding an invitation card",
+   "I want to invite him to my party."
+  ]
+ ],
+ "scene": [
+  "Mr. Cooper",
+  "👨‍🦳",
+  "Você liga para o seu amigo Tyler, e o pai dele atende."
+ ],
+ "turns": [
+  {
+   "text": "Hello, Cooper residence. Who's this?",
+   "pt": "Alô, casa dos Cooper. Quem é?",
+   "goalPt": "Cumprimente, diga seu nome e que é amigo do Tyler.",
+   "hint": "Hi, this is...",
+   "answers": [
+    "(Hi,) this is {*}, Tyler's friend",
+    "(Hi,) it's {*}, Tyler's friend",
+    "(Hi,) this is {*}, a friend of Tyler's",
+    "(Hi,) I'm {*}, Tyler's friend"
+   ],
+   "feedbackPt": "Ao telefone use \"this is\" ou \"it's\" antes do nome."
+  },
+  {
+   "text": "Oh, hi! What can I do for you?",
+   "pt": "Ah, oi! Em que posso ajudar?",
+   "goalPt": "Pergunte se o Tyler está aí.",
+   "hint": "Is Tyler...",
+   "answers": [
+    "Is Tyler [there|home|around]",
+    "Is Tyler [there|home], please",
+    "[Can|Could|May] I talk to Tyler, please",
+    "[Can|Could] I speak [to|with] Tyler"
+   ],
+   "feedbackPt": "\"Is Tyler there?\" é curto e totalmente normal."
+  },
+  {
+   "text": "He's out in the garage. Should I get him?",
+   "pt": "Ele está na garagem. Quer que eu chame?",
+   "goalPt": "Diga que não precisa e que você liga de volta mais tarde.",
+   "hint": "No, that's okay...",
+   "answers": [
+    "(No,) that's [okay|OK|fine]. I'll call [back|again] later (on)",
+    "(No,) it's [okay|fine]. I'll call [back|again] later (on)",
+    "(No,) I'll call [back|again] later (on)",
+    "No need. I'll call [back|again] later (on)"
+   ],
+   "feedbackPt": "\"I'll call back\" mostra que a iniciativa é sua."
+  },
+  {
+   "text": "All right. Any message for him?",
+   "pt": "Certo. Algum recado para ele?",
+   "goalPt": "Peça para avisar que o churrasco é no domingo.",
+   "hint": "Yes, tell him...",
+   "answers": [
+    "(Yes,) [tell|please tell] him the barbecue is on Sunday",
+    "(Yes,) (please) tell him (that) the barbecue's on Sunday",
+    "(Yes,) can you tell him (that) the barbecue is on Sunday"
+   ],
+   "feedbackPt": "\"Tell him\" passa o recado sem rodeios."
+  },
+  {
+   "text": "Barbecue, huh? Sounds fun. Am I invited too?",
+   "pt": "Churrasco, é? Parece divertido. Também estou convidado?",
+   "goalPt": "Diga que claro e que ele pode vir.",
+   "hint": "Of course, you...",
+   "answers": [
+    "(Of course,) you can come [too|over]",
+    "[Of course|Sure|Absolutely]! Come (on) over",
+    "[Of course|Sure|Absolutely], you're invited (too)",
+    "Of course. You can come (too)"
+   ],
+   "feedbackPt": "Convidar de volta com \"you can come\" é simpático."
+  }
+ ]
+}
+]

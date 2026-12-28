@@ -1,0 +1,259 @@
+{
+  "id": "tech-43",
+  "trackId": "tech",
+  "order": 43,
+  "title": "The one-on-one",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "one-on-one",
+      "meaningPt": "conversa a dois com o líder",
+      "emoji": "🪑",
+      "imageQuery": "two chairs facing each other",
+      "example": "We have a one-on-one every other week."
+    },
+    {
+      "id": "v2",
+      "term": "bandwidth",
+      "meaningPt": "tempo e energia disponíveis",
+      "emoji": "📶",
+      "imageQuery": "signal strength bars",
+      "example": "I don't have the bandwidth for more work."
+    },
+    {
+      "id": "v3",
+      "term": "overwhelmed",
+      "meaningPt": "sobrecarregado",
+      "emoji": "🌊",
+      "imageQuery": "big ocean wave",
+      "example": "I've been feeling overwhelmed."
+    },
+    {
+      "id": "v4",
+      "term": "growth",
+      "meaningPt": "crescimento",
+      "emoji": "🌳",
+      "imageQuery": "tall tree in a field",
+      "example": "Let's talk about your growth."
+    },
+    {
+      "id": "v5",
+      "term": "delegate",
+      "meaningPt": "delegar",
+      "emoji": "🤲",
+      "imageQuery": "hands passing a folder",
+      "example": "You can delegate some of it."
+    },
+    {
+      "id": "v6",
+      "term": "set boundaries",
+      "meaningPt": "colocar limites",
+      "emoji": "🚧",
+      "imageQuery": "wooden fence around a yard",
+      "example": "It's okay to set boundaries."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Monica",
+    "characterEmoji": "👩🏽‍🦳",
+    "settingPt": "Sua gestora, a Monica, puxa a conversa quinzenal.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "How have you been? And I mean honestly.",
+        "translationPt": "Como você tem estado? E quero a verdade.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Honestly, a bit overwhelmed lately.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Sinceridade é para isso que serve a conversa.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Honestly, I've been a bit overwhelming.",
+            "correct": false,
+            "feedbackPt": "\"Overwhelming\" significa que você é quem sobrecarrega.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I've been in the supermarket.",
+            "correct": false,
+            "feedbackPt": "Ela pergunta como você está, não onde foi.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Thanks for telling me. What's eating up your bandwidth?",
+        "translationPt": "Obrigada por contar. O que está consumindo seu tempo e sua energia?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "The clock is eating my time.",
+            "correct": false,
+            "feedbackPt": "Não identifica o que ocupa o seu dia.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Mostly I am answering questions since much time.",
+            "correct": false,
+            "feedbackPt": "Use \"I've been answering questions for a while\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Mostly support questions, on top of my sprint work.",
+            "correct": true,
+            "feedbackPt": "Isso! Aponta a causa concreta.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "That's a lot. Could someone else take part of it?",
+        "translationPt": "É muita coisa. Alguém poderia pegar parte?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Maybe we could rotate support between the team.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Sugestão justa para todos.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No, only I am perfect for this.",
+            "correct": false,
+            "feedbackPt": "Soa arrogante e não resolve a sobrecarga.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Maybe we can rotate the support for the team self.",
+            "correct": false,
+            "feedbackPt": "\"The team self\" não existe.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I like that. Anything else on your mind?",
+        "translationPt": "Gostei. Mais alguma coisa na cabeça?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, my head is on my mind.",
+            "correct": false,
+            "feedbackPt": "A frase não faz sentido.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, I'd like to talk about my growth next time.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Abre a porta para a carreira.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I would like talking about my grown.",
+            "correct": false,
+            "feedbackPt": "O certo é \"like to talk about my growth\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "overwhelmed",
+        "growth",
+        "set boundaries",
+        "one-on-one"
+      ],
+      "answer": "one-on-one"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v3",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Let's talk about your ___. (crescimento)",
+      "options": [
+        "growth",
+        "set boundaries",
+        "overwhelmed",
+        "delegate"
+      ],
+      "answer": "growth"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "growth",
+        "one-on-one",
+        "bandwidth",
+        "set boundaries"
+      ],
+      "answer": "bandwidth"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v4",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "I've been feeling ___. (sobrecarregado)",
+      "options": [
+        "overwhelmed",
+        "growth",
+        "set boundaries",
+        "one-on-one"
+      ],
+      "answer": "overwhelmed"
+    }
+  ]
+}

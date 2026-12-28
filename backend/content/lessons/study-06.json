@@ -1,0 +1,259 @@
+{
+  "id": "study-06",
+  "trackId": "study",
+  "order": 6,
+  "title": "Club fair",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "club",
+      "meaningPt": "clube estudantil",
+      "emoji": "♟️",
+      "imageQuery": "students playing chess at a club table",
+      "example": "I want to join the chess club."
+    },
+    {
+      "id": "v2",
+      "term": "sign up",
+      "meaningPt": "inscrever-se",
+      "emoji": "📋",
+      "imageQuery": "hand writing a name on a sign up sheet",
+      "example": "You can sign up here."
+    },
+    {
+      "id": "v3",
+      "term": "tryouts",
+      "meaningPt": "seletiva, teste para o time",
+      "emoji": "🏐",
+      "imageQuery": "volleyball players at a team selection",
+      "example": "Volleyball tryouts are on Monday."
+    },
+    {
+      "id": "v4",
+      "term": "meet up",
+      "meaningPt": "se encontrar",
+      "emoji": "🤝",
+      "imageQuery": "group of students greeting each other outdoors",
+      "example": "We meet up every Wednesday."
+    },
+    {
+      "id": "v5",
+      "term": "newcomer",
+      "meaningPt": "novato, recém-chegado",
+      "emoji": "🐣",
+      "imageQuery": "new student being welcomed by a group",
+      "example": "Every newcomer gets a free T-shirt."
+    },
+    {
+      "id": "v6",
+      "term": "hang out",
+      "meaningPt": "passar um tempo juntos",
+      "emoji": "🛋️",
+      "imageQuery": "friends relaxing on a sofa",
+      "example": "We just hang out and play games."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Leo",
+    "characterEmoji": "🧑‍🎤",
+    "settingPt": "Na feira de clubes, na barraca de música.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! Want to join our music club?",
+        "translationPt": "Oi! Quer entrar no nosso clube de música?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I don't dance in nightclubs.",
+            "correct": false,
+            "feedbackPt": "Aqui \"club\" é um grupo de estudantes, não uma balada.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Maybe! What do you guys do?",
+            "correct": true,
+            "feedbackPt": "\"You guys\" é o \"vocês\" informal. Muito bom.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Maybe! What you do?",
+            "correct": false,
+            "feedbackPt": "Faltou o auxiliar: \"What do you do?\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "We play, we chat, we hang out. Do you play anything?",
+        "translationPt": "A gente toca, conversa, passa um tempo junto. Você toca alguma coisa?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I play soccer on Sundays.",
+            "correct": false,
+            "feedbackPt": "O clube é de música: ele quer saber de instrumento.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I touch guitar a little.",
+            "correct": false,
+            "feedbackPt": "Tocar instrumento é \"play\"; \"touch\" é encostar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I play the guitar a little.",
+            "correct": true,
+            "feedbackPt": "Certo! Instrumento é com \"play\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Nice! No tryouts, everybody's welcome. We meet up on Wednesdays.",
+        "translationPt": "Legal! Não tem seletiva, todo mundo é bem-vindo. A gente se encontra às quartas.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Cool, Wednesdays work for me.",
+            "correct": true,
+            "feedbackPt": "\"Works for me\" é \"para mim está ótimo\".",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I always fail tryouts anyway.",
+            "correct": false,
+            "feedbackPt": "Ele acabou de dizer que não há seletiva.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Cool, Wednesdays are working me.",
+            "correct": false,
+            "feedbackPt": "A expressão é \"work for me\"; sem o \"for\" muda tudo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Sweet! Do you want to sign up now?",
+        "translationPt": "Show! Quer se inscrever agora?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, where do I put my name?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Aceitou e perguntou onde escrever.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, my name puts where?",
+            "correct": false,
+            "feedbackPt": "Ordem das palavras trocada: \"Where do I put my name?\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, where is the signal?",
+            "correct": false,
+            "feedbackPt": "\"Sign up\" é se inscrever; \"signal\" é sinal.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sign up",
+        "club",
+        "meet up",
+        "newcomer"
+      ],
+      "answer": "sign up"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v6",
+        "v4"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Volleyball ___ are on Monday. (seletiva, teste para o time)",
+      "options": [
+        "tryouts",
+        "sign up",
+        "meet up",
+        "hang out"
+      ],
+      "answer": "tryouts"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "meet up",
+        "newcomer",
+        "club",
+        "sign up"
+      ],
+      "answer": "meet up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v6",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "We just ___ and play games. (passar um tempo juntos)",
+      "options": [
+        "club",
+        "tryouts",
+        "newcomer",
+        "hang out"
+      ],
+      "answer": "hang out"
+    }
+  ]
+}

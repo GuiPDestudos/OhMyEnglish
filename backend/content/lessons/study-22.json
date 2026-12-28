@@ -1,0 +1,259 @@
+{
+  "id": "study-22",
+  "trackId": "study",
+  "order": 22,
+  "title": "The mock exam",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "mock exam",
+      "meaningPt": "simulado",
+      "emoji": "📋",
+      "imageQuery": "students taking a practice test in a hall",
+      "example": "I took a mock exam yesterday."
+    },
+    {
+      "id": "v2",
+      "term": "answer key",
+      "meaningPt": "gabarito",
+      "emoji": "🔑",
+      "imageQuery": "sheet with correct answers being compared",
+      "example": "Check the answer key."
+    },
+    {
+      "id": "v3",
+      "term": "multiple choice",
+      "meaningPt": "múltipla escolha",
+      "emoji": "🔘",
+      "imageQuery": "answer sheet with filled bubbles",
+      "example": "The first part is multiple choice."
+    },
+    {
+      "id": "v4",
+      "term": "time limit",
+      "meaningPt": "limite de tempo",
+      "emoji": "⏱️",
+      "imageQuery": "stopwatch on a table",
+      "example": "There's a time limit."
+    },
+    {
+      "id": "v5",
+      "term": "skip",
+      "meaningPt": "pular (uma questão)",
+      "emoji": "⏭️",
+      "imageQuery": "finger pressing a next button",
+      "example": "You can skip the hard ones."
+    },
+    {
+      "id": "v6",
+      "term": "guess",
+      "meaningPt": "chutar (a resposta)",
+      "emoji": "🎲",
+      "imageQuery": "person rolling dice",
+      "example": "I had to guess on the last one."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Victor",
+    "characterEmoji": "🧔🏻",
+    "settingPt": "Vocês conferem o simulado que acabaram de fazer.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So, how was the mock exam?",
+        "translationPt": "E aí, como foi o simulado?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "More harder that I expected.",
+            "correct": false,
+            "feedbackPt": "Diga \"harder than\": sem \"more\" e com \"than\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Harder than I expected.",
+            "correct": true,
+            "feedbackPt": "\"Than I expected\" é \"do que eu esperava\".",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I mocked everyone there.",
+            "correct": false,
+            "feedbackPt": "\"Mock exam\" é simulado; ninguém foi zoado.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Same here. Did you finish within the time limit?",
+        "translationPt": "Comigo também. Você terminou dentro do tempo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Barely. I had to kick a few.",
+            "correct": false,
+            "feedbackPt": "\"Chutar\" resposta é \"guess\"; \"kick\" é chute com o pé.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, I finished in the limit of the hour before.",
+            "correct": false,
+            "feedbackPt": "Frase confusa que não diz se deu tempo.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Barely. I had to guess a few.",
+            "correct": true,
+            "feedbackPt": "\"Barely\" é \"por pouco\". Muito falado.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Let's check the answer key. What did you put for number five?",
+        "translationPt": "Vamos ver o gabarito. O que você marcou na cinco?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I marked with the letter of B.",
+            "correct": false,
+            "feedbackPt": "Basta \"I put B\" ou \"I went with B\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I went with B.",
+            "correct": true,
+            "feedbackPt": "\"I went with\" é o jeito natural de dizer qual escolheu.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I went to B by bus.",
+            "correct": false,
+            "feedbackPt": "B é uma alternativa, não um lugar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "B is right! For the real test, skip the hard ones and come back.",
+        "translationPt": "É B mesmo! Na prova de verdade, pule as difíceis e volte depois.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Good call. That'll save me time.",
+            "correct": true,
+            "feedbackPt": "\"Good call\" elogia uma boa decisão ou dica.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Good call. That'll economy me time.",
+            "correct": false,
+            "feedbackPt": "\"Economizar tempo\" é \"save time\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, I'll call you now.",
+            "correct": false,
+            "feedbackPt": "\"Good call\" é \"boa ideia\", não telefonema.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "time limit",
+        "guess",
+        "multiple choice",
+        "mock exam"
+      ],
+      "answer": "multiple choice"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v1",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Check the ___. (gabarito)",
+      "options": [
+        "multiple choice",
+        "answer key",
+        "time limit",
+        "mock exam"
+      ],
+      "answer": "answer key"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "time limit",
+        "guess",
+        "skip",
+        "mock exam"
+      ],
+      "answer": "time limit"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v2",
+        "v4"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I had to ___ on the last one. (chutar (a resposta))",
+      "options": [
+        "skip",
+        "guess",
+        "multiple choice",
+        "time limit"
+      ],
+      "answer": "guess"
+    }
+  ]
+}

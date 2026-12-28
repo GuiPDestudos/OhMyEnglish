@@ -1,0 +1,159 @@
+{
+  "id": "basics-30",
+  "trackId": "basics",
+  "order": 30,
+  "title": "Talk: Bringing it back",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "headphones",
+      "meaningPt": "fones de ouvido",
+      "emoji": "🎧",
+      "imageQuery": "pair of wireless headphones",
+      "example": "My headphones stopped working."
+    },
+    {
+      "id": "v2",
+      "term": "defective",
+      "meaningPt": "com defeito",
+      "emoji": "⚠️",
+      "imageQuery": "broken electronic device",
+      "example": "I think this one is defective."
+    },
+    {
+      "id": "v3",
+      "term": "warranty",
+      "meaningPt": "garantia",
+      "emoji": "🛡️",
+      "imageQuery": "warranty card with a product box",
+      "example": "It's still under warranty."
+    },
+    {
+      "id": "v4",
+      "term": "box",
+      "meaningPt": "caixa (embalagem)",
+      "emoji": "📦",
+      "imageQuery": "open product box",
+      "example": "I kept the original box."
+    },
+    {
+      "id": "v5",
+      "term": "charger",
+      "meaningPt": "carregador",
+      "emoji": "🔌",
+      "imageQuery": "phone charger cable",
+      "example": "The charger came with it."
+    },
+    {
+      "id": "v6",
+      "term": "brand new",
+      "meaningPt": "novinho",
+      "emoji": "✨",
+      "imageQuery": "shiny new gadget just unboxed",
+      "example": "I want a brand new one."
+    }
+  ],
+  "conversation": {
+    "characterName": "Jordan",
+    "characterEmoji": "🧑🏽",
+    "settingPt": "Você volta à loja com um fone de ouvido com defeito.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi, welcome in! How can I help?",
+        "translationPt": "Oi, seja bem-vindo! Como posso ajudar?",
+        "goalPt": "Diga que quer devolver estes fones de ouvido.",
+        "hint": "I'd like to...",
+        "answers": [
+          "I'd like to return these headphones",
+          "I want to return these headphones",
+          "Can I return these headphones",
+          "Could I return these headphones",
+          "I need to return these headphones please",
+          "I need to return these headphones"
+        ],
+        "feedbackPt": "\"Return\" é devolver uma compra."
+      },
+      {
+        "id": "t2",
+        "text": "Okay. What's the problem with them?",
+        "translationPt": "Certo. Qual o problema com eles?",
+        "goalPt": "Diga que o lado esquerdo não funciona.",
+        "hint": "The left side...",
+        "answers": [
+          "The left side doesn't work",
+          "The left one doesn't work",
+          "The left side isn't working",
+          "The left one isn't working",
+          "The left side is not working",
+          "The left one is not working",
+          "The left side stopped working",
+          "The left one stopped working"
+        ],
+        "feedbackPt": "Para aparelhos, \"work\" é funcionar."
+      },
+      {
+        "id": "t3",
+        "text": "They might be under warranty. When did you buy them?",
+        "translationPt": "Talvez ainda estejam na garantia. Quando você comprou?",
+        "goalPt": "Diga que comprou na semana passada.",
+        "hint": "I bought them...",
+        "answers": [
+          "I bought them last week",
+          "I got them last week",
+          "Last week"
+        ],
+        "feedbackPt": "\"Buy\" no passado vira \"bought\"."
+      },
+      {
+        "id": "t4",
+        "text": "Do you have your receipt?",
+        "translationPt": "Você tem a nota?",
+        "goalPt": "Diga que sim e entregue: \"aqui está\".",
+        "hint": "Yes, here...",
+        "answers": [
+          "Yes, here it is",
+          "Here it is",
+          "Yes, here you go",
+          "Here you go",
+          "Yes, I do. Here it is",
+          "I do. Here it is",
+          "Yes, I do. Here you go",
+          "I do. Here you go"
+        ],
+        "feedbackPt": "\"Here you go\" é o clássico ao entregar algo."
+      },
+      {
+        "id": "t5",
+        "text": "We can refund you or give you a brand new pair. Which one?",
+        "translationPt": "Podemos reembolsar ou te dar um par novinho. Qual prefere?",
+        "goalPt": "Diga que prefere trocar por um novo.",
+        "hint": "I'd rather...",
+        "answers": [
+          "I'd rather exchange them for a new pair",
+          "I'd rather exchange them",
+          "I'd rather swap them for a new pair",
+          "I'd rather swap them",
+          "I'd like to exchange them for a new pair",
+          "I'd like to exchange them",
+          "I'd like to swap them for a new pair",
+          "I'd like to swap them",
+          "Can I exchange them for a new pair",
+          "Can I exchange them",
+          "Can I swap them for a new pair",
+          "Can I swap them",
+          "Could I exchange them for a new pair",
+          "Could I exchange them",
+          "Could I swap them for a new pair",
+          "Could I swap them",
+          "I'll take a new pair please",
+          "I'll take a new pair"
+        ],
+        "feedbackPt": "\"I'd rather\" mostra preferência."
+      }
+    ]
+  }
+}

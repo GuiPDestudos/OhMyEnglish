@@ -1,0 +1,206 @@
+{
+  "id": "study-19",
+  "trackId": "study",
+  "order": 19,
+  "title": "Talk: Planning the work",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "outline",
+      "meaningPt": "esboço, roteiro",
+      "emoji": "🧾",
+      "imageQuery": "handwritten outline with numbered points",
+      "example": "Let's write an outline first."
+    },
+    {
+      "id": "v2",
+      "term": "in charge of",
+      "meaningPt": "responsável por",
+      "emoji": "🧑‍✈️",
+      "imageQuery": "team leader giving directions",
+      "example": "Who's in charge of the pictures?"
+    },
+    {
+      "id": "v3",
+      "term": "task",
+      "meaningPt": "tarefa",
+      "emoji": "☑️",
+      "imageQuery": "checklist with boxes being ticked",
+      "example": "Each person has one task."
+    },
+    {
+      "id": "v4",
+      "term": "rough draft",
+      "meaningPt": "rascunho",
+      "emoji": "🗒️",
+      "imageQuery": "messy draft with crossed out lines",
+      "example": "This is just a rough draft."
+    },
+    {
+      "id": "v5",
+      "term": "meeting",
+      "meaningPt": "reunião",
+      "emoji": "👥",
+      "imageQuery": "small group talking around a table",
+      "example": "The meeting is after class."
+    },
+    {
+      "id": "v6",
+      "term": "make it",
+      "meaningPt": "conseguir ir, comparecer",
+      "emoji": "🙆",
+      "imageQuery": "person arriving and joining friends",
+      "example": "I can't make it on Friday."
+    }
+  ],
+  "conversation": {
+    "characterName": "Chloe",
+    "characterEmoji": "👩🏻",
+    "settingPt": "Sua colega organiza o trabalho em grupo com você.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi! Can you make it to the meeting on Tuesday?",
+        "translationPt": "Oi! Você consegue ir à reunião na terça?",
+        "goalPt": "Diga que sim, você consegue ir.",
+        "hint": "Yes, I can...",
+        "answers": [
+          "Yes, I can",
+          "I can",
+          "Yes, I can make it",
+          "I can make it",
+          "Yes, I can make it on Tuesday",
+          "I can make it on Tuesday",
+          "Sure, I'll be there",
+          "I'll be there",
+          "Yeah, Tuesday works for me",
+          "Yeah, Tuesday works"
+        ],
+        "feedbackPt": "\"I can make it\" é \"consigo ir\"."
+      },
+      {
+        "id": "t2",
+        "text": "Great. What part do you want to do?",
+        "translationPt": "Ótimo. Que parte você quer fazer?",
+        "goalPt": "Diga que você quer fazer os slides.",
+        "hint": "I want to...",
+        "answers": [
+          "I want to do the slides",
+          "I want to make the slides",
+          "I'd like to do the slides",
+          "I'd like to make the slides",
+          "I can do the slides",
+          "I can make the slides",
+          "I'll do the slides",
+          "I'll make the slides",
+          "I'll take the slides",
+          "The slides"
+        ],
+        "feedbackPt": "\"I'd like to\" é o \"eu gostaria\" educado e leve."
+      },
+      {
+        "id": "t3",
+        "text": "Cool. When can you send me a rough draft?",
+        "translationPt": "Legal. Quando você me manda um rascunho?",
+        "goalPt": "Diga que vai mandar na sexta.",
+        "hint": "I'll send it...",
+        "answers": [
+          "I'll send it on Friday",
+          "I'll send you a draft on Friday",
+          "I'll send you the draft on Friday",
+          "I can send it on Friday",
+          "I can send you a draft on Friday",
+          "I can send you the draft on Friday",
+          "On Friday",
+          "By Friday"
+        ],
+        "feedbackPt": "Dia da semana vai com \"on\"; \"by\" significa \"até\"."
+      },
+      {
+        "id": "t4",
+        "text": "Perfect. Who should be in charge of the outline?",
+        "translationPt": "Perfeito. Quem deve ficar responsável pelo roteiro?",
+        "goalPt": "Diga que você pode fazer o roteiro também.",
+        "hint": "I can...",
+        "answers": [
+          "I can do it too",
+          "I can do it as well",
+          "I can do it",
+          "I can do the outline too",
+          "I can do the outline as well",
+          "I can do the outline",
+          "I can write it too",
+          "I can write it as well",
+          "I can write it",
+          "I can write the outline too",
+          "I can write the outline as well",
+          "I can write the outline",
+          "I'll do it too",
+          "I'll do it as well",
+          "I'll do it",
+          "I'll do the outline too",
+          "I'll do the outline as well",
+          "I'll do the outline",
+          "I'll write it too",
+          "I'll write it as well",
+          "I'll write it",
+          "I'll write the outline too",
+          "I'll write the outline as well",
+          "I'll write the outline",
+          "I can be in charge of it too",
+          "I can be in charge of it as well",
+          "I can be in charge of it",
+          "I can be in charge of the outline too",
+          "I can be in charge of the outline as well",
+          "I can be in charge of the outline",
+          "Don't worry, I can do that too",
+          "Don't worry, I can do that",
+          "I can do that too",
+          "I can do that"
+        ],
+        "feedbackPt": "\"Too\" no fim da frase é o \"também\" mais falado."
+      },
+      {
+        "id": "t5",
+        "text": "Wow, thanks! Are you sure it's not too much?",
+        "translationPt": "Nossa, valeu! Tem certeza de que não é demais?",
+        "goalPt": "Diga que não tem problema, que você gosta de ajudar.",
+        "hint": "No problem, I like...",
+        "answers": [
+          "No problem, I like to help",
+          "No problem, I like helping",
+          "No problem, I love to help",
+          "No problem, I love helping",
+          "No, it's okay. I like to help",
+          "No, it's okay. I like helping",
+          "No, it's okay. I love to help",
+          "No, it's okay. I love helping",
+          "It's okay. I like to help",
+          "It's okay. I like helping",
+          "It's okay. I love to help",
+          "It's okay. I love helping",
+          "No, it's fine. I like to help",
+          "No, it's fine. I like helping",
+          "No, it's fine. I love to help",
+          "No, it's fine. I love helping",
+          "It's fine. I like to help",
+          "It's fine. I like helping",
+          "It's fine. I love to help",
+          "It's fine. I love helping",
+          "Not at all. I like to help",
+          "Not at all. I like helping",
+          "Not at all. I love to help",
+          "Not at all. I love helping",
+          "Don't worry, I like to help",
+          "Don't worry, I like helping",
+          "Don't worry, I love to help",
+          "Don't worry, I love helping"
+        ],
+        "feedbackPt": "\"Not at all\" também serve para dizer \"imagina\"."
+      }
+    ]
+  }
+}

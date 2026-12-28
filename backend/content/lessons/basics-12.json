@@ -1,0 +1,259 @@
+{
+  "id": "basics-12",
+  "trackId": "basics",
+  "order": 12,
+  "title": "Who's doing the dishes?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "chores",
+      "meaningPt": "tarefas de casa",
+      "emoji": "🧹",
+      "imageQuery": "people cleaning a house together",
+      "example": "We need to split the chores."
+    },
+    {
+      "id": "v2",
+      "term": "do the dishes",
+      "meaningPt": "lavar a louça",
+      "emoji": "🍽️",
+      "imageQuery": "hands washing plates in sink",
+      "example": "I'll do the dishes tonight."
+    },
+    {
+      "id": "v3",
+      "term": "laundry",
+      "meaningPt": "roupa para lavar",
+      "emoji": "🧺",
+      "imageQuery": "basket full of dirty clothes",
+      "example": "My laundry is piling up."
+    },
+    {
+      "id": "v4",
+      "term": "take out the trash",
+      "meaningPt": "levar o lixo pra fora",
+      "emoji": "🗑️",
+      "imageQuery": "person carrying a garbage bag",
+      "example": "Don't forget to take out the trash."
+    },
+    {
+      "id": "v5",
+      "term": "mess",
+      "meaningPt": "bagunça",
+      "emoji": "🌪️",
+      "imageQuery": "very messy living room",
+      "example": "The living room is a mess."
+    },
+    {
+      "id": "v6",
+      "term": "vacuum",
+      "meaningPt": "passar aspirador",
+      "emoji": "🌀",
+      "imageQuery": "person vacuuming a carpet",
+      "example": "I can vacuum on Saturdays."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Carmen",
+    "characterEmoji": "👩🏻",
+    "settingPt": "Sua colega de casa quer dividir as tarefas.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Dude, this kitchen is a mess.",
+        "translationPt": "Cara, essa cozinha está uma bagunça.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Thank you, I love it too.",
+            "correct": false,
+            "feedbackPt": "Ela está reclamando, não elogiando.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, sorry. I'll do the dishes.",
+            "correct": true,
+            "feedbackPt": "Isso! Reconhece e já se oferece.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, sorry. I'll make the dishes.",
+            "correct": false,
+            "feedbackPt": "\"Make the dishes\" seria cozinhar pratos; lavar é \"do the dishes\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Cool. Can we split the chores, though?",
+        "translationPt": "Beleza. Mas podemos dividir as tarefas?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "No worries, the kitchen is big.",
+            "correct": false,
+            "feedbackPt": "Isso ignora o pedido de dividir as tarefas.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure, let's divide the homeworks.",
+            "correct": false,
+            "feedbackPt": "\"Homework\" é lição de casa e não tem plural.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Sure. What do you hate the most?",
+            "correct": true,
+            "feedbackPt": "Boa! Perguntar o que a pessoa odeia ajuda a negociar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Honestly? I can't stand doing laundry.",
+        "translationPt": "Sinceramente? Não suporto lavar roupa.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Then I wash, and you pass the vacuum.",
+            "correct": false,
+            "feedbackPt": "\"Pass the vacuum\" é entregar o aspirador; o verbo é \"vacuum\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Then I'll do it, and you vacuum.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Proposta de troca clara.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "I also can't stand you.",
+            "correct": false,
+            "feedbackPt": "Ofensivo: \"can't stand you\" é não suportar a pessoa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Deal. And the trash?",
+        "translationPt": "Fechado. E o lixo?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "We can take turns taking it out.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Take turns\" é revezar.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "The trash is very good, thanks.",
+            "correct": false,
+            "feedbackPt": "A pergunta é quem leva o lixo, não se ele é bom.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "We can turn the trash.",
+            "correct": false,
+            "feedbackPt": "Isso é virar o lixo; revezar é \"take turns\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "chores",
+        "vacuum",
+        "mess",
+        "do the dishes"
+      ],
+      "answer": "do the dishes"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v6",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "We need to split the ___. (tarefas de casa)",
+      "options": [
+        "laundry",
+        "do the dishes",
+        "vacuum",
+        "chores"
+      ],
+      "answer": "chores"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "chores",
+        "take out the trash",
+        "mess",
+        "laundry"
+      ],
+      "answer": "laundry"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v4",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I can ___ on Saturdays. (passar aspirador)",
+      "options": [
+        "vacuum",
+        "take out the trash",
+        "mess",
+        "do the dishes"
+      ],
+      "answer": "vacuum"
+    }
+  ]
+}

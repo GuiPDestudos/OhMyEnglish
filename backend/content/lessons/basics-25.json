@@ -1,0 +1,259 @@
+{
+  "id": "basics-25",
+  "trackId": "basics",
+  "order": 25,
+  "title": "Wrong order",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "delivery",
+      "meaningPt": "entrega",
+      "emoji": "🛵",
+      "imageQuery": "delivery rider on scooter",
+      "example": "Your delivery is on the way."
+    },
+    {
+      "id": "v2",
+      "term": "order",
+      "meaningPt": "pedido",
+      "emoji": "🛍️",
+      "imageQuery": "paper bag of takeout food",
+      "example": "My order number is on the bag."
+    },
+    {
+      "id": "v3",
+      "term": "missing",
+      "meaningPt": "faltando",
+      "emoji": "❓",
+      "imageQuery": "bag with an item missing",
+      "example": "There's a drink missing."
+    },
+    {
+      "id": "v4",
+      "term": "fries",
+      "meaningPt": "batata frita",
+      "emoji": "🍟",
+      "imageQuery": "box of french fries",
+      "example": "The fries are still warm."
+    },
+    {
+      "id": "v5",
+      "term": "leftovers",
+      "meaningPt": "sobras",
+      "emoji": "🥡",
+      "imageQuery": "takeout containers with leftover food",
+      "example": "We'll eat the leftovers tomorrow."
+    },
+    {
+      "id": "v6",
+      "term": "tip",
+      "meaningPt": "gorjeta",
+      "emoji": "🪙",
+      "imageQuery": "coins left as gratuity",
+      "example": "Don't forget to tip the driver."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ravi",
+    "characterEmoji": "👨🏽",
+    "settingPt": "O entregador chega, mas algo está errado no pedido.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Delivery for Sam! Here you go.",
+        "translationPt": "Entrega para Sam! Aqui está.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Thanks! Let me to check it.",
+            "correct": false,
+            "feedbackPt": "Depois de \"let me\" não vai \"to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Thanks, but I am delivery.",
+            "correct": false,
+            "feedbackPt": "Quem entrega é ele, não você.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Thanks! Let me check it real quick.",
+            "correct": true,
+            "feedbackPt": "Isso! Conferir antes é natural e educado.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure, take your time.",
+        "translationPt": "Claro, sem pressa.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Hmm, the fries are losted.",
+            "correct": false,
+            "feedbackPt": "\"Losted\" não existe: é \"lost\" ou \"missing\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Hmm, I think is losing the fries.",
+            "correct": false,
+            "feedbackPt": "\"Losing\" é perder; faltar é \"missing\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Hmm, I think the fries are missing.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"I think\" suaviza a reclamação.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Oh, man. Sorry about that.",
+        "translationPt": "Poxa. Desculpa por isso.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "It's not your fault. What can we do?",
+            "correct": true,
+            "feedbackPt": "Gentil e prático, ótimo!",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, be sorry forever.",
+            "correct": false,
+            "feedbackPt": "Grosseiro e exagerado.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "It's not your guilt.",
+            "correct": false,
+            "feedbackPt": "Aqui \"culpa\" é \"fault\"; \"guilt\" é o sentimento.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You can report it in the app for a refund.",
+        "translationPt": "Você pode avisar no aplicativo e receber reembolso.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Okay, here's your refund.",
+            "correct": false,
+            "feedbackPt": "Quem recebe o reembolso é você.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Okay, I'll make that in the application of food.",
+            "correct": false,
+            "feedbackPt": "Se diz \"do that\" e \"in the app\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Okay, I'll do that. Thanks for your help.",
+            "correct": true,
+            "feedbackPt": "Muito bom! Encerra de forma simpática.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "missing",
+        "order",
+        "tip",
+        "fries"
+      ],
+      "answer": "tip"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v2",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The ___ are still warm. (batata frita)",
+      "options": [
+        "tip",
+        "fries",
+        "leftovers",
+        "order"
+      ],
+      "answer": "fries"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "delivery",
+        "missing",
+        "order",
+        "fries"
+      ],
+      "answer": "delivery"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "There's a drink ___. (faltando)",
+      "options": [
+        "leftovers",
+        "missing",
+        "fries",
+        "delivery"
+      ],
+      "answer": "missing"
+    }
+  ]
+}

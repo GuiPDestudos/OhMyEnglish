@@ -1,0 +1,259 @@
+{
+  "id": "basics-37",
+  "trackId": "basics",
+  "order": 37,
+  "title": "Coffee date",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "date",
+      "meaningPt": "encontro (romântico)",
+      "emoji": "💐",
+      "imageQuery": "couple on a first date at cafe",
+      "example": "I have a date on Friday."
+    },
+    {
+      "id": "v2",
+      "term": "nervous",
+      "meaningPt": "nervoso",
+      "emoji": "😬",
+      "imageQuery": "nervous person fidgeting with cup",
+      "example": "I'm a little nervous."
+    },
+    {
+      "id": "v3",
+      "term": "in person",
+      "meaningPt": "pessoalmente",
+      "emoji": "🤝",
+      "imageQuery": "two people meeting face to face",
+      "example": "You're even nicer in person."
+    },
+    {
+      "id": "v4",
+      "term": "get along",
+      "meaningPt": "se dar bem",
+      "emoji": "🫶",
+      "imageQuery": "two people laughing together",
+      "example": "We get along really well."
+    },
+    {
+      "id": "v5",
+      "term": "sweet tooth",
+      "meaningPt": "queda por doces",
+      "emoji": "🍩",
+      "imageQuery": "person enjoying a donut",
+      "example": "I have a huge sweet tooth."
+    },
+    {
+      "id": "v6",
+      "term": "text",
+      "meaningPt": "mandar mensagem",
+      "emoji": "📱",
+      "imageQuery": "hands typing a message on phone",
+      "example": "Text me when you get there."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sam",
+    "characterEmoji": "🧑🏻",
+    "settingPt": "Primeiro encontro num café, depois de conversar por aplicativo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! It's so nice to meet you in person.",
+        "translationPt": "Oi! Que bom te conhecer pessoalmente.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "You too! I'm a little nervy of you.",
+            "correct": false,
+            "feedbackPt": "Nervoso é \"nervous\", sem \"of you\" assim.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Me neither.",
+            "correct": false,
+            "feedbackPt": "\"Me neither\" concorda com frase negativa.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "You too! I'm a little nervous, honestly.",
+            "correct": true,
+            "feedbackPt": "Fofo e sincero, ótimo!",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Same here! Want to split a dessert?",
+        "translationPt": "Eu também! Quer dividir uma sobremesa?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes! I have a sweet teeth.",
+            "correct": false,
+            "feedbackPt": "A expressão é sempre \"sweet tooth\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes! I have a huge sweet tooth.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Aceita com um toque pessoal.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, my tooth hurts a lot, go ahead.",
+            "correct": false,
+            "feedbackPt": "\"Sweet tooth\" é gostar de doce, não dor.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "So, what do you like to do on weekends?",
+        "translationPt": "Então, o que você gosta de fazer nos fins de semana?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I love to going at the markets.",
+            "correct": false,
+            "feedbackPt": "O certo é \"love going to\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "I like weekends on Mondays.",
+            "correct": false,
+            "feedbackPt": "Não diz o que você faz.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I love going to street markets. You?",
+            "correct": true,
+            "feedbackPt": "Muito bom! Responde e devolve a pergunta.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Me too! We should go together sometime.",
+        "translationPt": "Eu também! Devíamos ir juntos um dia.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'd like that. Text me!",
+            "correct": true,
+            "feedbackPt": "Natural! Aceita e abre o contato.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'd like it very much that we would go.",
+            "correct": false,
+            "feedbackPt": "Pesado e formal para um flerte leve.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, send me a message of text to me.",
+            "correct": false,
+            "feedbackPt": "Redundante: basta \"text me\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "get along",
+        "nervous",
+        "date",
+        "text"
+      ],
+      "answer": "text"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v3",
+        "v4"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I have a ___ on Friday. (encontro (romântico))",
+      "options": [
+        "in person",
+        "date",
+        "nervous",
+        "sweet tooth"
+      ],
+      "answer": "date"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "sweet tooth",
+        "in person",
+        "date",
+        "nervous"
+      ],
+      "answer": "sweet tooth"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v5",
+        "v2"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I'm a little ___. (nervoso)",
+      "options": [
+        "get along",
+        "nervous",
+        "text",
+        "sweet tooth"
+      ],
+      "answer": "nervous"
+    }
+  ]
+}

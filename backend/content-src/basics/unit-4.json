@@ -1,0 +1,1264 @@
+[
+{
+ "order": 31,
+ "title": "You seem off",
+ "level": 2,
+ "vocab": [
+  [
+   "upset",
+   "chateado",
+   "😟",
+   "sad person sitting alone",
+   "Are you upset with me?"
+  ],
+  [
+   "stressed out",
+   "estressado",
+   "😫",
+   "stressed person with head in hands",
+   "I've been stressed out lately."
+  ],
+  [
+   "bummed",
+   "desanimado / chateado",
+   "😞",
+   "disappointed person looking down",
+   "I'm so bummed about the game."
+  ],
+  [
+   "vent",
+   "desabafar",
+   "🗣️",
+   "friend talking while another listens",
+   "I just need to vent for a minute."
+  ],
+  [
+   "cheer up",
+   "animar(-se)",
+   "🌈",
+   "friend comforting another with a smile",
+   "Come on, cheer up, it will be fine."
+  ],
+  [
+   "overwhelmed",
+   "sobrecarregado",
+   "🌊",
+   "person buried under paperwork",
+   "I feel a bit overwhelmed today."
+  ]
+ ],
+ "scene": [
+  "Ivy",
+  "👩🏻‍🦰",
+  "Sua amiga percebe que você não está bem."
+ ],
+ "turns": [
+  {
+   "text": "Hey, you seem kinda off. Are you okay?",
+   "pt": "Ei, você parece meio estranho. Tudo bem?",
+   "ok": [
+    "Not really. I'm pretty stressed out.",
+    "Isso! Honesto e natural entre amigos."
+   ],
+   "bad": [
+    [
+     "Not really. I'm with a lot of stress.",
+     "O natural é \"I'm stressed out\"."
+    ],
+    [
+     "Yes, I'm off, turn me on.",
+     "Soa muito estranho; \"off\" aqui é \"meio pra baixo\"."
+    ]
+   ]
+  },
+  {
+   "text": "Aw, you do look upset. Wanna talk about it?",
+   "pt": "Ah, você parece mesmo chateado. Quer conversar sobre isso?",
+   "ok": [
+    "Yeah, I kind of need to vent.",
+    "Perfeito! \"Vent\" é desabafar."
+   ],
+   "bad": [
+    [
+     "Yeah, I need to ventilate.",
+     "\"Ventilate\" é arejar um ambiente."
+    ],
+    [
+     "Yeah, I want talking about.",
+     "O certo é \"I want to talk about it\"."
+    ]
+   ]
+  },
+  {
+   "text": "Go ahead. I'm all ears.",
+   "pt": "Manda. Sou toda ouvidos.",
+   "ok": [
+    "School and work are just too much.",
+    "Claro e direto, muito bom!"
+   ],
+   "bad": [
+    [
+     "The school and the work is very much.",
+     "Sem artigos aqui, e o plural pede \"are just too much\"."
+    ],
+    [
+     "You have very big ears.",
+     "\"All ears\" é expressão: ela só quer ouvir."
+    ]
+   ]
+  },
+  {
+   "text": "That sounds rough. Let's grab ice cream.",
+   "pt": "Parece pesado. Vamos tomar um sorvete.",
+   "ok": [
+    "That would totally cheer me up.",
+    "Fofo! Aceita e mostra gratidão."
+   ],
+   "bad": [
+    [
+     "That would totally happy me.",
+     "\"Happy\" não é verbo; use \"cheer me up\"."
+    ],
+    [
+     "No, ice cream is very rough.",
+     "\"Rough\" era a sua situação, não o sorvete."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 32,
+ "title": "Need some advice",
+ "level": 2,
+ "vocab": [
+  [
+   "advice",
+   "conselho",
+   "🧠",
+   "older friend giving guidance to younger one",
+   "Can I ask you for some advice?"
+  ],
+  [
+   "job offer",
+   "proposta de emprego",
+   "💼",
+   "person reading an offer letter",
+   "I got a job offer in Denver."
+  ],
+  [
+   "pros and cons",
+   "prós e contras",
+   "⚖️",
+   "notebook with two columns list",
+   "Let's list the pros and cons."
+  ],
+  [
+   "gut",
+   "intuição",
+   "🎯",
+   "person with hand on stomach thinking",
+   "Just trust your gut."
+  ],
+  [
+   "regret",
+   "se arrepender",
+   "😔",
+   "person looking back with worry",
+   "You won't regret it."
+  ],
+  [
+   "figure out",
+   "descobrir / decidir",
+   "🧩",
+   "hands completing a puzzle",
+   "I need to figure out what to do."
+  ]
+ ],
+ "scene": [
+  "Oscar",
+  "👨🏼‍🦱",
+  "Você pede um conselho a um amigo sobre uma mudança."
+ ],
+ "turns": [
+  {
+   "text": "You said you needed to talk. What's up?",
+   "pt": "Você disse que precisava conversar. O que houve?",
+   "ok": [
+    "I got a job offer in another city.",
+    "Isso! Vai direto à novidade."
+   ],
+   "bad": [
+    [
+     "I won a proposal of job in other city.",
+     "Proposta de emprego é \"job offer\", e é \"another city\"."
+    ],
+    [
+     "What's up is the sky.",
+     "Piada fora de hora; ele quer saber o assunto."
+    ]
+   ]
+  },
+  {
+   "text": "Whoa, congrats! Are you gonna take it?",
+   "pt": "Uau, parabéns! Você vai aceitar?",
+   "ok": [
+    "I'm not sure. I can't figure it out.",
+    "Perfeito! Mostra a dúvida com naturalidade."
+   ],
+   "bad": [
+    [
+     "I'm not sure. I can't discover.",
+     "Decidir ou entender é \"figure out\"."
+    ],
+    [
+     "Yes, I'm not.",
+     "Resposta contraditória."
+    ]
+   ]
+  },
+  {
+   "text": "Well, what's your gut telling you?",
+   "pt": "Bom, o que sua intuição diz?",
+   "ok": [
+    "To go, but I'm scared I'll miss home.",
+    "Ótimo! Sentimento e motivo juntos."
+   ],
+   "bad": [
+    [
+     "My gut says that I am with fear.",
+     "Diga \"I'm scared\", não \"with fear\"."
+    ],
+    [
+     "My stomach says it wants lunch.",
+     "\"Gut\" aqui é intuição, não fome."
+    ]
+   ]
+  },
+  {
+   "text": "If I were you, I'd try it for a year.",
+   "pt": "Se eu fosse você, tentaria por um ano.",
+   "ok": [
+    "You're right. I might regret it if I don't.",
+    "Muito bom! Aceita o conselho com reflexão."
+   ],
+   "bad": [
+    [
+     "You're right. I will regret if I didn't go yesterday.",
+     "Os tempos não combinam."
+    ],
+    [
+     "Thanks, but you are not me, never.",
+     "Ríspido com quem está ajudando."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 33,
+ "title": "Big weekend plans",
+ "level": 2,
+ "vocab": [
+  [
+   "weekend",
+   "fim de semana",
+   "🗓️",
+   "friends enjoying saturday outdoors",
+   "Any plans for the weekend?"
+  ],
+  [
+   "hike",
+   "trilha / fazer trilha",
+   "🥾",
+   "people hiking on a mountain trail",
+   "We're going on a hike Sunday."
+  ],
+  [
+   "sleep in",
+   "dormir até tarde",
+   "😴",
+   "person sleeping late with sunlight",
+   "I'm gonna sleep in tomorrow."
+  ],
+  [
+   "hang out",
+   "passar o tempo junto",
+   "🛋️",
+   "friends relaxing together on couch",
+   "Let's hang out after class."
+  ],
+  [
+   "run errands",
+   "resolver coisas na rua",
+   "🚶",
+   "person carrying bags on city errands",
+   "I have to run errands all morning."
+  ],
+  [
+   "road trip",
+   "viagem de carro",
+   "🚙",
+   "car on open highway with luggage",
+   "We're planning a road trip."
+  ]
+ ],
+ "scene": [
+  "Kayla",
+  "👩🏽‍🦱",
+  "Na sexta, sua colega pergunta dos seus planos."
+ ],
+ "turns": [
+  {
+   "text": "Finally, Friday! What are you up to this weekend?",
+   "pt": "Finalmente sexta! O que você vai fazer no fim de semana?",
+   "ok": [
+    "Not sure yet. Probably sleep in.",
+    "Isso! Plano vago é super normal."
+   ],
+   "bad": [
+    [
+     "Not sure yet. Probably sleep until late in.",
+     "Dormir até tarde já é \"sleep in\"."
+    ],
+    [
+     "I'm up to the second floor.",
+     "\"Up to\" aqui é \"aprontando\", não andar."
+    ]
+   ]
+  },
+  {
+   "text": "Sleeping in sounds amazing. That's it?",
+   "pt": "Dormir até tarde parece ótimo. Só isso?",
+   "ok": [
+    "Well, I have to run errands too.",
+    "Perfeito! Acrescenta um compromisso."
+   ],
+   "bad": [
+    [
+     "Well, I must do errand in the street.",
+     "A expressão é \"run errands\"."
+    ],
+    [
+     "Yes, it's raining errands.",
+     "Não existe essa expressão."
+    ]
+   ]
+  },
+  {
+   "text": "We're going on a hike Sunday. You in?",
+   "pt": "Vamos fazer uma trilha domingo. Topa?",
+   "ok": [
+    "I'd love to! Is it a hard one?",
+    "Ótimo! Aceita e pergunta a dificuldade."
+   ],
+   "bad": [
+    [
+     "I'd love! Is it hard?",
+     "Falta o \"to\": \"I'd love to\"."
+    ],
+    [
+     "I'm in the house, yes.",
+     "\"You in?\" quer saber se você topa."
+    ]
+   ]
+  },
+  {
+   "text": "Nah, it's pretty easy. I can pick you up.",
+   "pt": "Que nada, é bem fácil. Posso te buscar.",
+   "ok": [
+    "Awesome, just text me the time.",
+    "Natural! Confirma e pede o horário."
+   ],
+   "bad": [
+    [
+     "Awesome, you can catch me.",
+     "Buscar de carro é \"pick up\", não \"catch\"."
+    ],
+    [
+     "Awesome, I can't walk at all.",
+     "Isso cancela a trilha e contradiz o \"awesome\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 34,
+ "title": "I have to cancel",
+ "level": 2,
+ "vocab": [
+  [
+   "cancel",
+   "cancelar / desmarcar",
+   "❌",
+   "calendar event being crossed out",
+   "Sorry, I have to cancel."
+  ],
+  [
+   "something came up",
+   "surgiu um imprevisto",
+   "⚠️",
+   "person looking at urgent phone message",
+   "Sorry I'm late, something came up."
+  ],
+  [
+   "reschedule",
+   "remarcar",
+   "🔁",
+   "hand moving a date on calendar",
+   "Can we reschedule for next week?"
+  ],
+  [
+   "flake",
+   "furar (um compromisso)",
+   "👻",
+   "person waiting alone at a table",
+   "Please don't flake on me again."
+  ],
+  [
+   "make it up",
+   "compensar",
+   "🎁",
+   "friend giving a small gift as apology",
+   "I'll make it up to you."
+  ],
+  [
+   "free",
+   "livre",
+   "🆓",
+   "empty schedule page",
+   "Are you free on Tuesday?"
+  ]
+ ],
+ "scene": [
+  "Miles",
+  "🧑🏾",
+  "Você precisa desmarcar o cinema com o Miles."
+ ],
+ "turns": [
+  {
+   "text": "Hey! Are you still free for the movie tonight?",
+   "pt": "E aí! Você ainda está livre pro cinema hoje?",
+   "ok": [
+    "Actually, something came up. I can't go.",
+    "Isso! \"Actually\" prepara a má notícia."
+   ],
+   "bad": [
+    [
+     "Actually, happened a thing. I can't go.",
+     "A expressão é \"something came up\"."
+    ],
+    [
+     "Yes, the movie is on the TV.",
+     "Ele quer saber se você está livre, não onde passa o filme."
+    ]
+   ]
+  },
+  {
+   "text": "Aw, man. Is everything okay?",
+   "pt": "Ah, não. Está tudo bem?",
+   "ok": [
+    "Yeah, I just have to help my mom.",
+    "Perfeito! Tranquiliza e explica."
+   ],
+   "bad": [
+    [
+     "Yeah, I just must helping my mom.",
+     "Depois de \"have to\" vem a forma base: \"help\"."
+    ],
+    [
+     "No, everything is a movie.",
+     "Não faz sentido nem explica."
+    ]
+   ]
+  },
+  {
+   "text": "No worries. Family first.",
+   "pt": "Sem estresse. Família em primeiro lugar.",
+   "ok": [
+    "Can we reschedule for Saturday?",
+    "Ótimo! Propõe nova data e mostra interesse."
+   ],
+   "bad": [
+    [
+     "Can we remark it to Saturday?",
+     "\"Remark\" é comentar; remarcar é \"reschedule\"."
+    ],
+    [
+     "Can we cancel family for Saturday?",
+     "Desmarca-se o cinema, não a família."
+    ]
+   ]
+  },
+  {
+   "text": "Saturday's good. But no flaking this time!",
+   "pt": "Sábado está bom. Mas sem furar dessa vez!",
+   "ok": [
+    "I promise. Snacks are on me.",
+    "Simpático! \"On me\" é \"por minha conta\"."
+   ],
+   "bad": [
+    [
+     "I promise. The snacks are in me.",
+     "\"Por minha conta\" é \"on me\"."
+    ],
+    [
+     "I promise I will flake a lot.",
+     "Promete justamente o que ele pediu para não fazer."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 35,
+ "title": "Getting in shape",
+ "level": 2,
+ "vocab": [
+  [
+   "in shape",
+   "em forma",
+   "💪",
+   "fit person jogging in park",
+   "I want to get back in shape."
+  ],
+  [
+   "sore",
+   "dolorido (músculo)",
+   "🤕",
+   "person rubbing sore leg after workout",
+   "My legs are still sore."
+  ],
+  [
+   "stretch",
+   "alongar",
+   "🤸",
+   "athlete stretching before exercise",
+   "Always stretch before you run."
+  ],
+  [
+   "out of breath",
+   "sem fôlego",
+   "😮‍💨",
+   "runner bent over catching breath",
+   "I get out of breath on the stairs."
+  ],
+  [
+   "skip",
+   "faltar / pular",
+   "⏭️",
+   "empty treadmill in gym",
+   "Try not to skip leg day."
+  ],
+  [
+   "healthy",
+   "saudável",
+   "🥗",
+   "bowl of fresh salad and fruit",
+   "I'm trying to eat healthy."
+  ]
+ ],
+ "scene": [
+  "Coach Ray",
+  "🏃‍♂️",
+  "Você conversa com o instrutor da academia."
+ ],
+ "turns": [
+  {
+   "text": "Welcome! What brings you to the gym?",
+   "pt": "Bem-vindo! O que te traz à academia?",
+   "ok": [
+    "I wanna get back in shape.",
+    "Isso! Objetivo claro e informal."
+   ],
+   "bad": [
+    [
+     "I want to stay in form again.",
+     "Em forma é \"in shape\", não \"in form\"."
+    ],
+    [
+     "My brings are in the bag.",
+     "\"What brings you\" pergunta o motivo da visita."
+    ]
+   ]
+  },
+  {
+   "text": "Great goal. When did you last work out?",
+   "pt": "Ótima meta. Quando você treinou pela última vez?",
+   "ok": [
+    "Honestly? Like a year ago.",
+    "Sincero e natural! \"Like\" é \"tipo\"."
+   ],
+   "bad": [
+    [
+     "Honestly? Since one year ago I did.",
+     "Para passado encerrado basta \"a year ago\"."
+    ],
+    [
+     "Honestly? I work out in the last time.",
+     "A frase não informa quando."
+    ]
+   ]
+  },
+  {
+   "text": "Okay, we'll start easy. Any pain anywhere?",
+   "pt": "Beleza, vamos começar leve. Sente alguma dor?",
+   "ok": [
+    "My back gets sore sometimes.",
+    "Perfeito! Informação útil para o treino."
+   ],
+   "bad": [
+    [
+     "My back is hurting of times.",
+     "\"Às vezes\" é \"sometimes\"."
+    ],
+    [
+     "Yes, anywhere is nice.",
+     "Não responde onde dói."
+    ]
+   ]
+  },
+  {
+   "text": "Good to know. Always stretch first, okay?",
+   "pt": "Bom saber. Sempre alongue antes, tá?",
+   "ok": [
+    "Sure thing. Show me how?",
+    "Muito bom! Aceita e pede demonstração."
+   ],
+   "bad": [
+    [
+     "Sure. I will enlarge myself.",
+     "\"Enlarge\" é aumentar; alongar é \"stretch\"."
+    ],
+    [
+     "Okay, I never stretch first, deal.",
+     "Concorda e nega na mesma frase."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 36,
+ "title": "Birthday bash",
+ "level": 2,
+ "vocab": [
+  [
+   "surprise",
+   "surpresa",
+   "🎉",
+   "friends shouting surprise at party",
+   "It's a surprise, so keep quiet."
+  ],
+  [
+   "cake",
+   "bolo",
+   "🎂",
+   "birthday cake with candles",
+   "Who's in charge of the cake?"
+  ],
+  [
+   "candles",
+   "velinhas",
+   "🕯️",
+   "colorful birthday candles",
+   "Don't forget the candles."
+  ],
+  [
+   "chip in",
+   "fazer vaquinha",
+   "💰",
+   "friends putting money together",
+   "Let's all chip in for a gift."
+  ],
+  [
+   "show up",
+   "aparecer / chegar",
+   "🚶",
+   "guests arriving at a house",
+   "Please show up before six."
+  ],
+  [
+   "gift",
+   "presente",
+   "🎁",
+   "wrapped present with ribbon",
+   "I still need to buy a gift."
+  ]
+ ],
+ "scene": [
+  "Gabi",
+  "👩🏼‍🦰",
+  "Você está organizando uma festa surpresa com a Gabi."
+ ],
+ "turns": [
+  {
+   "text": "Jake's birthday is Friday! Surprise party?",
+   "pt": "O aniversário do Jake é sexta! Festa surpresa?",
+   "ok": [
+    "Love it! I can get the cake.",
+    "Isso! Aprova e se oferece."
+   ],
+   "bad": [
+    [
+     "Love it! I can get the pie of birthday.",
+     "Bolo de aniversário é \"birthday cake\"."
+    ],
+    [
+     "Oh, happy birthday to you!",
+     "O aniversário é do Jake, não dela."
+    ]
+   ]
+  },
+  {
+   "text": "Perfect. Should we all chip in for a gift?",
+   "pt": "Perfeito. Fazemos vaquinha pro presente?",
+   "ok": [
+    "Yeah, I'm in. How much?",
+    "Ótimo! Aceita e pergunta o valor."
+   ],
+   "bad": [
+    [
+     "Yeah, we do a little cow.",
+     "\"Vaquinha\" não se traduz ao pé da letra: é \"chip in\"."
+    ],
+    [
+     "No, I don't have chips.",
+     "\"Chip in\" não é sobre batatinhas."
+    ]
+   ]
+  },
+  {
+   "text": "Like fifteen bucks each. And mum's the word!",
+   "pt": "Uns quinze dólares cada. E bico calado!",
+   "ok": [
+    "Don't worry, I won't say a thing.",
+    "Perfeito! Garante o segredo."
+   ],
+   "bad": [
+    [
+     "Don't worry, I will not speak nothing.",
+     "Negação dupla: \"I won't say anything\"."
+    ],
+    [
+     "Okay, I'll tell Jake right now.",
+     "Isso estraga a surpresa."
+    ]
+   ]
+  },
+  {
+   "text": "Great. Can you show up a bit early?",
+   "pt": "Ótimo. Pode chegar um pouco antes?",
+   "ok": [
+    "Sure, I'll be there by six.",
+    "Natural! \"By six\" é \"até as seis\"."
+   ],
+   "bad": [
+    [
+     "Sure, I'll appear me at six.",
+     "\"Show up\" não é reflexivo, e \"appear me\" não existe."
+    ],
+    [
+     "Sure, I was there next week.",
+     "Passado e futuro misturados."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 37,
+ "title": "Coffee date",
+ "level": 2,
+ "vocab": [
+  [
+   "date",
+   "encontro (romântico)",
+   "💐",
+   "couple on a first date at cafe",
+   "I have a date on Friday."
+  ],
+  [
+   "nervous",
+   "nervoso",
+   "😬",
+   "nervous person fidgeting with cup",
+   "I'm a little nervous."
+  ],
+  [
+   "in person",
+   "pessoalmente",
+   "🤝",
+   "two people meeting face to face",
+   "You're even nicer in person."
+  ],
+  [
+   "get along",
+   "se dar bem",
+   "🫶",
+   "two people laughing together",
+   "We get along really well."
+  ],
+  [
+   "sweet tooth",
+   "queda por doces",
+   "🍩",
+   "person enjoying a donut",
+   "I have a huge sweet tooth."
+  ],
+  [
+   "text",
+   "mandar mensagem",
+   "📱",
+   "hands typing a message on phone",
+   "Text me when you get there."
+  ]
+ ],
+ "scene": [
+  "Sam",
+  "🧑🏻",
+  "Primeiro encontro num café, depois de conversar por aplicativo."
+ ],
+ "turns": [
+  {
+   "text": "Hi! It's so nice to meet you in person.",
+   "pt": "Oi! Que bom te conhecer pessoalmente.",
+   "ok": [
+    "You too! I'm a little nervous, honestly.",
+    "Fofo e sincero, ótimo!"
+   ],
+   "bad": [
+    [
+     "You too! I'm a little nervy of you.",
+     "Nervoso é \"nervous\", sem \"of you\" assim."
+    ],
+    [
+     "Me neither.",
+     "\"Me neither\" concorda com frase negativa."
+    ]
+   ]
+  },
+  {
+   "text": "Same here! Want to split a dessert?",
+   "pt": "Eu também! Quer dividir uma sobremesa?",
+   "ok": [
+    "Yes! I have a huge sweet tooth.",
+    "Perfeito! Aceita com um toque pessoal."
+   ],
+   "bad": [
+    [
+     "Yes! I have a sweet teeth.",
+     "A expressão é sempre \"sweet tooth\"."
+    ],
+    [
+     "Yes, my tooth hurts a lot, go ahead.",
+     "\"Sweet tooth\" é gostar de doce, não dor."
+    ]
+   ]
+  },
+  {
+   "text": "So, what do you like to do on weekends?",
+   "pt": "Então, o que você gosta de fazer nos fins de semana?",
+   "ok": [
+    "I love going to street markets. You?",
+    "Muito bom! Responde e devolve a pergunta."
+   ],
+   "bad": [
+    [
+     "I love to going at the markets.",
+     "O certo é \"love going to\"."
+    ],
+    [
+     "I like weekends on Mondays.",
+     "Não diz o que você faz."
+    ]
+   ]
+  },
+  {
+   "text": "Me too! We should go together sometime.",
+   "pt": "Eu também! Devíamos ir juntos um dia.",
+   "ok": [
+    "I'd like that. Text me!",
+    "Natural! Aceita e abre o contato."
+   ],
+   "bad": [
+    [
+     "I'd like it very much that we would go.",
+     "Pesado e formal para um flerte leve."
+    ],
+    [
+     "Sure, send me a message of text to me.",
+     "Redundante: basta \"text me\"."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 38,
+ "title": "New year, new me",
+ "level": 2,
+ "vocab": [
+  [
+   "goal",
+   "meta",
+   "🥅",
+   "target with arrow in center",
+   "My goal is to read more."
+  ],
+  [
+   "save up",
+   "juntar dinheiro",
+   "🐷",
+   "coins going into piggy bank",
+   "I'm trying to save up for a car."
+  ],
+  [
+   "quit",
+   "parar / largar",
+   "🛑",
+   "person refusing a cigarette",
+   "She finally quit smoking."
+  ],
+  [
+   "stick to",
+   "manter / seguir firme",
+   "📌",
+   "sticky note reminder on wall",
+   "It's hard to stick to a plan."
+  ],
+  [
+   "look forward to",
+   "estar ansioso por",
+   "🤩",
+   "excited person counting days on calendar",
+   "I really look forward to summer."
+  ],
+  [
+   "give up",
+   "desistir",
+   "🏳️",
+   "white flag being raised",
+   "Don't give up so easily."
+  ]
+ ],
+ "scene": [
+  "Aunt Joy",
+  "👵🏻",
+  "No jantar de fim de ano, sua tia pergunta dos seus planos."
+ ],
+ "turns": [
+  {
+   "text": "So, any goals for next year?",
+   "pt": "E aí, alguma meta para o ano que vem?",
+   "ok": [
+    "Yeah, I wanna save up for a trip.",
+    "Isso! Meta clara e informal."
+   ],
+   "bad": [
+    [
+     "Yeah, I want economize for a trip.",
+     "Juntar dinheiro é \"save up\", e falta o \"to\"."
+    ],
+    [
+     "Yeah, I had goals next year.",
+     "Ano que vem pede presente ou futuro, não \"had\"."
+    ]
+   ]
+  },
+  {
+   "text": "How nice! Where do you wanna go?",
+   "pt": "Que ótimo! Para onde quer ir?",
+   "ok": [
+    "Chile. I'm really looking forward to it.",
+    "Perfeito! Mostra empolgação."
+   ],
+   "bad": [
+    [
+     "Chile. I'm looking forward for go.",
+     "A estrutura é \"looking forward to going\"."
+    ],
+    [
+     "I wanna go to save up.",
+     "Poupar não é um destino."
+    ]
+   ]
+  },
+  {
+   "text": "And can you actually stick to a budget?",
+   "pt": "E você consegue mesmo seguir um orçamento?",
+   "ok": [
+    "I'm trying. No more daily delivery!",
+    "Divertido e honesto!"
+   ],
+   "bad": [
+    [
+     "I'm trying. I will stick me to it.",
+     "\"Stick to\" não é reflexivo."
+    ],
+    [
+     "Yes, I glue money on the wall.",
+     "Aqui \"stick to\" é seguir firme, não colar."
+    ]
+   ]
+  },
+  {
+   "text": "That's the spirit. Don't give up!",
+   "pt": "É assim que se fala. Não desista!",
+   "ok": [
+    "I won't. Thanks, Auntie!",
+    "Carinhoso e certinho!"
+   ],
+   "bad": [
+    [
+     "I don't will give up.",
+     "Futuro negativo é \"I won't\"."
+    ],
+    [
+     "Okay, I give up, then.",
+     "Ela pediu o contrário."
+    ]
+   ]
+  }
+ ]
+},
+{
+ "order": 39,
+ "title": "Talk: How are you, really?",
+ "level": 2,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "exhausted",
+   "exausto",
+   "🪫",
+   "exhausted person slumped on desk",
+   "I'm completely exhausted."
+  ],
+  [
+   "deadline",
+   "prazo final",
+   "⌛",
+   "calendar with deadline circled",
+   "The deadline is Friday."
+  ],
+  [
+   "a break",
+   "uma pausa",
+   "☕",
+   "person taking a coffee break",
+   "You really need a break."
+  ],
+  [
+   "sounds rough",
+   "parece difícil",
+   "🌩️",
+   "friend listening with concern",
+   "Wow, that sounds rough."
+  ],
+  [
+   "walk",
+   "caminhada",
+   "🚶‍♀️",
+   "person walking in a park",
+   "Let's take a walk after dinner."
+  ],
+  [
+   "feel better",
+   "melhorar / se sentir melhor",
+   "🌤️",
+   "relieved person smiling at window",
+   "I hope you feel better soon."
+  ]
+ ],
+ "scene": [
+  "Robin",
+  "🧑🏼",
+  "Um amigo liga para saber como você está."
+ ],
+ "turns": [
+  {
+   "text": "Hey, you've been quiet. How are you doing?",
+   "pt": "Ei, você anda sumido. Como você está?",
+   "goalPt": "Diga que anda muito estressado ultimamente.",
+   "hint": "I've been...",
+   "answers": [
+    "I've been [really|very|so|pretty] stressed (out) lately",
+    "(Honestly,) I've been (really) stressed (out)",
+    "I'm [really|very|so|pretty] stressed (out) lately"
+   ],
+   "feedbackPt": "\"I've been\" mostra que dura há um tempo."
+  },
+  {
+   "text": "Oh no. What's going on?",
+   "pt": "Ah, não. O que está havendo?",
+   "goalPt": "Diga que tem muito trabalho e que não está dormindo bem.",
+   "hint": "I have a lot of...",
+   "answers": [
+    "I have [too|so] much work and I'm not sleeping well",
+    "I have a lot of work and I'm not sleeping well",
+    "(Well,) I have a lot of work, and I can't sleep well"
+   ],
+   "feedbackPt": "\"A lot of work\" não tem plural."
+  },
+  {
+   "text": "That sounds rough. Is there anything I can do?",
+   "pt": "Parece puxado. Posso fazer alguma coisa?",
+   "goalPt": "Diga que você só precisa desabafar um pouco.",
+   "hint": "I just need...",
+   "answers": [
+    "I just need to vent [a little|a bit|for a minute]",
+    "I [just|only] need to vent",
+    "(Just listen.) I need to vent [a little|a bit]"
+   ],
+   "feedbackPt": "\"Vent\" é o verbo para desabafar."
+  },
+  {
+   "text": "Of course. My advice? Take a break this weekend.",
+   "pt": "Claro. Meu conselho? Descanse neste fim de semana.",
+   "goalPt": "Concorde e diga que acha que ele tem razão.",
+   "hint": "You're right...",
+   "answers": [
+    "(Yeah,) you're (probably) right",
+    "(Yeah,) I think you're right",
+    "(You're right.) I think so (too)",
+    "(Yeah,) that's (probably) a good idea"
+   ],
+   "feedbackPt": "\"You're right\" concorda de forma direta."
+  },
+  {
+   "text": "Good. Wanna take a walk tomorrow?",
+   "pt": "Boa. Quer dar uma caminhada amanhã?",
+   "goalPt": "Aceite e diga que isso vai te animar.",
+   "hint": "Sure, that would...",
+   "answers": [
+    "[Sure|Yes|Yeah], that [would|will] cheer me up",
+    "[Sure|Yes|Yeah]. That'd cheer me up",
+    "I'd love to. That [would|will] cheer me up"
+   ],
+   "feedbackPt": "\"Cheer me up\" é \"me animar\"."
+  }
+ ]
+},
+{
+ "order": 40,
+ "title": "Talk: Making plans",
+ "level": 2,
+ "kind": "conversation",
+ "vocab": [
+  [
+   "concert",
+   "show de música",
+   "🎤",
+   "crowd at a live music show",
+   "There's a free concert downtown."
+  ],
+  [
+   "starts",
+   "começa",
+   "▶️",
+   "stage lights turning on",
+   "The show starts after sunset."
+  ],
+  [
+   "meet up",
+   "se encontrar",
+   "📍",
+   "friends meeting at a street corner",
+   "Where should we meet up?"
+  ],
+  [
+   "entrance",
+   "entrada",
+   "🚪",
+   "main entrance gate of a venue",
+   "Wait for me at the entrance."
+  ],
+  [
+   "ride",
+   "carona",
+   "🚘",
+   "friend giving a lift in a car",
+   "Do you need a ride?"
+  ],
+  [
+   "sold out",
+   "esgotado",
+   "🎟️",
+   "sold out sign at ticket booth",
+   "The tickets are sold out."
+  ]
+ ],
+ "scene": [
+  "Casey",
+  "👩🏿‍🦱",
+  "Sua amiga quer combinar alguma coisa para sábado."
+ ],
+ "turns": [
+  {
+   "text": "Hey! Are you free on Saturday?",
+   "pt": "Ei! Você está livre no sábado?",
+   "goalPt": "Diga que sim e pergunte o que ela tem em mente.",
+   "hint": "Yeah, what do...",
+   "answers": [
+    "(Yeah,) I am. What do you have in mind",
+    "(Yes,) I'm free. What do you have in mind",
+    "(Yeah,) what do you have in mind",
+    "(Yeah,) I am. What's up"
+   ],
+   "feedbackPt": "\"What do you have in mind?\" é \"o que você tem em mente?\"."
+  },
+  {
+   "text": "There's a free show in the park. Wanna go?",
+   "pt": "Tem um show de graça no parque. Quer ir?",
+   "goalPt": "Aceite e diga que parece divertido.",
+   "hint": "Sure, that sounds...",
+   "answers": [
+    "[Sure|Yeah|Yes], that sounds (like) fun",
+    "(That) sounds (like) fun. I'm [down|in]",
+    "I'm [down|in]. That sounds fun",
+    "I'd love to. That sounds fun"
+   ],
+   "feedbackPt": "\"That sounds fun\" reage com entusiasmo."
+  },
+  {
+   "text": "Cool! What time should we meet up?",
+   "pt": "Legal! Que horas a gente se encontra?",
+   "goalPt": "Sugira se encontrarem às sete.",
+   "hint": "How about...",
+   "answers": [
+    "[How|What] about seven",
+    "Let's meet (up) at seven",
+    "[Can|Could] we meet (up) at seven",
+    "Seven [works|is good] for me"
+   ],
+   "feedbackPt": "\"How about...\" é a forma fácil de sugerir."
+  },
+  {
+   "text": "Works for me. Where?",
+   "pt": "Pra mim dá. Onde?",
+   "goalPt": "Diga: na entrada principal.",
+   "hint": "At the...",
+   "answers": [
+    "(Let's meet) at the main entrance",
+    "(We can meet) at the main entrance",
+    "(How about) at the main entrance"
+   ],
+   "feedbackPt": "\"At\" indica o ponto de encontro."
+  },
+  {
+   "text": "Perfect. Do you need a ride?",
+   "pt": "Perfeito. Precisa de carona?",
+   "goalPt": "Recuse: diga que não, obrigado, que você vai de ônibus.",
+   "hint": "No, thanks. I'll...",
+   "answers": [
+    "(No,) (thanks,) I'll take the bus",
+    "(No,) (thanks,) I'm taking the bus",
+    "(No,) I'm good, (thanks.) I'll take the bus"
+   ],
+   "feedbackPt": "\"I'll take the bus\" é \"vou de ônibus\"."
+  }
+ ]
+}
+]

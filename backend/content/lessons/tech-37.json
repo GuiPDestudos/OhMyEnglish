@@ -1,0 +1,259 @@
+{
+  "id": "tech-37",
+  "trackId": "tech",
+  "order": 37,
+  "title": "Weighing trade-offs",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "trade-off",
+      "meaningPt": "troca: ganha de um lado, perde de outro",
+      "emoji": "⚖️",
+      "imageQuery": "seesaw in a playground",
+      "example": "Every design has a trade-off."
+    },
+    {
+      "id": "v2",
+      "term": "build",
+      "meaningPt": "construir nós mesmos",
+      "emoji": "🧱",
+      "imageQuery": "bricklayer building a wall",
+      "example": "Should we build it ourselves?"
+    },
+    {
+      "id": "v3",
+      "term": "buy",
+      "meaningPt": "comprar pronto",
+      "emoji": "🛒",
+      "imageQuery": "shopping cart in a store",
+      "example": "It's cheaper to buy a tool."
+    },
+    {
+      "id": "v4",
+      "term": "maintain",
+      "meaningPt": "manter funcionando",
+      "emoji": "🧰",
+      "imageQuery": "open toolbox",
+      "example": "Who will maintain it?"
+    },
+    {
+      "id": "v5",
+      "term": "overkill",
+      "meaningPt": "exagero, mais do que precisa",
+      "emoji": "💣",
+      "imageQuery": "tiny nail next to a huge hammer",
+      "example": "That solution is overkill."
+    },
+    {
+      "id": "v6",
+      "term": "down the road",
+      "meaningPt": "mais para frente",
+      "emoji": "🛣️",
+      "imageQuery": "long road toward the mountains",
+      "example": "It may cause problems down the road."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Farid",
+    "characterEmoji": "👨🏽‍🦱",
+    "settingPt": "O Farid quer criar um sistema de login próprio e pede sua opinião.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I want to build our own login system. Thoughts?",
+        "translationPt": "Quero construir nosso próprio sistema de login. O que acha?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Login is a word with five letters.",
+            "correct": false,
+            "feedbackPt": "Não opina sobre a proposta.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Honestly, I'd buy one. Security is hard.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Opinião franca com motivo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "I think in it is good.",
+            "correct": false,
+            "feedbackPt": "A frase não faz sentido; o certo seria \"I think it's good\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "But buying costs money every month.",
+        "translationPt": "Mas comprar custa dinheiro todo mês.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "True, the money is very expensive.",
+            "correct": false,
+            "feedbackPt": "\"Money\" não é caro; o serviço é.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "True, but building it means we maintain it forever.",
+            "correct": true,
+            "feedbackPt": "Isso! Mostra o custo escondido.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "True, but to build means we maintain for ever it.",
+            "correct": false,
+            "feedbackPt": "A ordem das palavras está errada.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "We could start small, though.",
+        "translationPt": "Mas poderíamos começar pequeno.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "We could, but it's a small road.",
+            "correct": false,
+            "feedbackPt": "\"Down the road\" é no futuro, não uma estrada.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "We could, but it may hurt us down the road.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Concorda em parte e alerta.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "No. Because no.",
+            "correct": false,
+            "feedbackPt": "Encerra a conversa sem argumento.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Fair. So what's the trade-off here?",
+        "translationPt": "Justo. Então qual é a troca aqui?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "The trade is in the store.",
+            "correct": false,
+            "feedbackPt": "\"Trade-off\" é o balanço entre vantagens e custos.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "We pay more money, but we save time and risk.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Resume o que se ganha e se perde.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "We pay more money for win time.",
+            "correct": false,
+            "feedbackPt": "\"For win\" está errado: \"to save time\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "overkill",
+        "down the road",
+        "build",
+        "maintain"
+      ],
+      "answer": "build"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v4",
+        "v5"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Who will ___ it? (manter funcionando)",
+      "options": [
+        "buy",
+        "trade-off",
+        "down the road",
+        "maintain"
+      ],
+      "answer": "maintain"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "trade-off",
+        "overkill",
+        "down the road",
+        "buy"
+      ],
+      "answer": "trade-off"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v3",
+        "v4"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "It may cause problems ___. (mais para frente)",
+      "options": [
+        "down the road",
+        "buy",
+        "overkill",
+        "maintain"
+      ],
+      "answer": "down the road"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "work-29",
+  "trackId": "work",
+  "order": 29,
+  "title": "Talk: Missing a deadline",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "behind schedule",
+      "meaningPt": "atrasado no cronograma",
+      "emoji": "🐢",
+      "imageQuery": "turtle walking slowly",
+      "example": "We're a bit behind schedule."
+    },
+    {
+      "id": "v2",
+      "term": "hold-up",
+      "meaningPt": "o que está travando",
+      "emoji": "🚧",
+      "imageQuery": "road barrier blocking a street",
+      "example": "What's the hold-up?"
+    },
+    {
+      "id": "v3",
+      "term": "waiting on",
+      "meaningPt": "esperando por (alguém)",
+      "emoji": "🕰️",
+      "imageQuery": "person sitting and waiting near a clock",
+      "example": "I'm still waiting on the data."
+    },
+    {
+      "id": "v4",
+      "term": "buy us time",
+      "meaningPt": "nos dar mais tempo",
+      "emoji": "🛒",
+      "imageQuery": "shopping cart",
+      "example": "A short demo could buy us time."
+    },
+    {
+      "id": "v5",
+      "term": "wrap it up",
+      "meaningPt": "finalizar",
+      "emoji": "🎀",
+      "imageQuery": "ribbon tied around a gift",
+      "example": "I can wrap it up by Monday."
+    },
+    {
+      "id": "v6",
+      "term": "keep you posted",
+      "meaningPt": "te manter informado",
+      "emoji": "📮",
+      "imageQuery": "mailbox",
+      "example": "I'll keep you posted."
+    }
+  ],
+  "conversation": {
+    "characterName": "Diane",
+    "characterEmoji": "👩🏾‍💼",
+    "settingPt": "A sua gerente, Diane, quer saber do relatório que ainda não chegou.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey, I was expecting the report this morning. What's going on?",
+        "translationPt": "Ei, eu esperava o relatório hoje de manhã. O que houve?",
+        "goalPt": "Peça desculpa e diga que você está um pouco atrasado no cronograma.",
+        "hint": "I'm sorry, I'm...",
+        "answers": [
+          "I'm sorry, I'm a bit behind schedule",
+          "I'm sorry, I'm a little behind schedule",
+          "Sorry, I'm a bit behind schedule",
+          "Sorry, I'm a little behind schedule",
+          "I'm sorry, we're a bit behind schedule",
+          "I'm sorry, we're a little behind schedule",
+          "Sorry, we're a bit behind schedule",
+          "Sorry, we're a little behind schedule",
+          "I'm sorry, I'm running a bit behind schedule",
+          "I'm sorry, I'm running a bit behind",
+          "I'm sorry, I'm running a little behind schedule",
+          "I'm sorry, I'm running a little behind",
+          "Sorry, I'm running a bit behind schedule",
+          "Sorry, I'm running a bit behind",
+          "Sorry, I'm running a little behind schedule",
+          "Sorry, I'm running a little behind",
+          "I'm sorry, it's a bit behind schedule",
+          "I'm sorry, it's a little behind schedule",
+          "Sorry, it's a bit behind schedule",
+          "Sorry, it's a little behind schedule"
+        ],
+        "feedbackPt": "\"A bit behind schedule\" admite o atraso sem drama."
+      },
+      {
+        "id": "t2",
+        "text": "Okay. What's the hold-up?",
+        "translationPt": "Certo. O que está travando?",
+        "goalPt": "Diga que ainda está esperando os números da equipe de vendas.",
+        "hint": "I'm still...",
+        "answers": [
+          "I'm still waiting on the numbers from the sales team",
+          "I'm still waiting on the figures from the sales team",
+          "I'm still waiting for the numbers from the sales team",
+          "I'm still waiting for the figures from the sales team",
+          "I'm still waiting on the sales team for the numbers",
+          "I'm still waiting on the sales team for the figures",
+          "I'm still waiting for the sales team to send the numbers",
+          "I'm still waiting for the sales team to send the figures",
+          "The sales team hasn't sent the numbers yet",
+          "The sales team hasn't sent the figures yet"
+        ],
+        "feedbackPt": "\"Waiting on\" é muito comum no inglês falado."
+      },
+      {
+        "id": "t3",
+        "text": "Got it. When do you think you can finish it?",
+        "translationPt": "Entendi. Quando acha que consegue terminar?",
+        "goalPt": "Diga que consegue finalizar até sexta.",
+        "hint": "I can...",
+        "answers": [
+          "I can wrap it up by Friday",
+          "I can finish it by Friday",
+          "I should be able to wrap it up by Friday",
+          "I should be able to finish it by Friday",
+          "I'll wrap it up by Friday",
+          "I'll finish it by Friday",
+          "I'll have it done by Friday",
+          "I'll have it ready by Friday",
+          "I'll have it finished by Friday",
+          "I can have it done by Friday",
+          "I can have it ready by Friday",
+          "I can have it finished by Friday",
+          "By Friday, I think",
+          "By Friday"
+        ],
+        "feedbackPt": "\"By Friday\" quer dizer no máximo até sexta."
+      },
+      {
+        "id": "t4",
+        "text": "Friday is late for the client. Any way to buy us time?",
+        "translationPt": "Sexta é tarde para o cliente. Alguma forma de ganhar tempo?",
+        "goalPt": "Sugira mandar primeiro um resumo curto.",
+        "hint": "We could...",
+        "answers": [
+          "We could send them a short summary first",
+          "We could send them a quick summary first",
+          "We could send a short summary first",
+          "We could send a quick summary first",
+          "We can send them a short summary first",
+          "We can send them a quick summary first",
+          "We can send a short summary first",
+          "We can send a quick summary first",
+          "I could send them a short summary first",
+          "I could send them a quick summary first",
+          "I could send a short summary first",
+          "I could send a quick summary first",
+          "How about sending them a short summary first?",
+          "How about sending them a quick summary first?",
+          "How about sending a short summary first?",
+          "How about sending a quick summary first?",
+          "What about sending them a short summary first?",
+          "What about sending them a quick summary first?",
+          "What about sending a short summary first?",
+          "What about sending a quick summary first?",
+          "Let's send them a short summary first",
+          "Let's send them a quick summary first",
+          "Let's send a short summary first",
+          "Let's send a quick summary first"
+        ],
+        "feedbackPt": "Depois de \"how about\" o verbo vai com -ing."
+      },
+      {
+        "id": "t5",
+        "text": "I like that. Don't leave me guessing, okay?",
+        "translationPt": "Gostei. Não me deixe no escuro, tá?",
+        "goalPt": "Concorde e diga que vai mantê-la informada.",
+        "hint": "Sure, I'll...",
+        "answers": [
+          "Sure, I'll keep you posted",
+          "I'll keep you posted",
+          "Of course, I'll keep you posted",
+          "Sure thing, I'll keep you posted",
+          "Okay, I'll keep you posted",
+          "Sure, I'll keep you updated",
+          "Sure, I'll keep you in the loop",
+          "I'll keep you updated",
+          "I'll keep you in the loop",
+          "Don't worry, I'll keep you posted"
+        ],
+        "feedbackPt": "\"I'll keep you posted\" é a promessa padrão de atualização."
+      }
+    ]
+  }
+}

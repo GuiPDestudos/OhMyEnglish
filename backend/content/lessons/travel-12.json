@@ -1,0 +1,259 @@
+{
+  "id": "travel-12",
+  "trackId": "travel",
+  "order": 12,
+  "title": "Trouble in the room",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "air conditioning",
+      "meaningPt": "ar-condicionado",
+      "emoji": "❄️",
+      "imageQuery": "air conditioner on a hotel room wall",
+      "example": "The air conditioning is too cold."
+    },
+    {
+      "id": "v2",
+      "term": "towel",
+      "meaningPt": "toalha",
+      "emoji": "🛁",
+      "imageQuery": "folded white hotel towels",
+      "example": "Can I get an extra towel?"
+    },
+    {
+      "id": "v3",
+      "term": "shower",
+      "meaningPt": "chuveiro",
+      "emoji": "🚿",
+      "imageQuery": "bathroom shower with running water",
+      "example": "The shower is broken."
+    },
+    {
+      "id": "v4",
+      "term": "hot water",
+      "meaningPt": "água quente",
+      "emoji": "♨️",
+      "imageQuery": "steaming water from a tap",
+      "example": "There's no hot water."
+    },
+    {
+      "id": "v5",
+      "term": "outlet",
+      "meaningPt": "tomada",
+      "emoji": "🔌",
+      "imageQuery": "wall power outlet with a plug",
+      "example": "Is there an outlet near the bed?"
+    },
+    {
+      "id": "v6",
+      "term": "maintenance",
+      "meaningPt": "manutenção",
+      "emoji": "🔧",
+      "imageQuery": "maintenance worker with a toolbox",
+      "example": "I'll call maintenance."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Marcus",
+    "characterEmoji": "🧑‍🔧",
+    "settingPt": "Você liga para a recepção para falar de um problema no quarto.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Front desk, this is Marcus. What's up?",
+        "translationPt": "Recepção, aqui é o Marcus. O que houve?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hi, there's no hot water in my room.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"There's no...\" é direto e claro.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Hi, don't have hot water in my room.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito: use \"there's no\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Hi, my water is very sexy.",
+            "correct": false,
+            "feedbackPt": "\"Hot\" aqui é temperatura, e a frase ficou sem sentido.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sorry about that! Is it just the shower, or the sink too?",
+        "translationPt": "Desculpe por isso! É só o chuveiro ou a pia também?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Just the shower. The sink is fine.",
+            "correct": true,
+            "feedbackPt": "Boa! Informação precisa ajuda a resolver.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, it is just.",
+            "correct": false,
+            "feedbackPt": "A pergunta pede para escolher: diga o que está com problema.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Only the rain in the bathroom.",
+            "correct": false,
+            "feedbackPt": "Chuveiro é \"shower\", não chuva.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Got it. I'll send maintenance up. Need anything else?",
+        "translationPt": "Entendi. Vou mandar a manutenção. Precisa de mais alguma coisa?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yeah, send me your family.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido para um pedido de hotel.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yeah, could I get a towel more extra?",
+            "correct": false,
+            "feedbackPt": "Basta \"an extra towel\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Yeah, could I get an extra towel?",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Extra\" é a palavra para \"mais uma\".",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Sure. Someone will be there in ten minutes. Will you be in?",
+        "translationPt": "Claro. Alguém vai estar aí em dez minutos. Você vai estar no quarto?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, I'll be here. Thanks!",
+            "correct": true,
+            "feedbackPt": "Natural! Confirma e agradece.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, I will stay in there ten minutes ago.",
+            "correct": false,
+            "feedbackPt": "\"Ago\" é passado, e a visita ainda vai acontecer.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I'm in love.",
+            "correct": false,
+            "feedbackPt": "\"Be in\" aqui é estar no quarto.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "towel",
+        "maintenance",
+        "air conditioning",
+        "outlet"
+      ],
+      "answer": "air conditioning"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v3",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "There's no ___. (água quente)",
+      "options": [
+        "maintenance",
+        "towel",
+        "hot water",
+        "air conditioning"
+      ],
+      "answer": "hot water"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "air conditioning",
+        "hot water",
+        "maintenance",
+        "outlet"
+      ],
+      "answer": "outlet"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v5",
+        "v6",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "The ___ is broken. (chuveiro)",
+      "options": [
+        "outlet",
+        "shower",
+        "towel",
+        "maintenance"
+      ],
+      "answer": "shower"
+    }
+  ]
+}

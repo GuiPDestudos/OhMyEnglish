@@ -1,0 +1,259 @@
+{
+  "id": "work-05",
+  "trackId": "work",
+  "order": 5,
+  "title": "Lunch plans",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "lunch break",
+      "meaningPt": "intervalo de almoço",
+      "emoji": "🕛",
+      "imageQuery": "clock at noon next to a lunch box",
+      "example": "My lunch break starts at noon."
+    },
+    {
+      "id": "v2",
+      "term": "leftovers",
+      "meaningPt": "sobras de comida",
+      "emoji": "🍱",
+      "imageQuery": "container of leftover food",
+      "example": "I brought leftovers from home."
+    },
+    {
+      "id": "v3",
+      "term": "microwave",
+      "meaningPt": "micro-ondas",
+      "emoji": "📡",
+      "imageQuery": "microwave oven in an office kitchen",
+      "example": "The microwave is free now."
+    },
+    {
+      "id": "v4",
+      "term": "food truck",
+      "meaningPt": "carrinho de comida",
+      "emoji": "🚚",
+      "imageQuery": "food truck serving customers on a street",
+      "example": "There's a food truck outside."
+    },
+    {
+      "id": "v5",
+      "term": "split",
+      "meaningPt": "dividir",
+      "emoji": "➗",
+      "imageQuery": "two people dividing a restaurant bill",
+      "example": "Do you want to split an order of fries?"
+    },
+    {
+      "id": "v6",
+      "term": "starving",
+      "meaningPt": "morrendo de fome",
+      "emoji": "🤤",
+      "imageQuery": "hungry person looking at a plate of food",
+      "example": "I'm starving, let's go!"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Marcus",
+    "characterEmoji": "🧔",
+    "settingPt": "É meio-dia e o Marcus passa na sua mesa.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Dude, I'm starving. Did you bring lunch?",
+        "translationPt": "Cara, estou morrendo de fome. Você trouxe almoço?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Nope, I didn't. Any ideas?",
+            "correct": true,
+            "feedbackPt": "Boa! Responde e já pede sugestão.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I didn't brought.",
+            "correct": false,
+            "feedbackPt": "Depois de \"didn't\" o verbo volta à forma base: \"bring\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm lunch.",
+            "correct": false,
+            "feedbackPt": "Isso diz que você é o almoço.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "There's a food truck outside with amazing tacos. Wanna go?",
+        "translationPt": "Tem um carrinho de comida lá fora com tacos incríveis. Bora?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm down! How much are they?",
+            "correct": true,
+            "feedbackPt": "\"I'm down\" é o \"tô dentro\" do inglês falado.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "The truck is very heavy.",
+            "correct": false,
+            "feedbackPt": "Ele falou de comida, não do peso do caminhão.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I'm not agree, yes.",
+            "correct": false,
+            "feedbackPt": "\"I'm not agree\" está errado e ainda contradiz o \"yes\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Pretty cheap. We can split some nachos too.",
+        "translationPt": "Bem baratos. Dá pra dividir uns nachos também.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I don't like to split my hair.",
+            "correct": false,
+            "feedbackPt": "Saiu do assunto: a proposta foi dividir os nachos.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Yes, we can separate the nachos from us.",
+            "correct": false,
+            "feedbackPt": "Dividir a comida é \"split\" ou \"share\", não \"separate\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Sounds good to me. Let's do it.",
+            "correct": true,
+            "feedbackPt": "Isso! Duas expressões curtas e muito usadas.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Cool. Lunch break ends at one, so let's hurry.",
+        "translationPt": "Show. O intervalo acaba à uma, então vamos rápido.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Right behind you!",
+            "correct": true,
+            "feedbackPt": "Perfeito! Significa \"tô indo logo atrás\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I hurry myself slowly.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido; diga só \"Okay, let's go\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "One is a small number.",
+            "correct": false,
+            "feedbackPt": "\"At one\" é a hora, não um comentário sobre o número.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "food truck",
+        "split",
+        "leftovers",
+        "microwave"
+      ],
+      "answer": "food truck"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v5",
+        "v2"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "I'm ___, let's go! (morrendo de fome)",
+      "options": [
+        "starving",
+        "lunch break",
+        "microwave",
+        "split"
+      ],
+      "answer": "starving"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "starving",
+        "split",
+        "microwave",
+        "lunch break"
+      ],
+      "answer": "microwave"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v2",
+        "v6",
+        "v4"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Do you want to ___ an order of fries? (dividir)",
+      "options": [
+        "leftovers",
+        "split",
+        "starving",
+        "food truck"
+      ],
+      "answer": "split"
+    }
+  ]
+}

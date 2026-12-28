@@ -1,0 +1,190 @@
+{
+  "id": "work-49",
+  "trackId": "work",
+  "order": 49,
+  "title": "Talk: Acing an interview",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "hire",
+      "meaningPt": "contratar",
+      "emoji": "🤝",
+      "imageQuery": "two people shaking hands after an interview",
+      "example": "Why should we hire you?"
+    },
+    {
+      "id": "v2",
+      "term": "quick learner",
+      "meaningPt": "quem aprende rápido",
+      "emoji": "⚡",
+      "imageQuery": "person reading a fast-turning book",
+      "example": "I'm a quick learner."
+    },
+    {
+      "id": "v3",
+      "term": "team player",
+      "meaningPt": "quem joga em equipe",
+      "emoji": "🏈",
+      "imageQuery": "football team huddle",
+      "example": "He's a real team player."
+    },
+    {
+      "id": "v4",
+      "term": "pressure",
+      "meaningPt": "pressão",
+      "emoji": "🌡️",
+      "imageQuery": "thermometer showing a high temperature",
+      "example": "I work well under pressure."
+    },
+    {
+      "id": "v5",
+      "term": "in charge of",
+      "meaningPt": "responsável por",
+      "emoji": "🔑",
+      "imageQuery": "keys held in a hand",
+      "example": "I was in charge of the schedule."
+    },
+    {
+      "id": "v6",
+      "term": "position",
+      "meaningPt": "vaga, cargo",
+      "emoji": "🪑",
+      "imageQuery": "empty office chair with a hiring sign",
+      "example": "I'm applying for this position."
+    }
+  ],
+  "conversation": {
+    "characterName": "Mr. Sullivan",
+    "characterEmoji": "👨🏻‍🦲",
+    "settingPt": "O diretor de contratação, senhor Sullivan, entrevista você.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "So, what brings you here today?",
+        "translationPt": "Então, o que traz você aqui hoje?",
+        "goalPt": "Diga que está se candidatando à vaga de gerente.",
+        "hint": "I'm applying...",
+        "answers": [
+          "I'm applying for the manager position",
+          "I'm applying for the position of manager",
+          "I'm here to apply for the manager position",
+          "I'm here for the manager position",
+          "I'm interested in the manager position"
+        ],
+        "feedbackPt": "\"Apply for\" é se candidatar a uma vaga."
+      },
+      {
+        "id": "t2",
+        "text": "Tell me about your last job.",
+        "translationPt": "Fale sobre o seu último emprego.",
+        "goalPt": "Diga que você era responsável por uma equipe pequena.",
+        "hint": "I was in...",
+        "answers": [
+          "I was in charge of a small team",
+          "I was responsible for a small team",
+          "I managed a small team",
+          "I led a small team",
+          "In my last job, I was in charge of a small team",
+          "In my last job, I managed a small team",
+          "In my last job, I led a small team"
+        ],
+        "feedbackPt": "\"In charge of\" é estar no comando de algo."
+      },
+      {
+        "id": "t3",
+        "text": "Things get hectic around here. How do you deal with that?",
+        "translationPt": "Aqui fica corrido. Como você lida com isso?",
+        "goalPt": "Diga que você trabalha bem sob pressão.",
+        "hint": "I work...",
+        "answers": [
+          "I work well under pressure",
+          "I work really well under pressure",
+          "I work very well under pressure",
+          "I'm good under pressure",
+          "I'm really good under pressure",
+          "I'm very good under pressure",
+          "I can handle the pressure well",
+          "I can handle the pressure very well",
+          "I can handle pressure well",
+          "I can handle pressure very well",
+          "I handle pressure well",
+          "I handle pressure really well",
+          "I handle pressure very well",
+          "I stay calm under pressure"
+        ],
+        "feedbackPt": "\"Under pressure\" é sob pressão."
+      },
+      {
+        "id": "t4",
+        "text": "Good to hear. The system here is new, though.",
+        "translationPt": "Bom saber. Mas o sistema aqui é novo.",
+        "goalPt": "Diga que você aprende rápido.",
+        "hint": "I'm a...",
+        "answers": [
+          "That's okay, I'm a quick learner",
+          "That's okay, I'm a fast learner",
+          "I'm a quick learner",
+          "I'm a fast learner",
+          "No problem, I'm a quick learner",
+          "No problem, I'm a fast learner",
+          "That's fine, I learn quickly",
+          "That's fine, I learn fast",
+          "I learn quickly",
+          "I learn fast",
+          "No problem, I learn new things quickly",
+          "No problem, I learn new things fast",
+          "No problem, I learn quickly",
+          "No problem, I learn fast",
+          "I learn new things quickly",
+          "I learn new things fast",
+          "I pick things up quickly",
+          "I pick things up fast"
+        ],
+        "feedbackPt": "\"Quick learner\" é uma expressão muito comum em entrevistas."
+      },
+      {
+        "id": "t5",
+        "text": "All right. Last one: why should we hire you?",
+        "translationPt": "Certo. Última: por que deveríamos contratar você?",
+        "goalPt": "Diga que você é uma pessoa que joga em equipe e quer crescer com a empresa.",
+        "hint": "Because I'm...",
+        "answers": [
+          "Because I'm a team player and I want to grow with the company",
+          "Because I'm a team player and I want to grow with your company",
+          "Because I'm a team player and I want to grow with this company",
+          "I'm a team player and I want to grow with the company",
+          "I'm a team player and I want to grow with your company",
+          "I'm a team player and I want to grow with this company",
+          "Because I'm a team player and I'd like to grow with the company",
+          "Because I'm a team player and I'd like to grow with your company",
+          "Because I'm a team player and I'd like to grow with this company",
+          "I'm a team player and I'd like to grow with the company",
+          "I'm a team player and I'd like to grow with your company",
+          "I'm a team player and I'd like to grow with this company",
+          "Because I'm a great team player and I want to grow with the company",
+          "Because I'm a great team player and I want to grow with your company",
+          "Because I'm a great team player and I want to grow with this company",
+          "I'm a great team player and I want to grow with the company",
+          "I'm a great team player and I want to grow with your company",
+          "I'm a great team player and I want to grow with this company",
+          "Because I'm a team player who wants to grow with the company",
+          "Because I'm a team player who wants to grow with your company",
+          "Because I'm a team player who wants to grow with this company",
+          "I'm a team player who wants to grow with the company",
+          "I'm a team player who wants to grow with your company",
+          "I'm a team player who wants to grow with this company",
+          "Because I'm a team player, and I want to grow with the company",
+          "Because I'm a team player, and I want to grow with your company",
+          "Because I'm a team player, and I want to grow with this company",
+          "I'm a team player, and I want to grow with the company",
+          "I'm a team player, and I want to grow with your company",
+          "I'm a team player, and I want to grow with this company"
+        ],
+        "feedbackPt": "Juntar o ponto forte com o objetivo convence mais."
+      }
+    ]
+  }
+}

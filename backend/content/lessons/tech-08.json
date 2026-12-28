@@ -1,0 +1,259 @@
+{
+  "id": "tech-08",
+  "trackId": "tech",
+  "order": 8,
+  "title": "Estimating a task",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "estimate",
+      "meaningPt": "estimativa",
+      "emoji": "📐",
+      "imageQuery": "ruler and triangle measuring a drawing",
+      "example": "My estimate is about two days."
+    },
+    {
+      "id": "v2",
+      "term": "ballpark",
+      "meaningPt": "estimativa aproximada, chute",
+      "emoji": "⚾",
+      "imageQuery": "baseball stadium from above",
+      "example": "Just give me a ballpark."
+    },
+    {
+      "id": "v3",
+      "term": "tops",
+      "meaningPt": "no máximo",
+      "emoji": "🔝",
+      "imageQuery": "mountain peak above the clouds",
+      "example": "It's a three day job, tops."
+    },
+    {
+      "id": "v4",
+      "term": "edge case",
+      "meaningPt": "caso raro que pode quebrar",
+      "emoji": "🧗",
+      "imageQuery": "hiker standing at the edge of a cliff",
+      "example": "We forgot an edge case with empty names."
+    },
+    {
+      "id": "v5",
+      "term": "buffer",
+      "meaningPt": "margem de folga",
+      "emoji": "🛟",
+      "imageQuery": "lifebuoy ring on a boat",
+      "example": "Let's add a buffer for testing."
+    },
+    {
+      "id": "v6",
+      "term": "straightforward",
+      "meaningPt": "simples, sem complicação",
+      "emoji": "🛣️",
+      "imageQuery": "long straight road to the horizon",
+      "example": "The change looks straightforward."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Grace",
+    "characterEmoji": "👩‍💼",
+    "settingPt": "A Grace, gerente de produto, quer saber quanto tempo vai levar o filtro de busca.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Quick one: how long will the search filter take?",
+        "translationPt": "Rapidinho: quanto tempo o filtro de busca vai levar?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Hard to say yet. Do you want a ballpark?",
+            "correct": true,
+            "feedbackPt": "Boa! Você avisa que é cedo e oferece um chute.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "It takes very long of time.",
+            "correct": false,
+            "feedbackPt": "\"Long of time\" não existe, e a resposta não dá estimativa nenhuma.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "The search filter is in the top of the page.",
+            "correct": false,
+            "feedbackPt": "Ela perguntou o tempo, não o lugar.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Yeah, a ballpark is fine.",
+        "translationPt": "Sim, um número aproximado serve.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Two or three days ago.",
+            "correct": false,
+            "feedbackPt": "\"Ago\" é passado; ela quer a duração futura.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Two or three days. The main part is straightforward.",
+            "correct": true,
+            "feedbackPt": "Isso! Um intervalo é mais honesto que um número exato.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "My estimative is two days.",
+            "correct": false,
+            "feedbackPt": "\"Estimative\" não se usa; a palavra é \"estimate\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Straightforward is good. So why three days, tops?",
+        "translationPt": "Simples é bom. Então por que até três dias?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "There are some edge cases, so I added a buffer.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Você justificou a folga.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Because the edges of the screen are round.",
+            "correct": false,
+            "feedbackPt": "\"Edge case\" é uma situação rara, não a borda da tela.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Because yes.",
+            "correct": false,
+            "feedbackPt": "Não explica nada e soa infantil.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Fair. Can I tell the client it'll be ready Thursday?",
+        "translationPt": "Justo. Posso dizer ao cliente que fica pronto na quinta?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'd say Friday, just to be safe.",
+            "correct": true,
+            "feedbackPt": "Natural! Recusar a data com uma alternativa é muito profissional.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, you can to tell him.",
+            "correct": false,
+            "feedbackPt": "Depois de \"can\" não se usa \"to\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Thursday is my favorite day.",
+            "correct": false,
+            "feedbackPt": "Não diz se o prazo é possível.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "estimate",
+        "straightforward",
+        "ballpark",
+        "tops"
+      ],
+      "answer": "ballpark"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v3",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "We forgot an ___ with empty names. (caso raro que pode quebrar)",
+      "options": [
+        "straightforward",
+        "ballpark",
+        "tops",
+        "edge case"
+      ],
+      "answer": "edge case"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "buffer",
+        "straightforward",
+        "estimate",
+        "edge case"
+      ],
+      "answer": "straightforward"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v6",
+        "v5",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "My ___ is about two days. (estimativa)",
+      "options": [
+        "buffer",
+        "tops",
+        "ballpark",
+        "estimate"
+      ],
+      "answer": "estimate"
+    }
+  ]
+}

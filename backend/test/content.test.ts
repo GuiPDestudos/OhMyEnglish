@@ -1,16 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { ContentError, loadContent } from "../src/content/loader.js";
 import { validateContent } from "../src/content/validate.js";
-import type { Lesson, Track } from "../src/content/schema.js";
+import type { Lesson, StandardLesson, Track } from "../src/content/schema.js";
+import { conversationLesson } from "./helpers.js";
 
 const TERMS = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot"];
 
 function makeTrack(over: Partial<Track> = {}): Track {
-  return { id: "t1", title: "Trilha", emoji: "💬", description: "desc", color: "#5B4BDB", ...over };
+  return { id: "t1", title: "Trilha", emoji: "💬", description: "desc", color: "#5B4BDB", units: [{ title: "Um" }], ...over };
 }
 
 /** Lição mínima válida: 6 termos, diálogo n1 -> n2 -> n3 -> END, 5 questões. */
-function makeLesson(over: Partial<Lesson> = {}): Lesson {
+function makeLesson(over: Partial<StandardLesson> = {}): StandardLesson {
   const vocab = TERMS.map((term, i) => ({
     id: `v${i + 1}`,
     term,
@@ -34,6 +35,7 @@ function makeLesson(over: Partial<Lesson> = {}): Lesson {
     order: 1,
     title: "Aula",
     level: 1,
+    kind: "standard",
     speakingEnabled: false,
     vocab,
     dialogue: {
@@ -67,20 +69,19 @@ describe("conteúdo real", () => {
     expect(validateContent(c.tracks, [...c.lessons.values()])).toEqual([]);
   });
 
-  it("tem 5 trilhas e 10 lições, 2 por trilha", () => {
+  it("mantém as 10 aulas da v1: 6 termos, 5 questões dos 3 tipos e fala no nível 2", () => {
     const c = loadContent();
     expect(c.tracks.map((t) => t.id)).toEqual(["basics", "tech", "work", "study", "travel"]);
-    expect(c.lessons.size).toBe(10);
-    for (const t of c.tracks) expect(c.lessonsByTrack.get(t.id)?.map((l) => l.order)).toEqual([1, 2]);
-  });
-
-  it("cada lição tem 6 termos, e a lição de nível 2 fala (speakingEnabled)", () => {
-    const c = loadContent();
-    for (const l of c.lessons.values()) {
-      expect(l.vocab).toHaveLength(6);
-      expect(l.speakingEnabled).toBe(l.level >= 2);
-      expect(l.quiz).toHaveLength(5);
-      expect(new Set(l.quiz.map((q) => q.type)).size).toBe(3);
+    for (const t of c.tracks) {
+      for (const n of ["01", "02"]) {
+        const l = c.lessons.get(`${t.id}-${n}`)!;
+        expect(l.kind).toBe("standard");
+        if (l.kind !== "standard") continue;
+        expect(l.vocab).toHaveLength(6);
+        expect(l.speakingEnabled).toBe(l.level >= 2);
+        expect(l.quiz).toHaveLength(5);
+        expect(new Set(l.quiz.map((q) => q.type)).size).toBe(3);
+      }
     }
   });
 
@@ -315,5 +316,59 @@ describe("loader", () => {
     expect(e.violations).toHaveLength(v.length);
     expect(e.message).toContain("speakingEnabled");
     expect(e.message).toContain("answer 'x'");
+  });
+});
+
+describe("conversação", () => {
+  const talk = (): Extract<Lesson, { kind: "conversation" }> => ({ ...conversationLesson(1), level: 1 });
+
+  it("é válida, mesmo com speaking em level 1", () => {
+    expect(run([talk()])).toEqual([]);
+  });
+  it("5 turns, ids únicos, speaking ligado", () => {
+    const l = talk();
+    l.speakingEnabled = false;
+    l.conversation.turns.pop();
+    l.conversation.turns[1]!.id = "t1";
+    const out = run([l]).join("\n");
+    expect(out).toContain("t1-01: conversation must have 5 turns, has 4");
+    expect(out).toContain("t1-01: duplicate turn id 't1'");
+    expect(out).toContain("t1-01: conversation requires speakingEnabled");
+  });
+  it("answers vazias ou que o corretor não aceitaria", () => {
+    const l = talk();
+    l.conversation.turns[0]!.answers = [];
+    l.conversation.turns[1]!.answers = ["um..."];
+    l.conversation.turns[2]!.answers = ["My name is {*}"];
+    const out = run([l]).join("\n");
+    expect(out).toContain("t1-01: turn t1 has no answers");
+    expect(out).toContain("t1-01: turn t2 answer 'um...' is not accepted");
+    expect(out).not.toContain("turn t3");
+  });
+  it("informalidade em text e answers", () => {
+    const l = talk();
+    l.conversation.turns[0]!.text = "Whom do you call?";
+    l.conversation.turns[1]!.answers = ["I shall go"];
+    const out = run([l]).join("\n");
+    expect(out).toContain("t1-01: turn t1 text contains formal word 'whom'");
+    expect(out).toContain("t1-01: turn t2 answer contains formal word 'shall'");
+  });
+});
+
+describe("unidades e repetição na trilha", () => {
+  it("unidades insuficientes para o número de aulas", () => {
+    const lessons = Array.from({ length: 11 }, (_, i) => makeLesson({ id: `l${i + 1}`, order: i + 1 }));
+    expect(run(lessons).join("\n")).toContain("track t1: needs 2 units for 11 lessons, has 1");
+  });
+  it("título e termo repetidos (sem diferenciar maiúsculas)", () => {
+    const b = makeLesson({ id: "l2", order: 2, title: "AULA" });
+    b.vocab[0]!.term = "Alpha";
+    const out = run([makeLesson(), b]).join("\n");
+    expect(out).toContain("l2: title 'AULA' already used in track t1 (l1)");
+    expect(out).toContain("l2: term 'Alpha' already used in track t1 (l1)");
+  });
+  it("o mesmo título e termo em trilhas diferentes é permitido", () => {
+    const b = makeLesson({ id: "l2", trackId: "t2" });
+    expect(run([makeLesson(), b], [makeTrack(), makeTrack({ id: "t2" })])).toEqual([]);
   });
 });

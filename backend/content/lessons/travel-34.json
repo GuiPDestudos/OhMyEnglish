@@ -1,0 +1,259 @@
+{
+  "id": "travel-34",
+  "trackId": "travel",
+  "order": 34,
+  "title": "Lost passport",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "consulate",
+      "meaningPt": "consulado",
+      "emoji": "🏦",
+      "imageQuery": "consulate building with flags",
+      "example": "Call your consulate."
+    },
+    {
+      "id": "v2",
+      "term": "misplaced",
+      "meaningPt": "perdi (não sei onde pus)",
+      "emoji": "🤷",
+      "imageQuery": "person searching through a backpack",
+      "example": "I think I misplaced my wallet."
+    },
+    {
+      "id": "v3",
+      "term": "photocopy",
+      "meaningPt": "cópia, xerox",
+      "emoji": "🖨️",
+      "imageQuery": "photocopy of documents on a desk",
+      "example": "I have a photocopy."
+    },
+    {
+      "id": "v4",
+      "term": "emergency document",
+      "meaningPt": "documento de emergência",
+      "emoji": "🆘",
+      "imageQuery": "temporary travel document booklet",
+      "example": "You can get an emergency document."
+    },
+    {
+      "id": "v5",
+      "term": "appointment",
+      "meaningPt": "horário marcado",
+      "emoji": "📅",
+      "imageQuery": "calendar with an appointment marked",
+      "example": "Do I need an appointment?"
+    },
+    {
+      "id": "v6",
+      "term": "last time",
+      "meaningPt": "última vez",
+      "emoji": "⏪",
+      "imageQuery": "person thinking and remembering",
+      "example": "When was the last time you saw it?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Carol",
+    "characterEmoji": "👩‍🏫",
+    "settingPt": "Seu passaporte sumiu e a gerente do hostel ajuda.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "You okay? You've been digging through your bag for ages.",
+        "translationPt": "Tudo bem? Você está revirando a mochila há um tempão.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I can't find my passport anywhere.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Can't find... anywhere\" diz tudo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I don't find my passport in no place.",
+            "correct": false,
+            "feedbackPt": "Dupla negativa: \"I can't find it anywhere\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm looking for ages, yes, thirty.",
+            "correct": false,
+            "feedbackPt": "\"For ages\" significa \"há muito tempo\", não idade.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh no. When was the last time you had it?",
+        "translationPt": "Ah não. Quando foi a última vez que você estava com ele?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "The last time I will see it is tomorrow.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre o passado.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yesterday, at the currency exchange.",
+            "correct": true,
+            "feedbackPt": "Boa! Lugar e tempo ajudam a refazer o caminho.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "In the last time was yesterday.",
+            "correct": false,
+            "feedbackPt": "Responda direto: \"yesterday\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Call them first. If it's gone, you'll have to contact your consulate.",
+        "translationPt": "Ligue para lá primeiro. Se sumiu mesmo, vai ter que falar com o consulado.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Sure, I'll call the passport.",
+            "correct": false,
+            "feedbackPt": "Ligue para o lugar, não para o passaporte.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "You know if need hour marked there?",
+            "correct": false,
+            "feedbackPt": "Horário marcado é \"appointment\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Do you know if I need an appointment there?",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Do you know if...?\" é pergunta educada.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Usually, yes. Bring a photocopy of your passport if you've got one.",
+        "translationPt": "Geralmente sim. Leve uma cópia do passaporte se tiver.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I've got one, but I lost the photocopy of me.",
+            "correct": false,
+            "feedbackPt": "Frase sem sentido: a cópia é do passaporte.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "I have a picture of it on my phone.",
+            "correct": true,
+            "feedbackPt": "Natural! Alternativa prática à cópia em papel.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "I have a photo of him in my cellular.",
+            "correct": false,
+            "feedbackPt": "Passaporte é \"it\", e celular é \"phone\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "last time",
+        "misplaced",
+        "emergency document",
+        "consulate"
+      ],
+      "answer": "emergency document"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v2",
+        "v5"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Call your ___. (consulado)",
+      "options": [
+        "misplaced",
+        "appointment",
+        "photocopy",
+        "consulate"
+      ],
+      "answer": "consulate"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "photocopy",
+        "last time",
+        "consulate",
+        "emergency document"
+      ],
+      "answer": "photocopy"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v5",
+        "v4"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I think I ___ my wallet. (perdi (não sei onde pus))",
+      "options": [
+        "last time",
+        "emergency document",
+        "consulate",
+        "misplaced"
+      ],
+      "answer": "misplaced"
+    }
+  ]
+}

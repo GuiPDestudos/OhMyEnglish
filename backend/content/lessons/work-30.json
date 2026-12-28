@@ -1,0 +1,195 @@
+{
+  "id": "work-30",
+  "trackId": "work",
+  "order": 30,
+  "title": "Talk: Giving kind feedback",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "run it by",
+      "meaningPt": "mostrar para pedir opinião",
+      "emoji": "🪞",
+      "imageQuery": "person showing a tablet to a colleague",
+      "example": "Let me run it by you."
+    },
+    {
+      "id": "v2",
+      "term": "strong",
+      "meaningPt": "forte, bem feito",
+      "emoji": "🦾",
+      "imageQuery": "mechanical arm flexing",
+      "example": "Your opening is really strong."
+    },
+    {
+      "id": "v3",
+      "term": "room for improvement",
+      "meaningPt": "espaço para melhorar",
+      "emoji": "📈",
+      "imageQuery": "rising line on a chart",
+      "example": "There's always room for improvement."
+    },
+    {
+      "id": "v4",
+      "term": "cluttered",
+      "meaningPt": "poluído, cheio demais",
+      "emoji": "🗑️",
+      "imageQuery": "messy desk covered in stuff",
+      "example": "This slide looks cluttered."
+    },
+    {
+      "id": "v5",
+      "term": "suggestion",
+      "meaningPt": "sugestão",
+      "emoji": "💡",
+      "imageQuery": "lit light bulb",
+      "example": "Can I make a suggestion?"
+    },
+    {
+      "id": "v6",
+      "term": "keep it up",
+      "meaningPt": "continue assim",
+      "emoji": "👏",
+      "imageQuery": "hands clapping",
+      "example": "Great job, keep it up!"
+    }
+  ],
+  "conversation": {
+    "characterName": "Owen",
+    "characterEmoji": "👨🏻‍🎓",
+    "settingPt": "O Owen, o estagiário da equipe, pede a sua opinião sobre uns slides.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hey, can I run something by you? I made these slides last night.",
+        "translationPt": "Ei, posso te mostrar uma coisa? Fiz esses slides ontem à noite.",
+        "goalPt": "Diga que claro e que vai dar uma olhada.",
+        "hint": "Sure, let me...",
+        "answers": [
+          "Sure, let me take a look",
+          "Let me take a look",
+          "Sure, I'll take a look",
+          "I'll take a look",
+          "Sure, let me have a look",
+          "Let me have a look",
+          "Sure, let me see them",
+          "Sure, let me see",
+          "Let me see them",
+          "Let me see",
+          "Of course, let's take a look",
+          "Let's take a look"
+        ],
+        "feedbackPt": "\"Let me take a look\" é bem usado nessa hora."
+      },
+      {
+        "id": "t2",
+        "text": "So? Be honest, what do you think?",
+        "translationPt": "E aí? Seja sincero, o que achou?",
+        "goalPt": "Elogie, dizendo que o começo está muito forte.",
+        "hint": "The opening is...",
+        "answers": [
+          "The opening is really strong",
+          "The opening is very strong",
+          "The opening is super strong",
+          "The beginning is really strong",
+          "The beginning is very strong",
+          "The beginning is super strong",
+          "The intro is really strong",
+          "The intro is very strong",
+          "The intro is super strong",
+          "Your opening is really strong",
+          "Your opening is very strong",
+          "Your opening is super strong",
+          "Your beginning is really strong",
+          "Your beginning is very strong",
+          "Your beginning is super strong",
+          "Your intro is really strong",
+          "Your intro is very strong",
+          "Your intro is super strong",
+          "I think the opening is really strong",
+          "I think the opening is very strong",
+          "I think the beginning is really strong",
+          "I think the beginning is very strong",
+          "I think the intro is really strong",
+          "I think the intro is very strong",
+          "The start is really strong",
+          "The start is very strong",
+          "Your start is really strong",
+          "Your start is very strong"
+        ],
+        "feedbackPt": "Começar pelo ponto forte deixa a conversa leve."
+      },
+      {
+        "id": "t3",
+        "text": "Oh, nice! Anything I should change?",
+        "translationPt": "Que bom! Devo mudar alguma coisa?",
+        "goalPt": "Diga que o segundo slide está um pouco poluído.",
+        "hint": "The second slide...",
+        "answers": [
+          "Yeah, the second slide is a bit cluttered",
+          "Yeah, the second slide is a little cluttered",
+          "The second slide is a bit cluttered",
+          "The second slide is a little cluttered",
+          "Yeah, the second slide looks a bit cluttered",
+          "Yeah, the second slide looks a little cluttered",
+          "The second slide looks a bit cluttered",
+          "The second slide looks a little cluttered",
+          "Yeah, I think the second slide is a bit cluttered",
+          "Yeah, I think the second slide is a little cluttered",
+          "I think the second slide is a bit cluttered",
+          "I think the second slide is a little cluttered",
+          "Well, slide two is a bit cluttered",
+          "Well, slide two is a little cluttered",
+          "Well, slide two looks a bit cluttered",
+          "Well, slide two looks a little cluttered",
+          "Slide two is a bit cluttered",
+          "Slide two is a little cluttered",
+          "Slide two looks a bit cluttered",
+          "Slide two looks a little cluttered"
+        ],
+        "feedbackPt": "\"A bit\" suaviza a crítica."
+      },
+      {
+        "id": "t4",
+        "text": "Yeah, I was worried about that. How would you fix it?",
+        "translationPt": "É, eu estava com receio disso. Como você arrumaria?",
+        "goalPt": "Sugira que ele use menos texto.",
+        "hint": "Maybe you could...",
+        "answers": [
+          "Maybe you could use less text",
+          "You could use less text",
+          "Maybe try using less text",
+          "Try using less text",
+          "I'd use less text",
+          "I would use less text",
+          "Maybe you should use less text",
+          "You should use less text",
+          "My suggestion is to use less text"
+        ],
+        "feedbackPt": "\"Less text\" porque \"text\" não se conta; \"fewer words\" também daria certo com palavras."
+      },
+      {
+        "id": "t5",
+        "text": "Makes sense. Thanks, that really helps!",
+        "translationPt": "Faz sentido. Valeu, ajuda muito!",
+        "goalPt": "Diga de nada, que ele fez um ótimo trabalho e que continue assim.",
+        "hint": "No problem, great...",
+        "answers": [
+          "No problem. Great job, keep it up",
+          "Anytime. Great job, keep it up",
+          "You're welcome. Great job, keep it up",
+          "No problem. You did a great job. Keep it up",
+          "Anytime. You did a great job. Keep it up",
+          "You're welcome. You did a great job. Keep it up",
+          "Sure thing. Great work, keep it up",
+          "Of course. Great work, keep it up",
+          "No problem. Nice job, keep it up",
+          "Anytime. Nice job, keep it up"
+        ],
+        "feedbackPt": "\"Keep it up\" incentiva a continuar no mesmo caminho."
+      }
+    ]
+  }
+}

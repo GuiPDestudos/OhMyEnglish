@@ -1,0 +1,153 @@
+{
+  "id": "study-09",
+  "trackId": "study",
+  "order": 9,
+  "title": "Talk: A new classmate",
+  "level": 1,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "major",
+      "meaningPt": "curso principal da faculdade",
+      "emoji": "🧬",
+      "imageQuery": "student in a biology laboratory",
+      "example": "My major is biology."
+    },
+    {
+      "id": "v2",
+      "term": "freshman",
+      "meaningPt": "calouro",
+      "emoji": "🎒",
+      "imageQuery": "young student with a backpack arriving at college",
+      "example": "I'm a freshman this year."
+    },
+    {
+      "id": "v3",
+      "term": "sophomore",
+      "meaningPt": "aluno do segundo ano",
+      "emoji": "2️⃣",
+      "imageQuery": "second year students walking on campus",
+      "example": "She's a sophomore now."
+    },
+    {
+      "id": "v4",
+      "term": "hometown",
+      "meaningPt": "cidade natal",
+      "emoji": "🏡",
+      "imageQuery": "small town street with houses",
+      "example": "My hometown is very small."
+    },
+    {
+      "id": "v5",
+      "term": "classmate",
+      "meaningPt": "colega de turma",
+      "emoji": "🧑‍🤝‍🧑",
+      "imageQuery": "two students sitting side by side in class",
+      "example": "He's my classmate in English."
+    },
+    {
+      "id": "v6",
+      "term": "get along",
+      "meaningPt": "se dar bem",
+      "emoji": "😊",
+      "imageQuery": "two friends laughing together",
+      "example": "We get along really well."
+    }
+  ],
+  "conversation": {
+    "characterName": "Tyler",
+    "characterEmoji": "🧑",
+    "settingPt": "Antes da primeira aula, o colega ao lado puxa conversa.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Hi! I don't think we've met. What's your name?",
+        "translationPt": "Oi! Acho que a gente não se conhece. Qual é o seu nome?",
+        "goalPt": "Diga o seu nome.",
+        "hint": "My name is...",
+        "answers": [
+          "Hi, my name is {*}",
+          "My name is {*}",
+          "Hi, I'm {*}",
+          "I'm {*}",
+          "Hi, it's {*}",
+          "It's {*}",
+          "Hi, you can call me {*}",
+          "You can call me {*}"
+        ],
+        "feedbackPt": "\"I'm...\" é o jeito mais comum de se apresentar."
+      },
+      {
+        "id": "t2",
+        "text": "Nice to meet you! What's your major?",
+        "translationPt": "Prazer! Qual é o seu curso?",
+        "goalPt": "Diga que o seu curso é biologia.",
+        "hint": "My major is...",
+        "answers": [
+          "My major is biology",
+          "Biology",
+          "I'm a biology major",
+          "I'm majoring in biology",
+          "I am studying biology",
+          "I study biology",
+          "It's biology"
+        ],
+        "feedbackPt": "\"I'm majoring in...\" soa bem de universitário."
+      },
+      {
+        "id": "t3",
+        "text": "Cool. Are you a freshman?",
+        "translationPt": "Legal. Você é calouro?",
+        "goalPt": "Diga que sim, que você é calouro.",
+        "hint": "Yes, I'm...",
+        "answers": [
+          "Yes, I'm a freshman",
+          "I'm a freshman",
+          "Yes, I am",
+          "I am",
+          "Yeah, I'm a freshman this year",
+          "Yeah, I'm a freshman",
+          "I'm a freshman this year",
+          "Yes, I'm in my first year"
+        ],
+        "feedbackPt": "\"Yes, I am\" já basta; \"I'm a freshman\" completa."
+      },
+      {
+        "id": "t4",
+        "text": "Me too! So where's your hometown?",
+        "translationPt": "Eu também! E de onde você é?",
+        "goalPt": "Diga o nome da sua cidade natal.",
+        "hint": "My hometown is...",
+        "answers": [
+          "My hometown is {*}",
+          "I'm from {*}",
+          "I come from {*}",
+          "It's {*}"
+        ],
+        "feedbackPt": "\"I'm from...\" é a forma mais falada."
+      },
+      {
+        "id": "t5",
+        "text": "Nice. Hey, do you want to sit with me?",
+        "translationPt": "Legal. Ei, quer sentar comigo?",
+        "goalPt": "Aceite o convite, dizendo que claro, você adoraria.",
+        "hint": "Sure, I'd...",
+        "answers": [
+          "Sure, I'd love to",
+          "I'd love to",
+          "Yes, I'd love to",
+          "Sure, that sounds good",
+          "Sure, that sounds great",
+          "Sure, sounds good",
+          "Sure, sounds great",
+          "Yeah, of course",
+          "Of course",
+          "Sure, why not"
+        ],
+        "feedbackPt": "\"I'd love to\" mostra entusiasmo sem exagero."
+      }
+    ]
+  }
+}

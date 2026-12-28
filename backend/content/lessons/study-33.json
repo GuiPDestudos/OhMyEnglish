@@ -1,0 +1,259 @@
+{
+  "id": "study-33",
+  "trackId": "study",
+  "order": 33,
+  "title": "Avoiding plagiarism",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "plagiarism",
+      "meaningPt": "plágio",
+      "emoji": "🦜",
+      "imageQuery": "parrot copying what it hears",
+      "example": "Plagiarism can get you expelled."
+    },
+    {
+      "id": "v2",
+      "term": "quote",
+      "meaningPt": "citação direta",
+      "emoji": "❝",
+      "imageQuery": "large quotation marks around a sentence",
+      "example": "Put the quote in quotation marks."
+    },
+    {
+      "id": "v3",
+      "term": "cite",
+      "meaningPt": "citar a fonte",
+      "emoji": "🔖",
+      "imageQuery": "bookmark marking a page in a book",
+      "example": "Always cite the author."
+    },
+    {
+      "id": "v4",
+      "term": "paraphrase",
+      "meaningPt": "parafrasear",
+      "emoji": "🔀",
+      "imageQuery": "two arrows rearranging words",
+      "example": "Try to paraphrase this sentence."
+    },
+    {
+      "id": "v5",
+      "term": "in your own words",
+      "meaningPt": "com as suas palavras",
+      "emoji": "🗨️",
+      "imageQuery": "student explaining an idea aloud",
+      "example": "Explain it in your own words."
+    },
+    {
+      "id": "v6",
+      "term": "reference list",
+      "meaningPt": "lista de referências",
+      "emoji": "📚",
+      "imageQuery": "last page of a report listing books",
+      "example": "Add the book to your reference list."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Prof. Kim",
+    "characterEmoji": "👨🏻‍💼",
+    "settingPt": "O professor comenta um trecho suspeito do seu trabalho.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "This paragraph sounds like it came from a website. Did you write it?",
+        "translationPt": "Este parágrafo parece ter saído de um site. Foi você que escreveu?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, my computer wrote it, so it's mine.",
+            "correct": false,
+            "feedbackPt": "Desculpa que não faz sentido e não assume nada.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Honestly, I have copy it. I'm sorry.",
+            "correct": false,
+            "feedbackPt": "O passado é \"I copied it\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Honestly, I copied it. I'm sorry.",
+            "correct": true,
+            "feedbackPt": "Assumir o erro é o melhor caminho.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Thanks for being honest. That counts as plagiarism.",
+        "translationPt": "Obrigado pela sinceridade. Isso conta como plágio.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I didn't realize my dream. Fix it.",
+            "correct": false,
+            "feedbackPt": "\"Realize\" aqui é \"perceber\", e a ordem soa rude.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I didn't realize. How can I fix it?",
+            "correct": true,
+            "feedbackPt": "Reconhece e já busca consertar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "I didn't realize. How can I fix?",
+            "correct": false,
+            "feedbackPt": "Faltou o objeto: \"fix it\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Paraphrase it, or use a quote. Either way, cite the author.",
+        "translationPt": "Parafraseie ou use uma citação. Nos dois casos, cite o autor.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "So I cite it even in my own words?",
+            "correct": true,
+            "feedbackPt": "Ótima dúvida, e a resposta é sim.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "So I site it on a map?",
+            "correct": false,
+            "feedbackPt": "\"Cite\" é citar; \"site\" é local.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "So I quote it without say who wrote?",
+            "correct": false,
+            "feedbackPt": "Citar exige dizer o autor, e o certo seria \"saying\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Exactly. And add the site to your reference list. You have until Monday.",
+        "translationPt": "Exato. E coloque o site na lista de referências. Você tem até segunda.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I'll redo it. Thanks for giving me a chance.",
+            "correct": true,
+            "feedbackPt": "\"Redo\" é refazer. Resposta madura.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "I'll remake it. Thanks for giving to me chance.",
+            "correct": false,
+            "feedbackPt": "Refazer texto é \"redo\", e é \"giving me a chance\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Monday? I don't have a list of friends.",
+            "correct": false,
+            "feedbackPt": "A lista é de referências bibliográficas.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "quote",
+        "in your own words",
+        "cite",
+        "reference list"
+      ],
+      "answer": "cite"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Try to ___ this sentence. (parafrasear)",
+      "options": [
+        "plagiarism",
+        "in your own words",
+        "quote",
+        "paraphrase"
+      ],
+      "answer": "paraphrase"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "plagiarism",
+        "paraphrase",
+        "in your own words",
+        "quote"
+      ],
+      "answer": "quote"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v6",
+        "v5",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Explain it ___. (com as suas palavras)",
+      "options": [
+        "plagiarism",
+        "cite",
+        "in your own words",
+        "reference list"
+      ],
+      "answer": "in your own words"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "travel-18",
+  "trackId": "travel",
+  "order": 18,
+  "title": "Checking out",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "check out",
+      "meaningPt": "fazer o check-out",
+      "emoji": "🚪",
+      "imageQuery": "guest returning a key at a hotel desk",
+      "example": "I'd like to check out."
+    },
+    {
+      "id": "v2",
+      "term": "charge",
+      "meaningPt": "cobrança",
+      "emoji": "💳",
+      "imageQuery": "card payment terminal at a counter",
+      "example": "What's this charge?"
+    },
+    {
+      "id": "v3",
+      "term": "minibar",
+      "meaningPt": "frigobar",
+      "emoji": "🧊",
+      "imageQuery": "hotel minibar with drinks",
+      "example": "I didn't use the minibar."
+    },
+    {
+      "id": "v4",
+      "term": "invoice",
+      "meaningPt": "fatura, nota",
+      "emoji": "📄",
+      "imageQuery": "printed hotel invoice",
+      "example": "Can you email me the invoice?"
+    },
+    {
+      "id": "v5",
+      "term": "luggage",
+      "meaningPt": "bagagem",
+      "emoji": "🧳",
+      "imageQuery": "luggage stored behind a hotel desk",
+      "example": "Can I leave my luggage here?"
+    },
+    {
+      "id": "v6",
+      "term": "late checkout",
+      "meaningPt": "saída mais tarde",
+      "emoji": "🕐",
+      "imageQuery": "clock on a hotel wall",
+      "example": "Is late checkout possible?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Nina",
+    "characterEmoji": "👩‍💻",
+    "settingPt": "Último dia no hotel, você vai à recepção.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Good morning! Are you checking out today?",
+        "translationPt": "Bom dia! Vai fazer o check-out hoje?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, can I exit more late?",
+            "correct": false,
+            "feedbackPt": "Use \"late checkout\", não \"exit more late\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I'm checking the weather out.",
+            "correct": false,
+            "feedbackPt": "\"Check out\" no hotel é encerrar a estadia.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, but is late checkout possible?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Confirma e já pede a extensão.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "We can do one o'clock, no extra cost.",
+        "translationPt": "Podemos até a uma hora, sem custo extra.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Perfect. One dollar is cheap.",
+            "correct": false,
+            "feedbackPt": "\"One o'clock\" é horário, não preço.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Perfect. I'll check out at one, then.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Then\" fecha o acordo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Perfect. I'll make checkout in the one.",
+            "correct": false,
+            "feedbackPt": "Hora leva \"at\", e não se \"faz\" checkout com \"make\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sounds good. Did you have anything from the minibar?",
+        "translationPt": "Combinado. Consumiu algo do frigobar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "The minibar is very small.",
+            "correct": false,
+            "feedbackPt": "Ela quer saber o que você consumiu.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Just one water.",
+            "correct": true,
+            "feedbackPt": "Curto, honesto e claro.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "Just drank one of water.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito e \"one of water\" está errado.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "No problem. Want me to email the invoice?",
+        "translationPt": "Sem problema. Quer que eu mande a fatura por e-mail?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yes, please. Email my luggage too.",
+            "correct": false,
+            "feedbackPt": "Não se manda mala por e-mail.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, please. And can I leave my luggage here?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Resolve a fatura e a bagagem.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, please. Can I let my luggages here?",
+            "correct": false,
+            "feedbackPt": "\"Luggage\" não tem plural, e deixar é \"leave\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "minibar",
+        "check out",
+        "invoice",
+        "charge"
+      ],
+      "answer": "charge"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v2",
+        "v3",
+        "v6"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Is ___ possible? (saída mais tarde)",
+      "options": [
+        "late checkout",
+        "check out",
+        "invoice",
+        "charge"
+      ],
+      "answer": "late checkout"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "charge",
+        "invoice",
+        "check out",
+        "luggage"
+      ],
+      "answer": "invoice"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v1",
+        "v4"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "I'd like to ___. (fazer o check-out)",
+      "options": [
+        "check out",
+        "minibar",
+        "late checkout",
+        "charge"
+      ],
+      "answer": "check out"
+    }
+  ]
+}

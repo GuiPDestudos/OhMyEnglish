@@ -1,0 +1,259 @@
+{
+  "id": "tech-03",
+  "trackId": "tech",
+  "order": 3,
+  "title": "Setting up your machine",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "repo",
+      "meaningPt": "repositório de código",
+      "emoji": "🗂️",
+      "imageQuery": "folders of source code on a computer screen",
+      "example": "First, clone the repo to your laptop."
+    },
+    {
+      "id": "v2",
+      "term": "clone",
+      "meaningPt": "clonar, copiar o repositório",
+      "emoji": "🐑",
+      "imageQuery": "two identical sheep side by side",
+      "example": "You need to clone the project first."
+    },
+    {
+      "id": "v3",
+      "term": "set up",
+      "meaningPt": "configurar, deixar pronto",
+      "emoji": "🛠️",
+      "imageQuery": "person assembling a desktop computer",
+      "example": "It took me an hour to set up everything."
+    },
+    {
+      "id": "v4",
+      "term": "readme",
+      "meaningPt": "arquivo com instruções do projeto",
+      "emoji": "📖",
+      "imageQuery": "open instruction manual on a desk",
+      "example": "The readme explains how to run the app."
+    },
+    {
+      "id": "v5",
+      "term": "dependencies",
+      "meaningPt": "bibliotecas que o projeto precisa",
+      "emoji": "🧩",
+      "imageQuery": "puzzle pieces fitting together",
+      "example": "Install the dependencies before you run it."
+    },
+    {
+      "id": "v6",
+      "term": "terminal",
+      "meaningPt": "janela de comandos",
+      "emoji": "⌨️",
+      "imageQuery": "black command line window on a monitor",
+      "example": "Open a terminal and type the command."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Jake",
+    "characterEmoji": "🧔",
+    "settingPt": "É seu primeiro dia e o Jake vai ajudar você a configurar o computador.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Welcome aboard! Did you get your laptop yet?",
+        "translationPt": "Bem-vindo! Você já recebeu seu notebook?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I'm fine, thanks, and you?",
+            "correct": false,
+            "feedbackPt": "Ele perguntou do notebook, não como você está.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yep, got it this morning. Where do I start?",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Got it\" é o jeito falado de dizer que recebeu, e a pergunta puxa o próximo passo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I have got a notebook for write my things.",
+            "correct": false,
+            "feedbackPt": "\"Notebook\" aqui soa como caderno, e \"for write\" está errado: seria \"to write\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Start by cloning the repo. Do you have access?",
+        "translationPt": "Comece clonando o repositório. Você tem acesso?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I think so. Let me open a terminal and try.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Let me try\" mostra que você vai testar antes de reclamar.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, I have excess.",
+            "correct": false,
+            "feedbackPt": "\"Excess\" é excesso; o que você quer dizer é \"access\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "The repo is very beautiful.",
+            "correct": false,
+            "feedbackPt": "Elogiar o repositório não responde se você tem acesso.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Cool. Once it's cloned, check the readme. It has all the steps.",
+        "translationPt": "Legal. Depois de clonar, veja o readme. Ele tem todos os passos.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Got it. Do I need to install the dependencies too?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Você já antecipou o passo seguinte.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Got it. I will to read it.",
+            "correct": false,
+            "feedbackPt": "Depois de \"will\" não se usa \"to\": é \"I'll read it\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No thanks, I don't like reading.",
+            "correct": false,
+            "feedbackPt": "Recusar as instruções não faz sentido no primeiro dia.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yeah, run the install command. It can take a while.",
+        "translationPt": "Sim, rode o comando de instalação. Pode demorar um pouco.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "What time is it in Japan?",
+            "correct": false,
+            "feedbackPt": "Não tem nada a ver com a instalação.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "No worries. I'll grab a coffee while it runs.",
+            "correct": true,
+            "feedbackPt": "Isso! \"No worries\" e \"grab a coffee\" são bem naturais.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "No worries. I'll take a coffee while it run.",
+            "correct": false,
+            "feedbackPt": "Com \"it\" o verbo pede s: \"runs\"; e o natural é \"grab a coffee\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "clone",
+        "set up",
+        "repo",
+        "terminal"
+      ],
+      "answer": "set up"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v1",
+        "v4",
+        "v2"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "First, clone the ___ to your laptop. (repositório de código)",
+      "options": [
+        "repo",
+        "set up",
+        "dependencies",
+        "readme"
+      ],
+      "answer": "repo"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "dependencies",
+        "terminal",
+        "clone",
+        "repo"
+      ],
+      "answer": "dependencies"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v5",
+        "v2",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "The ___ explains how to run the app. (arquivo com instruções do projeto)",
+      "options": [
+        "terminal",
+        "clone",
+        "set up",
+        "readme"
+      ],
+      "answer": "readme"
+    }
+  ]
+}

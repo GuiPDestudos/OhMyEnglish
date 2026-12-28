@@ -1,0 +1,259 @@
+{
+  "id": "study-03",
+  "trackId": "study",
+  "order": 3,
+  "title": "Signing up for classes",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "enroll",
+      "meaningPt": "matricular-se",
+      "emoji": "🖊️",
+      "imageQuery": "student filling out a university enrollment form",
+      "example": "I need to enroll before Friday."
+    },
+    {
+      "id": "v2",
+      "term": "elective",
+      "meaningPt": "matéria optativa",
+      "emoji": "🎨",
+      "imageQuery": "students painting in an art class",
+      "example": "I'm taking art as an elective."
+    },
+    {
+      "id": "v3",
+      "term": "prerequisite",
+      "meaningPt": "pré-requisito",
+      "emoji": "🔑",
+      "imageQuery": "course catalog open on a desk",
+      "example": "Math 1 is a prerequisite for Physics."
+    },
+    {
+      "id": "v4",
+      "term": "waitlist",
+      "meaningPt": "lista de espera",
+      "emoji": "⏳",
+      "imageQuery": "people waiting in line at a university office",
+      "example": "I'm number three on the waitlist."
+    },
+    {
+      "id": "v5",
+      "term": "student ID",
+      "meaningPt": "carteirinha de estudante",
+      "emoji": "🪪",
+      "imageQuery": "student holding a university identity card",
+      "example": "Don't forget your student ID."
+    },
+    {
+      "id": "v6",
+      "term": "schedule",
+      "meaningPt": "horário de aulas",
+      "emoji": "🗓️",
+      "imageQuery": "weekly class timetable on paper",
+      "example": "My schedule is full on Tuesdays."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Dana",
+    "characterEmoji": "👩‍💼",
+    "settingPt": "Você está na secretaria para fazer a matrícula.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi there! Are you here to enroll?",
+        "translationPt": "Oi! Você veio fazer a matrícula?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yes, I am. It's my first semester.",
+            "correct": true,
+            "feedbackPt": "Isso! \"Yes, I am\" responde \"Are you...?\" direitinho.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yes, I do. I am here for enroll.",
+            "correct": false,
+            "feedbackPt": "\"Are you\" pede \"I am\", e depois de \"here\" se usa \"to enroll\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "I'm enrolled in the bathroom.",
+            "correct": false,
+            "feedbackPt": "Não faz sentido na secretaria: ela pergunta se você veio se matricular.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Great. Can I see your student ID?",
+        "translationPt": "Ótimo. Posso ver sua carteirinha?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure, here you go.",
+            "correct": true,
+            "feedbackPt": "\"Here you go\" é o jeito natural de entregar algo.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure, here is you.",
+            "correct": false,
+            "feedbackPt": "\"Here is you\" quer dizer \"aqui está você\". Use \"Here you go\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I'm twenty years old.",
+            "correct": false,
+            "feedbackPt": "Ela quer o documento, não a sua idade.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Thanks. You have one free spot. Which elective do you want?",
+        "translationPt": "Obrigada. Você tem uma vaga livre. Qual optativa você quer?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Is Photography still open?",
+            "correct": true,
+            "feedbackPt": "Boa: perguntar se ainda há vaga é bem comum.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I want the electric one.",
+            "correct": false,
+            "feedbackPt": "\"Electric\" é elétrico; optativa é \"elective\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "My mom wants me to eat.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sobre a matéria optativa, não sobre comida.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "It's full, but I can put you on the waitlist.",
+        "translationPt": "Está lotada, mas posso te colocar na lista de espera.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "No problem, you're welcome.",
+            "correct": false,
+            "feedbackPt": "\"You're welcome\" é \"de nada\", e ela não te agradeceu.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, please. That'd be great.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Aceita a ajuda com simpatia.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, please. I love wait the bus.",
+            "correct": false,
+            "feedbackPt": "A fala é sobre a lista de espera da matéria, não sobre ônibus.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "elective",
+        "schedule",
+        "student ID",
+        "enroll"
+      ],
+      "answer": "schedule"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v6",
+        "v1",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "I'm taking art as an ___. (matéria optativa)",
+      "options": [
+        "prerequisite",
+        "student ID",
+        "elective",
+        "enroll"
+      ],
+      "answer": "elective"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "elective",
+        "schedule",
+        "student ID",
+        "prerequisite"
+      ],
+      "answer": "prerequisite"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v6",
+        "v4"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "Don't forget your ___. (carteirinha de estudante)",
+      "options": [
+        "enroll",
+        "waitlist",
+        "student ID",
+        "prerequisite"
+      ],
+      "answer": "student ID"
+    }
+  ]
+}

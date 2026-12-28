@@ -1,0 +1,259 @@
+{
+  "id": "travel-24",
+  "trackId": "travel",
+  "order": 24,
+  "title": "At the museum",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "exhibit",
+      "meaningPt": "exposição",
+      "emoji": "🖼️",
+      "imageQuery": "art exhibition room with paintings",
+      "example": "The new exhibit is upstairs."
+    },
+    {
+      "id": "v2",
+      "term": "guided tour",
+      "meaningPt": "visita guiada",
+      "emoji": "🧑‍🏫",
+      "imageQuery": "museum guide speaking to a group",
+      "example": "Is there a guided tour?"
+    },
+    {
+      "id": "v3",
+      "term": "audio guide",
+      "meaningPt": "audioguia",
+      "emoji": "🎧",
+      "imageQuery": "visitor holding an audio guide in a museum",
+      "example": "I'd like an audio guide."
+    },
+    {
+      "id": "v4",
+      "term": "gift shop",
+      "meaningPt": "lojinha",
+      "emoji": "🛍️",
+      "imageQuery": "museum gift shop shelves",
+      "example": "The gift shop is by the door."
+    },
+    {
+      "id": "v5",
+      "term": "closes",
+      "meaningPt": "fecha",
+      "emoji": "🔒",
+      "imageQuery": "closed sign on a glass door",
+      "example": "What time do you close? It closes at six."
+    },
+    {
+      "id": "v6",
+      "term": "coat check",
+      "meaningPt": "guarda-volumes, chapelaria",
+      "emoji": "🧥",
+      "imageQuery": "coats hanging in a cloakroom",
+      "example": "Leave your bag at the coat check."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Harold",
+    "characterEmoji": "👨‍🏫",
+    "settingPt": "Um funcionário do museu te recebe na entrada.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Welcome! Heads up, big bags have to stay at the coat check.",
+        "translationPt": "Bem-vindo! Um aviso: bolsas grandes ficam no guarda-volumes.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Oh, where it is the check?",
+            "correct": false,
+            "feedbackPt": "Na pergunta é \"where is it\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Oh, no problem. I will check your coat.",
+            "correct": false,
+            "feedbackPt": "\"Coat check\" é o lugar, não conferir o casaco dele.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Oh, no problem. Where is it?",
+            "correct": true,
+            "feedbackPt": "Perfeito! Concorda e pergunta o caminho.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Just to your left. Are you here for anything in particular?",
+        "translationPt": "Logo à sua esquerda. Veio ver algo em especial?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "I'm dying here, call a doctor.",
+            "correct": false,
+            "feedbackPt": "\"Dying to see\" é exagero de vontade, não emergência.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "I want seeing the new exposition.",
+            "correct": false,
+            "feedbackPt": "É \"want to see\", e exposição de arte é \"exhibit\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "I've been dying to see the new exhibit.",
+            "correct": true,
+            "feedbackPt": "Excelente! \"I've been dying to...\" é \"estou louco para\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Good choice. There's a guided tour starting in ten minutes.",
+        "translationPt": "Boa escolha. Tem uma visita guiada começando em dez minutos.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Is it inclusive, or I pay more extra?",
+            "correct": false,
+            "feedbackPt": "\"Inclusive\" é outra coisa; o certo é \"included\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Is it included, or do I pay extra?",
+            "correct": true,
+            "feedbackPt": "Boa! Pergunta prática antes de entrar no grupo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "No, I can guide you.",
+            "correct": false,
+            "feedbackPt": "Ele está oferecendo a visita, não pedindo um guia.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "It's free with your ticket. Just meet by the stairs.",
+        "translationPt": "É de graça com o ingresso. É só se encontrar perto da escada.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I don't like sweet things.",
+            "correct": false,
+            "feedbackPt": "\"Sweet\" aqui é \"que bom\", não doce.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sweet, I'll head over there now.",
+            "correct": true,
+            "feedbackPt": "Natural! \"Sweet\" é \"show\", e \"head over\" é ir até lá.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sweet, I will go to the there now.",
+            "correct": false,
+            "feedbackPt": "Antes de \"there\" não vai \"to the\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "guided tour",
+        "coat check",
+        "gift shop",
+        "audio guide"
+      ],
+      "answer": "audio guide"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v5",
+        "v4",
+        "v6"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "The new ___ is upstairs. (exposição)",
+      "options": [
+        "gift shop",
+        "exhibit",
+        "audio guide",
+        "coat check"
+      ],
+      "answer": "exhibit"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "gift shop",
+        "exhibit",
+        "guided tour",
+        "coat check"
+      ],
+      "answer": "gift shop"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v4",
+        "v2",
+        "v5"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Leave your bag at the ___. (guarda-volumes, chapelaria)",
+      "options": [
+        "coat check",
+        "exhibit",
+        "audio guide",
+        "guided tour"
+      ],
+      "answer": "coat check"
+    }
+  ]
+}

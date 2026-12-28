@@ -1,0 +1,259 @@
+{
+  "id": "tech-25",
+  "trackId": "tech",
+  "order": 25,
+  "title": "Writing the postmortem",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "postmortem",
+      "meaningPt": "relatório depois do incidente",
+      "emoji": "🧾",
+      "imageQuery": "long printed report on a table",
+      "example": "We'll write a postmortem on Monday."
+    },
+    {
+      "id": "v2",
+      "term": "timeline",
+      "meaningPt": "linha do tempo",
+      "emoji": "📅",
+      "imageQuery": "calendar with marked dates",
+      "example": "Start with a timeline of events."
+    },
+    {
+      "id": "v3",
+      "term": "blameless",
+      "meaningPt": "sem apontar culpados",
+      "emoji": "🕊️",
+      "imageQuery": "white dove flying",
+      "example": "Our reviews are blameless."
+    },
+    {
+      "id": "v4",
+      "term": "action item",
+      "meaningPt": "tarefa combinada depois",
+      "emoji": "☑️",
+      "imageQuery": "checklist with a ticked box",
+      "example": "Every action item needs an owner."
+    },
+    {
+      "id": "v5",
+      "term": "impact",
+      "meaningPt": "impacto",
+      "emoji": "☄️",
+      "imageQuery": "meteor crater in the desert",
+      "example": "The impact was about one hour."
+    },
+    {
+      "id": "v6",
+      "term": "prevent",
+      "meaningPt": "evitar, impedir",
+      "emoji": "🛡️",
+      "imageQuery": "knight holding a shield",
+      "example": "How do we prevent this next time?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Ingrid",
+    "characterEmoji": "👩🏻‍🏫",
+    "settingPt": "A Ingrid conduz a análise do incidente de ontem.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Thanks for joining. This is a blameless postmortem, okay?",
+        "translationPt": "Obrigada por vir. É um postmortem sem culpados, tá?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "That's good to hear, because I ran the command.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Você conta a verdade sem medo.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Thanks for join us.",
+            "correct": false,
+            "feedbackPt": "Depois de \"for\" vem \"-ing\": \"for joining\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Good, so I can blame John.",
+            "correct": false,
+            "feedbackPt": "\"Blameless\" quer dizer justamente sem culpar ninguém.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Don't worry. Can you give us the timeline?",
+        "translationPt": "Não se preocupe. Pode passar a linha do tempo?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure. At two, I run the script yesterday.",
+            "correct": false,
+            "feedbackPt": "Com \"yesterday\" o passado é \"ran\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "The timeline is very long and sad.",
+            "correct": false,
+            "feedbackPt": "Ela quer a sequência dos fatos, não uma opinião.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Sure. At two, I ran the script. At ten past, alerts fired.",
+            "correct": true,
+            "feedbackPt": "Isso! Ordem cronológica e fatos.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "What was the impact on customers?",
+        "translationPt": "Qual foi o impacto nos clientes?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Nobody couldn't pay.",
+            "correct": false,
+            "feedbackPt": "Duas negativas: o certo é \"nobody could pay\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Nobody could pay for about forty minutes.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Impacto concreto: o quê e por quanto tempo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c3",
+            "text": "The impact was very impactful.",
+            "correct": false,
+            "feedbackPt": "A frase não informa nada sobre o que aconteceu.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "And how do we prevent it from happening again?",
+        "translationPt": "E como evitamos que aconteça de novo?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "We can prevent it of happening.",
+            "correct": false,
+            "feedbackPt": "O certo é \"prevent it from happening\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "We just need to be careful.",
+            "correct": false,
+            "feedbackPt": "Vago demais: um postmortem pede ação concreta.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "One action item: ask for a second approval.",
+            "correct": true,
+            "feedbackPt": "Muito bom! Uma ação concreta e verificável.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v4",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "blameless",
+        "action item",
+        "prevent",
+        "postmortem"
+      ],
+      "answer": "action item"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v4",
+        "v6",
+        "v1"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "The ___ was about one hour. (impacto)",
+      "options": [
+        "blameless",
+        "impact",
+        "timeline",
+        "prevent"
+      ],
+      "answer": "impact"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "action item",
+        "blameless",
+        "postmortem",
+        "timeline"
+      ],
+      "answer": "postmortem"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v3",
+        "v4",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Start with a ___ of events. (linha do tempo)",
+      "options": [
+        "action item",
+        "prevent",
+        "timeline",
+        "blameless"
+      ],
+      "answer": "timeline"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "travel-50",
+  "trackId": "travel",
+  "order": 50,
+  "title": "Talk: Back home",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "journey",
+      "meaningPt": "jornada, viagem",
+      "emoji": "🛤️",
+      "imageQuery": "long road heading to the horizon",
+      "example": "It was a long journey."
+    },
+    {
+      "id": "v2",
+      "term": "memories",
+      "meaningPt": "lembranças, memórias",
+      "emoji": "📸",
+      "imageQuery": "travel photos spread on a table",
+      "example": "We made great memories."
+    },
+    {
+      "id": "v3",
+      "term": "unforgettable",
+      "meaningPt": "inesquecível",
+      "emoji": "💫",
+      "imageQuery": "breathtaking sky full of stars",
+      "example": "The trip was unforgettable."
+    },
+    {
+      "id": "v4",
+      "term": "homesick",
+      "meaningPt": "com saudade de casa",
+      "emoji": "🏡",
+      "imageQuery": "person looking out a window thinking of home",
+      "example": "I got a little homesick."
+    },
+    {
+      "id": "v5",
+      "term": "get used to",
+      "meaningPt": "se acostumar com",
+      "emoji": "🔄",
+      "imageQuery": "person adjusting to a new city",
+      "example": "It took me a while to get used to the food."
+    },
+    {
+      "id": "v6",
+      "term": "save up",
+      "meaningPt": "juntar dinheiro",
+      "emoji": "🐷",
+      "imageQuery": "coins dropping into a piggy bank",
+      "example": "I need to save up for the next one."
+    }
+  ],
+  "conversation": {
+    "characterName": "Morgan",
+    "characterEmoji": "🧑‍🎓",
+    "settingPt": "Um amigo quer ouvir como foi a sua viagem.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "Welcome back! How was your trip?",
+        "translationPt": "Bem-vindo de volta! Como foi a viagem?",
+        "goalPt": "Diga que foi inesquecível.",
+        "hint": "It was...",
+        "answers": [
+          "It was unforgettable",
+          "Honestly, it was unforgettable",
+          "It was absolutely unforgettable",
+          "Absolutely unforgettable",
+          "It was an unforgettable trip",
+          "It was an unforgettable experience",
+          "Honestly, unforgettable",
+          "Unforgettable"
+        ],
+        "feedbackPt": "\"Unforgettable\" é uma palavra forte e muito natural."
+      },
+      {
+        "id": "t2",
+        "text": "Love that. Did you get homesick at all?",
+        "translationPt": "Que ótimo. Sentiu alguma saudade de casa?",
+        "goalPt": "Diga que um pouco, no começo.",
+        "hint": "A little bit...",
+        "answers": [
+          "Yeah, a little bit at first",
+          "Yeah, a little at first",
+          "A little bit at first",
+          "A little at first",
+          "Yeah, a bit at first",
+          "A bit at first",
+          "Yeah, at first, a little bit",
+          "Yeah, at first, a little",
+          "Yeah, at first a little bit",
+          "Yeah, at first a little",
+          "At first, a little bit",
+          "At first, a little",
+          "At first a little bit",
+          "At first a little",
+          "Yeah, I did, a little at first",
+          "Yeah, I did a little at first",
+          "I did, a little at first",
+          "I did a little at first",
+          "Yeah, I was a little homesick at first",
+          "I was a little homesick at first",
+          "Yeah, I got a little homesick at first",
+          "I got a little homesick at first"
+        ],
+        "feedbackPt": "\"At first\" marca que depois passou."
+      },
+      {
+        "id": "t3",
+        "text": "Totally normal. What did you like the most?",
+        "translationPt": "Normal. Do que você mais gostou?",
+        "goalPt": "Diga que o que mais gostou foram as pessoas.",
+        "hint": "I liked the...",
+        "answers": [
+          "I liked the people, for sure",
+          "I liked the people",
+          "The people, for sure",
+          "The people",
+          "I liked the people the most",
+          "Definitely the people",
+          "I loved the people the most",
+          "The people the most",
+          "The people for sure",
+          "My favorite part was the people"
+        ],
+        "feedbackPt": "\"The people, for sure\" é curtinho e sincero."
+      },
+      {
+        "id": "t4",
+        "text": "Sounds amazing. Would you go again?",
+        "translationPt": "Parece incrível. Você iria de novo?",
+        "goalPt": "Diga que sim, com certeza.",
+        "hint": "Yes, for...",
+        "answers": [
+          "Yes, for sure",
+          "For sure",
+          "Yes, definitely",
+          "Definitely",
+          "Yes, I would, for sure",
+          "Yes, I would",
+          "I would, for sure",
+          "I would",
+          "Yes, I definitely would",
+          "I definitely would",
+          "Yeah, absolutely",
+          "Absolutely",
+          "Yeah, in a heartbeat",
+          "In a heartbeat"
+        ],
+        "feedbackPt": "\"In a heartbeat\" mostra que você iria na hora."
+      },
+      {
+        "id": "t5",
+        "text": "So what's next for you?",
+        "translationPt": "E agora, qual o próximo passo?",
+        "goalPt": "Diga que vai juntar dinheiro para a próxima viagem.",
+        "hint": "I'm going to save...",
+        "answers": [
+          "I'm going to save up for my next trip",
+          "I'm going to save up for the next trip",
+          "I'll save up for my next trip",
+          "I'll save up for the next trip",
+          "I need to save up for my next one",
+          "I need to save up for the next one",
+          "Now I'm saving up for my next trip",
+          "Now I'm saving up for the next trip",
+          "I'm saving up for my next trip",
+          "I'm saving up for the next trip",
+          "I'm going to save money for my next trip",
+          "I'm going to save money for the next trip"
+        ],
+        "feedbackPt": "\"Save up for\" é juntar dinheiro para algo específico."
+      }
+    ]
+  }
+}

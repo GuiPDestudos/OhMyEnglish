@@ -1,0 +1,259 @@
+{
+  "id": "study-04",
+  "trackId": "study",
+  "order": 4,
+  "title": "At the library",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "check out",
+      "meaningPt": "pegar emprestado (livro)",
+      "emoji": "📖",
+      "imageQuery": "librarian scanning a book at the loan desk",
+      "example": "Can I check out this book?"
+    },
+    {
+      "id": "v2",
+      "term": "library card",
+      "meaningPt": "cartão da biblioteca",
+      "emoji": "💳",
+      "imageQuery": "library membership card on a book",
+      "example": "You need a library card for that."
+    },
+    {
+      "id": "v3",
+      "term": "late fee",
+      "meaningPt": "multa por atraso",
+      "emoji": "💸",
+      "imageQuery": "hand paying coins at a counter",
+      "example": "I had to pay a late fee."
+    },
+    {
+      "id": "v4",
+      "term": "renew",
+      "meaningPt": "renovar (o empréstimo)",
+      "emoji": "🔄",
+      "imageQuery": "person stamping a new return date in a book",
+      "example": "You can renew it online."
+    },
+    {
+      "id": "v5",
+      "term": "shelf",
+      "meaningPt": "prateleira",
+      "emoji": "📚",
+      "imageQuery": "wooden library shelf full of books",
+      "example": "It's on the top shelf."
+    },
+    {
+      "id": "v6",
+      "term": "quiet floor",
+      "meaningPt": "andar de silêncio",
+      "emoji": "🤫",
+      "imageQuery": "silent study room in a library",
+      "example": "No talking on the quiet floor."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Omar",
+    "characterEmoji": "🧔",
+    "settingPt": "No balcão de empréstimos da biblioteca.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey! Can I help you find anything?",
+        "translationPt": "Oi! Posso te ajudar a achar alguma coisa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Yeah, I'm searching a biology book for.",
+            "correct": false,
+            "feedbackPt": "A ordem está errada: diga \"I'm looking for a book\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Yeah, you can find me here.",
+            "correct": false,
+            "feedbackPt": "Ele ofereceu ajuda para achar algo, então diga o que procura.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yeah, I'm looking for a biology book.",
+            "correct": true,
+            "feedbackPt": "\"I'm looking for\" é o jeito certo de dizer que está procurando.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "It's upstairs, on the second shelf by the window. Do you want to check out the book?",
+        "translationPt": "Fica lá em cima, na segunda prateleira perto da janela. Quer pegar o livro emprestado?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yes, but I don't have a bookstore letter.",
+            "correct": false,
+            "feedbackPt": "\"Library\" não é livraria, e \"card\" não é carta.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Yes, but I don't have a library card yet.",
+            "correct": true,
+            "feedbackPt": "Ótimo: \"yet\" mostra que você ainda não tem.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, I check in my hotel.",
+            "correct": false,
+            "feedbackPt": "\"Check in\" é de hotel; pegar livro é \"check out\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "No worries, I can make you a library card right now.",
+        "translationPt": "Sem problema, posso fazer um cartão para você agora.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Awesome, thanks! How long can I keep the book?",
+            "correct": true,
+            "feedbackPt": "Natural! Agradeça e já tire a dúvida.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Awesome! How much time I can stay with the book?",
+            "correct": false,
+            "feedbackPt": "Pergunta sem inversão; diga \"How long can I keep it?\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "I refuse to possess a card.",
+            "correct": false,
+            "feedbackPt": "Recusa fria e formal, e você acabou de dizer que precisava dele.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Two weeks. You can renew it online, so you don't get a late fee.",
+        "translationPt": "Duas semanas. Dá para renovar pela internet, assim você não paga multa.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I love paying fees!",
+            "correct": false,
+            "feedbackPt": "Não combina: ele explicou justamente como evitar a multa.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Good to know. I'll do that.",
+            "correct": true,
+            "feedbackPt": "\"Good to know\" é ótimo para receber uma dica.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Good to know. I'll renovate it.",
+            "correct": false,
+            "feedbackPt": "\"Renovate\" é reformar; para empréstimo use \"renew\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "library card",
+        "quiet floor",
+        "check out",
+        "late fee"
+      ],
+      "answer": "late fee"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v1",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "It's on the top ___. (prateleira)",
+      "options": [
+        "late fee",
+        "renew",
+        "shelf",
+        "quiet floor"
+      ],
+      "answer": "shelf"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "renew",
+        "quiet floor",
+        "check out",
+        "shelf"
+      ],
+      "answer": "quiet floor"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v2",
+        "v4",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Can I ___ this book? (pegar emprestado (livro))",
+      "options": [
+        "shelf",
+        "library card",
+        "quiet floor",
+        "check out"
+      ],
+      "answer": "check out"
+    }
+  ]
+}

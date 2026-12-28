@@ -1,0 +1,259 @@
+{
+  "id": "work-16",
+  "trackId": "work",
+  "order": 16,
+  "title": "Jumping into the discussion",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "jump in",
+      "meaningPt": "entrar na conversa",
+      "emoji": "🤸",
+      "imageQuery": "person raising a finger during a group discussion",
+      "example": "Can I jump in here?"
+    },
+    {
+      "id": "v2",
+      "term": "cut off",
+      "meaningPt": "interromper a fala de alguém",
+      "emoji": "✂️",
+      "imageQuery": "two people talking at the same time",
+      "example": "Sorry, I didn't mean to cut off anyone."
+    },
+    {
+      "id": "v3",
+      "term": "go ahead",
+      "meaningPt": "pode falar",
+      "emoji": "🟢",
+      "imageQuery": "person gesturing for another to speak",
+      "example": "No, go ahead."
+    },
+    {
+      "id": "v4",
+      "term": "my two cents",
+      "meaningPt": "minha humilde opinião",
+      "emoji": "🪙",
+      "imageQuery": "two small coins on a table",
+      "example": "Here are my two cents."
+    },
+    {
+      "id": "v5",
+      "term": "good call",
+      "meaningPt": "boa decisão",
+      "emoji": "🎯",
+      "imageQuery": "arrow in the center of a target",
+      "example": "Testing it first was a good call."
+    },
+    {
+      "id": "v6",
+      "term": "lost you",
+      "meaningPt": "me perdi no que você disse",
+      "emoji": "🌀",
+      "imageQuery": "confused person in a meeting",
+      "example": "Sorry, I lost you there."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Brian",
+    "characterEmoji": "🧑‍🏫",
+    "settingPt": "Numa discussão em grupo, o Brian está apresentando uma ideia.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "So my idea is to launch the app in two phases. Thoughts?",
+        "translationPt": "Então, minha ideia é lançar o app em duas fases. O que acham?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "I have thoughts no.",
+            "correct": false,
+            "feedbackPt": "A ordem está errada; diga \"I do have a thought\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Can I jump in? I like the idea.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Pede a vez antes de opinar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Can I jump? I like to do exercises.",
+            "correct": false,
+            "feedbackPt": "\"Jump in\" é entrar na conversa, não pular.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Sure, go ahead. What's on your mind?",
+        "translationPt": "Claro, pode falar. No que está pensando?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "My two cents: let's test it with a small group first.",
+            "correct": true,
+            "feedbackPt": "\"My two cents\" deixa a opinião leve e humilde.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "I'll pay two cents for the test.",
+            "correct": false,
+            "feedbackPt": "\"Two cents\" é a opinião, não dinheiro.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "In my mind has a head.",
+            "correct": false,
+            "feedbackPt": "A pergunta é sua opinião; essa frase não diz nada.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Ooh, that's a good call. But what about the phase two budget?",
+        "translationPt": "Boa decisão. Mas e o orçamento da fase dois?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "The budget is a good telephone call.",
+            "correct": false,
+            "feedbackPt": "\"Good call\" é boa decisão, não ligação.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "You lost me in the street.",
+            "correct": false,
+            "feedbackPt": "\"Lost you\" é não ter acompanhado o raciocínio.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Sorry, I lost you. What do you mean?",
+            "correct": true,
+            "feedbackPt": "Pedir para repetir é melhor do que fingir que entendeu.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "I mean, can we afford it if the test takes longer?",
+        "translationPt": "Quero dizer, a gente consegue bancar se o teste demorar mais?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "It takes longer because is long.",
+            "correct": false,
+            "feedbackPt": "Falta o sujeito e a frase não responde sobre o dinheiro.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Ah, got it. I think so, but let's check.",
+            "correct": true,
+            "feedbackPt": "Mostra que entendeu e responde com cautela.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I can forward it.",
+            "correct": false,
+            "feedbackPt": "\"Afford\" é poder pagar, não encaminhar.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "good call",
+        "go ahead",
+        "cut off",
+        "my two cents"
+      ],
+      "answer": "cut off"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v5",
+        "v2",
+        "v3"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Here are ___. (minha humilde opinião)",
+      "options": [
+        "good call",
+        "jump in",
+        "my two cents",
+        "cut off"
+      ],
+      "answer": "my two cents"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "lost you",
+        "jump in",
+        "cut off",
+        "go ahead"
+      ],
+      "answer": "go ahead"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v5",
+        "v4",
+        "v3",
+        "v2"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Sorry, I ___ there. (me perdi no que você disse)",
+      "options": [
+        "cut off",
+        "my two cents",
+        "lost you",
+        "jump in"
+      ],
+      "answer": "lost you"
+    }
+  ]
+}

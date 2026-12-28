@@ -1,0 +1,192 @@
+{
+  "id": "basics-49",
+  "trackId": "basics",
+  "order": 49,
+  "title": "Talk: Tell me what happened",
+  "level": 3,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "flat tire",
+      "meaningPt": "pneu furado",
+      "emoji": "🛞",
+      "imageQuery": "car with a flat tire on roadside",
+      "example": "We got a flat tire on the way."
+    },
+    {
+      "id": "v2",
+      "term": "tow truck",
+      "meaningPt": "guincho",
+      "emoji": "🚛",
+      "imageQuery": "tow truck lifting a car",
+      "example": "We waited ages for the tow truck."
+    },
+    {
+      "id": "v3",
+      "term": "stuck",
+      "meaningPt": "preso / parado",
+      "emoji": "🚧",
+      "imageQuery": "car stuck on a muddy road",
+      "example": "I was stuck for an hour."
+    },
+    {
+      "id": "v4",
+      "term": "luckily",
+      "meaningPt": "por sorte",
+      "emoji": "🍀",
+      "imageQuery": "four leaf clover in hand",
+      "example": "Luckily, nobody got hurt."
+    },
+    {
+      "id": "v5",
+      "term": "stranger",
+      "meaningPt": "desconhecido",
+      "emoji": "🕵️",
+      "imageQuery": "unknown person offering help",
+      "example": "A kind stranger helped us."
+    },
+    {
+      "id": "v6",
+      "term": "crazy day",
+      "meaningPt": "dia maluco",
+      "emoji": "🤪",
+      "imageQuery": "chaotic messy desk with coffee spill",
+      "example": "What a crazy day!"
+    }
+  ],
+  "conversation": {
+    "characterName": "Alexis",
+    "characterEmoji": "🧑🏾‍🦱",
+    "settingPt": "Você chega atrasado e precisa contar o que houve.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "There you are! What happened to you?",
+        "translationPt": "Até que enfim! O que aconteceu com você?",
+        "goalPt": "Diga que o pneu do seu carro furou.",
+        "hint": "I got a...",
+        "answers": [
+          "I got a flat tire",
+          "I had a flat tire",
+          "My car got a flat tire",
+          "I got a flat on the way",
+          "I got a flat"
+        ],
+        "feedbackPt": "\"I got a flat\" já é entendido como pneu furado."
+      },
+      {
+        "id": "t2",
+        "text": "Oh no! Where were you when it happened?",
+        "translationPt": "Ah, não! Onde você estava quando aconteceu?",
+        "goalPt": "Diga que estava na rodovia, a caminho daqui.",
+        "hint": "I was on...",
+        "answers": [
+          "I was on the highway, on the way here",
+          "I was on the highway, on my way here",
+          "I was on the highway on the way over",
+          "I was on the highway on my way over",
+          "I was on the highway",
+          "On the highway"
+        ],
+        "feedbackPt": "\"On the way here\" é \"a caminho daqui\"."
+      },
+      {
+        "id": "t3",
+        "text": "So what did you do?",
+        "translationPt": "E o que você fez?",
+        "goalPt": "Diga que, por sorte, um desconhecido te ajudou.",
+        "hint": "Luckily, a...",
+        "answers": [
+          "Luckily, a stranger helped me",
+          "Luckily, a kind stranger helped me out",
+          "Luckily, a kind stranger helped me",
+          "Luckily, a nice stranger helped me out",
+          "Luckily, a nice stranger helped me",
+          "A stranger helped me out, luckily",
+          "A stranger helped me, luckily",
+          "Luckily, a stranger stopped to help me",
+          "Luckily, a stranger stopped and helped me"
+        ],
+        "feedbackPt": "\"Luckily\" dá o tom de alívio da história."
+      },
+      {
+        "id": "t4",
+        "text": "Wow. How long were you stuck there?",
+        "translationPt": "Nossa. Quanto tempo você ficou parado lá?",
+        "goalPt": "Diga que ficou parado por uma hora.",
+        "hint": "I was stuck...",
+        "answers": [
+          "I was stuck there for an hour",
+          "I was stuck there for one hour",
+          "I was stuck there for about an hour",
+          "I was stuck for an hour",
+          "I was stuck for one hour",
+          "I was stuck for about an hour",
+          "For an hour",
+          "For one hour",
+          "For about an hour",
+          "An hour",
+          "One hour",
+          "About an hour"
+        ],
+        "feedbackPt": "\"For an hour\" indica duração."
+      },
+      {
+        "id": "t5",
+        "text": "What a day! Are you okay now?",
+        "translationPt": "Que dia! Você está bem agora?",
+        "goalPt": "Diga que está bem, só muito cansado.",
+        "hint": "I'm fine, just...",
+        "answers": [
+          "Yeah, I'm fine, I'm just really tired",
+          "Yeah, I'm fine, I'm just so tired",
+          "Yeah, I'm fine, just really tired",
+          "Yeah, I'm fine, just so tired",
+          "Yeah, I'm okay, I'm just really tired",
+          "Yeah, I'm okay, I'm just so tired",
+          "Yeah, I'm okay, just really tired",
+          "Yeah, I'm okay, just so tired",
+          "Yeah, I'm good, I'm just really tired",
+          "Yeah, I'm good, I'm just so tired",
+          "Yeah, I'm good, just really tired",
+          "Yeah, I'm good, just so tired",
+          "I'm fine, I'm just really tired",
+          "I'm fine, I'm just so tired",
+          "I'm fine, just really tired",
+          "I'm fine, just so tired",
+          "I'm okay, I'm just really tired",
+          "I'm okay, I'm just so tired",
+          "I'm okay, just really tired",
+          "I'm okay, just so tired",
+          "I'm good, I'm just really tired",
+          "I'm good, I'm just so tired",
+          "I'm good, just really tired",
+          "I'm good, just so tired",
+          "Yeah, I'm fine, just really exhausted",
+          "Yeah, I'm fine, just exhausted",
+          "Yeah, I'm okay, just really exhausted",
+          "Yeah, I'm okay, just exhausted",
+          "I'm fine, just really exhausted",
+          "I'm fine, just exhausted",
+          "I'm okay, just really exhausted",
+          "I'm okay, just exhausted",
+          "Yes, I'm fine. Just really tired",
+          "Yes, I'm fine. Just tired",
+          "Yes, I'm okay. Just really tired",
+          "Yes, I'm okay. Just tired",
+          "Yes, I'm good. Just really tired",
+          "Yes, I'm good. Just tired",
+          "I'm fine. Just really tired",
+          "I'm fine. Just tired",
+          "I'm okay. Just really tired",
+          "I'm okay. Just tired",
+          "I'm good. Just really tired",
+          "I'm good. Just tired"
+        ],
+        "feedbackPt": "\"Just tired\" resume o estado sem drama."
+      }
+    ]
+  }
+}

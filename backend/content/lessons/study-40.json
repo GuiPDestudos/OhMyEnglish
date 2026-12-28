@@ -1,0 +1,163 @@
+{
+  "id": "study-40",
+  "trackId": "study",
+  "order": 40,
+  "title": "Talk: After your talk",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "clicker",
+      "meaningPt": "passador de slides",
+      "emoji": "🖱️",
+      "imageQuery": "hand holding a presentation remote",
+      "example": "The clicker isn't working."
+    },
+    {
+      "id": "v2",
+      "term": "projector",
+      "meaningPt": "projetor",
+      "emoji": "📽️",
+      "imageQuery": "projector casting light in a dark room",
+      "example": "Turn on the projector."
+    },
+    {
+      "id": "v3",
+      "term": "main point",
+      "meaningPt": "ponto principal",
+      "emoji": "📍",
+      "imageQuery": "pin marking a spot on a map",
+      "example": "What's your main point?"
+    },
+    {
+      "id": "v4",
+      "term": "stage fright",
+      "meaningPt": "medo de falar em público",
+      "emoji": "😨",
+      "imageQuery": "nervous speaker standing in a spotlight",
+      "example": "I have terrible stage fright."
+    },
+    {
+      "id": "v5",
+      "term": "takeaway",
+      "meaningPt": "o que levar de aprendizado",
+      "emoji": "👜",
+      "imageQuery": "person leaving with a bag of goods",
+      "example": "The takeaway is simple."
+    },
+    {
+      "id": "v6",
+      "term": "agenda",
+      "meaningPt": "pauta, roteiro do que será dito",
+      "emoji": "🗒️",
+      "imageQuery": "list of items written for a presentation",
+      "example": "Here's the agenda for today."
+    }
+  ],
+  "conversation": {
+    "characterName": "Sofia",
+    "characterEmoji": "👩🏾‍🎓",
+    "settingPt": "Uma colega conversa com você depois da sua apresentação.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "You were great up there! Did you have any stage fright?",
+        "translationPt": "Você foi muito bem! Teve medo de falar em público?",
+        "goalPt": "Diga que sim, um pouco.",
+        "hint": "Yes, a...",
+        "answers": [
+          "Yes, a little",
+          "A little",
+          "Yes, a little bit",
+          "A little bit",
+          "Yes, I was a little nervous",
+          "I was a little nervous",
+          "Yeah, I was a bit nervous",
+          "I was a bit nervous",
+          "Yes, I did. Just a little"
+        ],
+        "feedbackPt": "\"A bit\" e \"a little\" são intercambiáveis aqui."
+      },
+      {
+        "id": "t2",
+        "text": "It didn't show at all. What's your secret?",
+        "translationPt": "Nem deu para notar. Qual é o segredo?",
+        "goalPt": "Diga que você ensaiou muito.",
+        "hint": "I rehearsed...",
+        "answers": [
+          "I rehearsed a lot",
+          "I practiced a lot",
+          "I just rehearsed a lot",
+          "I just practiced a lot",
+          "I rehearsed many times",
+          "I practiced many times",
+          "I guess I rehearsed a lot"
+        ],
+        "feedbackPt": "\"A lot\" é o \"muito\" que acompanha verbos."
+      },
+      {
+        "id": "t3",
+        "text": "Smart. So what was your main point, in one sentence?",
+        "translationPt": "Esperto. Qual era o ponto principal, numa frase?",
+        "goalPt": "Diga que o ponto principal é que o sono ajuda a memória.",
+        "hint": "The main point is that...",
+        "answers": [
+          "The main point is that sleep helps your memory",
+          "The main point is that sleep helps our memory",
+          "Sleep helps your memory",
+          "Sleep helps our memory",
+          "My main point is that sleep helps your memory",
+          "My main point is that sleep helps our memory",
+          "The main point is that sleep helps memory",
+          "Sleep helps memory",
+          "It's that sleep helps your memory",
+          "It's that sleep helps our memory"
+        ],
+        "feedbackPt": "\"Sleep\" como ideia geral não leva \"the\"."
+      },
+      {
+        "id": "t4",
+        "text": "That's a good takeaway. Can you send me your slides?",
+        "translationPt": "Boa lição para levar. Pode me mandar os slides?",
+        "goalPt": "Diga que claro, vai mandar hoje à noite.",
+        "hint": "Sure, I'll...",
+        "answers": [
+          "Sure, I'll send them to you tonight",
+          "Sure, I'll send them tonight",
+          "Yes, I'll send them to you tonight",
+          "Yes, I'll send them tonight",
+          "I'll send them to you tonight",
+          "I'll send them tonight",
+          "Sure, I'll send you the slides tonight",
+          "Sure, I'll send you my slides tonight",
+          "Of course. I'll send them to you tonight",
+          "Of course. I'll send them tonight",
+          "No problem. I'll send them to you tonight",
+          "No problem. I'll send them tonight"
+        ],
+        "feedbackPt": "\"Tonight\" é \"hoje à noite\"."
+      },
+      {
+        "id": "t5",
+        "text": "Thanks! I'm presenting next week, and I'm scared.",
+        "translationPt": "Valeu! Apresento semana que vem e estou com medo.",
+        "goalPt": "Tranquilize: diga que ela vai se sair muito bem.",
+        "hint": "Don't worry, you'll...",
+        "answers": [
+          "Don't worry, you'll do great",
+          "You'll do great",
+          "Don't worry, you're going to do great",
+          "You're going to do great",
+          "Don't worry, you'll be great",
+          "You'll be great",
+          "Relax, you'll do great",
+          "Relax, you'll be great",
+          "You've got this"
+        ],
+        "feedbackPt": "\"You've got this\" é o \"você consegue\" mais motivador."
+      }
+    ]
+  }
+}

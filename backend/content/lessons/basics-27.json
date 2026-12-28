@@ -1,0 +1,259 @@
+{
+  "id": "basics-27",
+  "trackId": "basics",
+  "order": 27,
+  "title": "Food truck lunch",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "to go",
+      "meaningPt": "para viagem",
+      "emoji": "🥤",
+      "imageQuery": "takeaway cup and paper bag",
+      "example": "Can I get that to go?"
+    },
+    {
+      "id": "v2",
+      "term": "for here",
+      "meaningPt": "para comer aqui",
+      "emoji": "🪑",
+      "imageQuery": "plate of food on outdoor table",
+      "example": "Is that for here?"
+    },
+    {
+      "id": "v3",
+      "term": "spicy",
+      "meaningPt": "apimentado",
+      "emoji": "🌶️",
+      "imageQuery": "red chili peppers",
+      "example": "This salsa is really spicy."
+    },
+    {
+      "id": "v4",
+      "term": "on the side",
+      "meaningPt": "à parte",
+      "emoji": "🫗",
+      "imageQuery": "small cup of sauce beside plate",
+      "example": "Dressing on the side, please."
+    },
+    {
+      "id": "v5",
+      "term": "allergic",
+      "meaningPt": "alérgico",
+      "emoji": "🤧",
+      "imageQuery": "person refusing peanuts",
+      "example": "I'm allergic to peanuts."
+    },
+    {
+      "id": "v6",
+      "term": "napkins",
+      "meaningPt": "guardanapos",
+      "emoji": "🧻",
+      "imageQuery": "stack of paper napkins",
+      "example": "Could I get some napkins?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Lupe",
+    "characterEmoji": "👩🏽‍🍳",
+    "settingPt": "Você pede um almoço num food truck.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hey, hon! What can I get you?",
+        "translationPt": "Oi, querido! O que vai ser?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Can I get two chicken tacos?",
+            "correct": true,
+            "feedbackPt": "Isso! \"Can I get\" é o jeito mais comum de pedir.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "I want that you give me two tacos.",
+            "correct": false,
+            "feedbackPt": "Estrutura de português; diga \"can I get\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "You can get two chicken tacos.",
+            "correct": false,
+            "feedbackPt": "Inverteu os papéis: quem recebe é você.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "You got it. Spicy sauce okay?",
+        "translationPt": "Pode deixar. Molho apimentado tudo bem?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "On the side, please.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Assim você controla a quantidade.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "In the side, please.",
+            "correct": false,
+            "feedbackPt": "A expressão fixa é \"on the side\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yes, the sauce is okay today?",
+            "correct": false,
+            "feedbackPt": "Devolver a pergunta não responde.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Sure. For here or to go?",
+        "translationPt": "Claro. Pra comer aqui ou levar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Yes, please.",
+            "correct": false,
+            "feedbackPt": "É preciso escolher uma das duas.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "For to take, please.",
+            "correct": false,
+            "feedbackPt": "Tradução literal: é \"to go\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "To go, please.",
+            "correct": true,
+            "feedbackPt": "Direto ao ponto, ótimo!",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Any allergies I should know about?",
+        "translationPt": "Alguma alergia que eu precise saber?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Yeah, I have allergic with peanuts.",
+            "correct": false,
+            "feedbackPt": "É \"I'm allergic to\", com o verbo \"be\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yeah, I'm allergic to peanuts.",
+            "correct": true,
+            "feedbackPt": "Muito bom! \"Allergic to\" é a combinação certa.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yeah, I'm allergy to peanuts.",
+            "correct": false,
+            "feedbackPt": "\"Allergy\" é o substantivo; o adjetivo é \"allergic\".",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "allergic",
+        "napkins",
+        "for here",
+        "to go"
+      ],
+      "answer": "to go"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v6",
+        "v3"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Dressing ___, please. (à parte)",
+      "options": [
+        "on the side",
+        "napkins",
+        "spicy",
+        "for here"
+      ],
+      "answer": "on the side"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "allergic",
+        "for here",
+        "spicy",
+        "napkins"
+      ],
+      "answer": "allergic"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v1",
+        "v3"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Is that ___? (para comer aqui)",
+      "options": [
+        "to go",
+        "allergic",
+        "for here",
+        "spicy"
+      ],
+      "answer": "for here"
+    }
+  ]
+}

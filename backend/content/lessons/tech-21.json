@@ -1,0 +1,259 @@
+{
+  "id": "tech-21",
+  "trackId": "tech",
+  "order": 21,
+  "title": "Reading the logs",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "log",
+      "meaningPt": "registro do que o sistema fez",
+      "emoji": "🪵",
+      "imageQuery": "cut wooden logs stacked",
+      "example": "Check the log from last night."
+    },
+    {
+      "id": "v2",
+      "term": "timestamp",
+      "meaningPt": "data e hora do registro",
+      "emoji": "🕰️",
+      "imageQuery": "antique wall clock",
+      "example": "Each line has a timestamp."
+    },
+    {
+      "id": "v3",
+      "term": "warning",
+      "meaningPt": "aviso de possível problema",
+      "emoji": "🟡",
+      "imageQuery": "yellow warning triangle sign",
+      "example": "It's just a warning, not a failure."
+    },
+    {
+      "id": "v4",
+      "term": "error message",
+      "meaningPt": "mensagem de erro",
+      "emoji": "❌",
+      "imageQuery": "red error popup on a screen",
+      "example": "What does the error message say?"
+    },
+    {
+      "id": "v5",
+      "term": "filter",
+      "meaningPt": "filtrar",
+      "emoji": "🧽",
+      "imageQuery": "coffee filter pouring water",
+      "example": "You can filter by user."
+    },
+    {
+      "id": "v6",
+      "term": "narrow down",
+      "meaningPt": "reduzir as possibilidades",
+      "emoji": "🔻",
+      "imageQuery": "funnel narrowing at the bottom",
+      "example": "Let's narrow down the time window."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Dana",
+    "characterEmoji": "👩‍🔬",
+    "settingPt": "Um usuário reclamou que não recebeu o e-mail, e a Dana investiga com você.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "A user says the email never arrived. Where do we look first?",
+        "translationPt": "Um usuário diz que o e-mail nunca chegou. Onde olhamos primeiro?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Let's to check the log.",
+            "correct": false,
+            "feedbackPt": "Depois de \"let's\" não se usa \"to\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Let's check the log of the email service.",
+            "correct": true,
+            "feedbackPt": "Ótimo! É o lugar certo para começar.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Let's look in the user's house.",
+            "correct": false,
+            "feedbackPt": "O problema se investiga no sistema, não na casa do usuário.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Good call. There are thousands of lines here, though.",
+        "translationPt": "Boa. Só que há milhares de linhas aqui.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "We can read all of them until next month.",
+            "correct": false,
+            "feedbackPt": "Não é uma solução para um problema urgente.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "We can filtrate by the user.",
+            "correct": false,
+            "feedbackPt": "\"Filtrate\" é filtrar líquidos; aqui o verbo é \"filter\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "We can filter by the user's address to narrow down.",
+            "correct": true,
+            "feedbackPt": "Isso! Filtrar pelo usuário corta quase tudo.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Nice. Okay, I see one line in red. It says \"timeout\".",
+        "translationPt": "Legal. Achei uma linha em vermelho. Diz \"timeout\".",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Red is a nice color for errors.",
+            "correct": false,
+            "feedbackPt": "Um comentário sobre a cor não avança a investigação.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "What hours are the error message?",
+            "correct": false,
+            "feedbackPt": "O certo é \"what time\" ou \"what's the timestamp\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "What's the timestamp on that error message?",
+            "correct": true,
+            "feedbackPt": "Perfeito! A hora ajuda a cruzar com outros sistemas.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Three in the morning. Right when the mail server restarted.",
+        "translationPt": "Três da manhã. Bem quando o servidor de e-mail reiniciou.",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I was sleeping, so it's fine.",
+            "correct": false,
+            "feedbackPt": "Onde você estava não resolve o e-mail do usuário.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "That explicates it.",
+            "correct": false,
+            "feedbackPt": "\"Explicate\" soa estranho; diga \"that explains it\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "That explains it. We should send the email again.",
+            "correct": true,
+            "feedbackPt": "Natural! Liga causa e próxima ação.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "filter",
+        "error message",
+        "timestamp",
+        "log"
+      ],
+      "answer": "filter"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v5",
+        "v4",
+        "v3"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "It's just a ___, not a failure. (aviso de possível problema)",
+      "options": [
+        "timestamp",
+        "warning",
+        "filter",
+        "log"
+      ],
+      "answer": "warning"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "filter",
+        "warning",
+        "narrow down",
+        "error message"
+      ],
+      "answer": "narrow down"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v3",
+        "v1",
+        "v2",
+        "v5"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "Each line has a ___. (data e hora do registro)",
+      "options": [
+        "timestamp",
+        "log",
+        "error message",
+        "warning"
+      ],
+      "answer": "timestamp"
+    }
+  ]
+}

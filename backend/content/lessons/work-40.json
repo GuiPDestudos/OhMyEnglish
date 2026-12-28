@@ -1,0 +1,177 @@
+{
+  "id": "work-40",
+  "trackId": "work",
+  "order": 40,
+  "title": "Talk: Presenting an idea",
+  "level": 2,
+  "kind": "conversation",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "proposal",
+      "meaningPt": "proposta",
+      "emoji": "📃",
+      "imageQuery": "printed business proposal on a table",
+      "example": "Did you read my proposal?"
+    },
+    {
+      "id": "v2",
+      "term": "save money",
+      "meaningPt": "economizar dinheiro",
+      "emoji": "🐷",
+      "imageQuery": "piggy bank with coins",
+      "example": "This plan will save money."
+    },
+    {
+      "id": "v3",
+      "term": "customers",
+      "meaningPt": "clientes",
+      "emoji": "🛍️",
+      "imageQuery": "shoppers holding bags in a store",
+      "example": "Our customers asked for it."
+    },
+    {
+      "id": "v4",
+      "term": "launch",
+      "meaningPt": "lançar",
+      "emoji": "🚀",
+      "imageQuery": "rocket lifting off",
+      "example": "We want to launch in June."
+    },
+    {
+      "id": "v5",
+      "term": "budget",
+      "meaningPt": "orçamento disponível",
+      "emoji": "💼",
+      "imageQuery": "briefcase full of documents",
+      "example": "It fits the budget."
+    },
+    {
+      "id": "v6",
+      "term": "green light",
+      "meaningPt": "sinal verde, aprovação",
+      "emoji": "🚦",
+      "imageQuery": "traffic light showing green",
+      "example": "We got the green light."
+    }
+  ],
+  "conversation": {
+    "characterName": "Ms. Rivera",
+    "characterEmoji": "👩🏻‍💼",
+    "settingPt": "A diretora, senhora Rivera, pede que você apresente a sua ideia de um novo app.",
+    "turns": [
+      {
+        "id": "t1",
+        "text": "The floor is yours. What's your idea?",
+        "translationPt": "A palavra é sua. Qual é a ideia?",
+        "goalPt": "Diga que você quer lançar um aplicativo para os clientes.",
+        "hint": "I want to...",
+        "answers": [
+          "I want to launch an app for our customers",
+          "I want to launch an app for customers",
+          "I'd like to launch an app for our customers",
+          "I'd like to launch an app for customers",
+          "My idea is to launch an app for our customers",
+          "My idea is to launch an app for customers",
+          "I want to launch a customer app",
+          "I'd like to launch a customer app"
+        ],
+        "feedbackPt": "\"I'd like to\" soa um pouco mais polido que \"I want to\"."
+      },
+      {
+        "id": "t2",
+        "text": "Why would we need that?",
+        "translationPt": "Por que precisaríamos disso?",
+        "goalPt": "Diga que os clientes estão pedindo isso.",
+        "hint": "Our customers...",
+        "answers": [
+          "Because our customers are asking for it",
+          "Because our customers are asking for one",
+          "Our customers are asking for it",
+          "Our customers are asking for one",
+          "Because our customers keep asking for it",
+          "Because our customers keep asking for one",
+          "Our customers keep asking for it",
+          "Our customers keep asking for one",
+          "Because our customers have been asking for it",
+          "Because our customers have been asking for one",
+          "Our customers have been asking for it",
+          "Our customers have been asking for one",
+          "Because our customers asked for it",
+          "Because our customers asked for one",
+          "Our customers asked for it",
+          "Our customers asked for one",
+          "Because customers want it",
+          "Because customers want one",
+          "Customers want it",
+          "Customers want one"
+        ],
+        "feedbackPt": "\"Ask for\" é pedir algo."
+      },
+      {
+        "id": "t3",
+        "text": "Apps are expensive. What's in it for us?",
+        "translationPt": "Apps são caros. O que ganhamos com isso?",
+        "goalPt": "Diga que vai economizar dinheiro a longo prazo.",
+        "hint": "It will...",
+        "answers": [
+          "It'll save us money in the long run",
+          "It'll save money in the long run",
+          "It will save us money in the long run",
+          "It will save money in the long run",
+          "It's going to save us money in the long run",
+          "It's going to save money in the long run",
+          "In the long run, it'll save us money",
+          "In the long run, it'll save money",
+          "We'll save money in the long run"
+        ],
+        "feedbackPt": "\"In the long run\" é a longo prazo."
+      },
+      {
+        "id": "t4",
+        "text": "And how long would it take to build?",
+        "translationPt": "E quanto tempo levaria para construir?",
+        "goalPt": "Diga que levaria uns três meses.",
+        "hint": "About...",
+        "answers": [
+          "It would take about three months",
+          "About three months",
+          "It'd take about three months",
+          "It would take around three months",
+          "It would take roughly three months",
+          "I think about three months",
+          "Around three months, I think",
+          "Around three months",
+          "Probably about three months"
+        ],
+        "feedbackPt": "\"About\" deixa claro que é uma estimativa."
+      },
+      {
+        "id": "t5",
+        "text": "Not bad. What do you need from me?",
+        "translationPt": "Nada mal. O que você precisa de mim?",
+        "goalPt": "Diga que precisa do sinal verde dela para começar.",
+        "hint": "I just need...",
+        "answers": [
+          "I just need your green light to start",
+          "I just need your green light",
+          "Your green light to start",
+          "Your green light",
+          "I just need a green light from you to start",
+          "I just need a green light from you",
+          "I need your approval to start",
+          "I need your approval to get started",
+          "I need your okay to start",
+          "I need your okay to get started",
+          "I just need your approval to start",
+          "I just need your approval to get started",
+          "I just need your okay to start",
+          "I just need your okay to get started",
+          "Just give me the green light"
+        ],
+        "feedbackPt": "\"Green light\" é a autorização para seguir em frente."
+      }
+    ]
+  }
+}

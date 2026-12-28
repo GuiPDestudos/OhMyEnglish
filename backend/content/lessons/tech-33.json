@@ -1,0 +1,259 @@
+{
+  "id": "tech-33",
+  "trackId": "tech",
+  "order": 33,
+  "title": "Stale data",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "stale",
+      "meaningPt": "velho, desatualizado",
+      "emoji": "🍞",
+      "imageQuery": "dry old bread",
+      "example": "Users are seeing stale prices."
+    },
+    {
+      "id": "v2",
+      "term": "expire",
+      "meaningPt": "vencer, expirar",
+      "emoji": "🥛",
+      "imageQuery": "milk carton with a date",
+      "example": "The data will expire in ten minutes."
+    },
+    {
+      "id": "v3",
+      "term": "refresh",
+      "meaningPt": "atualizar, recarregar",
+      "emoji": "🔄",
+      "imageQuery": "circular refresh arrows",
+      "example": "Refresh the page and check again."
+    },
+    {
+      "id": "v4",
+      "term": "in memory",
+      "meaningPt": "guardado na memória",
+      "emoji": "🧠",
+      "imageQuery": "human brain model",
+      "example": "We keep the list in memory."
+    },
+    {
+      "id": "v5",
+      "term": "invalidate",
+      "meaningPt": "marcar como inválido",
+      "emoji": "🚫",
+      "imageQuery": "prohibited sign",
+      "example": "We should invalidate it after an edit."
+    },
+    {
+      "id": "v6",
+      "term": "hit",
+      "meaningPt": "acerto, leitura atendida pelo cache",
+      "emoji": "🎯",
+      "imageQuery": "arrow hitting a target center",
+      "example": "Every cache hit saves a database call."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Diego",
+    "characterEmoji": "👨🏽",
+    "settingPt": "O Diego mudou um preço, mas a loja continua mostrando o antigo.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "I changed a price, but the store still shows the old one. Why?",
+        "translationPt": "Mudei um preço, mas a loja ainda mostra o antigo. Por quê?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "It's probably stale data from the cache.",
+            "correct": true,
+            "feedbackPt": "Ótimo! Diagnóstico direto.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "Because the store is old.",
+            "correct": false,
+            "feedbackPt": "O problema é o dado guardado, não a idade da loja.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Probably the price is stable.",
+            "correct": false,
+            "feedbackPt": "\"Stale\" é desatualizado; \"stable\" é estável.",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Oh. When will it update on its own?",
+        "translationPt": "Ah. Quando vai atualizar sozinho?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "It updates on your birthday.",
+            "correct": false,
+            "feedbackPt": "Não informa o tempo real de expiração.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "It should expire in about an hour.",
+            "correct": true,
+            "feedbackPt": "Isso! Diz o prazo de validade.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c3",
+            "text": "It should expires in an hour.",
+            "correct": false,
+            "feedbackPt": "Depois de \"should\" o verbo não leva s.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "An hour is too long. Can we do better?",
+        "translationPt": "Uma hora é muito. Dá para melhorar?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "We can invalidate it whenever a price changes.",
+            "correct": true,
+            "feedbackPt": "Muito bem! Atualiza no momento certo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "We can to invalid it.",
+            "correct": false,
+            "feedbackPt": "O verbo é \"invalidate\", sem \"to\" após \"can\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "We can make the hour shorter than sixty minutes.",
+            "correct": false,
+            "feedbackPt": "Uma hora não muda; o que muda é a validade.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Good. Will that make the site slower?",
+        "translationPt": "Boa. Isso vai deixar o site mais lento?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Barely. Most requests still will to hit it.",
+            "correct": false,
+            "feedbackPt": "\"Will to hit\" está errado: \"will still hit\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Yes, we should hit the cache with a hammer.",
+            "correct": false,
+            "feedbackPt": "\"Hit the cache\" é ser atendido por ele, não bater.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Barely. Most requests will still hit the cache.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Explica por que o custo é pequeno.",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "refresh",
+        "hit",
+        "stale",
+        "invalidate"
+      ],
+      "answer": "refresh"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v1",
+        "v5",
+        "v4"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v2",
+      "prompt": "The data will ___ in ten minutes. (vencer, expirar)",
+      "options": [
+        "stale",
+        "expire",
+        "refresh",
+        "in memory"
+      ],
+      "answer": "expire"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "stale",
+        "invalidate",
+        "hit",
+        "expire"
+      ],
+      "answer": "stale"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v6",
+        "v4",
+        "v1"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Every cache ___ saves a database call. (acerto, leitura atendida pelo cache)",
+      "options": [
+        "expire",
+        "refresh",
+        "in memory",
+        "hit"
+      ],
+      "answer": "hit"
+    }
+  ]
+}

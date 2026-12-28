@@ -1,0 +1,259 @@
+{
+  "id": "travel-25",
+  "trackId": "travel",
+  "order": 25,
+  "title": "Buying tickets",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "admission",
+      "meaningPt": "entrada (preço de ingresso)",
+      "emoji": "🎟️",
+      "imageQuery": "admission ticket booth",
+      "example": "How much is admission?"
+    },
+    {
+      "id": "v2",
+      "term": "sold out",
+      "meaningPt": "esgotado",
+      "emoji": "🚫",
+      "imageQuery": "sold out sign at a box office",
+      "example": "Tonight's show is sold out."
+    },
+    {
+      "id": "v3",
+      "term": "discount",
+      "meaningPt": "desconto",
+      "emoji": "🏷️",
+      "imageQuery": "discount tag on a counter",
+      "example": "Do you have a student discount?"
+    },
+    {
+      "id": "v4",
+      "term": "adults",
+      "meaningPt": "adultos",
+      "emoji": "🧑‍🤝‍🧑",
+      "imageQuery": "two adults buying tickets",
+      "example": "Two adults, please."
+    },
+    {
+      "id": "v5",
+      "term": "skip the line",
+      "meaningPt": "furar a fila (com ingresso especial)",
+      "emoji": "⏩",
+      "imageQuery": "fast entrance lane at an attraction",
+      "example": "This pass lets you skip the line."
+    },
+    {
+      "id": "v6",
+      "term": "refund",
+      "meaningPt": "reembolso",
+      "emoji": "💸",
+      "imageQuery": "cashier handing money back",
+      "example": "Can I get a refund?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Kayla",
+    "characterEmoji": "👩‍🎤",
+    "settingPt": "Na bilheteria do passeio de barco.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! Just so you know, the five o'clock boat is sold out.",
+        "translationPt": "Oi! Só avisando: o barco das cinco está esgotado.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Oh, so I buy two for the five.",
+            "correct": false,
+            "feedbackPt": "Ela disse que o das cinco está esgotado.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Oh, bummer. Is there a later one?",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Bummer\" é \"que pena\" bem informal.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Oh, what a pain of love.",
+            "correct": false,
+            "feedbackPt": "Frase sem sentido: diga \"bummer\" ou \"that's too bad\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "There's one at seven, and it's the sunset ride.",
+        "translationPt": "Tem um às sete, e é o passeio do pôr do sol.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Even better. How many money for two?",
+            "correct": false,
+            "feedbackPt": "Dinheiro é incontável: \"how much\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "More better. How much is the admission for two adult?",
+            "correct": false,
+            "feedbackPt": "É \"even better\", e \"adults\" vai no plural.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Even better. How much is admission for two adults?",
+            "correct": true,
+            "feedbackPt": "Boa! \"Even better\" mostra empolgação.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Thirty bucks each. Any students?",
+        "translationPt": "Trinta dólares cada. Algum estudante?",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "I am. Is there a student discount?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Vale sempre perguntar pelo desconto.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "I am. Do you have a discount of study?",
+            "correct": false,
+            "feedbackPt": "O certo é \"student discount\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No, I'm thirty bucks.",
+            "correct": false,
+            "feedbackPt": "\"Bucks\" são dólares, não a sua idade.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Yep, twenty percent off with your ID. Cash or card?",
+        "translationPt": "Tem, vinte por cento com documento. Dinheiro ou cartão?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Card. And can I get a refund if it rains?",
+            "correct": true,
+            "feedbackPt": "Natural! Paga e já confirma a política.",
+            "next": "END"
+          },
+          {
+            "id": "n4c2",
+            "text": "Card. And I receive my money back case rain?",
+            "correct": false,
+            "feedbackPt": "Para condição use \"if it rains\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Cash or card, yes.",
+            "correct": false,
+            "feedbackPt": "É preciso escolher uma das duas.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v1",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "discount",
+        "admission",
+        "refund",
+        "adults"
+      ],
+      "answer": "admission"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v2",
+        "v5",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Two ___, please. (adultos)",
+      "options": [
+        "refund",
+        "admission",
+        "adults",
+        "discount"
+      ],
+      "answer": "adults"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "skip the line",
+        "adults",
+        "discount",
+        "sold out"
+      ],
+      "answer": "sold out"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v3",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v3",
+        "v5",
+        "v2"
+      ],
+      "answer": "v3"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v6",
+      "prompt": "Can I get a ___? (reembolso)",
+      "options": [
+        "sold out",
+        "adults",
+        "refund",
+        "admission"
+      ],
+      "answer": "refund"
+    }
+  ]
+}

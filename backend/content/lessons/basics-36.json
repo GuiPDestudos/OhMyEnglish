@@ -1,0 +1,259 @@
+{
+  "id": "basics-36",
+  "trackId": "basics",
+  "order": 36,
+  "title": "Birthday bash",
+  "level": 2,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "surprise",
+      "meaningPt": "surpresa",
+      "emoji": "🎉",
+      "imageQuery": "friends shouting surprise at party",
+      "example": "It's a surprise, so keep quiet."
+    },
+    {
+      "id": "v2",
+      "term": "cake",
+      "meaningPt": "bolo",
+      "emoji": "🎂",
+      "imageQuery": "birthday cake with candles",
+      "example": "Who's in charge of the cake?"
+    },
+    {
+      "id": "v3",
+      "term": "candles",
+      "meaningPt": "velinhas",
+      "emoji": "🕯️",
+      "imageQuery": "colorful birthday candles",
+      "example": "Don't forget the candles."
+    },
+    {
+      "id": "v4",
+      "term": "chip in",
+      "meaningPt": "fazer vaquinha",
+      "emoji": "💰",
+      "imageQuery": "friends putting money together",
+      "example": "Let's all chip in for a gift."
+    },
+    {
+      "id": "v5",
+      "term": "show up",
+      "meaningPt": "aparecer / chegar",
+      "emoji": "🚶",
+      "imageQuery": "guests arriving at a house",
+      "example": "Please show up before six."
+    },
+    {
+      "id": "v6",
+      "term": "gift",
+      "meaningPt": "presente",
+      "emoji": "🎁",
+      "imageQuery": "wrapped present with ribbon",
+      "example": "I still need to buy a gift."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Gabi",
+    "characterEmoji": "👩🏼‍🦰",
+    "settingPt": "Você está organizando uma festa surpresa com a Gabi.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Jake's birthday is Friday! Surprise party?",
+        "translationPt": "O aniversário do Jake é sexta! Festa surpresa?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Love it! I can get the pie of birthday.",
+            "correct": false,
+            "feedbackPt": "Bolo de aniversário é \"birthday cake\".",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Oh, happy birthday to you!",
+            "correct": false,
+            "feedbackPt": "O aniversário é do Jake, não dela.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Love it! I can get the cake.",
+            "correct": true,
+            "feedbackPt": "Isso! Aprova e se oferece.",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Perfect. Should we all chip in for a gift?",
+        "translationPt": "Perfeito. Fazemos vaquinha pro presente?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Yeah, I'm in. How much?",
+            "correct": true,
+            "feedbackPt": "Ótimo! Aceita e pergunta o valor.",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "No, I don't have chips.",
+            "correct": false,
+            "feedbackPt": "\"Chip in\" não é sobre batatinhas.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Yeah, we do a little cow.",
+            "correct": false,
+            "feedbackPt": "\"Vaquinha\" não se traduz ao pé da letra: é \"chip in\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Like fifteen bucks each. And mum's the word!",
+        "translationPt": "Uns quinze dólares cada. E bico calado!",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Don't worry, I won't say a thing.",
+            "correct": true,
+            "feedbackPt": "Perfeito! Garante o segredo.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "Don't worry, I will not speak nothing.",
+            "correct": false,
+            "feedbackPt": "Negação dupla: \"I won't say anything\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Okay, I'll tell Jake right now.",
+            "correct": false,
+            "feedbackPt": "Isso estraga a surpresa.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Great. Can you show up a bit early?",
+        "translationPt": "Ótimo. Pode chegar um pouco antes?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, I'll appear me at six.",
+            "correct": false,
+            "feedbackPt": "\"Show up\" não é reflexivo, e \"appear me\" não existe.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I was there next week.",
+            "correct": false,
+            "feedbackPt": "Passado e futuro misturados.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, I'll be there by six.",
+            "correct": true,
+            "feedbackPt": "Natural! \"By six\" é \"até as seis\".",
+            "next": "END"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "gift",
+        "chip in",
+        "show up",
+        "cake"
+      ],
+      "answer": "cake"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v1",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v5",
+        "v3",
+        "v4"
+      ],
+      "answer": "v1"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "Let's all ___ for a gift. (fazer vaquinha)",
+      "options": [
+        "chip in",
+        "show up",
+        "surprise",
+        "candles"
+      ],
+      "answer": "chip in"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v5",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "cake",
+        "show up",
+        "gift",
+        "candles"
+      ],
+      "answer": "show up"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v2",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v3",
+      "prompt": "Don't forget the ___. (velinhas)",
+      "options": [
+        "cake",
+        "gift",
+        "surprise",
+        "candles"
+      ],
+      "answer": "candles"
+    }
+  ]
+}

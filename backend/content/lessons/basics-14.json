@@ -1,0 +1,259 @@
+{
+  "id": "basics-14",
+  "trackId": "basics",
+  "order": 14,
+  "title": "Can I borrow that?",
+  "level": 1,
+  "kind": "standard",
+  "speakingEnabled": false,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "borrow",
+      "meaningPt": "pegar emprestado",
+      "emoji": "🤲",
+      "imageQuery": "person receiving a borrowed item",
+      "example": "Can I borrow your pen?"
+    },
+    {
+      "id": "v2",
+      "term": "lend",
+      "meaningPt": "emprestar",
+      "emoji": "🫴",
+      "imageQuery": "neighbor handing over an object",
+      "example": "Could you lend me a few chairs?"
+    },
+    {
+      "id": "v3",
+      "term": "ladder",
+      "meaningPt": "escada de mão",
+      "emoji": "🪜",
+      "imageQuery": "metal ladder against a wall",
+      "example": "I need a ladder for the lamp."
+    },
+    {
+      "id": "v4",
+      "term": "just moved in",
+      "meaningPt": "acabei de me mudar",
+      "emoji": "📦",
+      "imageQuery": "moving boxes in empty room",
+      "example": "We just moved in last week."
+    },
+    {
+      "id": "v5",
+      "term": "next door",
+      "meaningPt": "na casa ao lado",
+      "emoji": "🏠",
+      "imageQuery": "two neighboring house doors",
+      "example": "The family next door is lovely."
+    },
+    {
+      "id": "v6",
+      "term": "give back",
+      "meaningPt": "devolver",
+      "emoji": "↩",
+      "imageQuery": "person returning a borrowed tool",
+      "example": "I'll give back the drill tonight."
+    }
+  ],
+  "dialogue": {
+    "characterName": "Sofia",
+    "characterEmoji": "👩‍🦱",
+    "settingPt": "Sua nova vizinha bate na porta.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "Hi! I'm Sofia, I just moved in next door.",
+        "translationPt": "Oi! Sou a Sofia, acabei de me mudar pra casa ao lado.",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "Oh, I'm sorry to hear that.",
+            "correct": false,
+            "feedbackPt": "Mudança não é má notícia.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c2",
+            "text": "Oh, welcome to the building!",
+            "correct": true,
+            "feedbackPt": "Isso! \"Welcome to...\" é uma ótima recepção.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c3",
+            "text": "Oh, you're welcome!",
+            "correct": false,
+            "feedbackPt": "\"You're welcome\" é \"de nada\", não \"bem-vinda\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Thanks. Could I borrow a ladder?",
+        "translationPt": "Obrigada. Posso pegar uma escada emprestada?",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Sure, I can borrow you one.",
+            "correct": false,
+            "feedbackPt": "Quem empresta usa \"lend\"; \"borrow\" é pegar.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c2",
+            "text": "Sure, the stairs are over there.",
+            "correct": false,
+            "feedbackPt": "\"Stairs\" é escada fixa; ela quer a \"ladder\".",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Sure, I have one in the closet.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"One\" substitui \"ladder\".",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Awesome. I'll give it back tonight.",
+        "translationPt": "Ótimo. Devolvo hoje à noite.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "No rush. Keep it as long as you need.",
+            "correct": true,
+            "feedbackPt": "Gentil! \"No rush\" quer dizer sem pressa.",
+            "next": "n4"
+          },
+          {
+            "id": "n3c2",
+            "text": "No rush. You can devolve it Monday.",
+            "correct": false,
+            "feedbackPt": "Falso amigo: devolver é \"give back\" ou \"return\".",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "No, give me back now.",
+            "correct": false,
+            "feedbackPt": "Contraditório e grosseiro depois de emprestar.",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "You're a lifesaver. Need anything from me?",
+        "translationPt": "Você salvou meu dia. Precisa de algo de mim?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "I save lives on Mondays.",
+            "correct": false,
+            "feedbackPt": "\"Lifesaver\" é figurado; ela só está agradecendo.",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Just some coffee one of these days.",
+            "correct": true,
+            "feedbackPt": "Charmoso! Transforma o favor num convite.",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Yes, I need of your money.",
+            "correct": false,
+            "feedbackPt": "\"Need\" não leva \"of\", e o pedido é estranho.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v2",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "just moved in",
+        "next door",
+        "borrow",
+        "lend"
+      ],
+      "answer": "lend"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v6",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v6",
+        "v3",
+        "v4",
+        "v1"
+      ],
+      "answer": "v6"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Can I ___ your pen? (pegar emprestado)",
+      "options": [
+        "give back",
+        "borrow",
+        "just moved in",
+        "lend"
+      ],
+      "answer": "borrow"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "ladder",
+        "lend",
+        "next door",
+        "give back"
+      ],
+      "answer": "ladder"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v5",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v5",
+        "v6",
+        "v3"
+      ],
+      "answer": "v5"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v4",
+      "prompt": "We ___ last week. (acabei de me mudar)",
+      "options": [
+        "borrow",
+        "lend",
+        "give back",
+        "just moved in"
+      ],
+      "answer": "just moved in"
+    }
+  ]
+}

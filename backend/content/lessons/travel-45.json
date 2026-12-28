@@ -1,0 +1,259 @@
+{
+  "id": "travel-45",
+  "trackId": "travel",
+  "order": 45,
+  "title": "Road trip",
+  "level": 3,
+  "kind": "standard",
+  "speakingEnabled": true,
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "road trip",
+      "meaningPt": "viagem de carro",
+      "emoji": "🚗",
+      "imageQuery": "car driving along a scenic highway",
+      "example": "Let's go on a road trip."
+    },
+    {
+      "id": "v2",
+      "term": "fill up",
+      "meaningPt": "encher o tanque",
+      "emoji": "⛽",
+      "imageQuery": "person fueling a car at a gas station",
+      "example": "We need to fill up."
+    },
+    {
+      "id": "v3",
+      "term": "detour",
+      "meaningPt": "desvio",
+      "emoji": "↩️",
+      "imageQuery": "orange detour sign on a road",
+      "example": "There's a detour ahead."
+    },
+    {
+      "id": "v4",
+      "term": "rest area",
+      "meaningPt": "área de descanso",
+      "emoji": "🌳",
+      "imageQuery": "highway rest area with picnic tables",
+      "example": "Stop at the next rest area."
+    },
+    {
+      "id": "v5",
+      "term": "playlist",
+      "meaningPt": "lista de músicas",
+      "emoji": "🎶",
+      "imageQuery": "phone playing music in a car",
+      "example": "I made a road playlist."
+    },
+    {
+      "id": "v6",
+      "term": "are we there yet",
+      "meaningPt": "já chegamos?",
+      "emoji": "🙄",
+      "imageQuery": "bored passenger in a car back seat",
+      "example": "Are we there yet, though?"
+    }
+  ],
+  "dialogue": {
+    "characterName": "Cody",
+    "characterEmoji": "🤠",
+    "settingPt": "Seu amigo americano dirige numa viagem de carro.",
+    "startNodeId": "n1",
+    "nodes": [
+      {
+        "id": "n1",
+        "text": "All right, road trip time! You in charge of the playlist?",
+        "translationPt": "Beleza, hora da estrada! Você cuida das músicas?",
+        "choices": [
+          {
+            "id": "n1c1",
+            "text": "You bet. I've got a few hours of bangers.",
+            "correct": true,
+            "feedbackPt": "Perfeito! \"Bangers\" são músicas muito boas.",
+            "next": "n2"
+          },
+          {
+            "id": "n1c2",
+            "text": "No, I'm in charge of jail.",
+            "correct": false,
+            "feedbackPt": "\"In charge of\" é ser responsável por.",
+            "next": "n1"
+          },
+          {
+            "id": "n1c3",
+            "text": "Yes, I'm the boss of the list of play.",
+            "correct": false,
+            "feedbackPt": "\"Playlist\" é uma palavra só, e basta dizer \"you bet\".",
+            "next": "n1"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "text": "Nice. Heads up, we should fill up before we hit the desert.",
+        "translationPt": "Boa. Atenção, a gente devia abastecer antes do deserto.",
+        "choices": [
+          {
+            "id": "n2c1",
+            "text": "Good call. There's a station at the next exit.",
+            "correct": true,
+            "feedbackPt": "Ótimo! \"Good call\" é \"bem pensado\".",
+            "next": "n3"
+          },
+          {
+            "id": "n2c2",
+            "text": "Good call. I'll call a desert.",
+            "correct": false,
+            "feedbackPt": "\"Good call\" não é ligação: é boa ideia.",
+            "next": "n2"
+          },
+          {
+            "id": "n2c3",
+            "text": "Good call. Has a station in the next exit.",
+            "correct": false,
+            "feedbackPt": "Use \"there's\" e \"at the next exit\".",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "text": "Cool. Ugh, look, there's a detour. That's gonna add an hour.",
+        "translationPt": "Show. Ih, olha, um desvio. Vai somar uma hora.",
+        "choices": [
+          {
+            "id": "n3c1",
+            "text": "Let's add an hour to the car.",
+            "correct": false,
+            "feedbackPt": "O desvio aumenta o tempo de viagem, não se põe no carro.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c2",
+            "text": "Oh good, more time of music you have.",
+            "correct": false,
+            "feedbackPt": "É \"time for music\", e a frase ficou embolada.",
+            "next": "n3"
+          },
+          {
+            "id": "n3c3",
+            "text": "Oh well, more time for music.",
+            "correct": true,
+            "feedbackPt": "Boa! \"Oh well\" aceita o imprevisto com leveza.",
+            "next": "n4"
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "text": "Ha, love the attitude. Want to take over at the next rest area?",
+        "translationPt": "Ha, adorei o astral. Quer assumir o volante na próxima parada?",
+        "choices": [
+          {
+            "id": "n4c1",
+            "text": "Sure, I don't mind to drive a little bit of.",
+            "correct": false,
+            "feedbackPt": "Depois de \"mind\" vem \"driving\".",
+            "next": "n4"
+          },
+          {
+            "id": "n4c2",
+            "text": "Sure, I don't mind driving for a bit.",
+            "correct": true,
+            "feedbackPt": "Natural! \"I don't mind + -ing\" é \"não me importo de\".",
+            "next": "END"
+          },
+          {
+            "id": "n4c3",
+            "text": "Sure, take over my house.",
+            "correct": false,
+            "feedbackPt": "\"Take over\" aqui é assumir o volante.",
+            "next": "n4"
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "image_to_word",
+      "vocabId": "v3",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "playlist",
+        "road trip",
+        "detour",
+        "are we there yet"
+      ],
+      "answer": "detour"
+    },
+    {
+      "id": "q2",
+      "type": "audio_to_image",
+      "vocabId": "v4",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v4",
+        "v1",
+        "v2",
+        "v6"
+      ],
+      "answer": "v4"
+    },
+    {
+      "id": "q3",
+      "type": "fill_blank",
+      "vocabId": "v5",
+      "prompt": "I made a road ___. (lista de músicas)",
+      "options": [
+        "rest area",
+        "playlist",
+        "fill up",
+        "detour"
+      ],
+      "answer": "playlist"
+    },
+    {
+      "id": "q4",
+      "type": "image_to_word",
+      "vocabId": "v6",
+      "prompt": "Which one matches the picture?",
+      "options": [
+        "detour",
+        "road trip",
+        "rest area",
+        "are we there yet"
+      ],
+      "answer": "are we there yet"
+    },
+    {
+      "id": "q5",
+      "type": "audio_to_image",
+      "vocabId": "v2",
+      "prompt": "Listen, then tap the right picture.",
+      "options": [
+        "v1",
+        "v4",
+        "v2",
+        "v3"
+      ],
+      "answer": "v2"
+    },
+    {
+      "id": "q6",
+      "type": "fill_blank",
+      "vocabId": "v1",
+      "prompt": "Let's go on a ___. (viagem de carro)",
+      "options": [
+        "playlist",
+        "road trip",
+        "are we there yet",
+        "rest area"
+      ],
+      "answer": "road trip"
+    }
+  ]
+}
