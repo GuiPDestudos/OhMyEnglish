@@ -1,39 +1,34 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'brand_logo.dart';
 
-/// Logo textual + slogan, usado em login, cadastro e splash.
+/// Logo principal + slogan, usado em login, cadastro e splash.
 class BrandHeader extends StatelessWidget {
   const BrandHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
     return Column(
       children: [
-        Semantics(
-          label: 'OhMyEnglish',
-          excludeSemantics: true,
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
           child: Container(
-            width: 72,
-            height: 72,
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(
+              horizontal: Gaps.l,
+              vertical: Gaps.l,
+            ),
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary,
+              color: dark ? AppColors.ink : AppColors.lilac,
               borderRadius: BorderRadius.circular(AppTheme.radius * 1.5),
             ),
-            alignment: Alignment.center,
-            child: const Text('💬', style: TextStyle(fontSize: 36)),
+            child: BrandLogo(ink: dark ? AppColors.lilac : AppColors.ink),
           ),
         ),
         const SizedBox(height: Gaps.m),
-        Text(
-          'OhMyEnglish',
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-            color: theme.colorScheme.primary,
-          ),
-        ),
-        const SizedBox(height: Gaps.s),
         Text(
           'Inglês de verdade, do jeito que se fala.',
           textAlign: TextAlign.center,
